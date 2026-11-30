@@ -6,6 +6,12 @@ GET  /api/qa/scenarios           scenario catalogue (pages, steps, ground truth)
 POST /api/qa/run                 run one scenario live in Chromium, decide every step
 POST /api/qa/evaluate            run the whole suite and compare three decision policies
 GET  /api/qa/evaluation/latest   most recent saved evaluation
+POST /api/qa/run-flow            run a flow (YAML text or a bundled flow id) against a URL
+GET  /api/qa/flows               bundled example flows
+GET  /api/qa/benchmark/latest    mutation benchmark report (src/eval/qa_fit.py)
+
+The flow runner opens whatever URL it is given. Run the API on localhost, or behind the API
+token, never open to the internet.
 
 Handlers are plain ``def`` (not async): FastAPI runs them in a worker thread, which
 Playwright's synchronous API requires.
@@ -135,4 +141,65 @@ def latest_evaluation() -> dict[str, Any]:
         raise HTTPException(status_code=404, detail="No evaluation has been run yet.")
     report = json.loads(path.read_text(encoding="utf-8"))
     report.pop("runs", None)
+    return report
+
+
+FLOWS_DIR = RESULTS_DIR.parent / "tests" / "flows"
+
+
+@router.get("/flows")
+def flows() -> list[dict[str, Any]]:
+    from src.agents.flows import load_flow
+
+    out = []
+    for path in sorted(FLOWS_DIR.glob("*.yaml")):
+        flow = load_flow(path)
+        out.append({
+            "id": flow.id, "title": flow.title, "description": flow.description,
+            "yaml": path.read_text(encoding="utf-8"),
+            "apps": [{"id": a.id, "framework": a.framework, "url_path": f"/apps/{a.page}"} for a in flow.apps],
+        })
+    return out
+
+
+class FlowRunRequest(BaseModel):
+    url: str
+    flow_yaml: str | None = None
+    flow_id: str | None = None
+    headless: bool = True
+
+
+@router.post("/run-flow")
+def run_flow_route(req: FlowRunRequest) -> dict[str, Any]:
+    import yaml
+
+    from src.agents.flow_runner import run_flow
+    from src.agents.flows import load_flow, parse_flow
+
+    if not req.url.startswith(("http://", "https://")):
+        raise HTTPException(status_code=400, detail="url must start with http:// or https://")
+    path = None
+    try:
+        if req.flow_yaml:
+            flow = parse_flow(yaml.safe_load(req.flow_yaml))
+        elif req.flow_id:
+            matches = [p for p in FLOWS_DIR.glob("*.yaml") if load_flow(p).id == req.flow_id]
+            if not matches:
+                raise HTTPException(status_code=404, detail=f"unknown flow id {req.flow_id!r}")
+            path = matches[0]
+            flow = load_flow(path)
+        else:
+            raise HTTPException(status_code=400, detail="give flow_yaml or flow_id")
+    except (ValueError, yaml.YAMLError) as exc:
+        raise HTTPException(status_code=400, detail=f"invalid flow: {exc}") from exc
+    return run_flow(flow, req.url, engine=get_engine(), store=default_store(), headless=req.headless, flow_path=path)
+
+
+@router.get("/benchmark/latest")
+def benchmark_latest() -> dict[str, Any]:
+    path = RESULTS_DIR / "qa_benchmark" / "report.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="The QA benchmark has not been run yet.")
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report.pop("rows", None)
     return report

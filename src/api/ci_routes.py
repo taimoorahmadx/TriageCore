@@ -1,4 +1,11 @@
-"""HTTP routes for fixture CI runs and the latest preliminary evaluation."""
+"""HTTP routes for CI triage.
+
+POST /api/ci/triage              triage one failed GitHub Actions run by URL (needs GITHUB_TOKEN)
+GET  /api/ci/cases               corpus and fixture cases for the demo catalogue
+POST /api/ci/run                 triage one catalogue case
+GET  /api/ci/benchmark/latest    corpus benchmark report (src/eval/ci_benchmark.py)
+GET  /api/ci/evaluation/latest   two-fixture smoke evaluation (legacy)
+"""
 
 from __future__ import annotations
 
@@ -8,9 +15,10 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from src.agents.ci_pipeline import load_demo_cases, run_cases
+from src.agents.ci_pipeline import REPO_ROOT, load_demo_cases, run_case, run_cases
 from src.api.qa_routes import get_engine
 from src.ci.facts import GroqFactExtractor
+from src.ci.github import GitHubError, fetch_failed_run
 from src.db.store import default_store
 from src.eval.evaluate_ci import RESULTS_DIR
 
@@ -56,4 +64,31 @@ def latest_evaluation() -> dict[str, Any]:
         raise HTTPException(status_code=404, detail="No CI evaluation has been run yet.")
     report = json.loads(path.read_text(encoding="utf-8"))
     report.pop("runs", None)
+    return report
+
+
+class TriageRequest(BaseModel):
+    run_url: str
+
+
+@router.post("/triage")
+def triage(req: TriageRequest) -> dict[str, Any]:
+    try:
+        case = fetch_failed_run(req.run_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except GitHubError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    result = run_case(case, get_engine(), GroqFactExtractor(), default_store())
+    result.update({k: case.get(k) for k in ("url", "workflow", "branch", "head_sha")})
+    return result
+
+
+@router.get("/benchmark/latest")
+def benchmark_latest() -> dict[str, Any]:
+    path = REPO_ROOT / "results" / "ci_benchmark" / "report.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="The CI benchmark has not been run yet.")
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report.pop("rows", None)
     return report
