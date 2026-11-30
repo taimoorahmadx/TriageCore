@@ -1,10 +1,179 @@
-===== Check PR template/system.txt =====
-2026-11-02T06:51:15.9230000Z Requested labels: ubuntu-slim
-2026-11-02T06:51:15.9230000Z Job defined at: pypa/pip/.github/workflows/check-pr-template.yml@refs/pull/14421/merge
-2026-11-02T06:51:15.9230000Z Waiting for a runner to pick up this job...
-2026-11-02T06:51:15.9210000Z Evaluating check-pr-template.if
-2026-11-02T06:51:15.9210000Z Evaluating: (success() && (!contains(github.event.pull_request.labels.*.name, 'skip PR template check')))
-2026-11-02T06:51:15.9210000Z Expanded: (true && !contains(Array, 'skip PR template check'))
-2026-11-02T06:51:15.9210000Z Result: true
-2026-11-02T06:51:16.2440000Z Job is about to start running on the hosted runner: GitHub Actions 1000833623
-2026-11-02T06:51:16.2440000Z Job is waiting for a hosted runner to come online.
+===== 0_Check PR template.txt =====
+﻿2026-11-02T06:51:27.8493965Z Current runner version: '2.338.2'
+2026-11-02T06:51:27.8535864Z ##[group]Runner Image Provisioner
+2026-11-02T06:51:27.8538591Z Hosted Compute Agent
+2026-11-02T06:51:27.8539212Z Version: 20261021.618
+2026-11-02T06:51:27.8541195Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T06:51:27.8542042Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T06:51:27.8543844Z Worker ID: {419a3cf6-62d0-4d2e-980a-95a1de157bc2}
+2026-11-02T06:51:27.8544690Z Region: westus3
+2026-11-02T06:51:27.8545252Z Cloud: Azure
+2026-11-02T06:51:27.8546689Z ##[endgroup]
+2026-11-02T06:51:27.8555174Z ##[group]VM Image
+2026-11-02T06:51:27.8555953Z - OS: Linux (x64)
+2026-11-02T06:51:27.8556566Z - Source: Docker
+2026-11-02T06:51:27.8560334Z - Name: ubuntu:24.04
+2026-11-02T06:51:27.8560946Z - Version: 20261026.36.1
+2026-11-02T06:51:27.8561590Z ##[endgroup]
+2026-11-02T06:51:27.8564971Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T06:51:27.8567147Z Metadata: read
+2026-11-02T06:51:27.8568832Z ##[endgroup]
+2026-11-02T06:51:27.8573794Z Secret source: Actions
+2026-11-02T06:51:27.8574900Z Cache mode: write
+2026-11-02T06:51:27.8577913Z Prepare workflow directory
+2026-11-02T06:51:28.0519927Z Prepare all required actions
+2026-11-02T06:51:28.0576574Z Getting action download info
+2026-11-02T06:51:28.5964203Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-02T06:51:29.3445820Z Complete job name: Check PR template
+2026-11-02T06:51:31.2697159Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-02T06:51:31.2698376Z with:
+2026-11-02T06:51:31.2698859Z   persist-credentials: false
+2026-11-02T06:51:31.2699397Z   repository: pypa/pip
+2026-11-02T06:51:31.2703649Z   token: ***
+2026-11-02T06:51:31.2704105Z   ssh-strict: true
+2026-11-02T06:51:31.2704562Z   ssh-user: git
+2026-11-02T06:51:31.2704997Z   clean: true
+2026-11-02T06:51:31.2705456Z   sparse-checkout-cone-mode: true
+2026-11-02T06:51:31.2708050Z   fetch-depth: 1
+2026-11-02T06:51:31.2708531Z   fetch-tags: false
+2026-11-02T06:51:31.2709028Z   show-progress: true
+2026-11-02T06:51:31.2709493Z   lfs: false
+2026-11-02T06:51:31.2709916Z   submodules: false
+2026-11-02T06:51:31.2710388Z   set-safe-directory: true
+2026-11-02T06:51:31.2710913Z   allow-unsafe-pr-checkout: false
+2026-11-02T06:51:31.2713339Z ##[endgroup]
+2026-11-02T06:51:32.9560411Z Syncing repository: pypa/pip
+2026-11-02T06:51:32.9563389Z ##[group]Getting Git version info
+2026-11-02T06:51:32.9564195Z Working directory is '/home/runner/work/pip/pip'
+2026-11-02T06:51:32.9565235Z [command]/usr/bin/git version
+2026-11-02T06:51:32.9566074Z git version 2.56.0
+2026-11-02T06:51:32.9568005Z ##[endgroup]
+2026-11-02T06:51:32.9573556Z Temporarily overriding HOME='/home/runner/work/_temp/20611577-4bd2-4e95-b4d1-3497e0a97f58' before making global git config changes
+2026-11-02T06:51:32.9574930Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T06:51:32.9576190Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pip/pip
+2026-11-02T06:51:32.9577732Z Deleting the contents of '/home/runner/work/pip/pip'
+2026-11-02T06:51:32.9579004Z ##[group]Determining repository object format
+2026-11-02T06:51:32.9579888Z ##[endgroup]
+2026-11-02T06:51:32.9580853Z ##[group]Initializing the repository
+2026-11-02T06:51:32.9581505Z [command]/usr/bin/git init /home/runner/work/pip/pip
+2026-11-02T06:51:32.9582842Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-02T06:51:32.9584030Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-02T06:51:32.9584985Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-02T06:51:32.9585718Z hint: call:
+2026-11-02T06:51:32.9586399Z hint:
+2026-11-02T06:51:32.9586928Z hint: 	git config --global init.defaultBranch <name>
+2026-11-02T06:51:32.9587544Z hint:
+2026-11-02T06:51:32.9588119Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-02T06:51:32.9589253Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-02T06:51:32.9590369Z hint:
+2026-11-02T06:51:32.9591107Z hint: 	git branch -m <name>
+2026-11-02T06:51:32.9591609Z hint:
+2026-11-02T06:51:32.9592433Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-02T06:51:32.9593568Z Initialized empty Git repository in /home/runner/work/pip/pip/.git/
+2026-11-02T06:51:32.9597574Z [command]/usr/bin/git remote add origin https://github.com/pypa/pip
+2026-11-02T06:51:32.9600421Z ##[endgroup]
+2026-11-02T06:51:32.9601184Z ##[group]Disabling automatic garbage collection
+2026-11-02T06:51:32.9603534Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-02T06:51:32.9605854Z ##[endgroup]
+2026-11-02T06:51:32.9606992Z ##[group]Setting up auth
+2026-11-02T06:51:32.9607541Z Removing SSH command configuration
+2026-11-02T06:51:32.9608518Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T06:51:32.9611199Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T06:51:32.9614091Z Removing HTTP extra header
+2026-11-02T06:51:32.9615167Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T06:51:32.9618602Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T06:51:32.9621669Z Removing includeIf entries pointing to credentials config files
+2026-11-02T06:51:32.9623052Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T06:51:32.9625504Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T06:51:32.9628953Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-02T06:51:32.9632376Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pip/pip/.git.path /home/runner/work/_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:32.9635427Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pip/pip/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:32.9638740Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:32.9641968Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:32.9646191Z ##[endgroup]
+2026-11-02T06:51:32.9647275Z ##[group]Fetching the repository
+2026-11-02T06:51:32.9650065Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +02103a6a5c37d103a179ac0775d990a295f298e9:refs/remotes/pull/14421/merge
+2026-11-02T06:51:33.9487008Z From https://github.com/pypa/pip
+2026-11-02T06:51:33.9489117Z  * [new ref]         02103a6a5c37d103a179ac0775d990a295f298e9 -> pull/14421/merge
+2026-11-02T06:51:33.9490912Z ##[endgroup]
+2026-11-02T06:51:33.9491637Z ##[group]Determining the checkout info
+2026-11-02T06:51:33.9492450Z ##[endgroup]
+2026-11-02T06:51:33.9493954Z [command]/usr/bin/git sparse-checkout disable
+2026-11-02T06:51:33.9495469Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-02T06:51:33.9525691Z ##[group]Checking out the ref
+2026-11-02T06:51:33.9526519Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/14421/merge
+2026-11-02T06:51:34.0884820Z Note: switching to 'refs/remotes/pull/14421/merge'.
+2026-11-02T06:51:34.0954025Z 
+2026-11-02T06:51:34.0954933Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-02T06:51:34.0960428Z changes and commit them, and you can discard any commits you make in this
+2026-11-02T06:51:34.0972533Z state without impacting any branches by switching back to a branch.
+2026-11-02T06:51:34.0976552Z 
+2026-11-02T06:51:34.0976979Z If you want to create a new branch to retain commits you create, you may
+2026-11-02T06:51:34.0979486Z do so (now or later) by using -c with the switch command. Example:
+2026-11-02T06:51:34.0980034Z 
+2026-11-02T06:51:34.0980267Z   git switch -c <new-branch-name>
+2026-11-02T06:51:34.0980628Z 
+2026-11-02T06:51:34.0980848Z Or undo this operation with:
+2026-11-02T06:51:34.0981175Z 
+2026-11-02T06:51:34.0981370Z   git switch -
+2026-11-02T06:51:34.0981618Z 
+2026-11-02T06:51:34.0983558Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-02T06:51:34.0984163Z 
+2026-11-02T06:51:34.0986260Z HEAD is now at 02103a6 Merge 4bfd091bec41f12a4b4aebf21905857123d27c65 into 0f798f11959785035b37634d732e83693c5fded5
+2026-11-02T06:51:34.1008144Z ##[endgroup]
+2026-11-02T06:51:34.1038437Z [command]/usr/bin/git log -1 --format=%H
+2026-11-02T06:51:34.1069862Z 02103a6a5c37d103a179ac0775d990a295f298e9
+2026-11-02T06:51:34.1084957Z ##[group]Removing auth
+2026-11-02T06:51:34.1085566Z Removing SSH command configuration
+2026-11-02T06:51:34.1091957Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T06:51:34.1129506Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T06:51:34.1426303Z Removing HTTP extra header
+2026-11-02T06:51:34.1430824Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T06:51:34.1530195Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T06:51:34.1960265Z Removing includeIf entries pointing to credentials config files
+2026-11-02T06:51:34.1969122Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T06:51:34.2015413Z includeif.gitdir:/home/runner/work/pip/pip/.git.path
+2026-11-02T06:51:34.2079084Z includeif.gitdir:/home/runner/work/pip/pip/.git/worktrees/*.path
+2026-11-02T06:51:34.2079956Z includeif.gitdir:/github/workspace/.git.path
+2026-11-02T06:51:34.2086550Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T06:51:34.2118864Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pip/pip/.git.path
+2026-11-02T06:51:34.2198210Z /home/runner/work/_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:34.2231299Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pip/pip/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5e00d113\-f63b\-4959\-83a7\-0c531f9ab310\.config
+2026-11-02T06:51:34.2327520Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pip/pip/.git/worktrees/*.path
+2026-11-02T06:51:34.2393052Z /home/runner/work/_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:34.2435926Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pip/pip/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5e00d113\-f63b\-4959\-83a7\-0c531f9ab310\.config
+2026-11-02T06:51:34.2499358Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-02T06:51:34.2545956Z /github/runner_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:34.2578343Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5e00d113\-f63b\-4959\-83a7\-0c531f9ab310\.config
+2026-11-02T06:51:34.2617613Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T06:51:34.2657234Z /github/runner_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config
+2026-11-02T06:51:34.2681743Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5e00d113\-f63b\-4959\-83a7\-0c531f9ab310\.config
+2026-11-02T06:51:34.2724417Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T06:51:34.3201591Z Removing credentials config '/home/runner/work/_temp/git-credentials-5e00d113-f63b-4959-83a7-0c531f9ab310.config'
+2026-11-02T06:51:34.3224456Z ##[endgroup]
+2026-11-02T06:51:34.4627546Z ##[group]Run bash .github/scripts/check_pr_template.sh
+2026-11-02T06:51:34.4631533Z [36;1mbash .github/scripts/check_pr_template.sh[0m
+2026-11-02T06:51:34.4640901Z shell: /usr/bin/bash -e {0}
+2026-11-02T06:51:34.4641475Z env:
+2026-11-02T06:51:34.4642217Z   PR_BODY: Automated update of the build-project lock file produced by `pip lock --group build`.
+2026-11-02T06:51:34.4643615Z   PR_USER_LOGIN: github-actions[bot]
+2026-11-02T06:51:34.4644163Z   PR_NUMBER: 14421
+2026-11-02T06:51:34.4644591Z ##[endgroup]
+2026-11-02T06:51:34.4807771Z ##[error]Could not find the pip PR checklist in the pull request body. This probably means you've used a tool to submit your PR rather than the GitHub UI. Please add the required checklist from CONTRIBUTING.md.
+2026-11-02T06:51:34.4820528Z ##[error]Process completed with exit code 1.
+2026-11-02T06:51:34.9796789Z Post job cleanup.
+2026-11-02T06:51:35.1788301Z [command]/usr/bin/git version
+2026-11-02T06:51:35.1846281Z git version 2.56.0
+2026-11-02T06:51:35.2019605Z Temporarily overriding HOME='/home/runner/work/_temp/f52fe8c9-d938-49ce-a0c6-09b684e29edd' before making global git config changes
+2026-11-02T06:51:35.2024197Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T06:51:35.2043990Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pip/pip
+2026-11-02T06:51:35.2097695Z Removing SSH command configuration
+2026-11-02T06:51:35.2105225Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T06:51:35.2159767Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T06:51:35.2415144Z Removing HTTP extra header
+2026-11-02T06:51:35.2427333Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T06:51:35.2489779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T06:51:35.2737745Z Removing includeIf entries pointing to credentials config files
+2026-11-02T06:51:35.2753706Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T06:51:35.2800816Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T06:51:35.3303063Z Cleaning up orphan processes

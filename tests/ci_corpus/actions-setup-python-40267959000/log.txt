@@ -1,15 +1,939 @@
-===== Check dist_ _ check-dist/system.txt =====
-2026-10-26T04:13:37.3490000Z Evaluating call-check-dist.if
-2026-10-26T04:13:37.3490000Z Evaluating: success()
-2026-10-26T04:13:37.3490000Z Result: true
-2026-10-26T04:13:37.3490000Z Evaluating call-check-dist.check-dist.if
-2026-10-26T04:13:37.3490000Z Evaluating: success()
-2026-10-26T04:13:37.3490000Z Result: true
-2026-10-26T04:13:37.3500000Z Requested labels: ubuntu-latest
-2026-10-26T04:13:37.3500000Z Job defined at: actions/reusable-workflows/.github/workflows/check-dist.yml@refs/heads/main
-2026-10-26T04:13:37.3500000Z Reusable workflow chain:
-2026-10-26T04:13:37.3500000Z actions/setup-python/.github/workflows/check-dist.yml@refs/pull/1379/merge (6523b67b26e940410f2ad09e2de99d9a2d9e21a4)
-2026-10-26T04:13:37.3500000Z -> actions/reusable-workflows/.github/workflows/check-dist.yml@refs/heads/main (d468c63c53c1184242904d1a3ac74fd1081f36c8)
-2026-10-26T04:13:37.3500000Z Waiting for a runner to pick up this job...
-2026-10-26T04:14:28.6650000Z Job is about to start running on the hosted runner: GitHub Actions 1021922247
-2026-10-26T04:14:28.6650000Z Job is waiting for a hosted runner to come online.
+===== 0_Check dist_ _ check-dist.txt =====
+﻿2026-10-26T04:14:31.0808519Z Current runner version: '2.338.0'
+2026-10-26T04:14:31.0825936Z ##[group]Runner Image Provisioner
+2026-10-26T04:14:31.0826529Z Hosted Compute Agent
+2026-10-26T04:14:31.0826895Z Version: 20261021.618
+2026-10-26T04:14:31.0827306Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T04:14:31.0827768Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T04:14:31.0828179Z Worker ID: {b63e4d64-133a-49ea-a812-1afa7d8d030b}
+2026-10-26T04:14:31.0828810Z Region: centralus
+2026-10-26T04:14:31.0829249Z Cloud: Azure
+2026-10-26T04:14:31.0829580Z ##[endgroup]
+2026-10-26T04:14:31.0830503Z ##[group]Operating System
+2026-10-26T04:14:31.0830862Z Ubuntu
+2026-10-26T04:14:31.0831167Z 24.04.5
+2026-10-26T04:14:31.0831523Z LTS
+2026-10-26T04:14:31.0831867Z ##[endgroup]
+2026-10-26T04:14:31.0832233Z ##[group]Runner Image
+2026-10-26T04:14:31.0832607Z Image: ubuntu-24.04
+2026-10-26T04:14:31.0832948Z Version: 20261012.334.1
+2026-10-26T04:14:31.0833732Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T04:14:31.0834660Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T04:14:31.0835221Z ##[endgroup]
+2026-10-26T04:14:31.0836848Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T04:14:31.0838228Z Actions: read
+2026-10-26T04:14:31.0838689Z ArtifactMetadata: read
+2026-10-26T04:14:31.0839114Z Attestations: read
+2026-10-26T04:14:31.0839450Z Checks: read
+2026-10-26T04:14:31.0839810Z CodeQuality: read
+2026-10-26T04:14:31.0840156Z Contents: read
+2026-10-26T04:14:31.0840519Z Deployments: read
+2026-10-26T04:14:31.0840896Z Discussions: read
+2026-10-26T04:14:31.0841251Z Drives: read
+2026-10-26T04:14:31.0841595Z Issues: read
+2026-10-26T04:14:31.0841956Z Metadata: read
+2026-10-26T04:14:31.0842330Z Models: read
+2026-10-26T04:14:31.0842692Z Packages: read
+2026-10-26T04:14:31.0843019Z Pages: read
+2026-10-26T04:14:31.0843331Z PullRequests: read
+2026-10-26T04:14:31.0843720Z RepositoryProjects: read
+2026-10-26T04:14:31.0844116Z SecurityEvents: read
+2026-10-26T04:14:31.0844523Z Statuses: read
+2026-10-26T04:14:31.0844863Z VulnerabilityAlerts: read
+2026-10-26T04:14:31.0845206Z ##[endgroup]
+2026-10-26T04:14:31.0846546Z Secret source: Dependabot
+2026-10-26T04:14:31.0847076Z Cache mode: write
+2026-10-26T04:14:31.0847555Z Prepare workflow directory
+2026-10-26T04:14:31.1057376Z Prepare all required actions
+2026-10-26T04:14:31.1089007Z Getting action download info
+2026-10-26T04:14:31.3395058Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-26T04:14:31.4193684Z Download action repository 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' (SHA:820762786026740c76f36085b0efc47a31fe5020)
+2026-10-26T04:14:31.5218393Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-10-26T04:14:31.6745518Z Uses: actions/reusable-workflows/.github/workflows/check-dist.yml@refs/heads/main (d468c63c53c1184242904d1a3ac74fd1081f36c8)
+2026-10-26T04:14:31.6748235Z ##[group] Inputs
+2026-10-26T04:14:31.6748516Z   dist-path: ./dist
+2026-10-26T04:14:31.6748930Z   node-version: 24.x
+2026-10-26T04:14:31.6749189Z   node-caching: npm
+2026-10-26T04:14:31.6749446Z ##[endgroup]
+2026-10-26T04:14:31.6749714Z Complete job name: Check dist/ / check-dist
+2026-10-26T04:14:31.7359488Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-26T04:14:31.7360006Z with:
+2026-10-26T04:14:31.7360252Z   repository: actions/setup-python
+2026-10-26T04:14:31.7362224Z   token: ***
+2026-10-26T04:14:31.7362453Z   ssh-strict: true
+2026-10-26T04:14:31.7362695Z   ssh-user: git
+2026-10-26T04:14:31.7362939Z   persist-credentials: true
+2026-10-26T04:14:31.7363199Z   clean: true
+2026-10-26T04:14:31.7363443Z   sparse-checkout-cone-mode: true
+2026-10-26T04:14:31.7363722Z   fetch-depth: 1
+2026-10-26T04:14:31.7363957Z   fetch-tags: false
+2026-10-26T04:14:31.7364200Z   show-progress: true
+2026-10-26T04:14:31.7364631Z   lfs: false
+2026-10-26T04:14:31.7364856Z   submodules: false
+2026-10-26T04:14:31.7365098Z   set-safe-directory: true
+2026-10-26T04:14:31.7365388Z   allow-unsafe-pr-checkout: false
+2026-10-26T04:14:31.7365747Z ##[endgroup]
+2026-10-26T04:14:31.8214314Z Syncing repository: actions/setup-python
+2026-10-26T04:14:31.8215647Z ##[group]Getting Git version info
+2026-10-26T04:14:31.8216060Z Working directory is '/home/runner/work/setup-python/setup-python'
+2026-10-26T04:14:31.8216622Z [command]/usr/bin/git version
+2026-10-26T04:14:31.8303314Z git version 2.55.0
+2026-10-26T04:14:31.8315878Z ##[endgroup]
+2026-10-26T04:14:31.8323293Z Temporarily overriding HOME='/home/runner/work/_temp/fd705d8a-5770-494d-98ec-f67d50bd5038' before making global git config changes
+2026-10-26T04:14:31.8324540Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T04:14:31.8327106Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/setup-python/setup-python
+2026-10-26T04:14:31.8369275Z Deleting the contents of '/home/runner/work/setup-python/setup-python'
+2026-10-26T04:14:31.8371547Z ##[group]Determining repository object format
+2026-10-26T04:14:31.8372526Z ##[endgroup]
+2026-10-26T04:14:31.8373153Z ##[group]Initializing the repository
+2026-10-26T04:14:31.8375760Z [command]/usr/bin/git init /home/runner/work/setup-python/setup-python
+2026-10-26T04:14:31.8477087Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-26T04:14:31.8477826Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-26T04:14:31.8478331Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-26T04:14:31.8478936Z hint: call:
+2026-10-26T04:14:31.8479160Z hint:
+2026-10-26T04:14:31.8479456Z hint: 	git config --global init.defaultBranch <name>
+2026-10-26T04:14:31.8479784Z hint:
+2026-10-26T04:14:31.8480096Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-26T04:14:31.8480775Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-26T04:14:31.8481406Z hint:
+2026-10-26T04:14:31.8481644Z hint: 	git branch -m <name>
+2026-10-26T04:14:31.8481907Z hint:
+2026-10-26T04:14:31.8482244Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-26T04:14:31.8482811Z Initialized empty Git repository in /home/runner/work/setup-python/setup-python/.git/
+2026-10-26T04:14:31.8487573Z [command]/usr/bin/git remote add origin https://github.com/actions/setup-python
+2026-10-26T04:14:31.8528657Z ##[endgroup]
+2026-10-26T04:14:31.8529630Z ##[group]Disabling automatic garbage collection
+2026-10-26T04:14:31.8530958Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-26T04:14:31.8554263Z ##[endgroup]
+2026-10-26T04:14:31.8554800Z ##[group]Setting up auth
+2026-10-26T04:14:31.8555095Z Removing SSH command configuration
+2026-10-26T04:14:31.8557878Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T04:14:31.8581562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T04:14:31.8895264Z Removing HTTP extra header
+2026-10-26T04:14:31.8899115Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T04:14:31.8923934Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T04:14:31.9084113Z Removing includeIf entries pointing to credentials config files
+2026-10-26T04:14:31.9087370Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T04:14:31.9110364Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T04:14:31.9273572Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-26T04:14:31.9300694Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/setup-python/setup-python/.git.path /home/runner/work/_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:31.9324186Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/setup-python/setup-python/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:31.9349342Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:31.9372560Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:31.9394593Z ##[endgroup]
+2026-10-26T04:14:31.9395003Z ##[group]Fetching the repository
+2026-10-26T04:14:31.9399050Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6523b67b26e940410f2ad09e2de99d9a2d9e21a4:refs/remotes/pull/1379/merge
+2026-10-26T04:14:32.4437711Z From https://github.com/actions/setup-python
+2026-10-26T04:14:32.4497686Z  * [new ref]         6523b67b26e940410f2ad09e2de99d9a2d9e21a4 -> pull/1379/merge
+2026-10-26T04:14:32.4500624Z ##[endgroup]
+2026-10-26T04:14:32.4501355Z ##[group]Determining the checkout info
+2026-10-26T04:14:32.4501917Z ##[endgroup]
+2026-10-26T04:14:32.4502295Z [command]/usr/bin/git sparse-checkout disable
+2026-10-26T04:14:32.4503603Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-26T04:14:32.4519007Z ##[group]Checking out the ref
+2026-10-26T04:14:32.4521751Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1379/merge
+2026-10-26T04:14:32.4747020Z Note: switching to 'refs/remotes/pull/1379/merge'.
+2026-10-26T04:14:32.4747443Z 
+2026-10-26T04:14:32.4747675Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-26T04:14:32.4748235Z changes and commit them, and you can discard any commits you make in this
+2026-10-26T04:14:32.4749019Z state without impacting any branches by switching back to a branch.
+2026-10-26T04:14:32.4749343Z 
+2026-10-26T04:14:32.4749567Z If you want to create a new branch to retain commits you create, you may
+2026-10-26T04:14:32.4750064Z do so (now or later) by using -c with the switch command. Example:
+2026-10-26T04:14:32.4750352Z 
+2026-10-26T04:14:32.4750484Z   git switch -c <new-branch-name>
+2026-10-26T04:14:32.4750701Z 
+2026-10-26T04:14:32.4750834Z Or undo this operation with:
+2026-10-26T04:14:32.4751032Z 
+2026-10-26T04:14:32.4751146Z   git switch -
+2026-10-26T04:14:32.4751317Z 
+2026-10-26T04:14:32.4751581Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-26T04:14:32.4751917Z 
+2026-10-26T04:14:32.4752284Z HEAD is now at 6523b67 Merge 989591b5cb2b31900c0e7dfa41bd82d841735d25 into 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-10-26T04:14:32.4757691Z ##[endgroup]
+2026-10-26T04:14:32.4790532Z [command]/usr/bin/git log -1 --format=%H
+2026-10-26T04:14:32.4811125Z 6523b67b26e940410f2ad09e2de99d9a2d9e21a4
+2026-10-26T04:14:32.5050620Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-10-26T04:14:32.5051070Z with:
+2026-10-26T04:14:32.5051323Z   node-version: 24.x
+2026-10-26T04:14:32.5051590Z   cache: npm
+2026-10-26T04:14:32.5051845Z   check-latest: false
+2026-10-26T04:14:32.5053914Z   token: ***
+2026-10-26T04:14:32.5054178Z   package-manager-cache: true
+2026-10-26T04:14:32.5054495Z ##[endgroup]
+2026-10-26T04:14:32.5855305Z Found in cache @ /opt/hostedtoolcache/node/24.21.0/x64
+2026-10-26T04:14:32.5862490Z ##[group]Environment details
+2026-10-26T04:14:32.8737756Z node: v24.21.0
+2026-10-26T04:14:32.8738740Z npm: 11.19.0
+2026-10-26T04:14:32.8739375Z yarn: 1.22.22
+2026-10-26T04:14:32.8741080Z ##[endgroup]
+2026-10-26T04:14:32.8749724Z [command]/opt/hostedtoolcache/node/24.21.0/x64/bin/npm config get cache
+2026-10-26T04:14:32.9527921Z /home/runner/.npm
+2026-10-26T04:14:33.0852494Z npm cache is not found
+2026-10-26T04:14:33.1002967Z ##[group]Run npm ci --ignore-scripts
+2026-10-26T04:14:33.1003904Z [36;1mnpm ci --ignore-scripts[0m
+2026-10-26T04:14:33.1238913Z shell: /usr/bin/bash -e {0}
+2026-10-26T04:14:33.1239643Z ##[endgroup]
+2026-10-26T04:14:34.5302226Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+2026-10-26T04:14:35.1736306Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-10-26T04:14:35.5391868Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-10-26T04:14:36.6754152Z 
+2026-10-26T04:14:36.6755084Z added 434 packages, and audited 435 packages in 4s
+2026-10-26T04:14:36.6755698Z 
+2026-10-26T04:14:36.6770002Z 89 packages are looking for funding
+2026-10-26T04:14:36.6770953Z   run `npm fund` for details
+2026-10-26T04:14:36.6775156Z 
+2026-10-26T04:14:36.6775560Z 1 critical severity vulnerability
+2026-10-26T04:14:36.6775953Z 
+2026-10-26T04:14:36.6776261Z To address all issues, run:
+2026-10-26T04:14:36.6776624Z   npm audit fix
+2026-10-26T04:14:36.6776744Z 
+2026-10-26T04:14:36.6776853Z Run `npm audit` for details.
+2026-10-26T04:14:36.7647663Z ##[group]Run npm run build
+2026-10-26T04:14:36.7649183Z [36;1mnpm run build[0m
+2026-10-26T04:14:36.7735642Z shell: /usr/bin/bash -e {0}
+2026-10-26T04:14:36.7736726Z ##[endgroup]
+2026-10-26T04:14:36.8476669Z 
+2026-10-26T04:14:36.8477333Z > setup-python@7.1.0 build
+2026-10-26T04:14:36.8478228Z > ncc build -o dist/setup src/setup-python.ts && ncc build -o dist/cache-save src/cache-save.ts
+2026-10-26T04:14:36.8478747Z 
+2026-10-26T04:14:36.9941367Z ncc: Version 0.45.0
+2026-10-26T04:14:36.9942419Z ncc: Compiling file index.js into ESM
+2026-10-26T04:14:37.4217237Z ncc: Using typescript@6.0.3 (local user-provided)
+2026-10-26T04:14:40.9485908Z    0kB  dist/setup/package.json
+2026-10-26T04:14:40.9486209Z 3590kB  dist/setup/index.js
+2026-10-26T04:14:40.9486402Z 3590kB  [4060ms] - ncc 0.45.0
+2026-10-26T04:14:41.1018512Z ncc: Version 0.45.0
+2026-10-26T04:14:41.1019341Z ncc: Compiling file index.js into ESM
+2026-10-26T04:14:41.2720455Z ncc: Using typescript@6.0.3 (local user-provided)
+2026-10-26T04:14:44.4123139Z    0kB  dist/cache-save/package.json
+2026-10-26T04:14:44.4123585Z 3498kB  dist/cache-save/index.js
+2026-10-26T04:14:44.4123878Z 3498kB  [3345ms] - ncc 0.45.0
+2026-10-26T04:14:44.5003661Z ##[group]Run if [ "$(git diff --ignore-space-at-eol ./dist | wc -l)" -gt "0" ]; then
+2026-10-26T04:14:44.5004028Z [36;1mif [ "$(git diff --ignore-space-at-eol ./dist | wc -l)" -gt "0" ]; then[0m
+2026-10-26T04:14:44.5004338Z [36;1m  echo "Detected uncommitted changes after the build. See the status below:"[0m
+2026-10-26T04:14:44.5004561Z [36;1m  git diff[0m
+2026-10-26T04:14:44.5004680Z [36;1m  exit 1[0m
+2026-10-26T04:14:44.5004795Z [36;1mfi[0m
+2026-10-26T04:14:44.5057741Z shell: /usr/bin/bash -e {0}
+2026-10-26T04:14:44.5057898Z ##[endgroup]
+2026-10-26T04:14:44.5822814Z Detected uncommitted changes after the build. See the status below:
+2026-10-26T04:14:44.6144846Z diff --git a/dist/cache-save/index.js b/dist/cache-save/index.js
+2026-10-26T04:14:44.6145157Z index 08a0f6d..e10fccb 100644
+2026-10-26T04:14:44.6145330Z --- a/dist/cache-save/index.js
+2026-10-26T04:14:44.6145628Z +++ b/dist/cache-save/index.js
+2026-10-26T04:14:44.6146623Z @@ -16178,7 +16178,7 @@ function defaultFactory (origin, opts) {
+2026-10-26T04:14:44.6146978Z  }
+2026-10-26T04:14:44.6147127Z  
+2026-10-26T04:14:44.6147269Z  class Agent extends DispatcherBase {
+2026-10-26T04:14:44.6147726Z -  constructor ({ factory = defaultFactory, maxRedirections = 0, connect, ...options } = {}) {
+2026-10-26T04:14:44.6148367Z +  constructor ({ factory = defaultFactory, maxRedirections = 0, connect, tls, ...options } = {}) {
+2026-10-26T04:14:44.6149087Z      if (typeof factory !== 'function') {
+2026-10-26T04:14:44.6149440Z        throw new InvalidArgumentError('factory must be a function.')
+2026-10-26T04:14:44.6149739Z      }
+2026-10-26T04:14:44.6150018Z @@ -16197,11 +16197,15 @@ class Agent extends DispatcherBase {
+2026-10-26T04:14:44.6150325Z        connect = { ...connect }
+2026-10-26T04:14:44.6150523Z      }
+2026-10-26T04:14:44.6150675Z  
+2026-10-26T04:14:44.6150899Z +    if (tls && typeof tls !== 'function') {
+2026-10-26T04:14:44.6151148Z +      tls = { ...tls }
+2026-10-26T04:14:44.6151343Z +    }
+2026-10-26T04:14:44.6151531Z +
+2026-10-26T04:14:44.6151918Z      this[kInterceptors] = options.interceptors?.Agent && Array.isArray(options.interceptors.Agent)
+2026-10-26T04:14:44.6152358Z        ? options.interceptors.Agent
+2026-10-26T04:14:44.6152667Z        : [createRedirectInterceptor({ maxRedirections })]
+2026-10-26T04:14:44.6152929Z  
+2026-10-26T04:14:44.6153197Z -    this[kOptions] = { ...util.deepClone(options), connect }
+2026-10-26T04:14:44.6153529Z +    this[kOptions] = { ...util.deepClone(options), connect, tls }
+2026-10-26T04:14:44.6153763Z      this[kOptions].interceptors = options.interceptors
+2026-10-26T04:14:44.6153956Z        ? { ...options.interceptors }
+2026-10-26T04:14:44.6154105Z        : undefined
+2026-10-26T04:14:44.6154300Z @@ -17234,8 +17238,6 @@ async function connectH1 (client, socket) {
+2026-10-26T04:14:44.6154543Z    socket[kParser] = new Parser(client, socket, llhttpInstance)
+2026-10-26T04:14:44.6154723Z  
+2026-10-26T04:14:44.6154857Z    addListener(socket, 'error', function (err) {
+2026-10-26T04:14:44.6155182Z -    assert(err.code !== 'ERR_TLS_CERT_ALTNAME_INVALID')
+2026-10-26T04:14:44.6155348Z -
+2026-10-26T04:14:44.6155468Z      const parser = this[kParser]
+2026-10-26T04:14:44.6155600Z  
+2026-10-26T04:14:44.6155786Z      // On Mac OS, we get an ECONNRESET even if there is a full body to be forwarded
+2026-10-26T04:14:44.6156068Z @@ -18165,8 +18167,6 @@ async function connectH2 (client, socket) {
+2026-10-26T04:14:44.6156268Z    socket[kHTTP2Session] = session
+2026-10-26T04:14:44.6156401Z  
+2026-10-26T04:14:44.6156542Z    util.addListener(socket, 'error', function (err) {
+[... 211 lines removed by TriageCore ...]
+2026-10-26T04:14:44.6209203Z  
+2026-10-26T04:14:44.6209318Z        if (event.data === undefined) {
+2026-10-26T04:14:44.6209539Z @@ -26140,11 +26210,13 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6209728Z        } else {
+2026-10-26T04:14:44.6209860Z          event.data += `\n${value}`
+2026-10-26T04:14:44.6209996Z        }
+2026-10-26T04:14:44.6210113Z +      this.dataLineCount++
+2026-10-26T04:14:44.6210241Z        return
+2026-10-26T04:14:44.6210346Z      }
+2026-10-26T04:14:44.6210444Z  
+2026-10-26T04:14:44.6210577Z      if (isFieldName(line, fieldLength, RETRY)) {
+2026-10-26T04:14:44.6210767Z        if (isASCIINumberBytes(line, valueStart)) {
+2026-10-26T04:14:44.6211008Z +        this.setEventFieldSize('retry', line.length - valueStart)
+2026-10-26T04:14:44.6211237Z          event.retry = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6211395Z        }
+2026-10-26T04:14:44.6211500Z        return
+2026-10-26T04:14:44.6211771Z @@ -26152,20 +26224,29 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6211948Z  
+2026-10-26T04:14:44.6212075Z      if (isFieldName(line, fieldLength, ID)) {
+2026-10-26T04:14:44.6212274Z        if (isValidLastEventIdBytes(line, valueStart)) {
+2026-10-26T04:14:44.6212509Z +        this.setEventFieldSize('id', line.length - valueStart)
+2026-10-26T04:14:44.6212729Z          event.id = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6212883Z        }
+2026-10-26T04:14:44.6212984Z        return
+2026-10-26T04:14:44.6213088Z      }
+2026-10-26T04:14:44.6213183Z  
+2026-10-26T04:14:44.6213314Z      if (isFieldName(line, fieldLength, EVENT)) {
+2026-10-26T04:14:44.6213519Z -      const value = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6213679Z -
+2026-10-26T04:14:44.6213803Z -      if (value.length > 0) {
+2026-10-26T04:14:44.6213950Z -        event.event = value
+2026-10-26T04:14:44.6214107Z +      if (valueStart < line.length) {
+2026-10-26T04:14:44.6214324Z +        this.setEventFieldSize('event', line.length - valueStart)
+2026-10-26T04:14:44.6214563Z +        event.event = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6214723Z        }
+2026-10-26T04:14:44.6214822Z      }
+2026-10-26T04:14:44.6214921Z    }
+2026-10-26T04:14:44.6215016Z  
+2026-10-26T04:14:44.6215142Z +  setEventFieldSize (field, size) {
+2026-10-26T04:14:44.6215381Z +    const eventSize = this.eventSize - this.eventFieldSizes[field] + size
+2026-10-26T04:14:44.6215660Z +    if (this.maxEventSize > 0 && eventSize > this.maxEventSize) {
+2026-10-26T04:14:44.6215890Z +      throw createMaxEventSizeExceededError()
+2026-10-26T04:14:44.6216043Z +    }
+2026-10-26T04:14:44.6216166Z +    this.eventSize = eventSize
+2026-10-26T04:14:44.6216329Z +    this.eventFieldSizes[field] = size
+2026-10-26T04:14:44.6216470Z +  }
+2026-10-26T04:14:44.6216566Z +
+2026-10-26T04:14:44.6216663Z    /**
+2026-10-26T04:14:44.6216790Z     * @param {EventSourceStreamEvent} event
+2026-10-26T04:14:44.6216935Z     */
+2026-10-26T04:14:44.6217116Z @@ -26196,6 +26277,12 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6217312Z      this.event.event = undefined
+2026-10-26T04:14:44.6217462Z      this.event.id = undefined
+2026-10-26T04:14:44.6217613Z      this.event.retry = undefined
+2026-10-26T04:14:44.6217759Z +    this.eventSize = 0
+2026-10-26T04:14:44.6217892Z +    this.dataLineCount = 0
+2026-10-26T04:14:44.6218047Z +    this.eventFieldSizes.data = 0
+2026-10-26T04:14:44.6218213Z +    this.eventFieldSizes.event = 0
+2026-10-26T04:14:44.6218380Z +    this.eventFieldSizes.id = 0
+2026-10-26T04:14:44.6218672Z +    this.eventFieldSizes.retry = 0
+2026-10-26T04:14:44.6218821Z    }
+2026-10-26T04:14:44.6218916Z  
+2026-10-26T04:14:44.6219020Z    hasPendingEvent () {
+2026-10-26T04:14:44.6219221Z @@ -26231,14 +26318,16 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6219414Z    syncLineStartToCursor () {
+2026-10-26T04:14:44.6219574Z      this.lineChunkIndex = this.chunkIndex
+2026-10-26T04:14:44.6219733Z      this.linePos = this.pos
+2026-10-26T04:14:44.6219878Z +    this.lineLength = 0
+2026-10-26T04:14:44.6220119Z      this.dropConsumedChunks()
+2026-10-26T04:14:44.6220251Z    }
+2026-10-26T04:14:44.6220346Z  
+2026-10-26T04:14:44.6220451Z    dropConsumedChunks () {
+2026-10-26T04:14:44.6220610Z -    while (this.lineChunkIndex > 0) {
+2026-10-26T04:14:44.6220770Z -      this.chunks.shift()
+2026-10-26T04:14:44.6220912Z -      this.lineChunkIndex--
+2026-10-26T04:14:44.6221053Z -      this.chunkIndex--
+2026-10-26T04:14:44.6221206Z +    if (this.lineChunkIndex > 0) {
+2026-10-26T04:14:44.6221379Z +      const consumed = this.lineChunkIndex
+2026-10-26T04:14:44.6221558Z +      this.chunks.splice(0, consumed)
+2026-10-26T04:14:44.6221727Z +      this.lineChunkIndex = 0
+2026-10-26T04:14:44.6221885Z +      this.chunkIndex -= consumed
+2026-10-26T04:14:44.6222017Z      }
+2026-10-26T04:14:44.6222113Z  
+2026-10-26T04:14:44.6222245Z      if (this.chunkIndex === this.chunks.length) {
+2026-10-26T04:14:44.6222496Z @@ -26363,6 +26452,7 @@ const { isNetworkError } = __nccwpck_require__(9051)
+2026-10-26T04:14:44.6222805Z  const { delay } = __nccwpck_require__(4811)
+2026-10-26T04:14:44.6223007Z  const { kEnumerableProperty } = __nccwpck_require__(3440)
+2026-10-26T04:14:44.6223248Z  const { environmentSettingsObject } = __nccwpck_require__(3168)
+2026-10-26T04:14:44.6223499Z +const { getGlobalDispatcher } = __nccwpck_require__(2581)
+2026-10-26T04:14:44.6223668Z  
+2026-10-26T04:14:44.6223783Z  let experimentalWarned = false
+2026-10-26T04:14:44.6223918Z  
+2026-10-26T04:14:44.6224082Z @@ -26644,6 +26734,7 @@ class EventSource extends EventTarget {
+2026-10-26T04:14:44.6224251Z  
+2026-10-26T04:14:44.6224394Z        const eventSourceStream = new EventSourceStream({
+2026-10-26T04:14:44.6224587Z          eventSourceSettings: this.#state,
+2026-10-26T04:14:44.6224831Z +        maxEventSize: this.#dispatcher.eventSourceOptions?.maxEventSize,
+2026-10-26T04:14:44.6225036Z          push: (event) => {
+2026-10-26T04:14:44.6225211Z            this.dispatchEvent(createFastMessageEvent(
+2026-10-26T04:14:44.6225382Z              event.type,
+2026-10-26T04:14:44.6225647Z @@ -26822,7 +26913,8 @@ webidl.converters.EventSourceInitDict = webidl.dictionaryConverter([
+2026-10-26T04:14:44.6225877Z    },
+2026-10-26T04:14:44.6225978Z    {
+2026-10-26T04:14:44.6226098Z      key: 'dispatcher', // undici only
+2026-10-26T04:14:44.6226272Z -    converter: webidl.converters.any
+2026-10-26T04:14:44.6226444Z +    converter: webidl.converters.any,
+2026-10-26T04:14:44.6226628Z +    defaultValue: () => getGlobalDispatcher()
+2026-10-26T04:14:44.6226777Z    }
+2026-10-26T04:14:44.6226874Z  ])
+2026-10-26T04:14:44.6226967Z  
+2026-10-26T04:14:44.6227129Z @@ -31918,8 +32010,10 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6227317Z    // 19. Run these steps in parallel:
+2026-10-26T04:14:44.6227451Z  
+2026-10-26T04:14:44.6227609Z    //    1. Run these steps, but abort when fetchParams is canceled:
+2026-10-26T04:14:44.6227841Z -  fetchParams.controller.onAborted = onAborted
+2026-10-26T04:14:44.6228063Z -  fetchParams.controller.on('terminated', onAborted)
+2026-10-26T04:14:44.6228273Z +  if (!fetchParams.controller.resume) {
+2026-10-26T04:14:44.6228484Z +    fetchParams.controller.on('terminated', onAborted)
+2026-10-26T04:14:44.6228774Z +  }
+2026-10-26T04:14:44.6228873Z +
+2026-10-26T04:14:44.6229011Z    fetchParams.controller.resume = async () => {
+2026-10-26T04:14:44.6320409Z      // 1. While true
+2026-10-26T04:14:44.6320600Z      while (true) {
+2026-10-26T04:14:44.6320873Z @@ -32088,8 +32182,6 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6321138Z            }
+2026-10-26T04:14:44.6321359Z            location = headersList.get('location', true)
+2026-10-26T04:14:44.6321608Z  
+2026-10-26T04:14:44.6321847Z -          this.body = new Readable({ read: resume })
+2026-10-26T04:14:44.6322090Z -
+2026-10-26T04:14:44.6322268Z            const decoders = []
+2026-10-26T04:14:44.6322462Z  
+2026-10-26T04:14:44.6322727Z            const willFollow = location && request.redirect === 'follow' &&
+2026-10-26T04:14:44.6323133Z @@ -32107,7 +32199,7 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6323764Z              // CVE fix similar to urllib3 (GHSA-gm62-xv2j-4w53) and curl (CVE-2022-32206).
+2026-10-26T04:14:44.6324142Z              const maxContentEncodings = 5
+2026-10-26T04:14:44.6324397Z              if (codings.length > maxContentEncodings) {
+2026-10-26T04:14:44.6324784Z -              reject(new Error(`too many content-encodings in response: ${codings.length}, maximum allowed is ${maxContentEncodings}`))
+2026-10-26T04:14:44.6325604Z +              this.abort(new Error(`too many content-encodings in response: ${codings.length}, maximum allowed is ${maxContentEncodings}`))
+2026-10-26T04:14:44.6325951Z                return true
+2026-10-26T04:14:44.6326076Z              }
+2026-10-26T04:14:44.6326182Z  
+2026-10-26T04:14:44.6326338Z @@ -32140,6 +32232,8 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6326502Z              }
+2026-10-26T04:14:44.6326610Z            }
+2026-10-26T04:14:44.6326711Z  
+2026-10-26T04:14:44.6326954Z +          this.body = new Readable({ read: resume })
+2026-10-26T04:14:44.6327111Z +
+2026-10-26T04:14:44.6327242Z            const onError = this.onError.bind(this)
+2026-10-26T04:14:44.6327391Z  
+2026-10-26T04:14:44.6327492Z            resolve({
+2026-10-26T04:14:44.6327667Z @@ -32186,10 +32280,6 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6327893Z              fetchParams.controller.off('terminated', this.abort)
+2026-10-26T04:14:44.6328071Z            }
+2026-10-26T04:14:44.6328170Z  
+2026-10-26T04:14:44.6328317Z -          if (fetchParams.controller.onAborted) {
+2026-10-26T04:14:44.6328798Z -            fetchParams.controller.off('terminated', fetchParams.controller.onAborted)
+2026-10-26T04:14:44.6329027Z -          }
+2026-10-26T04:14:44.6329130Z -
+2026-10-26T04:14:44.6329262Z            fetchParams.controller.ended = true
+2026-10-26T04:14:44.6329414Z  
+2026-10-26T04:14:44.6329577Z            this.body.push(null)
+2026-10-26T04:14:44.6329873Z @@ -38664,6 +38754,20 @@ class ByteParser extends Writable {
+2026-10-26T04:14:44.6330185Z          if (isControlFrame(this.#info.opcode)) {
+2026-10-26T04:14:44.6330480Z            this.#loop = this.parseControlFrame(body)
+2026-10-26T04:14:44.6330764Z            this.#state = parserStates.INFO
+2026-10-26T04:14:44.6330985Z +
+2026-10-26T04:14:44.6331298Z +          // If the automatic PONG/CLOSE reply filled the socket's write buffer,
+2026-10-26T04:14:44.6331763Z +          // stop parsing and resume on drain so a PING flood cannot grow the
+2026-10-26T04:14:44.6332120Z +          // outbound queue without bound.
+2026-10-26T04:14:44.6332424Z +          const socket = this.ws[kResponse].socket
+2026-10-26T04:14:44.6332771Z +          if (this.#loop && socket.writableNeedDrain) {
+2026-10-26T04:14:44.6333083Z +            this.#loop = false
+2026-10-26T04:14:44.6333329Z +            socket.once('drain', () => {
+2026-10-26T04:14:44.6333591Z +              if (this.destroyed) return
+2026-10-26T04:14:44.6333828Z +              this.#loop = true
+2026-10-26T04:14:44.6333987Z +              this.run(callback)
+2026-10-26T04:14:44.6334127Z +            })
+2026-10-26T04:14:44.6334243Z +            return
+2026-10-26T04:14:44.6334352Z +          }
+2026-10-26T04:14:44.6334459Z          } else {
+2026-10-26T04:14:44.6334594Z            if (!this.#info.compressed) {
+2026-10-26T04:14:44.6334768Z              if (!this.writeFragments(body)) {
+2026-10-26T04:14:44.6334987Z diff --git a/dist/setup/index.js b/dist/setup/index.js
+2026-10-26T04:14:44.6335173Z index 70380ec..5ff3ab4 100644
+2026-10-26T04:14:44.6335317Z --- a/dist/setup/index.js
+2026-10-26T04:14:44.6335453Z +++ b/dist/setup/index.js
+2026-10-26T04:14:44.6335648Z @@ -16178,7 +16178,7 @@ function defaultFactory (origin, opts) {
+2026-10-26T04:14:44.6335865Z  }
+2026-10-26T04:14:44.6335965Z  
+2026-10-26T04:14:44.6336089Z  class Agent extends DispatcherBase {
+2026-10-26T04:14:44.6336374Z -  constructor ({ factory = defaultFactory, maxRedirections = 0, connect, ...options } = {}) {
+2026-10-26T04:14:44.6336914Z +  constructor ({ factory = defaultFactory, maxRedirections = 0, connect, tls, ...options } = {}) {
+2026-10-26T04:14:44.6337183Z      if (typeof factory !== 'function') {
+2026-10-26T04:14:44.6337400Z        throw new InvalidArgumentError('factory must be a function.')
+2026-10-26T04:14:44.6337587Z      }
+2026-10-26T04:14:44.6337776Z @@ -16197,11 +16197,15 @@ class Agent extends DispatcherBase {
+2026-10-26T04:14:44.6337968Z        connect = { ...connect }
+2026-10-26T04:14:44.6338095Z      }
+2026-10-26T04:14:44.6338193Z  
+2026-10-26T04:14:44.6338329Z +    if (tls && typeof tls !== 'function') {
+2026-10-26T04:14:44.6338488Z +      tls = { ...tls }
+2026-10-26T04:14:44.6338794Z +    }
+2026-10-26T04:14:44.6338925Z +
+2026-10-26T04:14:44.6339311Z      this[kInterceptors] = options.interceptors?.Agent && Array.isArray(options.interceptors.Agent)
+2026-10-26T04:14:44.6339734Z        ? options.interceptors.Agent
+2026-10-26T04:14:44.6339932Z        : [createRedirectInterceptor({ maxRedirections })]
+2026-10-26T04:14:44.6340100Z  
+2026-10-26T04:14:44.6340360Z -    this[kOptions] = { ...util.deepClone(options), connect }
+2026-10-26T04:14:44.6340613Z +    this[kOptions] = { ...util.deepClone(options), connect, tls }
+2026-10-26T04:14:44.6340841Z      this[kOptions].interceptors = options.interceptors
+2026-10-26T04:14:44.6341031Z        ? { ...options.interceptors }
+2026-10-26T04:14:44.6341175Z        : undefined
+2026-10-26T04:14:44.6341366Z @@ -17234,8 +17238,6 @@ async function connectH1 (client, socket) {
+2026-10-26T04:14:44.6341603Z    socket[kParser] = new Parser(client, socket, llhttpInstance)
+2026-10-26T04:14:44.6341780Z  
+2026-10-26T04:14:44.6341910Z    addListener(socket, 'error', function (err) {
+2026-10-26T04:14:44.6342125Z -    assert(err.code !== 'ERR_TLS_CERT_ALTNAME_INVALID')
+2026-10-26T04:14:44.6342286Z -
+2026-10-26T04:14:44.6342405Z      const parser = this[kParser]
+2026-10-26T04:14:44.6342536Z  
+2026-10-26T04:14:44.6342719Z      // On Mac OS, we get an ECONNRESET even if there is a full body to be forwarded
+2026-10-26T04:14:44.6343001Z @@ -18165,8 +18167,6 @@ async function connectH2 (client, socket) {
+2026-10-26T04:14:44.6343199Z    socket[kHTTP2Session] = session
+2026-10-26T04:14:44.6343330Z  
+2026-10-26T04:14:44.6343475Z    util.addListener(socket, 'error', function (err) {
+2026-10-26T04:14:44.6343814Z -    assert(err.code !== 'ERR_TLS_CERT_ALTNAME_INVALID')
+2026-10-26T04:14:44.6343976Z -
+2026-10-26T04:14:44.6344078Z      this[kError] = err
+2026-10-26T04:14:44.6344195Z  
+2026-10-26T04:14:44.6344306Z      this[kClient][kOnError](err)
+2026-10-26T04:14:44.6344490Z @@ -18240,8 +18240,6 @@ function resumeH2 (client) {
+2026-10-26T04:14:44.6344644Z  }
+2026-10-26T04:14:44.6344740Z  
+2026-10-26T04:14:44.6344862Z  function onHttp2SessionError (err) {
+2026-10-26T04:14:44.6345062Z -  assert(err.code !== 'ERR_TLS_CERT_ALTNAME_INVALID')
+2026-10-26T04:14:44.6345221Z -
+2026-10-26T04:14:44.6345337Z    this[kSocket][kError] = err
+2026-10-26T04:14:44.6345489Z    this[kClient][kOnError](err)
+2026-10-26T04:14:44.6345617Z  }
+2026-10-26T04:14:44.6345788Z @@ -18939,9 +18937,10 @@ class Client extends DispatcherBase {
+2026-10-26T04:14:44.6345961Z      // h2
+2026-10-26T04:14:44.6346077Z      maxConcurrentStreams,
+2026-10-26T04:14:44.6346205Z      allowH2,
+2026-10-26T04:14:44.6346313Z -    webSocket
+2026-10-26T04:14:44.6346425Z +    webSocket,
+2026-10-26T04:14:44.6346536Z +    eventSource
+2026-10-26T04:14:44.6346645Z    } = {}) {
+2026-10-26T04:14:44.6346765Z -    super({ webSocket })
+2026-10-26T04:14:44.6346925Z +    super({ webSocket, eventSource })
+2026-10-26T04:14:44.6347065Z  
+2026-10-26T04:14:44.6347182Z      if (keepAlive !== undefined) {
+2026-10-26T04:14:44.6347431Z        throw new InvalidArgumentError('unsupported keepAlive, use pipelining=0 instead')
+2026-10-26T04:14:44.6347697Z @@ -19462,6 +19461,7 @@ module.exports = Client
+2026-10-26T04:14:44.6347844Z  
+2026-10-26T04:14:44.6347937Z  
+2026-10-26T04:14:44.6348028Z  
+2026-10-26T04:14:44.6348161Z +const buffer = __nccwpck_require__(4573)
+2026-10-26T04:14:44.6348339Z  const Dispatcher = __nccwpck_require__(883)
+2026-10-26T04:14:44.6348494Z  const {
+2026-10-26T04:14:44.6348836Z    ClientDestroyedError,
+2026-10-26T04:14:44.6349040Z @@ -19474,6 +19474,7 @@ const kOnDestroyed = Symbol('onDestroyed')
+2026-10-26T04:14:44.6349240Z  const kOnClosed = Symbol('onClosed')
+2026-10-26T04:14:44.6349443Z  const kInterceptedDispatch = Symbol('Intercepted Dispatch')
+2026-10-26T04:14:44.6349673Z  const kWebSocketOptions = Symbol('webSocketOptions')
+2026-10-26T04:14:44.6349907Z +const kEventSourceOptions = Symbol('eventSourceOptions')
+2026-10-26T04:14:44.6350076Z  
+2026-10-26T04:14:44.6350202Z  class DispatcherBase extends Dispatcher {
+2026-10-26T04:14:44.6350357Z    constructor (opts) {
+2026-10-26T04:14:44.6350553Z @@ -19484,6 +19485,7 @@ class DispatcherBase extends Dispatcher {
+2026-10-26T04:14:44.6350737Z      this[kClosed] = false
+2026-10-26T04:14:44.6350873Z      this[kOnClosed] = []
+2026-10-26T04:14:44.6351037Z      this[kWebSocketOptions] = opts?.webSocket ?? {}
+2026-10-26T04:14:44.6351256Z +    this[kEventSourceOptions] = opts?.eventSource ?? {}
+2026-10-26T04:14:44.6351533Z    }
+2026-10-26T04:14:44.6351631Z  
+2026-10-26T04:14:44.6351739Z    get webSocketOptions () {
+2026-10-26T04:14:44.6351946Z @@ -19493,6 +19495,12 @@ class DispatcherBase extends Dispatcher {
+2026-10-26T04:14:44.6352121Z      }
+2026-10-26T04:14:44.6352221Z    }
+2026-10-26T04:14:44.6352316Z  
+2026-10-26T04:14:44.6352438Z +  get eventSourceOptions () {
+2026-10-26T04:14:44.6352573Z +    return {
+2026-10-26T04:14:44.6352806Z +      maxEventSize: this[kEventSourceOptions].maxEventSize ?? buffer.kStringMaxLength
+2026-10-26T04:14:44.6353027Z +    }
+2026-10-26T04:14:44.6353125Z +  }
+2026-10-26T04:14:44.6353220Z +
+2026-10-26T04:14:44.6353322Z    get destroyed () {
+2026-10-26T04:14:44.6353449Z      return this[kDestroyed]
+2026-10-26T04:14:44.6353573Z    }
+2026-10-26T04:14:44.6353703Z @@ -25851,6 +25859,7 @@ module.exports = {
+2026-10-26T04:14:44.6353912Z  /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+2026-10-26T04:14:44.6354087Z  
+2026-10-26T04:14:44.6354180Z  
+2026-10-26T04:14:44.6354314Z +const buffer = __nccwpck_require__(4573)
+2026-10-26T04:14:44.6354495Z  const { Transform } = __nccwpck_require__(7075)
+2026-10-26T04:14:44.6354728Z  const { isASCIINumber, isValidLastEventId } = __nccwpck_require__(4811)
+2026-10-26T04:14:44.6354924Z  
+2026-10-26T04:14:44.6355055Z @@ -25875,11 +25884,19 @@ const COLON = 0x3A
+2026-10-26T04:14:44.6355196Z   */
+2026-10-26T04:14:44.6355299Z  const SPACE = 0x20
+2026-10-26T04:14:44.6355408Z  
+2026-10-26T04:14:44.6355562Z +const defaultMaxEventSize = buffer.kStringMaxLength
+2026-10-26T04:14:44.6355724Z +
+2026-10-26T04:14:44.6355840Z  const DATA = Buffer.from('data')
+2026-10-26T04:14:44.6355996Z  const EVENT = Buffer.from('event')
+2026-10-26T04:14:44.6356144Z  const ID = Buffer.from('id')
+2026-10-26T04:14:44.6356297Z  const RETRY = Buffer.from('retry')
+2026-10-26T04:14:44.6356429Z  
+2026-10-26T04:14:44.6356633Z +// Each data field creates a string node, and each unconsumed input chunk keeps
+2026-10-26T04:14:44.6356962Z +// a Buffer wrapper. The absolute ceiling protects the large default byte limit.
+2026-10-26T04:14:44.6357186Z +const minParserItems = 1024
+2026-10-26T04:14:44.6357344Z +const maxParserItems = 131072
+2026-10-26T04:14:44.6357504Z +const bytesPerParserItem = 128
+2026-10-26T04:14:44.6357635Z +
+2026-10-26T04:14:44.6357771Z  function isASCIINumberBytes (buffer, start) {
+2026-10-26T04:14:44.6357948Z    if (start >= buffer.length) {
+2026-10-26T04:14:44.6358086Z      return false
+2026-10-26T04:14:44.6358280Z @@ -25918,6 +25935,12 @@ function isFieldName (line, length, field) {
+2026-10-26T04:14:44.6358466Z    return true
+2026-10-26T04:14:44.6358693Z  }
+2026-10-26T04:14:44.6358788Z  
+2026-10-26T04:14:44.6358939Z +function createMaxEventSizeExceededError () {
+2026-10-26T04:14:44.6359179Z +  const error = new Error('EventSource message size exceeded')
+2026-10-26T04:14:44.6359372Z +  error.aborted = false
+2026-10-26T04:14:44.6359497Z +  return error
+2026-10-26T04:14:44.6359608Z +}
+2026-10-26T04:14:44.6359704Z +
+2026-10-26T04:14:44.6359799Z  /**
+2026-10-26T04:14:44.6360025Z   * @typedef {object} EventSourceStreamEvent
+2026-10-26T04:14:44.6360183Z   * @type {object}
+2026-10-26T04:14:44.6360374Z @@ -25966,6 +25989,13 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6360556Z    pos = 0
+2026-10-26T04:14:44.6360669Z    lineChunkIndex = 0
+2026-10-26T04:14:44.6360788Z    linePos = 0
+2026-10-26T04:14:44.6360904Z +  lineLength = 0
+2026-10-26T04:14:44.6361020Z +  eventSize = 0
+2026-10-26T04:14:44.6361201Z +  eventFieldSizes = { data: 0, event: 0, id: 0, retry: 0 }
+2026-10-26T04:14:44.6361380Z +  dataLineCount = 0
+2026-10-26T04:14:44.6361497Z +  maxEventSize
+2026-10-26T04:14:44.6361606Z +  maxDataLines
+2026-10-26T04:14:44.6361722Z +  maxBufferedChunks
+2026-10-26T04:14:44.6361835Z  
+2026-10-26T04:14:44.6361933Z    event = {
+2026-10-26T04:14:44.6362041Z      data: undefined,
+2026-10-26T04:14:44.6362233Z @@ -25976,6 +26006,7 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6362406Z  
+2026-10-26T04:14:44.6362581Z    /**
+2026-10-26T04:14:44.6362693Z     * @param {object} options
+2026-10-26T04:14:44.6362870Z +   * @param {number} [options.maxEventSize]
+2026-10-26T04:14:44.6363087Z     * @param {eventSourceSettings} options.eventSourceSettings
+2026-10-26T04:14:44.6363290Z     * @param {Function} [options.push]
+2026-10-26T04:14:44.6363431Z     */
+2026-10-26T04:14:44.6363607Z @@ -25987,6 +26018,12 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6363791Z      super(options)
+2026-10-26T04:14:44.6363901Z  
+2026-10-26T04:14:44.6364043Z      this.state = options.eventSourceSettings || {}
+2026-10-26T04:14:44.6364294Z +    this.maxEventSize = options.maxEventSize ?? defaultMaxEventSize
+2026-10-26T04:14:44.6364531Z +    const parserItemLimit = this.maxEventSize > 0
+2026-10-26T04:14:44.6364872Z +      ? Math.min(maxParserItems, Math.max(minParserItems, Math.floor(this.maxEventSize / bytesPerParserItem)))
+2026-10-26T04:14:44.6365130Z +      : 0
+2026-10-26T04:14:44.6365269Z +    this.maxDataLines = parserItemLimit
+2026-10-26T04:14:44.6365466Z +    this.maxBufferedChunks = parserItemLimit
+2026-10-26T04:14:44.6365630Z      if (options.push) {
+2026-10-26T04:14:44.6365774Z        this.push = options.push
+2026-10-26T04:14:44.6365903Z      }
+2026-10-26T04:14:44.6366078Z @@ -26004,6 +26041,14 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6366257Z        return
+2026-10-26T04:14:44.6366361Z      }
+2026-10-26T04:14:44.6366457Z  
+2026-10-26T04:14:44.6366651Z +    // A leading line ending can immediately release the currently buffered
+2026-10-26T04:14:44.6366912Z +    // line, even when it uses the final allowed chunk slot.
+2026-10-26T04:14:44.6367108Z +    if (this.maxEventSize > 0 &&
+2026-10-26T04:14:44.6367302Z +        this.chunks.length >= this.maxBufferedChunks &&
+2026-10-26T04:14:44.6367505Z +        chunk[0] !== LF && chunk[0] !== CR) {
+2026-10-26T04:14:44.6367703Z +      callback(createMaxEventSizeExceededError())
+2026-10-26T04:14:44.6367864Z +      return
+2026-10-26T04:14:44.6367968Z +    }
+2026-10-26T04:14:44.6368079Z      this.chunks.push(chunk)
+2026-10-26T04:14:44.6368207Z  
+2026-10-26T04:14:44.6368380Z      // Strip leading byte-order-mark if we opened the stream and started
+2026-10-26T04:14:44.6368776Z @@ -26082,7 +26127,12 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6368949Z  
+2026-10-26T04:14:44.6369100Z          // In any case, we can process the line as we reached an
+2026-10-26T04:14:44.6369290Z          // end-of-line character
+2026-10-26T04:14:44.6369475Z -        this.parseLine(this.readLine(), this.event)
+2026-10-26T04:14:44.6369632Z +        try {
+2026-10-26T04:14:44.6369795Z +          this.parseLine(this.readLine(), this.event)
+2026-10-26T04:14:44.6369966Z +        } catch (error) {
+2026-10-26T04:14:44.6370100Z +          callback(error)
+2026-10-26T04:14:44.6370225Z +          return
+2026-10-26T04:14:44.6370331Z +        }
+2026-10-26T04:14:44.6370458Z          this.consumeCurrentByte()
+2026-10-26T04:14:44.6370679Z          // A line was processed and this could be the end of the event. We need
+2026-10-26T04:14:44.6371039Z          // to check if the next line is empty to determine if the event is
+2026-10-26T04:14:44.6371305Z @@ -26091,15 +26141,28 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6371487Z          continue
+2026-10-26T04:14:44.6371594Z        }
+2026-10-26T04:14:44.6371690Z  
+2026-10-26T04:14:44.6371884Z +      // readLine() is only called after CR or LF. Reject an unfinished line
+2026-10-26T04:14:44.6372171Z +      // before it can retain an unbounded number of decoded chunks. The seven
+2026-10-26T04:14:44.6372460Z +      // extra bytes allow the longest field prefix ("event: " or "retry: ").
+2026-10-26T04:14:44.6372755Z +      if (this.maxEventSize > 0 && ++this.lineLength > this.maxEventSize + 7) {
+2026-10-26T04:14:44.6373011Z +        callback(createMaxEventSizeExceededError())
+2026-10-26T04:14:44.6373174Z +        return
+2026-10-26T04:14:44.6373282Z +      }
+2026-10-26T04:14:44.6373393Z        this.advanceCursor()
+2026-10-26T04:14:44.6373597Z      }
+2026-10-26T04:14:44.6373693Z  
+2026-10-26T04:14:44.6373793Z      callback()
+2026-10-26T04:14:44.6373900Z    }
+2026-10-26T04:14:44.6373995Z  
+2026-10-26T04:14:44.6374118Z +  _destroy (error, callback) {
+2026-10-26T04:14:44.6374264Z +    this.chunks.length = 0
+2026-10-26T04:14:44.6374402Z +    this.clearEvent()
+2026-10-26T04:14:44.6374553Z +    super._destroy(error, callback)
+2026-10-26T04:14:44.6374687Z +  }
+2026-10-26T04:14:44.6374783Z +
+2026-10-26T04:14:44.6374875Z    /**
+2026-10-26T04:14:44.6374985Z     * @param {Buffer} line
+2026-10-26T04:14:44.6375142Z -   * @param {EventStreamEvent} event
+2026-10-26T04:14:44.6375323Z +   * @param {EventSourceStreamEvent} event
+2026-10-26T04:14:44.6375471Z     */
+2026-10-26T04:14:44.6375580Z    parseLine (line, event) {
+2026-10-26T04:14:44.6375736Z      // If the line is empty (a blank line)
+2026-10-26T04:14:44.6375959Z @@ -26133,6 +26196,13 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6376136Z      }
+2026-10-26T04:14:44.6376233Z  
+2026-10-26T04:14:44.6376364Z      if (isFieldName(line, fieldLength, DATA)) {
+2026-10-26T04:14:44.6376618Z +      if (this.maxEventSize > 0 && this.dataLineCount >= this.maxDataLines) {
+2026-10-26T04:14:44.6376866Z +        throw createMaxEventSizeExceededError()
+2026-10-26T04:14:44.6377024Z +      }
+2026-10-26T04:14:44.6377173Z +      const valueBytes = line.length - valueStart
+2026-10-26T04:14:44.6377482Z +      const dataSize = this.eventFieldSizes.data + (event.data === undefined ? 0 : 1) + valueBytes
+2026-10-26T04:14:44.6377764Z +      this.setEventFieldSize('data', dataSize)
+2026-10-26T04:14:44.6377914Z +
+2026-10-26T04:14:44.6378052Z        const value = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6378208Z  
+2026-10-26T04:14:44.6378324Z        if (event.data === undefined) {
+2026-10-26T04:14:44.6378671Z @@ -26140,11 +26210,13 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6378885Z        } else {
+2026-10-26T04:14:44.6379013Z          event.data += `\n${value}`
+2026-10-26T04:14:44.6379148Z        }
+2026-10-26T04:14:44.6379269Z +      this.dataLineCount++
+2026-10-26T04:14:44.6379398Z        return
+2026-10-26T04:14:44.6379502Z      }
+2026-10-26T04:14:44.6379598Z  
+2026-10-26T04:14:44.6379728Z      if (isFieldName(line, fieldLength, RETRY)) {
+2026-10-26T04:14:44.6379919Z        if (isASCIINumberBytes(line, valueStart)) {
+2026-10-26T04:14:44.6380156Z +        this.setEventFieldSize('retry', line.length - valueStart)
+2026-10-26T04:14:44.6380385Z          event.retry = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6380543Z        }
+2026-10-26T04:14:44.6380644Z        return
+2026-10-26T04:14:44.6380831Z @@ -26152,20 +26224,29 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6381006Z  
+2026-10-26T04:14:44.6381133Z      if (isFieldName(line, fieldLength, ID)) {
+2026-10-26T04:14:44.6381332Z        if (isValidLastEventIdBytes(line, valueStart)) {
+2026-10-26T04:14:44.6381567Z +        this.setEventFieldSize('id', line.length - valueStart)
+2026-10-26T04:14:44.6381783Z          event.id = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6382031Z        }
+2026-10-26T04:14:44.6382132Z        return
+2026-10-26T04:14:44.6382235Z      }
+2026-10-26T04:14:44.6382332Z  
+2026-10-26T04:14:44.6382462Z      if (isFieldName(line, fieldLength, EVENT)) {
+2026-10-26T04:14:44.6382668Z -      const value = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6382824Z -
+2026-10-26T04:14:44.6382946Z -      if (value.length > 0) {
+2026-10-26T04:14:44.6383092Z -        event.event = value
+2026-10-26T04:14:44.6383249Z +      if (valueStart < line.length) {
+2026-10-26T04:14:44.6383470Z +        this.setEventFieldSize('event', line.length - valueStart)
+2026-10-26T04:14:44.6383704Z +        event.event = line.toString('utf8', valueStart)
+2026-10-26T04:14:44.6383867Z        }
+2026-10-26T04:14:44.6383964Z      }
+2026-10-26T04:14:44.6384060Z    }
+2026-10-26T04:14:44.6384156Z  
+2026-10-26T04:14:44.6384281Z +  setEventFieldSize (field, size) {
+2026-10-26T04:14:44.6384524Z +    const eventSize = this.eventSize - this.eventFieldSizes[field] + size
+2026-10-26T04:14:44.6384882Z +    if (this.maxEventSize > 0 && eventSize > this.maxEventSize) {
+2026-10-26T04:14:44.6385110Z +      throw createMaxEventSizeExceededError()
+2026-10-26T04:14:44.6385263Z +    }
+2026-10-26T04:14:44.6385387Z +    this.eventSize = eventSize
+2026-10-26T04:14:44.6385552Z +    this.eventFieldSizes[field] = size
+2026-10-26T04:14:44.6385697Z +  }
+2026-10-26T04:14:44.6385793Z +
+2026-10-26T04:14:44.6385888Z    /**
+2026-10-26T04:14:44.6386018Z     * @param {EventSourceStreamEvent} event
+2026-10-26T04:14:44.6386165Z     */
+2026-10-26T04:14:44.6386340Z @@ -26196,6 +26277,12 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6386542Z      this.event.event = undefined
+2026-10-26T04:14:44.6386695Z      this.event.id = undefined
+2026-10-26T04:14:44.6386842Z      this.event.retry = undefined
+2026-10-26T04:14:44.6386987Z +    this.eventSize = 0
+2026-10-26T04:14:44.6387122Z +    this.dataLineCount = 0
+2026-10-26T04:14:44.6387284Z +    this.eventFieldSizes.data = 0
+2026-10-26T04:14:44.6387460Z +    this.eventFieldSizes.event = 0
+2026-10-26T04:14:44.6387627Z +    this.eventFieldSizes.id = 0
+2026-10-26T04:14:44.6387792Z +    this.eventFieldSizes.retry = 0
+2026-10-26T04:14:44.6387927Z    }
+2026-10-26T04:14:44.6388022Z  
+2026-10-26T04:14:44.6388124Z    hasPendingEvent () {
+2026-10-26T04:14:44.6388325Z @@ -26231,14 +26318,16 @@ class EventSourceStream extends Transform {
+2026-10-26T04:14:44.6388642Z    syncLineStartToCursor () {
+2026-10-26T04:14:44.6388878Z      this.lineChunkIndex = this.chunkIndex
+2026-10-26T04:14:44.6389035Z      this.linePos = this.pos
+2026-10-26T04:14:44.6389176Z +    this.lineLength = 0
+2026-10-26T04:14:44.6389318Z      this.dropConsumedChunks()
+2026-10-26T04:14:44.6389448Z    }
+2026-10-26T04:14:44.6389546Z  
+2026-10-26T04:14:44.6389651Z    dropConsumedChunks () {
+2026-10-26T04:14:44.6389810Z -    while (this.lineChunkIndex > 0) {
+2026-10-26T04:14:44.6390021Z -      this.chunks.shift()
+2026-10-26T04:14:44.6390241Z -      this.lineChunkIndex--
+2026-10-26T04:14:44.6390496Z -      this.chunkIndex--
+2026-10-26T04:14:44.6390869Z +    if (this.lineChunkIndex > 0) {
+2026-10-26T04:14:44.6391125Z +      const consumed = this.lineChunkIndex
+2026-10-26T04:14:44.6391405Z +      this.chunks.splice(0, consumed)
+2026-10-26T04:14:44.6391684Z +      this.lineChunkIndex = 0
+2026-10-26T04:14:44.6391939Z +      this.chunkIndex -= consumed
+2026-10-26T04:14:44.6392190Z      }
+2026-10-26T04:14:44.6392361Z  
+2026-10-26T04:14:44.6392593Z      if (this.chunkIndex === this.chunks.length) {
+2026-10-26T04:14:44.6392929Z @@ -26363,6 +26452,7 @@ const { isNetworkError } = __nccwpck_require__(9051)
+2026-10-26T04:14:44.6393275Z  const { delay } = __nccwpck_require__(4811)
+2026-10-26T04:14:44.6402388Z  const { kEnumerableProperty } = __nccwpck_require__(3440)
+2026-10-26T04:14:44.6402695Z  const { environmentSettingsObject } = __nccwpck_require__(3168)
+2026-10-26T04:14:44.6402959Z +const { getGlobalDispatcher } = __nccwpck_require__(2581)
+2026-10-26T04:14:44.6403139Z  
+2026-10-26T04:14:44.6403387Z  let experimentalWarned = false
+2026-10-26T04:14:44.6403523Z  
+2026-10-26T04:14:44.6403695Z @@ -26644,6 +26734,7 @@ class EventSource extends EventTarget {
+2026-10-26T04:14:44.6403869Z  
+2026-10-26T04:14:44.6404017Z        const eventSourceStream = new EventSourceStream({
+2026-10-26T04:14:44.6404217Z          eventSourceSettings: this.#state,
+2026-10-26T04:14:44.6404469Z +        maxEventSize: this.#dispatcher.eventSourceOptions?.maxEventSize,
+2026-10-26T04:14:44.6404679Z          push: (event) => {
+2026-10-26T04:14:44.6404853Z            this.dispatchEvent(createFastMessageEvent(
+2026-10-26T04:14:44.6405025Z              event.type,
+2026-10-26T04:14:44.6405294Z @@ -26822,7 +26913,8 @@ webidl.converters.EventSourceInitDict = webidl.dictionaryConverter([
+2026-10-26T04:14:44.6405530Z    },
+2026-10-26T04:14:44.6405634Z    {
+2026-10-26T04:14:44.6405759Z      key: 'dispatcher', // undici only
+2026-10-26T04:14:44.6405934Z -    converter: webidl.converters.any
+2026-10-26T04:14:44.6406190Z +    converter: webidl.converters.any,
+2026-10-26T04:14:44.6406383Z +    defaultValue: () => getGlobalDispatcher()
+2026-10-26T04:14:44.6406535Z    }
+2026-10-26T04:14:44.6406635Z  ])
+2026-10-26T04:14:44.6406730Z  
+2026-10-26T04:14:44.6406891Z @@ -31918,8 +32010,10 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6407082Z    // 19. Run these steps in parallel:
+2026-10-26T04:14:44.6407219Z  
+2026-10-26T04:14:44.6407379Z    //    1. Run these steps, but abort when fetchParams is canceled:
+2026-10-26T04:14:44.6407616Z -  fetchParams.controller.onAborted = onAborted
+2026-10-26T04:14:44.6407844Z -  fetchParams.controller.on('terminated', onAborted)
+2026-10-26T04:14:44.6408049Z +  if (!fetchParams.controller.resume) {
+2026-10-26T04:14:44.6408260Z +    fetchParams.controller.on('terminated', onAborted)
+2026-10-26T04:14:44.6408425Z +  }
+2026-10-26T04:14:44.6408629Z +
+2026-10-26T04:14:44.6408782Z    fetchParams.controller.resume = async () => {
+2026-10-26T04:14:44.6408951Z      // 1. While true
+2026-10-26T04:14:44.6409076Z      while (true) {
+2026-10-26T04:14:44.6409253Z @@ -32088,8 +32182,6 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6409419Z            }
+2026-10-26T04:14:44.6409568Z            location = headersList.get('location', true)
+2026-10-26T04:14:44.6409724Z  
+2026-10-26T04:14:44.6409875Z -          this.body = new Readable({ read: resume })
+2026-10-26T04:14:44.6410028Z -
+2026-10-26T04:14:44.6410145Z            const decoders = []
+2026-10-26T04:14:44.6410271Z  
+2026-10-26T04:14:44.6410441Z            const willFollow = location && request.redirect === 'follow' &&
+2026-10-26T04:14:44.6410693Z @@ -32107,7 +32199,7 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6410960Z              // CVE fix similar to urllib3 (GHSA-gm62-xv2j-4w53) and curl (CVE-2022-32206).
+2026-10-26T04:14:44.6411202Z              const maxContentEncodings = 5
+2026-10-26T04:14:44.6411390Z              if (codings.length > maxContentEncodings) {
+2026-10-26T04:14:44.6411777Z -              reject(new Error(`too many content-encodings in response: ${codings.length}, maximum allowed is ${maxContentEncodings}`))
+2026-10-26T04:14:44.6412296Z +              this.abort(new Error(`too many content-encodings in response: ${codings.length}, maximum allowed is ${maxContentEncodings}`))
+2026-10-26T04:14:44.6412602Z                return true
+2026-10-26T04:14:44.6412726Z              }
+2026-10-26T04:14:44.6412830Z  
+2026-10-26T04:14:44.6412985Z @@ -32140,6 +32232,8 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6413152Z              }
+2026-10-26T04:14:44.6413260Z            }
+2026-10-26T04:14:44.6413361Z  
+2026-10-26T04:14:44.6413509Z +          this.body = new Readable({ read: resume })
+2026-10-26T04:14:44.6413666Z +
+2026-10-26T04:14:44.6413800Z            const onError = this.onError.bind(this)
+2026-10-26T04:14:44.6413949Z  
+2026-10-26T04:14:44.6414050Z            resolve({
+2026-10-26T04:14:44.6414229Z @@ -32186,10 +32280,6 @@ async function httpNetworkFetch (
+2026-10-26T04:14:44.6414455Z              fetchParams.controller.off('terminated', this.abort)
+2026-10-26T04:14:44.6414733Z            }
+2026-10-26T04:14:44.6414834Z  
+2026-10-26T04:14:44.6414981Z -          if (fetchParams.controller.onAborted) {
+2026-10-26T04:14:44.6415270Z -            fetchParams.controller.off('terminated', fetchParams.controller.onAborted)
+2026-10-26T04:14:44.6415497Z -          }
+2026-10-26T04:14:44.6415602Z -
+2026-10-26T04:14:44.6415737Z            fetchParams.controller.ended = true
+2026-10-26T04:14:44.6415890Z  
+2026-10-26T04:14:44.6416005Z            this.body.push(null)
+2026-10-26T04:14:44.6416202Z @@ -38664,6 +38754,20 @@ class ByteParser extends Writable {
+2026-10-26T04:14:44.6416407Z          if (isControlFrame(this.#info.opcode)) {
+2026-10-26T04:14:44.6416602Z            this.#loop = this.parseControlFrame(body)
+2026-10-26T04:14:44.6416787Z            this.#state = parserStates.INFO
+2026-10-26T04:14:44.6416931Z +
+2026-10-26T04:14:44.6417128Z +          // If the automatic PONG/CLOSE reply filled the socket's write buffer,
+2026-10-26T04:14:44.6417501Z +          // stop parsing and resume on drain so a PING flood cannot grow the
+2026-10-26T04:14:44.6417728Z +          // outbound queue without bound.
+2026-10-26T04:14:44.6417919Z +          const socket = this.ws[kResponse].socket
+2026-10-26T04:14:44.6418136Z +          if (this.#loop && socket.writableNeedDrain) {
+2026-10-26T04:14:44.6418321Z +            this.#loop = false
+2026-10-26T04:14:44.6418483Z +            socket.once('drain', () => {
+2026-10-26T04:14:44.6418847Z +              if (this.destroyed) return
+2026-10-26T04:14:44.6419019Z +              this.#loop = true
+2026-10-26T04:14:44.6419174Z +              this.run(callback)
+2026-10-26T04:14:44.6419310Z +            })
+2026-10-26T04:14:44.6419427Z +            return
+2026-10-26T04:14:44.6419537Z +          }
+2026-10-26T04:14:44.6419645Z          } else {
+2026-10-26T04:14:44.6419779Z            if (!this.#info.compressed) {
+2026-10-26T04:14:44.6419954Z              if (!this.writeFragments(body)) {
+2026-10-26T04:14:44.6429173Z ##[error]Process completed with exit code 1.
+2026-10-26T04:14:44.6492802Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-10-26T04:14:44.6493024Z with:
+2026-10-26T04:14:44.6493136Z   name: dist
+2026-10-26T04:14:44.6493241Z   path: ./dist
+2026-10-26T04:14:44.6493356Z   if-no-files-found: warn
+2026-10-26T04:14:44.6493489Z   compression-level: 6
+2026-10-26T04:14:44.6493607Z   overwrite: false
+2026-10-26T04:14:44.6493727Z   include-hidden-files: false
+2026-10-26T04:14:44.6493856Z   archive: true
+2026-10-26T04:14:44.6493972Z ##[endgroup]
+2026-10-26T04:14:44.7430374Z With the provided path, there will be 4 files uploaded
+2026-10-26T04:14:44.7433213Z Artifact name is valid!
+2026-10-26T04:14:44.7433492Z Root directory input is valid!
+2026-10-26T04:14:45.0184249Z Uploading artifact: dist.zip
+2026-10-26T04:14:45.0207166Z Beginning upload of artifact content to blob storage
+2026-10-26T04:14:45.5301993Z Uploaded bytes 1508848
+2026-10-26T04:14:45.5706442Z Finished uploading artifact content to blob storage!
+2026-10-26T04:14:45.5707207Z SHA256 digest of uploaded artifact is 49737c3a634d2be20a4fb37894e3c8dac3918eb428c37c2e8c0386f30e7284c7
+2026-10-26T04:14:45.5707689Z Finalizing artifact upload
+2026-10-26T04:14:46.0902022Z Artifact dist successfully finalized. Artifact ID 12626722779
+2026-10-26T04:14:46.0902445Z Artifact dist has been successfully uploaded! Final size is 1508848 bytes. Artifact ID is 12626722779
+2026-10-26T04:14:46.0908029Z Artifact download URL: https://github.com/actions/setup-python/actions/runs/40267959000/artifacts/12626722779
+2026-10-26T04:14:46.1056004Z Post job cleanup.
+2026-10-26T04:14:46.1605191Z [command]/usr/bin/git version
+2026-10-26T04:14:46.1633303Z git version 2.55.0
+2026-10-26T04:14:46.1653181Z Temporarily overriding HOME='/home/runner/work/_temp/385abc32-4fd7-47b2-910e-25a2ffe92dce' before making global git config changes
+2026-10-26T04:14:46.1653727Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T04:14:46.1656220Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/setup-python/setup-python
+2026-10-26T04:14:46.1680179Z Removing SSH command configuration
+2026-10-26T04:14:46.1684044Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T04:14:46.1708837Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T04:14:46.1878346Z Removing HTTP extra header
+2026-10-26T04:14:46.1881370Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T04:14:46.1905991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T04:14:46.2070731Z Removing includeIf entries pointing to credentials config files
+2026-10-26T04:14:46.2075096Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T04:14:46.2096448Z includeif.gitdir:/home/runner/work/setup-python/setup-python/.git.path
+2026-10-26T04:14:46.2097036Z includeif.gitdir:/home/runner/work/setup-python/setup-python/.git/worktrees/*.path
+2026-10-26T04:14:46.2097365Z includeif.gitdir:/github/workspace/.git.path
+2026-10-26T04:14:46.2097633Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T04:14:46.2102795Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/setup-python/setup-python/.git.path
+2026-10-26T04:14:46.2119340Z /home/runner/work/_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:46.2126126Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/setup-python/setup-python/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-acd66315\-8d87\-45e8\-ad1e\-bc889c584963\.config
+2026-10-26T04:14:46.2153843Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/setup-python/setup-python/.git/worktrees/*.path
+2026-10-26T04:14:46.2171204Z /home/runner/work/_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:46.2177086Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/setup-python/setup-python/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-acd66315\-8d87\-45e8\-ad1e\-bc889c584963\.config
+2026-10-26T04:14:46.2201261Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-26T04:14:46.2217586Z /github/runner_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:46.2223016Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-acd66315\-8d87\-45e8\-ad1e\-bc889c584963\.config
+2026-10-26T04:14:46.2247106Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T04:14:46.2263429Z /github/runner_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config
+2026-10-26T04:14:46.2267868Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-acd66315\-8d87\-45e8\-ad1e\-bc889c584963\.config
+2026-10-26T04:14:46.2325741Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T04:14:46.2490468Z Removing credentials config '/home/runner/work/_temp/git-credentials-acd66315-8d87-45e8-ad1e-bc889c584963.config'
+2026-10-26T04:14:46.2606314Z Cleaning up orphan processes

@@ -1,9 +1,884 @@
-===== smokeshow/system.txt =====
-2026-10-25T07:43:09.9950000Z Evaluating smokeshow.if
-2026-10-25T07:43:09.9950000Z Evaluating: success()
-2026-10-25T07:43:09.9950000Z Result: true
-2026-10-25T07:43:09.9950000Z Requested labels: ubuntu-latest
-2026-10-25T07:43:09.9950000Z Job defined at: fastapi/fastapi/.github/workflows/smokeshow.yml@refs/heads/master
-2026-10-25T07:43:09.9950000Z Waiting for a runner to pick up this job...
-2026-10-25T07:43:10.4240000Z Job is about to start running on the hosted runner: GitHub Actions 1000495183
-2026-10-25T07:43:10.4230000Z Job is waiting for a hosted runner to come online.
+===== 0_smokeshow.txt =====
+﻿2026-10-25T07:43:13.0639851Z Current runner version: '2.338.0'
+2026-10-25T07:43:13.0662310Z ##[group]Runner Image Provisioner
+2026-10-25T07:43:13.0663018Z Hosted Compute Agent
+2026-10-25T07:43:13.0663559Z Version: 20261021.618
+2026-10-25T07:43:13.0664129Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-25T07:43:13.0664717Z Build Date: 2026-10-21T00:45:21Z
+2026-10-25T07:43:13.0665355Z Worker ID: {8161e487-75db-45ec-bbe6-812d6584444b}
+2026-10-25T07:43:13.0665931Z Region: westus3
+2026-10-25T07:43:13.0666411Z Cloud: Azure
+2026-10-25T07:43:13.0666907Z ##[endgroup]
+2026-10-25T07:43:13.0668013Z ##[group]Operating System
+2026-10-25T07:43:13.0668611Z Ubuntu
+2026-10-25T07:43:13.0669049Z 24.04.5
+2026-10-25T07:43:13.0669496Z LTS
+2026-10-25T07:43:13.0669973Z ##[endgroup]
+2026-10-25T07:43:13.0670568Z ##[group]Runner Image
+2026-10-25T07:43:13.0671104Z Image: ubuntu-24.04
+2026-10-25T07:43:13.0671614Z Version: 20261012.334.1
+2026-10-25T07:43:13.0672711Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-25T07:43:13.0674093Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-25T07:43:13.0674939Z ##[endgroup]
+2026-10-25T07:43:13.0675847Z ##[group]GITHUB_TOKEN Permissions
+2026-10-25T07:43:13.0677653Z Metadata: read
+2026-10-25T07:43:13.0678149Z Statuses: write
+2026-10-25T07:43:13.0678665Z ##[endgroup]
+2026-10-25T07:43:13.0680782Z Secret source: Actions
+2026-10-25T07:43:13.0681622Z Cache mode: read
+2026-10-25T07:43:13.0682256Z Prepare workflow directory
+2026-10-25T07:43:13.0948006Z Prepare all required actions
+2026-10-25T07:43:13.0988084Z Getting action download info
+2026-10-25T07:43:13.3969945Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-25T07:43:13.4848744Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-10-25T07:43:13.6166100Z Download action repository 'astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7' (SHA:c18668ad3cf93ea998bef934396af7bb5c839dc7)
+2026-10-25T07:43:14.5131338Z Download action repository 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c' (SHA:3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c)
+2026-10-25T07:43:15.4034559Z Complete job name: smokeshow
+2026-10-25T07:43:15.4768767Z ##[group]Run echo "$GITHUB_CONTEXT"
+2026-10-25T07:43:15.4769834Z [36;1mecho "$GITHUB_CONTEXT"[0m
+2026-10-25T07:43:15.4968190Z shell: /usr/bin/bash -e {0}
+2026-10-25T07:43:15.4969402Z env:
+2026-10-25T07:43:15.5162152Z   GITHUB_CONTEXT: {
+  "token": "***",
+  "job": "smokeshow",
+  "ref": "refs/heads/master",
+  "sha": "7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4",
+  "repository": "fastapi/fastapi",
+  "repository_owner": "fastapi",
+  "repository_owner_id": "156354296",
+  "repositoryUrl": "git://github.com/fastapi/fastapi.git",
+  "run_id": "40173829813",
+  "run_number": "20296",
+  "retention_days": "90",
+  "run_attempt": "1",
+  "artifact_cache_size_limit": "10",
+  "repository_visibility": "public",
+  "actor_id": "69102457",
+  "actor": "LiaoAB",
+  "workflow": "Smokeshow",
+  "head_ref": "",
+  "base_ref": "",
+  "event_name": "workflow_run",
+  "server_url": "https://github.com",
+  "api_url": "https://api.github.com",
+  "graphql_url": "https://api.github.com/graphql",
+  "ref_name": "master",
+  "ref_protected": true,
+  "ref_type": "branch",
+  "secret_source": "Actions",
+  "event": {
+    "action": "completed",
+    "organization": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+      "description": "FastAPI and friends open source projects. Created and managed by @tiangolo.",
+      "events_url": "https://api.github.com/orgs/fastapi/events",
+      "hooks_url": "https://api.github.com/orgs/fastapi/hooks",
+      "id": 156354296,
+      "issues_url": "https://api.github.com/orgs/fastapi/issues",
+      "login": "fastapi",
+      "members_url": "https://api.github.com/orgs/fastapi/members{/member}",
+      "node_id": "O_kgDOCVHG-A",
+      "public_members_url": "https://api.github.com/orgs/fastapi/public_members{/member}",
+      "repos_url": "https://api.github.com/orgs/fastapi/repos",
+      "url": "https://api.github.com/orgs/fastapi"
+    },
+    "repository": {
+      "allow_forking": true,
+      "archive_url": "https://api.github.com/repos/fastapi/fastapi/{archive_format}{/ref}",
+      "archived": false,
+      "assignees_url": "https://api.github.com/repos/fastapi/fastapi/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/fastapi/fastapi/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/fastapi/fastapi/branches{/branch}",
+      "clone_url": "https://github.com/fastapi/fastapi.git",
+      "collaborators_url": "https://api.github.com/repos/fastapi/fastapi/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/comments{/number}",
+      "commits_url": "https://api.github.com/repos/fastapi/fastapi/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/fastapi/fastapi/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/fastapi/fastapi/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/fastapi/fastapi/contributors",
+      "created_at": "2018-12-08T08:21:47Z",
+      "custom_properties": {},
+      "default_branch": "master",
+      "deployments_url": "https://api.github.com/repos/fastapi/fastapi/deployments",
+      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "disabled": false,
+      "downloads_url": "https://api.github.com/repos/fastapi/fastapi/downloads",
+      "events_url": "https://api.github.com/repos/fastapi/fastapi/events",
+      "fork": false,
+      "forks": 10117,
+      "forks_count": 10117,
+      "forks_url": "https://api.github.com/repos/fastapi/fastapi/forks",
+      "full_name": "fastapi/fastapi",
+      "git_commits_url": "https://api.github.com/repos/fastapi/fastapi/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/fastapi/fastapi/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/fastapi/fastapi/git/tags{/sha}",
+      "git_url": "git://github.com/fastapi/fastapi.git",
+      "has_discussions": true,
+      "has_downloads": false,
+      "has_issues": true,
+      "has_pages": false,
+      "has_projects": true,
+      "has_pull_requests": true,
+      "has_wiki": false,
+      "homepage": "https://fastapi.tiangolo.com/",
+      "hooks_url": "https://api.github.com/repos/fastapi/fastapi/hooks",
+      "html_url": "https://github.com/fastapi/fastapi",
+      "id": 160919119,
+      "is_template": false,
+      "issue_comment_url": "https://api.github.com/repos/fastapi/fastapi/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/fastapi/fastapi/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/fastapi/fastapi/issues{/number}",
+      "keys_url": "https://api.github.com/repos/fastapi/fastapi/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/fastapi/fastapi/labels{/name}",
+      "language": "Python",
+      "languages_url": "https://api.github.com/repos/fastapi/fastapi/languages",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "node_id": "MDc6TGljZW5zZTEz",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "merges_url": "https://api.github.com/repos/fastapi/fastapi/merges",
+      "milestones_url": "https://api.github.com/repos/fastapi/fastapi/milestones{/number}",
+      "mirror_url": null,
+      "name": "fastapi",
+      "node_id": "MDEwOlJlcG9zaXRvcnkxNjA5MTkxMTk=",
+      "notifications_url": "https://api.github.com/repos/fastapi/fastapi/notifications{?since,all,participating}",
+      "open_issues": 63,
+      "open_issues_count": 63,
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+        "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+        "followers_url": "https://api.github.com/users/fastapi/followers",
+        "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/fastapi",
+        "id": 156354296,
+        "login": "fastapi",
+        "node_id": "O_kgDOCVHG-A",
+        "organizations_url": "https://api.github.com/users/fastapi/orgs",
+        "received_events_url": "https://api.github.com/users/fastapi/received_events",
+        "repos_url": "https://api.github.com/users/fastapi/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/fastapi",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pull_request_creation_policy": "all",
+      "pulls_url": "https://api.github.com/repos/fastapi/fastapi/pulls{/number}",
+      "pushed_at": "2026-10-23T23:46:14Z",
+      "releases_url": "https://api.github.com/repos/fastapi/fastapi/releases{/id}",
+      "size": 57058,
+      "ssh_url": "git@github.com:fastapi/fastapi.git",
+      "stargazers_count": 104105,
+      "stargazers_url": "https://api.github.com/repos/fastapi/fastapi/stargazers",
+      "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/fastapi/fastapi/subscribers",
+      "subscription_url": "https://api.github.com/repos/fastapi/fastapi/subscription",
+      "svn_url": "https://github.com/fastapi/fastapi",
+      "tags_url": "https://api.github.com/repos/fastapi/fastapi/tags",
+      "teams_url": "https://api.github.com/repos/fastapi/fastapi/teams",
+      "topics": [
+        "api",
+        "async",
+        "asyncio",
+        "fastapi",
+        "framework",
+        "json",
+        "json-schema",
+        "openapi",
+        "openapi3",
+        "pydantic",
+        "python",
+        "python-types",
+        "python3",
+        "redoc",
+        "rest",
+        "starlette",
+        "swagger",
+        "swagger-ui",
+        "uvicorn",
+        "web"
+      ],
+      "trees_url": "https://api.github.com/repos/fastapi/fastapi/git/trees{/sha}",
+      "updated_at": "2026-10-25T07:15:00Z",
+      "url": "https://api.github.com/repos/fastapi/fastapi",
+      "visibility": "public",
+      "watchers": 104105,
+      "watchers_count": 104105,
+      "web_commit_signoff_required": false
+    },
+    "sender": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/69102457?v=4",
+      "events_url": "https://api.github.com/users/LiaoAB/events{/privacy}",
+      "followers_url": "https://api.github.com/users/LiaoAB/followers",
+      "following_url": "https://api.github.com/users/LiaoAB/following{/other_user}",
+      "gists_url": "https://api.github.com/users/LiaoAB/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/LiaoAB",
+      "id": 69102457,
+      "login": "LiaoAB",
+      "node_id": "MDQ6VXNlcjY5MTAyNDU3",
+      "organizations_url": "https://api.github.com/users/LiaoAB/orgs",
+      "received_events_url": "https://api.github.com/users/LiaoAB/received_events",
+      "repos_url": "https://api.github.com/users/LiaoAB/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/LiaoAB/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/LiaoAB/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/LiaoAB",
+      "user_view_type": "public"
+    },
+    "workflow": {
+      "badge_url": "https://github.com/fastapi/fastapi/workflows/Test/badge.svg",
+      "created_at": "2020-07-19T10:44:45.000Z",
+      "html_url": "https://github.com/fastapi/fastapi/blob/master/.github/workflows/test.yml",
+      "id": 1929523,
+      "name": "Test",
+      "node_id": "MDg6V29ya2Zsb3cxOTI5NTIz",
+      "path": ".github/workflows/test.yml",
+      "state": "active",
+      "updated_at": "2026-03-23T10:40:35.000Z",
+      "url": "https://api.github.com/repos/fastapi/fastapi/actions/workflows/1929523"
+    },
+    "workflow_run": {
+      "actor": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/69102457?v=4",
+        "events_url": "https://api.github.com/users/LiaoAB/events{/privacy}",
+        "followers_url": "https://api.github.com/users/LiaoAB/followers",
+        "following_url": "https://api.github.com/users/LiaoAB/following{/other_user}",
+        "gists_url": "https://api.github.com/users/LiaoAB/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/LiaoAB",
+        "id": 69102457,
+        "login": "LiaoAB",
+        "node_id": "MDQ6VXNlcjY5MTAyNDU3",
+        "organizations_url": "https://api.github.com/users/LiaoAB/orgs",
+        "received_events_url": "https://api.github.com/users/LiaoAB/received_events",
+        "repos_url": "https://api.github.com/users/LiaoAB/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/LiaoAB/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/LiaoAB/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/LiaoAB",
+        "user_view_type": "public"
+      },
+      "artifacts_url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461/artifacts",
+      "cancel_url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461/cancel",
+      "check_suite_id": 108886489408,
+      "check_suite_node_id": "CS_kwDOCZduT88AAAAZWiP5QA",
+      "check_suite_url": "https://api.github.com/repos/fastapi/fastapi/check-suites/108886489408",
+      "conclusion": "success",
+      "created_at": "2026-10-25T07:42:48Z",
+      "display_title": "🌐 Update zh-hant translations for form and parameter models",
+      "event": "pull_request",
+      "head_branch": "master",
+      "head_commit": {
+        "author": {
+          "email": "ethan10531@gmail.com",
+          "name": "liaoab"
+        },
+        "committer": {
+          "email": "ethan10531@gmail.com",
+          "name": "liaoab"
+        },
+        "id": "48ff62b4437e386d0ae9246ef16e587cf77fe19f",
+        "message": "🌐 Update zh-hant translations for form and parameter models",
+        "timestamp": "2026-10-25T07:41:24Z",
+        "tree_id": "e21deec11ee25acbe8223d29d3e9e907a39c387d"
+      },
+      "head_repository": {
+        "archive_url": "https://api.github.com/repos/LiaoAB/fastapi/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/LiaoAB/fastapi/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/LiaoAB/fastapi/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/LiaoAB/fastapi/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/LiaoAB/fastapi/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/LiaoAB/fastapi/comments{/number}",
+        "commits_url": "https://api.github.com/repos/LiaoAB/fastapi/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/LiaoAB/fastapi/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/LiaoAB/fastapi/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/LiaoAB/fastapi/contributors",
+        "deployments_url": "https://api.github.com/repos/LiaoAB/fastapi/deployments",
+        "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+        "downloads_url": "https://api.github.com/repos/LiaoAB/fastapi/downloads",
+        "events_url": "https://api.github.com/repos/LiaoAB/fastapi/events",
+        "fork": true,
+        "forks_url": "https://api.github.com/repos/LiaoAB/fastapi/forks",
+        "full_name": "LiaoAB/fastapi",
+        "git_commits_url": "https://api.github.com/repos/LiaoAB/fastapi/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/LiaoAB/fastapi/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/LiaoAB/fastapi/git/tags{/sha}",
+        "hooks_url": "https://api.github.com/repos/LiaoAB/fastapi/hooks",
+        "html_url": "https://github.com/LiaoAB/fastapi",
+        "id": 1432936552,
+        "issue_comment_url": "https://api.github.com/repos/LiaoAB/fastapi/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/LiaoAB/fastapi/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/LiaoAB/fastapi/issues{/number}",
+        "keys_url": "https://api.github.com/repos/LiaoAB/fastapi/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/LiaoAB/fastapi/labels{/name}",
+        "languages_url": "https://api.github.com/repos/LiaoAB/fastapi/languages",
+        "merges_url": "https://api.github.com/repos/LiaoAB/fastapi/merges",
+        "milestones_url": "https://api.github.com/repos/LiaoAB/fastapi/milestones{/number}",
+        "name": "fastapi",
+        "node_id": "R_kgDOVWjgaA",
+        "notifications_url": "https://api.github.com/repos/LiaoAB/fastapi/notifications{?since,all,participating}",
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/69102457?v=4",
+          "events_url": "https://api.github.com/users/LiaoAB/events{/privacy}",
+          "followers_url": "https://api.github.com/users/LiaoAB/followers",
+          "following_url": "https://api.github.com/users/LiaoAB/following{/other_user}",
+          "gists_url": "https://api.github.com/users/LiaoAB/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/LiaoAB",
+          "id": 69102457,
+          "login": "LiaoAB",
+          "node_id": "MDQ6VXNlcjY5MTAyNDU3",
+          "organizations_url": "https://api.github.com/users/LiaoAB/orgs",
+          "received_events_url": "https://api.github.com/users/LiaoAB/received_events",
+          "repos_url": "https://api.github.com/users/LiaoAB/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/LiaoAB/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/LiaoAB/subscriptions",
+          "type": "User",
+          "url": "https://api.github.com/users/LiaoAB",
+          "user_view_type": "public"
+        },
+        "private": false,
+        "pulls_url": "https://api.github.com/repos/LiaoAB/fastapi/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/LiaoAB/fastapi/releases{/id}",
+        "stargazers_url": "https://api.github.com/repos/LiaoAB/fastapi/stargazers",
+        "statuses_url": "https://api.github.com/repos/LiaoAB/fastapi/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/LiaoAB/fastapi/subscribers",
+        "subscription_url": "https://api.github.com/repos/LiaoAB/fastapi/subscription",
+        "tags_url": "https://api.github.com/repos/LiaoAB/fastapi/tags",
+[... 303 lines removed by TriageCore ...]
+2026-10-25T07:43:15.5742492Z       "gists_url": "https://api.github.com/users/LiaoAB/gists{/gist_id}",
+2026-10-25T07:43:15.5743509Z       "gravatar_id": "",
+2026-10-25T07:43:15.5744249Z       "html_url": "https://github.com/LiaoAB",
+2026-10-25T07:43:15.5745069Z       "id": 69102457,
+2026-10-25T07:43:15.5745717Z       "login": "LiaoAB",
+2026-10-25T07:43:15.5746419Z       "node_id": "MDQ6VXNlcjY5MTAyNDU3",
+2026-10-25T07:43:15.5747458Z       "organizations_url": "https://api.github.com/users/LiaoAB/orgs",
+2026-10-25T07:43:15.5748776Z       "received_events_url": "https://api.github.com/users/LiaoAB/received_events",
+2026-10-25T07:43:15.5750121Z       "repos_url": "https://api.github.com/users/LiaoAB/repos",
+2026-10-25T07:43:15.5751199Z       "site_admin": false,
+2026-10-25T07:43:15.5752194Z       "starred_url": "https://api.github.com/users/LiaoAB/starred{/owner}{/repo}",
+2026-10-25T07:43:15.5753583Z       "subscriptions_url": "https://api.github.com/users/LiaoAB/subscriptions",
+2026-10-25T07:43:15.5754668Z       "type": "User",
+2026-10-25T07:43:15.5755414Z       "url": "https://api.github.com/users/LiaoAB",
+2026-10-25T07:43:15.5756327Z       "user_view_type": "public"
+2026-10-25T07:43:15.5757037Z     },
+2026-10-25T07:43:15.5757607Z     "workflow": {
+2026-10-25T07:43:15.5758539Z       "badge_url": "https://github.com/fastapi/fastapi/workflows/Test/badge.svg",
+2026-10-25T07:43:15.5759674Z       "created_at": "2020-07-19T10:44:45.000Z",
+2026-10-25T07:43:15.5760982Z       "html_url": "https://github.com/fastapi/fastapi/blob/master/.github/workflows/test.yml",
+2026-10-25T07:43:15.5762175Z       "id": 1929523,
+2026-10-25T07:43:15.5762813Z       "name": "Test",
+2026-10-25T07:43:15.5763545Z       "node_id": "MDg6V29ya2Zsb3cxOTI5NTIz",
+2026-10-25T07:43:15.5764407Z       "path": ".github/workflows/test.yml",
+2026-10-25T07:43:15.5765211Z       "state": "active",
+2026-10-25T07:43:15.5765941Z       "updated_at": "2026-03-23T10:40:35.000Z",
+2026-10-25T07:43:15.5767080Z       "url": "https://api.github.com/repos/fastapi/fastapi/actions/workflows/1929523"
+2026-10-25T07:43:15.5768177Z     },
+2026-10-25T07:43:15.5768752Z     "workflow_run": {
+2026-10-25T07:43:15.5769399Z       "actor": {
+2026-10-25T07:43:15.5770371Z         "avatar_url": "https://avatars.githubusercontent.com/u/69102457?v=4",
+2026-10-25T07:43:15.5771713Z         "events_url": "https://api.github.com/users/LiaoAB/events{/privacy}",
+2026-10-25T07:43:15.5772983Z         "followers_url": "https://api.github.com/users/LiaoAB/followers",
+2026-10-25T07:43:15.5774326Z         "following_url": "https://api.github.com/users/LiaoAB/following{/other_user}",
+2026-10-25T07:43:15.5775650Z         "gists_url": "https://api.github.com/users/LiaoAB/gists{/gist_id}",
+2026-10-25T07:43:15.5776679Z         "gravatar_id": "",
+2026-10-25T07:43:15.5777441Z         "html_url": "https://github.com/LiaoAB",
+2026-10-25T07:43:15.5778274Z         "id": 69102457,
+2026-10-25T07:43:15.5778946Z         "login": "LiaoAB",
+2026-10-25T07:43:15.5779678Z         "node_id": "MDQ6VXNlcjY5MTAyNDU3",
+2026-10-25T07:43:15.5780901Z         "organizations_url": "https://api.github.com/users/LiaoAB/orgs",
+2026-10-25T07:43:15.5782238Z         "received_events_url": "https://api.github.com/users/LiaoAB/received_events",
+2026-10-25T07:43:15.5783494Z         "repos_url": "https://api.github.com/users/LiaoAB/repos",
+2026-10-25T07:43:15.5784450Z         "site_admin": false,
+2026-10-25T07:43:15.5785456Z         "starred_url": "https://api.github.com/users/LiaoAB/starred{/owner}{/repo}",
+2026-10-25T07:43:15.5786847Z         "subscriptions_url": "https://api.github.com/users/LiaoAB/subscriptions",
+2026-10-25T07:43:15.5787931Z         "type": "User",
+2026-10-25T07:43:15.5788685Z         "url": "https://api.github.com/users/LiaoAB",
+2026-10-25T07:43:15.5789581Z         "user_view_type": "public"
+2026-10-25T07:43:15.5790398Z       },
+2026-10-25T07:43:15.5791501Z       "artifacts_url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461/artifacts",
+2026-10-25T07:43:15.5793217Z       "cancel_url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461/cancel",
+2026-10-25T07:43:15.5794463Z       "check_suite_id": 108886489408,
+2026-10-25T07:43:15.5795359Z       "check_suite_node_id": "CS_kwDOCZduT88AAAAZWiP5QA",
+2026-10-25T07:43:15.5796678Z       "check_suite_url": "https://api.github.com/repos/fastapi/fastapi/check-suites/108886489408",
+2026-10-25T07:43:15.5797899Z       "conclusion": "success",
+2026-10-25T07:43:15.5798644Z       "created_at": "2026-10-25T07:42:48Z",
+2026-10-25T07:43:15.5800099Z       "display_title": "🌐 Update zh-hant translations for form and parameter models",
+2026-10-25T07:43:15.5801236Z       "event": "pull_request",
+2026-10-25T07:43:15.5802104Z       "head_branch": "master",
+2026-10-25T07:43:15.5802824Z       "head_commit": {
+2026-10-25T07:43:15.5803470Z         "author": {
+2026-10-25T07:43:15.5804135Z           "email": "ethan10531@gmail.com",
+2026-10-25T07:43:15.5804948Z           "name": "liaoab"
+2026-10-25T07:43:15.5805611Z         },
+2026-10-25T07:43:15.5806211Z         "committer": {
+2026-10-25T07:43:15.5806911Z           "email": "ethan10531@gmail.com",
+2026-10-25T07:43:15.5807706Z           "name": "liaoab"
+2026-10-25T07:43:15.5808369Z         },
+2026-10-25T07:43:15.5809071Z         "id": "48ff62b4437e386d0ae9246ef16e587cf77fe19f",
+2026-10-25T07:43:15.5810356Z         "message": "🌐 Update zh-hant translations for form and parameter models",
+2026-10-25T07:43:15.5811464Z         "timestamp": "2026-10-25T07:41:24Z",
+2026-10-25T07:43:15.5812382Z         "tree_id": "e21deec11ee25acbe8223d29d3e9e907a39c387d"
+2026-10-25T07:43:15.5813256Z       },
+2026-10-25T07:43:15.5813849Z       "head_repository": {
+2026-10-25T07:43:15.5814923Z         "archive_url": "https://api.github.com/repos/LiaoAB/fastapi/{archive_format}{/ref}",
+2026-10-25T07:43:15.5816437Z         "assignees_url": "https://api.github.com/repos/LiaoAB/fastapi/assignees{/user}",
+2026-10-25T07:43:15.5817843Z         "blobs_url": "https://api.github.com/repos/LiaoAB/fastapi/git/blobs{/sha}",
+2026-10-25T07:43:15.5819243Z         "branches_url": "https://api.github.com/repos/LiaoAB/fastapi/branches{/branch}",
+2026-10-25T07:43:15.5820926Z         "collaborators_url": "https://api.github.com/repos/LiaoAB/fastapi/collaborators{/collaborator}",
+2026-10-25T07:43:15.5822510Z         "comments_url": "https://api.github.com/repos/LiaoAB/fastapi/comments{/number}",
+2026-10-25T07:43:15.5823920Z         "commits_url": "https://api.github.com/repos/LiaoAB/fastapi/commits{/sha}",
+2026-10-25T07:43:15.5825352Z         "compare_url": "https://api.github.com/repos/LiaoAB/fastapi/compare/{base}...{head}",
+2026-10-25T07:43:15.5826820Z         "contents_url": "https://api.github.com/repos/LiaoAB/fastapi/contents/{+path}",
+2026-10-25T07:43:15.5828262Z         "contributors_url": "https://api.github.com/repos/LiaoAB/fastapi/contributors",
+2026-10-25T07:43:15.5829703Z         "deployments_url": "https://api.github.com/repos/LiaoAB/fastapi/deployments",
+2026-10-25T07:43:15.5831550Z         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+2026-10-25T07:43:15.5833172Z         "downloads_url": "https://api.github.com/repos/LiaoAB/fastapi/downloads",
+2026-10-25T07:43:15.5834467Z         "events_url": "https://api.github.com/repos/LiaoAB/fastapi/events",
+2026-10-25T07:43:15.5835467Z         "fork": true,
+2026-10-25T07:43:15.5836329Z         "forks_url": "https://api.github.com/repos/LiaoAB/fastapi/forks",
+2026-10-25T07:43:15.5837381Z         "full_name": "LiaoAB/fastapi",
+2026-10-25T07:43:15.5838515Z         "git_commits_url": "https://api.github.com/repos/LiaoAB/fastapi/git/commits{/sha}",
+2026-10-25T07:43:15.5839941Z         "git_refs_url": "https://api.github.com/repos/LiaoAB/fastapi/git/refs{/sha}",
+2026-10-25T07:43:15.5841437Z         "git_tags_url": "https://api.github.com/repos/LiaoAB/fastapi/git/tags{/sha}",
+2026-10-25T07:43:15.5842774Z         "hooks_url": "https://api.github.com/repos/LiaoAB/fastapi/hooks",
+2026-10-25T07:43:15.5843879Z         "html_url": "https://github.com/LiaoAB/fastapi",
+2026-10-25T07:43:15.5844760Z         "id": 1432936552,
+2026-10-25T07:43:15.5845871Z         "issue_comment_url": "https://api.github.com/repos/LiaoAB/fastapi/issues/comments{/number}",
+2026-10-25T07:43:15.5847480Z         "issue_events_url": "https://api.github.com/repos/LiaoAB/fastapi/issues/events{/number}",
+2026-10-25T07:43:15.5848951Z         "issues_url": "https://api.github.com/repos/LiaoAB/fastapi/issues{/number}",
+2026-10-25T07:43:15.5850380Z         "keys_url": "https://api.github.com/repos/LiaoAB/fastapi/keys{/key_id}",
+2026-10-25T07:43:15.5851714Z         "labels_url": "https://api.github.com/repos/LiaoAB/fastapi/labels{/name}",
+2026-10-25T07:43:15.5853060Z         "languages_url": "https://api.github.com/repos/LiaoAB/fastapi/languages",
+2026-10-25T07:43:15.5854473Z         "merges_url": "https://api.github.com/repos/LiaoAB/fastapi/merges",
+2026-10-25T07:43:15.5855850Z         "milestones_url": "https://api.github.com/repos/LiaoAB/fastapi/milestones{/number}",
+2026-10-25T07:43:15.5857036Z         "name": "fastapi",
+2026-10-25T07:43:15.5857757Z         "node_id": "R_kgDOVWjgaA",
+2026-10-25T07:43:15.5859091Z         "notifications_url": "https://api.github.com/repos/LiaoAB/fastapi/notifications{?since,all,participating}",
+2026-10-25T07:43:15.5860525Z         "owner": {
+2026-10-25T07:43:15.5861424Z           "avatar_url": "https://avatars.githubusercontent.com/u/69102457?v=4",
+2026-10-25T07:43:15.5862737Z           "events_url": "https://api.github.com/users/LiaoAB/events{/privacy}",
+2026-10-25T07:43:15.5863992Z           "followers_url": "https://api.github.com/users/LiaoAB/followers",
+2026-10-25T07:43:15.5865325Z           "following_url": "https://api.github.com/users/LiaoAB/following{/other_user}",
+2026-10-25T07:43:15.5866676Z           "gists_url": "https://api.github.com/users/LiaoAB/gists{/gist_id}",
+2026-10-25T07:43:15.5867709Z           "gravatar_id": "",
+2026-10-25T07:43:15.5868499Z           "html_url": "https://github.com/LiaoAB",
+2026-10-25T07:43:15.5869332Z           "id": 69102457,
+2026-10-25T07:43:15.5870022Z           "login": "LiaoAB",
+2026-10-25T07:43:15.5870857Z           "node_id": "MDQ6VXNlcjY5MTAyNDU3",
+2026-10-25T07:43:15.5871896Z           "organizations_url": "https://api.github.com/users/LiaoAB/orgs",
+2026-10-25T07:43:15.5873239Z           "received_events_url": "https://api.github.com/users/LiaoAB/received_events",
+2026-10-25T07:43:15.5874494Z           "repos_url": "https://api.github.com/users/LiaoAB/repos",
+2026-10-25T07:43:15.5875438Z           "site_admin": false,
+2026-10-25T07:43:15.5876446Z           "starred_url": "https://api.github.com/users/LiaoAB/starred{/owner}{/repo}",
+2026-10-25T07:43:15.5877822Z           "subscriptions_url": "https://api.github.com/users/LiaoAB/subscriptions",
+2026-10-25T07:43:15.5878921Z           "type": "User",
+2026-10-25T07:43:15.5879693Z           "url": "https://api.github.com/users/LiaoAB",
+2026-10-25T07:43:15.5880665Z           "user_view_type": "public"
+2026-10-25T07:43:15.5881405Z         },
+2026-10-25T07:43:15.5881997Z         "private": false,
+2026-10-25T07:43:15.5883115Z         "pulls_url": "https://api.github.com/repos/LiaoAB/fastapi/pulls{/number}",
+2026-10-25T07:43:15.5884517Z         "releases_url": "https://api.github.com/repos/LiaoAB/fastapi/releases{/id}",
+2026-10-25T07:43:15.5885910Z         "stargazers_url": "https://api.github.com/repos/LiaoAB/fastapi/stargazers",
+2026-10-25T07:43:15.5887309Z         "statuses_url": "https://api.github.com/repos/LiaoAB/fastapi/statuses/{sha}",
+2026-10-25T07:43:15.5888725Z         "subscribers_url": "https://api.github.com/repos/LiaoAB/fastapi/subscribers",
+2026-10-25T07:43:15.5890239Z         "subscription_url": "https://api.github.com/repos/LiaoAB/fastapi/subscription",
+2026-10-25T07:43:15.5891581Z         "tags_url": "https://api.github.com/repos/LiaoAB/fastapi/tags",
+2026-10-25T07:43:15.5892798Z         "teams_url": "https://api.github.com/repos/LiaoAB/fastapi/teams",
+2026-10-25T07:43:15.5894794Z         "trees_url": "https://api.github.com/repos/LiaoAB/fastapi/git/trees{/sha}",
+2026-10-25T07:43:15.5896378Z         "url": "https://api.github.com/repos/LiaoAB/fastapi"
+2026-10-25T07:43:15.5897583Z       },
+2026-10-25T07:43:15.5898466Z       "head_sha": "48ff62b4437e386d0ae9246ef16e587cf77fe19f",
+2026-10-25T07:43:15.5899653Z       "html_url": "https://github.com/fastapi/fastapi/actions/runs/40173808461",
+2026-10-25T07:43:15.5900823Z       "id": 40173808461,
+2026-10-25T07:43:15.5902042Z       "jobs_url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461/jobs",
+2026-10-25T07:43:15.5903614Z       "logs_url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461/logs",
+2026-10-25T07:43:15.5904782Z       "name": "Test",
+2026-10-25T07:43:15.5905682Z       "node_id": "WFR_kwLOCZduT88AAAAJWourTQ",
+2026-10-25T07:43:15.5906571Z       "path": ".github/workflows/test.yml",
+2026-10-25T07:43:15.5907413Z       "previous_attempt_url": null,
+2026-10-25T07:43:15.5908186Z       "pull_requests": [],
+2026-10-25T07:43:15.5908907Z       "referenced_workflows": [],
+2026-10-25T07:43:15.5909663Z       "repository": {
+2026-10-25T07:43:15.5910778Z         "archive_url": "https://api.github.com/repos/fastapi/fastapi/{archive_format}{/ref}",
+2026-10-25T07:43:15.5912281Z         "assignees_url": "https://api.github.com/repos/fastapi/fastapi/assignees{/user}",
+2026-10-25T07:43:15.5913713Z         "blobs_url": "https://api.github.com/repos/fastapi/fastapi/git/blobs{/sha}",
+2026-10-25T07:43:15.5915116Z         "branches_url": "https://api.github.com/repos/fastapi/fastapi/branches{/branch}",
+2026-10-25T07:43:15.5916754Z         "collaborators_url": "https://api.github.com/repos/fastapi/fastapi/collaborators{/collaborator}",
+2026-10-25T07:43:15.5918360Z         "comments_url": "https://api.github.com/repos/fastapi/fastapi/comments{/number}",
+2026-10-25T07:43:15.5919794Z         "commits_url": "https://api.github.com/repos/fastapi/fastapi/commits{/sha}",
+2026-10-25T07:43:15.5921344Z         "compare_url": "https://api.github.com/repos/fastapi/fastapi/compare/{base}...{head}",
+2026-10-25T07:43:15.5922861Z         "contents_url": "https://api.github.com/repos/fastapi/fastapi/contents/{+path}",
+2026-10-25T07:43:15.5924337Z         "contributors_url": "https://api.github.com/repos/fastapi/fastapi/contributors",
+2026-10-25T07:43:15.5925783Z         "deployments_url": "https://api.github.com/repos/fastapi/fastapi/deployments",
+2026-10-25T07:43:15.5927441Z         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+2026-10-25T07:43:15.5929052Z         "downloads_url": "https://api.github.com/repos/fastapi/fastapi/downloads",
+2026-10-25T07:43:15.5930440Z         "events_url": "https://api.github.com/repos/fastapi/fastapi/events",
+2026-10-25T07:43:15.5931486Z         "fork": false,
+2026-10-25T07:43:15.5932360Z         "forks_url": "https://api.github.com/repos/fastapi/fastapi/forks",
+2026-10-25T07:43:15.5933402Z         "full_name": "fastapi/fastapi",
+2026-10-25T07:43:15.5934528Z         "git_commits_url": "https://api.github.com/repos/fastapi/fastapi/git/commits{/sha}",
+2026-10-25T07:43:15.5936124Z         "git_refs_url": "https://api.github.com/repos/fastapi/fastapi/git/refs{/sha}",
+2026-10-25T07:43:15.5937518Z         "git_tags_url": "https://api.github.com/repos/fastapi/fastapi/git/tags{/sha}",
+2026-10-25T07:43:15.5938831Z         "hooks_url": "https://api.github.com/repos/fastapi/fastapi/hooks",
+2026-10-25T07:43:15.5939951Z         "html_url": "https://github.com/fastapi/fastapi",
+2026-10-25T07:43:15.5940906Z         "id": 160919119,
+2026-10-25T07:43:15.5942045Z         "issue_comment_url": "https://api.github.com/repos/fastapi/fastapi/issues/comments{/number}",
+2026-10-25T07:43:15.5944311Z         "issue_events_url": "https://api.github.com/repos/fastapi/fastapi/issues/events{/number}",
+2026-10-25T07:43:15.5946304Z         "issues_url": "https://api.github.com/repos/fastapi/fastapi/issues{/number}",
+2026-10-25T07:43:15.5948210Z         "keys_url": "https://api.github.com/repos/fastapi/fastapi/keys{/key_id}",
+2026-10-25T07:43:15.5950350Z         "labels_url": "https://api.github.com/repos/fastapi/fastapi/labels{/name}",
+2026-10-25T07:43:15.5952501Z         "languages_url": "https://api.github.com/repos/fastapi/fastapi/languages",
+2026-10-25T07:43:15.5954462Z         "merges_url": "https://api.github.com/repos/fastapi/fastapi/merges",
+2026-10-25T07:43:15.5956555Z         "milestones_url": "https://api.github.com/repos/fastapi/fastapi/milestones{/number}",
+2026-10-25T07:43:15.5958382Z         "name": "fastapi",
+2026-10-25T07:43:15.5959548Z         "node_id": "MDEwOlJlcG9zaXRvcnkxNjA5MTkxMTk=",
+2026-10-25T07:43:15.5962051Z         "notifications_url": "https://api.github.com/repos/fastapi/fastapi/notifications{?since,all,participating}",
+2026-10-25T07:43:15.5964527Z         "owner": {
+2026-10-25T07:43:15.5965935Z           "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+2026-10-25T07:43:15.5968063Z           "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+2026-10-25T07:43:15.5969904Z           "followers_url": "https://api.github.com/users/fastapi/followers",
+2026-10-25T07:43:15.5972190Z           "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+2026-10-25T07:43:15.5974426Z           "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+2026-10-25T07:43:15.5976095Z           "gravatar_id": "",
+2026-10-25T07:43:15.5977316Z           "html_url": "https://github.com/fastapi",
+2026-10-25T07:43:15.5978653Z           "id": 156354296,
+2026-10-25T07:43:15.5979648Z           "login": "fastapi",
+2026-10-25T07:43:15.5980875Z           "node_id": "O_kgDOCVHG-A",
+2026-10-25T07:43:15.5982484Z           "organizations_url": "https://api.github.com/users/fastapi/orgs",
+2026-10-25T07:43:15.5984763Z           "received_events_url": "https://api.github.com/users/fastapi/received_events",
+2026-10-25T07:43:15.5986855Z           "repos_url": "https://api.github.com/users/fastapi/repos",
+2026-10-25T07:43:15.5988366Z           "site_admin": false,
+2026-10-25T07:43:15.5990220Z           "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+2026-10-25T07:43:15.5992459Z           "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+2026-10-25T07:43:15.5994254Z           "type": "Organization",
+2026-10-25T07:43:15.5995569Z           "url": "https://api.github.com/users/fastapi",
+2026-10-25T07:43:15.5997054Z           "user_view_type": "public"
+2026-10-25T07:43:15.5998220Z         },
+2026-10-25T07:43:15.5999216Z         "private": false,
+2026-10-25T07:43:15.6000933Z         "pulls_url": "https://api.github.com/repos/fastapi/fastapi/pulls{/number}",
+2026-10-25T07:43:15.6003222Z         "releases_url": "https://api.github.com/repos/fastapi/fastapi/releases{/id}",
+2026-10-25T07:43:15.6005567Z         "stargazers_url": "https://api.github.com/repos/fastapi/fastapi/stargazers",
+2026-10-25T07:43:15.6007864Z         "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/{sha}",
+2026-10-25T07:43:15.6010599Z         "subscribers_url": "https://api.github.com/repos/fastapi/fastapi/subscribers",
+2026-10-25T07:43:15.6013038Z         "subscription_url": "https://api.github.com/repos/fastapi/fastapi/subscription",
+2026-10-25T07:43:15.6015213Z         "tags_url": "https://api.github.com/repos/fastapi/fastapi/tags",
+2026-10-25T07:43:15.6017175Z         "teams_url": "https://api.github.com/repos/fastapi/fastapi/teams",
+2026-10-25T07:43:15.6018755Z         "trees_url": "https://api.github.com/repos/fastapi/fastapi/git/trees{/sha}",
+2026-10-25T07:43:15.6019981Z         "url": "https://api.github.com/repos/fastapi/fastapi"
+2026-10-25T07:43:15.6021079Z       },
+2026-10-25T07:43:15.6022090Z       "rerun_url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461/rerun",
+2026-10-25T07:43:15.6023342Z       "run_attempt": 1,
+2026-10-25T07:43:15.6024017Z       "run_number": 26055,
+2026-10-25T07:43:15.6024761Z       "run_started_at": "2026-10-25T07:42:48Z",
+2026-10-25T07:43:15.6025594Z       "status": "completed",
+2026-10-25T07:43:15.6026309Z       "triggering_actor": {
+2026-10-25T07:43:15.6027287Z         "avatar_url": "https://avatars.githubusercontent.com/u/69102457?v=4",
+2026-10-25T07:43:15.6028595Z         "events_url": "https://api.github.com/users/LiaoAB/events{/privacy}",
+2026-10-25T07:43:15.6029854Z         "followers_url": "https://api.github.com/users/LiaoAB/followers",
+2026-10-25T07:43:15.6031363Z         "following_url": "https://api.github.com/users/LiaoAB/following{/other_user}",
+2026-10-25T07:43:15.6032692Z         "gists_url": "https://api.github.com/users/LiaoAB/gists{/gist_id}",
+2026-10-25T07:43:15.6033704Z         "gravatar_id": "",
+2026-10-25T07:43:15.6034483Z         "html_url": "https://github.com/LiaoAB",
+2026-10-25T07:43:15.6035497Z         "id": 69102457,
+2026-10-25T07:43:15.6036161Z         "login": "LiaoAB",
+2026-10-25T07:43:15.6036890Z         "node_id": "MDQ6VXNlcjY5MTAyNDU3",
+2026-10-25T07:43:15.6037921Z         "organizations_url": "https://api.github.com/users/LiaoAB/orgs",
+2026-10-25T07:43:15.6039268Z         "received_events_url": "https://api.github.com/users/LiaoAB/received_events",
+2026-10-25T07:43:15.6040644Z         "repos_url": "https://api.github.com/users/LiaoAB/repos",
+2026-10-25T07:43:15.6041614Z         "site_admin": false,
+2026-10-25T07:43:15.6042613Z         "starred_url": "https://api.github.com/users/LiaoAB/starred{/owner}{/repo}",
+2026-10-25T07:43:15.6043994Z         "subscriptions_url": "https://api.github.com/users/LiaoAB/subscriptions",
+2026-10-25T07:43:15.6045059Z         "type": "User",
+2026-10-25T07:43:15.6045807Z         "url": "https://api.github.com/users/LiaoAB",
+2026-10-25T07:43:15.6046691Z         "user_view_type": "public"
+2026-10-25T07:43:15.6047406Z       },
+2026-10-25T07:43:15.6048021Z       "updated_at": "2026-10-25T07:43:07Z",
+2026-10-25T07:43:15.6049103Z       "url": "https://api.github.com/repos/fastapi/fastapi/actions/runs/40173808461",
+2026-10-25T07:43:15.6050356Z       "workflow_id": 1929523,
+2026-10-25T07:43:15.6051481Z       "workflow_url": "https://api.github.com/repos/fastapi/fastapi/actions/workflows/1929523"
+2026-10-25T07:43:15.6052649Z     }
+2026-10-25T07:43:15.6053199Z   },
+2026-10-25T07:43:15.6054126Z   "workflow_ref": "fastapi/fastapi/.github/workflows/smokeshow.yml@refs/heads/master",
+2026-10-25T07:43:15.6055425Z   "workflow_sha": "7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4",
+2026-10-25T07:43:15.6056368Z   "repository_id": "160919119",
+2026-10-25T07:43:15.6057097Z   "triggering_actor": "LiaoAB",
+2026-10-25T07:43:15.6057905Z   "workspace": "/home/runner/work/fastapi/fastapi",
+2026-10-25T07:43:15.6058759Z   "action": "__run"
+2026-10-25T07:43:15.6059362Z }
+2026-10-25T07:43:15.6306217Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-25T07:43:15.6307312Z with:
+2026-10-25T07:43:15.6307932Z   persist-credentials: false
+2026-10-25T07:43:15.6308681Z   repository: fastapi/fastapi
+2026-10-25T07:43:15.6314920Z   token: ***
+2026-10-25T07:43:15.6315531Z   ssh-strict: true
+2026-10-25T07:43:15.6316147Z   ssh-user: git
+2026-10-25T07:43:15.6316738Z   clean: true
+2026-10-25T07:43:15.6317375Z   sparse-checkout-cone-mode: true
+2026-10-25T07:43:15.6318121Z   fetch-depth: 1
+2026-10-25T07:43:15.6318739Z   fetch-tags: false
+2026-10-25T07:43:15.6319376Z   show-progress: true
+2026-10-25T07:43:15.6320016Z   lfs: false
+2026-10-25T07:43:15.6320705Z   submodules: false
+2026-10-25T07:43:15.6321348Z   set-safe-directory: true
+2026-10-25T07:43:15.6322083Z   allow-unsafe-pr-checkout: false
+2026-10-25T07:43:15.6322822Z ##[endgroup]
+2026-10-25T07:43:15.7123385Z Syncing repository: fastapi/fastapi
+2026-10-25T07:43:15.7125428Z ##[group]Getting Git version info
+2026-10-25T07:43:15.7126469Z Working directory is '/home/runner/work/fastapi/fastapi'
+2026-10-25T07:43:15.7127929Z [command]/usr/bin/git version
+2026-10-25T07:43:15.7208898Z git version 2.55.0
+2026-10-25T07:43:15.7224956Z ##[endgroup]
+2026-10-25T07:43:15.7234476Z Temporarily overriding HOME='/home/runner/work/_temp/0aed42cf-1601-499a-8d8a-37b5ff27b658' before making global git config changes
+2026-10-25T07:43:15.7237550Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-25T07:43:15.7240257Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fastapi/fastapi
+2026-10-25T07:43:15.7274209Z Deleting the contents of '/home/runner/work/fastapi/fastapi'
+2026-10-25T07:43:15.7277027Z ##[group]Determining repository object format
+2026-10-25T07:43:15.7279028Z ##[endgroup]
+2026-10-25T07:43:15.7280777Z ##[group]Initializing the repository
+2026-10-25T07:43:15.7282414Z [command]/usr/bin/git init /home/runner/work/fastapi/fastapi
+2026-10-25T07:43:15.7359188Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-25T07:43:15.7361338Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-25T07:43:15.7362944Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-25T07:43:15.7364040Z hint: call:
+2026-10-25T07:43:15.7364662Z hint:
+2026-10-25T07:43:15.7365535Z hint: 	git config --global init.defaultBranch <name>
+2026-10-25T07:43:15.7366460Z hint:
+2026-10-25T07:43:15.7367332Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-25T07:43:15.7368705Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-25T07:43:15.7369798Z hint:
+2026-10-25T07:43:15.7370624Z hint: 	git branch -m <name>
+2026-10-25T07:43:15.7371355Z hint:
+2026-10-25T07:43:15.7372302Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-25T07:43:15.7376469Z Initialized empty Git repository in /home/runner/work/fastapi/fastapi/.git/
+2026-10-25T07:43:15.7384613Z [command]/usr/bin/git remote add origin https://github.com/fastapi/fastapi
+2026-10-25T07:43:15.7422248Z ##[endgroup]
+2026-10-25T07:43:15.7423504Z ##[group]Disabling automatic garbage collection
+2026-10-25T07:43:15.7424776Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-25T07:43:15.7450758Z ##[endgroup]
+2026-10-25T07:43:15.7451881Z ##[group]Setting up auth
+2026-10-25T07:43:15.7452787Z Removing SSH command configuration
+2026-10-25T07:43:15.7454393Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-25T07:43:15.7478917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-25T07:43:15.8532966Z Removing HTTP extra header
+2026-10-25T07:43:15.8537703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-25T07:43:15.8564104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-25T07:43:15.8746402Z Removing includeIf entries pointing to credentials config files
+2026-10-25T07:43:15.8749918Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-25T07:43:15.8774896Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-25T07:43:15.8956744Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-25T07:43:15.8987091Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/fastapi/fastapi/.git.path /home/runner/work/_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:15.9016142Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/fastapi/fastapi/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:15.9068237Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:15.9079082Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:15.9104815Z ##[endgroup]
+2026-10-25T07:43:15.9105875Z ##[group]Fetching the repository
+2026-10-25T07:43:15.9111779Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4:refs/remotes/origin/master
+2026-10-25T07:43:18.5944786Z From https://github.com/fastapi/fastapi
+2026-10-25T07:43:18.5945422Z  * [new ref]         7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4 -> origin/master
+2026-10-25T07:43:18.5953351Z [command]/usr/bin/git branch --list --remote origin/master
+2026-10-25T07:43:18.5975979Z   origin/master
+2026-10-25T07:43:18.5982732Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+2026-10-25T07:43:18.6001669Z 7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4
+2026-10-25T07:43:18.6005817Z ##[endgroup]
+2026-10-25T07:43:18.6006320Z ##[group]Determining the checkout info
+2026-10-25T07:43:18.6006884Z ##[endgroup]
+2026-10-25T07:43:18.6030923Z [command]/usr/bin/git sparse-checkout disable
+2026-10-25T07:43:18.6978118Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-25T07:43:18.7006827Z ##[group]Checking out the ref
+2026-10-25T07:43:18.7010710Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-10-25T07:43:19.0636271Z Reset branch 'master'
+2026-10-25T07:43:19.1148266Z branch 'master' set up to track 'origin/master'.
+2026-10-25T07:43:19.1156947Z ##[endgroup]
+2026-10-25T07:43:19.1199740Z [command]/usr/bin/git log -1 --format=%H
+2026-10-25T07:43:19.1222697Z 7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4
+2026-10-25T07:43:19.1231675Z ##[group]Removing auth
+2026-10-25T07:43:19.1234848Z Removing SSH command configuration
+2026-10-25T07:43:19.1235205Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-25T07:43:19.1260911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-25T07:43:19.1453523Z Removing HTTP extra header
+2026-10-25T07:43:19.1456348Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-25T07:43:19.1481526Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-25T07:43:19.1671636Z Removing includeIf entries pointing to credentials config files
+2026-10-25T07:43:19.1677995Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-25T07:43:19.1699614Z includeif.gitdir:/home/runner/work/fastapi/fastapi/.git.path
+2026-10-25T07:43:19.1700533Z includeif.gitdir:/home/runner/work/fastapi/fastapi/.git/worktrees/*.path
+2026-10-25T07:43:19.1701255Z includeif.gitdir:/github/workspace/.git.path
+2026-10-25T07:43:19.1701870Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-25T07:43:19.1707584Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/fastapi/fastapi/.git.path
+2026-10-25T07:43:19.1726762Z /home/runner/work/_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:19.1740331Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/fastapi/fastapi/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2ccc99e1\-5683\-4ae9\-a5d2\-4affc8c87ecf\.config
+2026-10-25T07:43:19.1768765Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/fastapi/fastapi/.git/worktrees/*.path
+2026-10-25T07:43:19.1787147Z /home/runner/work/_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:19.1794072Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/fastapi/fastapi/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2ccc99e1\-5683\-4ae9\-a5d2\-4affc8c87ecf\.config
+2026-10-25T07:43:19.1823787Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-25T07:43:19.1842509Z /github/runner_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:19.1849233Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2ccc99e1\-5683\-4ae9\-a5d2\-4affc8c87ecf\.config
+2026-10-25T07:43:19.2064113Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-25T07:43:19.2085863Z /github/runner_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config
+2026-10-25T07:43:19.2092895Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2ccc99e1\-5683\-4ae9\-a5d2\-4affc8c87ecf\.config
+2026-10-25T07:43:19.2122057Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-25T07:43:19.2324524Z Removing credentials config '/home/runner/work/_temp/git-credentials-2ccc99e1-5683-4ae9-a5d2-4affc8c87ecf.config'
+2026-10-25T07:43:19.2325808Z ##[endgroup]
+2026-10-25T07:43:19.2495947Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-10-25T07:43:19.2496298Z with:
+2026-10-25T07:43:19.2496485Z   python-version-file: .python-version
+2026-10-25T07:43:19.2496720Z   check-latest: false
+2026-10-25T07:43:19.2498595Z   token: ***
+2026-10-25T07:43:19.2498782Z   update-environment: true
+2026-10-25T07:43:19.2498999Z   allow-prereleases: false
+2026-10-25T07:43:19.2499207Z   freethreaded: false
+2026-10-25T07:43:19.2499390Z ##[endgroup]
+2026-10-25T07:43:19.3499865Z Resolved .python-version as 3.11
+2026-10-25T07:43:19.3500958Z ##[group]Installed versions
+2026-10-25T07:43:19.3570564Z Successfully set up CPython (3.11.17)
+2026-10-25T07:43:19.3571208Z ##[endgroup]
+2026-10-25T07:43:19.3734361Z ##[group]Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+2026-10-25T07:43:19.3734678Z with:
+2026-10-25T07:43:19.3734852Z   version: latest-known
+2026-10-25T07:43:19.3735077Z   cache-dependency-glob: pyproject.toml
+uv.lock
+
+2026-10-25T07:43:19.3735342Z   activate-environment: false
+2026-10-25T07:43:19.3735553Z   no-project: false
+2026-10-25T07:43:19.3735776Z   working-directory: /home/runner/work/fastapi/fastapi
+2026-10-25T07:43:19.3737783Z   github-token: ***
+2026-10-25T07:43:19.3737968Z   enable-cache: auto
+2026-10-25T07:43:19.3738146Z   restore-cache: true
+2026-10-25T07:43:19.3738327Z   save-cache: auto
+2026-10-25T07:43:19.3738505Z   prune-cache: false
+2026-10-25T07:43:19.3738698Z   cache-python: false
+2026-10-25T07:43:19.3738896Z   ignore-nothing-to-cache: false
+2026-10-25T07:43:19.3739110Z   ignore-empty-workdir: false
+2026-10-25T07:43:19.3739325Z   download-from-astral-mirror: true
+2026-10-25T07:43:19.3739547Z   add-problem-matchers: true
+2026-10-25T07:43:19.3739776Z   quiet: false
+2026-10-25T07:43:19.3739954Z   resolution-strategy: highest
+2026-10-25T07:43:19.3740320Z env:
+2026-10-25T07:43:19.3740534Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:19.3740887Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-25T07:43:19.3741232Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:19.3741539Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:19.3741843Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:19.3742140Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-25T07:43:19.3742401Z ##[endgroup]
+2026-10-25T07:43:19.5082899Z Caching is disabled for the workflow_run event
+2026-10-25T07:43:19.5263087Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-10-25T07:43:19.5958580Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.12.17/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-10-25T07:43:19.8324880Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/62cdb669-b34b-4963-ac60-64755e2b609d -f /home/runner/work/_temp/fe79f596-4ca2-49fd-b841-a0d2cd34df70
+2026-10-25T07:43:20.3862943Z Added /home/runner/.local/bin to the path
+2026-10-25T07:43:20.3866200Z Added /opt/hostedtoolcache/uv/0.12.17/x86_64 to the path
+2026-10-25T07:43:20.3867487Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-10-25T07:43:20.3868154Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-10-25T07:43:20.3875856Z Successfully installed uv version 0.12.17
+2026-10-25T07:43:20.6453263Z ##[group]Run uv sync --locked --no-dev --group github-actions
+2026-10-25T07:43:20.6453684Z [36;1muv sync --locked --no-dev --group github-actions[0m
+2026-10-25T07:43:20.6510702Z shell: /usr/bin/bash -e {0}
+2026-10-25T07:43:20.6510929Z env:
+2026-10-25T07:43:20.6511161Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:20.6511529Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-25T07:43:20.6511865Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:20.6512172Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:20.6512470Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:20.6512769Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-25T07:43:20.6513104Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-10-25T07:43:20.6513376Z ##[endgroup]
+2026-10-25T07:43:20.6650343Z Using CPython 3.11.17 interpreter at: /opt/hostedtoolcache/Python/3.11.17/x64/bin/python3.11
+2026-10-25T07:43:20.6650984Z Creating virtual environment at: .venv
+2026-10-25T07:43:20.6706094Z Resolved 208 packages in 1ms
+2026-10-25T07:43:20.6793557Z    Building fastapi @ file:///home/runner/work/fastapi/fastapi
+2026-10-25T07:43:20.7437307Z Downloading pynacl (1.3MiB)
+2026-10-25T07:43:20.7437930Z Downloading cryptography (4.5MiB)
+2026-10-25T07:43:20.7444300Z Downloading pydantic-core (2.0MiB)
+2026-10-25T07:43:20.7445110Z Downloading pygments (1.2MiB)
+2026-10-25T07:43:20.8644495Z  Downloaded pydantic-core
+2026-10-25T07:43:20.8648850Z  Downloaded pynacl
+2026-10-25T07:43:20.8760891Z  Downloaded cryptography
+2026-10-25T07:43:20.8882255Z  Downloaded pygments
+2026-10-25T07:43:21.3339466Z       Built fastapi @ file:///home/runner/work/fastapi/fastapi
+2026-10-25T07:43:21.3349112Z Prepared 34 packages in 663ms
+2026-10-25T07:43:21.5001503Z Installed 34 packages in 165ms
+2026-10-25T07:43:21.5001910Z  + annotated-doc==0.0.5
+2026-10-25T07:43:21.5002335Z  + annotated-types==0.7.0
+2026-10-25T07:43:21.5002688Z  + anyio==4.14.2
+2026-10-25T07:43:21.5003037Z  + certifi==2026.10.19
+2026-10-25T07:43:21.5003361Z  + cffi==2.0.0
+2026-10-25T07:43:21.5003693Z  + charset-normalizer==3.4.4
+2026-10-25T07:43:21.5004050Z  + cryptography==50.0.0
+2026-10-25T07:43:21.5004551Z  + fastapi==0.162.0 (from file:///home/runner/work/fastapi/fastapi)
+2026-10-25T07:43:21.5004935Z  + h11==0.16.0
+2026-10-25T07:43:21.5005229Z  + httpcore==1.0.9
+2026-10-25T07:43:21.5005518Z  + httpx==0.28.1
+2026-10-25T07:43:21.5005753Z  + idna==3.18
+2026-10-25T07:43:21.5006012Z  + markdown-it-py==4.0.0
+2026-10-25T07:43:21.5006284Z  + mdurl==0.1.2
+2026-10-25T07:43:21.5006548Z  + opentelemetry-api==1.44.0
+2026-10-25T07:43:21.5006846Z  + pycparser==3.0
+2026-10-25T07:43:21.5007104Z  + pydantic==2.13.5
+2026-10-25T07:43:21.5007369Z  + pydantic-core==2.46.5
+2026-10-25T07:43:21.5007660Z  + pydantic-settings==2.15.0
+2026-10-25T07:43:21.5007958Z  + pygithub==2.10.0
+2026-10-25T07:43:21.5008210Z  + pygments==2.20.0
+2026-10-25T07:43:21.5008458Z  + pyjwt==2.15.0
+2026-10-25T07:43:21.5008723Z  + pynacl==1.6.2
+2026-10-25T07:43:21.5008973Z  + python-dotenv==1.2.2
+2026-10-25T07:43:21.5009239Z  + pyyaml==6.0.3
+2026-10-25T07:43:21.5009474Z  + requests==2.33.0
+2026-10-25T07:43:21.5009717Z  + rich==14.3.2
+2026-10-25T07:43:21.5010371Z  + shellingham==1.5.4
+2026-10-25T07:43:21.5010769Z  + smokeshow==0.5.0
+2026-10-25T07:43:21.5011135Z  + starlette==1.7.0
+2026-10-25T07:43:21.5011639Z  + typer==0.27.2
+2026-10-25T07:43:21.5012060Z  + typing-extensions==4.16.0
+2026-10-25T07:43:21.5012531Z  + typing-inspection==0.4.4
+2026-10-25T07:43:21.5012924Z  + urllib3==2.8.0
+2026-10-25T07:43:21.5165882Z ##[group]Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+2026-10-25T07:43:21.5166212Z with:
+2026-10-25T07:43:21.5166395Z   name: coverage-html
+2026-10-25T07:43:21.5166579Z   path: htmlcov
+2026-10-25T07:43:21.5168780Z   github-token: ***
+2026-10-25T07:43:21.5168965Z   run-id: 40173808461
+2026-10-25T07:43:21.5169158Z   merge-multiple: false
+2026-10-25T07:43:21.5169352Z   repository: fastapi/fastapi
+2026-10-25T07:43:21.5169690Z   skip-decompress: false
+2026-10-25T07:43:21.5169879Z   digest-mismatch: error
+2026-10-25T07:43:21.5170220Z env:
+2026-10-25T07:43:21.5170474Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:21.5170816Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-25T07:43:21.5171142Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:21.5171439Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:21.5171772Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-25T07:43:21.5172073Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-25T07:43:21.5172383Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-10-25T07:43:21.5172634Z ##[endgroup]
+2026-10-25T07:43:21.6298169Z Downloading single artifact
+2026-10-25T07:43:21.9030785Z ##[error]Unable to download artifact(s): Artifact not found for name: coverage-html
+        Please ensure that your artifact is not expired and the artifact was uploaded using a compatible version of toolkit/upload-artifact.
+        For more information, visit the GitHub Artifacts FAQ: https://github.com/actions/toolkit/blob/main/packages/artifact/docs/faq.md
+2026-10-25T07:43:21.9381758Z Post job cleanup.
+2026-10-25T07:43:22.0058335Z [command]/usr/bin/git version
+2026-10-25T07:43:22.0090743Z git version 2.55.0
+2026-10-25T07:43:22.0119206Z Temporarily overriding HOME='/home/runner/work/_temp/966287ed-64a3-44ad-8476-7e74d884b590' before making global git config changes
+2026-10-25T07:43:22.0120309Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-25T07:43:22.0124242Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fastapi/fastapi
+2026-10-25T07:43:22.0151228Z Removing SSH command configuration
+2026-10-25T07:43:22.0156272Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-25T07:43:22.0185455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-25T07:43:22.0380874Z Removing HTTP extra header
+2026-10-25T07:43:22.0385350Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-25T07:43:22.0414672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-25T07:43:22.0607721Z Removing includeIf entries pointing to credentials config files
+2026-10-25T07:43:22.0613602Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-25T07:43:22.0641456Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-25T07:43:22.0957169Z Cleaning up orphan processes

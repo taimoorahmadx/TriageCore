@@ -1,20 +1,684 @@
-===== lint-sh/system.txt =====
-2026-10-26T13:15:54.6550000Z Requested labels: ubuntu-slim
-2026-10-26T13:15:54.6550000Z Job defined at: nodejs/node/.github/workflows/linters.yml@refs/pull/65794/merge
-2026-10-26T13:15:54.6550000Z Waiting for a runner to pick up this job...
-2026-10-26T13:15:54.6240000Z Evaluating lint-sh.if
-2026-10-26T13:15:54.6240000Z Evaluating: (success() && ((github.event.pull_request.draft == false)))
-2026-10-26T13:15:54.6240000Z Expanded: (true && (false == false))
-2026-10-26T13:15:54.6240000Z Result: true
-2026-10-26T13:15:55.3220000Z Job is waiting for a hosted runner to come online.
-2026-10-26T13:15:55.3230000Z Job is about to start running on the hosted runner: GitHub Actions 1001264683
-===== lint-yaml/system.txt =====
-2026-10-26T13:15:54.7280000Z Evaluating lint-yaml.if
-2026-10-26T13:15:54.7280000Z Evaluating: (success() && ((github.event.pull_request.draft == false)))
-2026-10-26T13:15:54.7280000Z Expanded: (true && (false == false))
-2026-10-26T13:15:54.7280000Z Result: true
-2026-10-26T13:15:54.8190000Z Requested labels: ubuntu-slim
-2026-10-26T13:15:54.8190000Z Job defined at: nodejs/node/.github/workflows/linters.yml@refs/pull/65794/merge
-2026-10-26T13:15:54.8190000Z Waiting for a runner to pick up this job...
-2026-10-26T13:15:55.3280000Z Job is about to start running on the hosted runner: GitHub Actions 1001264689
-2026-10-26T13:15:55.3270000Z Job is waiting for a hosted runner to come online.
+===== 1_lint-yaml.txt =====
+﻿2026-10-26T13:15:59.8525813Z Current runner version: '2.338.0'
+2026-10-26T13:15:59.8553095Z ##[group]Runner Image Provisioner
+2026-10-26T13:15:59.8554028Z Hosted Compute Agent
+2026-10-26T13:15:59.8556767Z Version: 20261021.618
+2026-10-26T13:15:59.8557405Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T13:15:59.8558177Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T13:15:59.8558857Z Worker ID: {b7e1ece0-58f5-4e45-a542-ca191c7fd824}
+2026-10-26T13:15:59.8559561Z Region: northcentralus
+2026-10-26T13:15:59.8560190Z Cloud: Azure
+2026-10-26T13:15:59.8560729Z ##[endgroup]
+2026-10-26T13:15:59.8562278Z ##[group]VM Image
+2026-10-26T13:15:59.8562866Z - OS: Linux (x64)
+2026-10-26T13:15:59.8563603Z - Source: Docker
+2026-10-26T13:15:59.8564469Z - Name: ubuntu:24.04
+2026-10-26T13:15:59.8565054Z - Version: 20261021.31.1
+2026-10-26T13:15:59.8565666Z ##[endgroup]
+2026-10-26T13:15:59.8566764Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T13:15:59.8568802Z Contents: read
+2026-10-26T13:15:59.8569408Z Metadata: read
+2026-10-26T13:15:59.8570172Z ##[endgroup]
+2026-10-26T13:15:59.8572393Z Secret source: None
+2026-10-26T13:15:59.8573483Z Cache mode: write
+2026-10-26T13:15:59.8574513Z Prepare workflow directory
+2026-10-26T13:15:59.9746112Z Prepare all required actions
+2026-10-26T13:15:59.9794669Z Getting action download info
+2026-10-26T13:16:00.4383494Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-26T13:16:00.8347455Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-10-26T13:16:01.2190407Z Complete job name: lint-yaml
+2026-10-26T13:16:01.3303233Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-26T13:16:01.3304732Z with:
+2026-10-26T13:16:01.3305204Z   persist-credentials: false
+2026-10-26T13:16:01.3305849Z   sparse-checkout: /Makefile
+/tools/pip/
+*.yml
+*.yaml
+
+2026-10-26T13:16:01.3306530Z   sparse-checkout-cone-mode: false
+2026-10-26T13:16:01.3307115Z   repository: nodejs/node
+2026-10-26T13:16:01.3311222Z   token: ***
+2026-10-26T13:16:01.3311678Z   ssh-strict: true
+2026-10-26T13:16:01.3312136Z   ssh-user: git
+2026-10-26T13:16:01.3312575Z   clean: true
+2026-10-26T13:16:01.3313007Z   fetch-depth: 1
+2026-10-26T13:16:01.3313481Z   fetch-tags: false
+2026-10-26T13:16:01.3313940Z   show-progress: true
+2026-10-26T13:16:01.3314626Z   lfs: false
+2026-10-26T13:16:01.3315054Z   submodules: false
+2026-10-26T13:16:01.3315510Z   set-safe-directory: true
+2026-10-26T13:16:01.3316033Z   allow-unsafe-pr-checkout: false
+2026-10-26T13:16:01.3316836Z env:
+2026-10-26T13:16:01.3317254Z   PYTHON_VERSION: 3.15
+2026-10-26T13:16:01.3317760Z   NODE_VERSION: lts/*
+2026-10-26T13:16:01.3318225Z ##[endgroup]
+2026-10-26T13:16:04.3834897Z Syncing repository: nodejs/node
+2026-10-26T13:16:04.3837257Z ##[group]Getting Git version info
+2026-10-26T13:16:04.3838712Z Working directory is '/home/runner/work/node/node'
+2026-10-26T13:16:04.3839731Z [command]/usr/bin/git version
+2026-10-26T13:16:04.3841565Z git version 2.43.0
+2026-10-26T13:16:04.3843195Z ##[endgroup]
+2026-10-26T13:16:04.3902502Z Temporarily overriding HOME='/home/runner/work/_temp/6dfb1f6e-bbc8-4997-b860-14d913d1b0f6' before making global git config changes
+2026-10-26T13:16:04.3909523Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:16:04.3910631Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/node/node
+2026-10-26T13:16:04.3912166Z Deleting the contents of '/home/runner/work/node/node'
+2026-10-26T13:16:04.3949062Z ##[group]Determining repository object format
+2026-10-26T13:16:04.3950045Z ##[endgroup]
+2026-10-26T13:16:04.3950793Z ##[group]Initializing the repository
+2026-10-26T13:16:04.3951448Z [command]/usr/bin/git init /home/runner/work/node/node
+2026-10-26T13:16:04.3952289Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-26T13:16:04.3954686Z hint: is subject to change. To configure the initial branch name to use in all
+2026-10-26T13:16:04.3956010Z hint: of your new repositories, which will suppress this warning, call:
+2026-10-26T13:16:04.3956708Z hint: 
+2026-10-26T13:16:04.3957235Z hint: 	git config --global init.defaultBranch <name>
+2026-10-26T13:16:04.3957863Z hint: 
+2026-10-26T13:16:04.3958439Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-26T13:16:04.3959357Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-26T13:16:04.3960117Z hint: 
+2026-10-26T13:16:04.3960541Z hint: 	git branch -m <name>
+2026-10-26T13:16:04.3961208Z Initialized empty Git repository in /home/runner/work/node/node/.git/
+2026-10-26T13:16:04.3962716Z [command]/usr/bin/git remote add origin https://github.com/nodejs/node
+2026-10-26T13:16:04.3964399Z ##[endgroup]
+2026-10-26T13:16:04.3965143Z ##[group]Disabling automatic garbage collection
+2026-10-26T13:16:04.3965800Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-26T13:16:04.3967154Z ##[endgroup]
+2026-10-26T13:16:04.3967840Z ##[group]Setting up auth
+2026-10-26T13:16:04.3968344Z Removing SSH command configuration
+2026-10-26T13:16:04.3969089Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:16:04.3971252Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:16:04.3973104Z Removing HTTP extra header
+2026-10-26T13:16:04.3973941Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:16:04.3976794Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:16:04.3979016Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:16:04.3979957Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:16:04.3990843Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:16:04.3993850Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-26T13:16:04.3996752Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/node/node/.git.path /home/runner/work/_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:04.3999362Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/node/node/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:04.4001896Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:04.4004540Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:04.4006655Z ##[endgroup]
+2026-10-26T13:16:04.4007350Z ##[group]Fetching the repository
+2026-10-26T13:16:04.4008776Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +26c41ee192f8d2df5ce178a224c906d370af9432:refs/remotes/pull/65794/merge
+2026-10-26T13:16:05.0594867Z From https://github.com/nodejs/node
+2026-10-26T13:16:05.0595966Z  * [new ref]         26c41ee192f8d2df5ce178a224c906d370af9432 -> pull/65794/merge
+2026-10-26T13:16:05.0697165Z ##[endgroup]
+2026-10-26T13:16:05.0698054Z ##[group]Determining the checkout info
+2026-10-26T13:16:05.0698898Z ##[endgroup]
+2026-10-26T13:16:05.0699612Z ##[group]Setting up sparse checkout
+2026-10-26T13:16:05.0714760Z [command]/usr/bin/git config core.sparseCheckout true
+2026-10-26T13:16:05.0773596Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-10-26T13:16:05.0826231Z .git/info/sparse-checkout
+2026-10-26T13:16:05.0845519Z ##[endgroup]
+2026-10-26T13:16:05.0846415Z ##[group]Checking out the ref
+2026-10-26T13:16:05.0865901Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/65794/merge
+2026-10-26T13:16:06.3264671Z Updating files:  25% (71/275)
+2026-10-26T13:16:06.3302797Z Updating files:  26% (72/275)
+2026-10-26T13:16:06.3309225Z Updating files:  27% (75/275)
+2026-10-26T13:16:06.3342035Z Updating files:  28% (77/275)
+2026-10-26T13:16:06.3346314Z Updating files:  29% (80/275)
+2026-10-26T13:16:07.5067642Z Updating files:  30% (83/275)
+2026-10-26T13:16:07.5075789Z Updating files:  31% (86/275)
+2026-10-26T13:16:07.5078175Z Updating files:  32% (88/275)
+2026-10-26T13:16:07.5078789Z Updating files:  33% (91/275)
+2026-10-26T13:16:07.5079364Z Updating files:  34% (94/275)
+2026-10-26T13:16:07.5079946Z Updating files:  35% (97/275)
+2026-10-26T13:16:07.5080544Z Updating files:  36% (99/275)
+2026-10-26T13:16:07.5081144Z Updating files:  37% (102/275)
+2026-10-26T13:16:07.5081708Z Updating files:  38% (105/275)
+2026-10-26T13:16:07.5082280Z Updating files:  39% (108/275)
+2026-10-26T13:16:07.5082835Z Updating files:  40% (110/275)
+2026-10-26T13:16:07.5083391Z Updating files:  41% (113/275)
+2026-10-26T13:16:07.5083979Z Updating files:  42% (116/275)
+2026-10-26T13:16:07.5085745Z Updating files:  43% (119/275)
+2026-10-26T13:16:07.5086475Z Updating files:  44% (121/275)
+2026-10-26T13:16:07.5087097Z Updating files:  45% (124/275)
+2026-10-26T13:16:07.5088092Z Updating files:  46% (127/275)
+2026-10-26T13:16:07.5088985Z Updating files:  47% (130/275)
+2026-10-26T13:16:07.5089568Z Updating files:  48% (132/275)
+2026-10-26T13:16:07.5090118Z Updating files:  49% (135/275)
+2026-10-26T13:16:07.5092346Z Updating files:  50% (138/275)
+2026-10-26T13:16:07.5092926Z Updating files:  51% (141/275)
+2026-10-26T13:16:07.5093479Z Updating files:  52% (143/275)
+2026-10-26T13:16:07.5094315Z Updating files:  53% (146/275)
+2026-10-26T13:16:07.5094901Z Updating files:  54% (149/275)
+2026-10-26T13:16:07.5095525Z Updating files:  55% (152/275)
+2026-10-26T13:16:07.5096941Z Updating files:  56% (154/275)
+2026-10-26T13:16:07.5097571Z Updating files:  57% (157/275)
+2026-10-26T13:16:07.5098582Z Updating files:  58% (160/275)
+2026-10-26T13:16:07.5099280Z Updating files:  59% (163/275)
+2026-10-26T13:16:07.5099881Z Updating files:  60% (165/275)
+2026-10-26T13:16:07.5100428Z Updating files:  61% (168/275)
+2026-10-26T13:16:07.5100978Z Updating files:  62% (171/275)
+2026-10-26T13:16:07.5101523Z Updating files:  63% (174/275)
+2026-10-26T13:16:07.5102093Z Updating files:  64% (176/275)
+2026-10-26T13:16:07.5102643Z Updating files:  65% (179/275)
+2026-10-26T13:16:07.5103198Z Updating files:  66% (182/275)
+2026-10-26T13:16:07.5103743Z Updating files:  67% (185/275)
+2026-10-26T13:16:07.5104483Z Updating files:  68% (187/275)
+2026-10-26T13:16:07.5105041Z Updating files:  69% (190/275)
+2026-10-26T13:16:07.5105591Z Updating files:  70% (193/275)
+2026-10-26T13:16:07.5106161Z Updating files:  71% (196/275)
+2026-10-26T13:16:07.5106715Z Updating files:  72% (198/275)
+2026-10-26T13:16:07.5107271Z Updating files:  73% (201/275)
+2026-10-26T13:16:07.5109379Z Updating files:  74% (204/275)
+2026-10-26T13:16:07.5109935Z Updating files:  75% (207/275)
+2026-10-26T13:16:07.5110489Z Updating files:  76% (209/275)
+2026-10-26T13:16:07.5111034Z Updating files:  77% (212/275)
+2026-10-26T13:16:07.5111571Z Updating files:  78% (215/275)
+2026-10-26T13:16:07.5112108Z Updating files:  79% (218/275)
+2026-10-26T13:16:07.5112649Z Updating files:  80% (220/275)
+2026-10-26T13:16:07.5113222Z Updating files:  81% (223/275)
+2026-10-26T13:16:07.5113757Z Updating files:  82% (226/275)
+2026-10-26T13:16:07.5118391Z Updating files:  83% (229/275)
+2026-10-26T13:16:07.5118976Z Updating files:  84% (231/275)
+2026-10-26T13:16:07.5119531Z Updating files:  85% (234/275)
+2026-10-26T13:16:07.5120083Z Updating files:  86% (237/275)
+2026-10-26T13:16:07.5120635Z Updating files:  87% (240/275)
+2026-10-26T13:16:07.5121400Z Updating files:  88% (242/275)
+2026-10-26T13:16:07.5121946Z Updating files:  89% (245/275)
+2026-10-26T13:16:07.5122491Z Updating files:  90% (248/275)
+2026-10-26T13:16:07.5123033Z Updating files:  91% (251/275)
+2026-10-26T13:16:07.5123574Z Updating files:  92% (253/275)
+2026-10-26T13:16:07.5124412Z Updating files:  93% (256/275)
+2026-10-26T13:16:07.5124966Z Updating files:  94% (259/275)
+2026-10-26T13:16:07.5125508Z Updating files:  95% (262/275)
+2026-10-26T13:16:07.5126078Z Updating files:  96% (264/275)
+2026-10-26T13:16:07.5126623Z Updating files:  97% (267/275)
+2026-10-26T13:16:07.5127210Z Updating files:  98% (270/275)
+2026-10-26T13:16:07.5127750Z Updating files:  99% (273/275)
+2026-10-26T13:16:07.5128293Z Updating files: 100% (275/275)
+2026-10-26T13:16:07.5128849Z Updating files: 100% (275/275), done.
+2026-10-26T13:16:07.5129511Z Note: switching to 'refs/remotes/pull/65794/merge'.
+2026-10-26T13:16:07.5129987Z 
+2026-10-26T13:16:07.5130384Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-26T13:16:07.5131479Z changes and commit them, and you can discard any commits you make in this
+2026-10-26T13:16:07.5132446Z state without impacting any branches by switching back to a branch.
+2026-10-26T13:16:07.5133003Z 
+2026-10-26T13:16:07.5133399Z If you want to create a new branch to retain commits you create, you may
+2026-10-26T13:16:07.5134491Z do so (now or later) by using -c with the switch command. Example:
+2026-10-26T13:16:07.5135012Z 
+2026-10-26T13:16:07.5135247Z   git switch -c <new-branch-name>
+2026-10-26T13:16:07.5135618Z 
+2026-10-26T13:16:07.5135843Z Or undo this operation with:
+2026-10-26T13:16:07.5136349Z 
+2026-10-26T13:16:07.5136564Z   git switch -
+2026-10-26T13:16:07.5136845Z 
+2026-10-26T13:16:07.5137284Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-26T13:16:07.5137878Z 
+2026-10-26T13:16:07.5138577Z HEAD is now at 26c41ee Merge 75f32cb7ed53975625e5a8c57b6b0bced739e7d2 into ba3c34a93ac3e21eb15560d8ced6be13106ea373
+2026-10-26T13:16:07.5141953Z ##[endgroup]
+2026-10-26T13:16:07.5143238Z [command]/usr/bin/git log -1 --format=%H
+2026-10-26T13:16:07.5143894Z 26c41ee192f8d2df5ce178a224c906d370af9432
+2026-10-26T13:16:07.5146443Z ##[group]Removing auth
+2026-10-26T13:16:07.5146993Z Removing SSH command configuration
+2026-10-26T13:16:07.5147811Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:16:07.5150099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:16:07.5152122Z Removing HTTP extra header
+2026-10-26T13:16:07.5153916Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:16:07.5158354Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:16:07.5160807Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:16:07.5161803Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:16:07.5162733Z includeif.gitdir:/home/runner/work/node/node/.git.path
+2026-10-26T13:16:07.5163581Z includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path
+2026-10-26T13:16:07.5164662Z includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:16:07.5166286Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:16:07.5173018Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/node/node/.git.path
+2026-10-26T13:16:07.5176900Z /home/runner/work/_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:07.5180594Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/node/node/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-fcf5c559\-4bed\-445f\-890a\-01b21c11591b\.config
+2026-10-26T13:16:07.5183505Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path
+2026-10-26T13:16:07.5185007Z /home/runner/work/_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:07.5187416Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-fcf5c559\-4bed\-445f\-890a\-01b21c11591b\.config
+2026-10-26T13:16:07.5189801Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:16:07.5190951Z /github/runner_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:07.5193236Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-fcf5c559\-4bed\-445f\-890a\-01b21c11591b\.config
+2026-10-26T13:16:07.5195946Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:16:07.5197172Z /github/runner_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config
+2026-10-26T13:16:07.5199614Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-fcf5c559\-4bed\-445f\-890a\-01b21c11591b\.config
+2026-10-26T13:16:07.5202184Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:16:07.5205317Z Removing credentials config '/home/runner/work/_temp/git-credentials-fcf5c559-4bed-445f-890a-01b21c11591b.config'
+2026-10-26T13:16:07.5323039Z ##[endgroup]
+2026-10-26T13:16:07.5828876Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-10-26T13:16:07.5829890Z with:
+2026-10-26T13:16:07.5830352Z   python-version: 3.15
+2026-10-26T13:16:07.5830871Z   allow-prereleases: true
+2026-10-26T13:16:07.5831420Z   check-latest: false
+2026-10-26T13:16:07.5836908Z   token: ***
+2026-10-26T13:16:07.5841842Z   update-environment: true
+2026-10-26T13:16:07.5842544Z   freethreaded: false
+2026-10-26T13:16:07.5843219Z env:
+2026-10-26T13:16:07.5856888Z   PYTHON_VERSION: 3.15
+2026-10-26T13:16:07.5857866Z   NODE_VERSION: lts/*
+2026-10-26T13:16:07.5858377Z ##[endgroup]
+2026-10-26T13:16:07.8604676Z ##[group]Installed versions
+2026-10-26T13:16:07.8682492Z Version ~3.15.0-0 was not found in the local cache
+2026-10-26T13:16:08.9092189Z Version ~3.15.0-0 is available for downloading
+2026-10-26T13:16:08.9097851Z Download from "https://github.com/actions/python-versions/releases/download/3.15.1-39619321210/python-3.15.1-linux-24.04-x64.tar.gz"
+2026-10-26T13:16:10.5777978Z Extract downloaded archive
+2026-10-26T13:16:10.5980659Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/16f41e0b-e712-4637-a998-bc0f06fd8648 -f /home/runner/work/_temp/dd360a6d-ddb8-417b-a133-500e3081f872
+2026-10-26T13:16:16.1278122Z Execute installation script
+2026-10-26T13:16:16.2269836Z Check if Python hostedtoolcache folder exist...
+2026-10-26T13:16:16.2270631Z Creating Python hostedtoolcache folder...
+2026-10-26T13:16:16.3437025Z Create Python 3.15.1 folder
+2026-10-26T13:16:16.3513702Z Copy Python binaries to hostedtoolcache folder
+2026-10-26T13:16:18.1915973Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-10-26T13:16:18.2346991Z Upgrading pip...
+2026-10-26T13:16:26.7889523Z Collecting pip
+2026-10-26T13:16:26.8857060Z Downloading pip-26.2.2-py3-none-any.whl.metadata (4.6 kB)
+2026-10-26T13:16:26.9978042Z Downloading pip-26.2.2-py3-none-any.whl (1.8 MB)
+2026-10-26T13:16:27.1499381Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 15.2 MB/s  0:00:00
+2026-10-26T13:16:27.1504921Z 
+2026-10-26T13:16:27.3253673Z Installing collected packages: pip
+2026-10-26T13:16:27.3257951Z Attempting uninstall: pip
+2026-10-26T13:16:27.3287618Z Found existing installation: pip 26.2.2
+2026-10-26T13:16:27.3677259Z Uninstalling pip-26.2.2:
+2026-10-26T13:16:27.3742277Z Successfully uninstalled pip-26.2.2
+2026-10-26T13:16:31.0139397Z Successfully installed pip-26.2.2
+2026-10-26T13:16:31.1634813Z Create complete file
+2026-10-26T13:16:31.1718279Z Successfully set up CPython (3.15.1)
+2026-10-26T13:16:31.1721781Z ##[endgroup]
+2026-10-26T13:16:31.1951883Z ##[group]Run make lint-yaml-build || true
+2026-10-26T13:16:31.1952409Z [36;1mmake lint-yaml-build || true[0m
+2026-10-26T13:16:31.1952708Z [36;1mmake lint-yaml[0m
+2026-10-26T13:16:31.1966749Z shell: /usr/bin/bash -e {0}
+2026-10-26T13:16:31.1967071Z env:
+2026-10-26T13:16:31.1967300Z   PYTHON_VERSION: 3.15
+2026-10-26T13:16:31.1967568Z   NODE_VERSION: lts/*
+2026-10-26T13:16:31.1967889Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:16:31.1968573Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.15.1/x64/lib/pkgconfig
+2026-10-26T13:16:31.1969003Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:16:31.1969407Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:16:31.1969790Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:16:31.1970163Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.15.1/x64/lib
+2026-10-26T13:16:31.1970517Z ##[endgroup]
+2026-10-26T13:16:31.3713392Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.3922454Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.4071413Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.4240611Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.4549882Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.4735188Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.4899873Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.5076533Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.5250844Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.5658056Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:31.5967430Z find: 'doc': No such file or directory
+2026-10-26T13:16:31.5970503Z find: 'src': No such file or directory
+2026-10-26T13:16:31.5975788Z find: 'lib': No such file or directory
+2026-10-26T13:16:31.5979340Z find: 'benchmark': No such file or directory
+2026-10-26T13:16:31.5997687Z find: 'tools/doc': No such file or directory
+2026-10-26T13:16:31.6000412Z find: 'tools/icu': No such file or directory
+2026-10-26T13:16:31.6063881Z Pip installing yamllint on Python 3.15.1...
+2026-10-26T13:16:31.6069037Z python3 -m pip install --upgrade -t tools/pip/site-packages yamllint || \
+2026-10-26T13:16:31.6069675Z 	python3 -m pip install --upgrade --system -t tools/pip/site-packages yamllint
+2026-10-26T13:16:33.8323614Z Collecting yamllint
+2026-10-26T13:16:33.9111349Z   Downloading yamllint-1.38.0-py3-none-any.whl.metadata (4.2 kB)
+2026-10-26T13:16:35.5928695Z Collecting pathspec>=1.0.0 (from yamllint)
+2026-10-26T13:16:35.5991565Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+2026-10-26T13:16:36.2642470Z Collecting pyyaml (from yamllint)
+2026-10-26T13:16:36.2696601Z   Downloading pyyaml-6.0.3.tar.gz (130 kB)
+2026-10-26T13:16:36.5579241Z   Installing build dependencies: started
+2026-10-26T13:16:38.7145881Z   Installing build dependencies: finished with status 'done'
+2026-10-26T13:16:38.7155203Z   Getting requirements to build wheel: started
+2026-10-26T13:16:42.6995926Z   Getting requirements to build wheel: finished with status 'done'
+2026-10-26T13:16:42.7002973Z   Preparing metadata (pyproject.toml): started
+2026-10-26T13:16:43.0446478Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-10-26T13:16:43.0674825Z Downloading yamllint-1.38.0-py3-none-any.whl (68 kB)
+2026-10-26T13:16:43.1373813Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+2026-10-26T13:16:43.2207697Z Building wheels for collected packages: pyyaml
+2026-10-26T13:16:43.2227096Z   Building wheel for pyyaml (pyproject.toml): started
+2026-10-26T13:16:54.3808431Z   Building wheel for pyyaml (pyproject.toml): finished with status 'done'
+2026-10-26T13:16:54.3838805Z   Created wheel for pyyaml: filename=pyyaml-6.0.3-cp315-cp315-linux_x86_64.whl size=654081 sha256=2caa28e0182553690c34c58cdad50c251f641f2416de0ecd22b02dae2fd447fd
+2026-10-26T13:16:54.3843512Z   Stored in directory: /home/runner/.cache/pip/wheels/39/c5/03/188d3f8dc792f835b1e767b5e6e0fec41846dc06f6dd368652
+2026-10-26T13:16:54.3873387Z Successfully built pyyaml
+2026-10-26T13:16:54.4162150Z Installing collected packages: pyyaml, pathspec, yamllint
+2026-10-26T13:16:54.7546313Z 
+2026-10-26T13:16:54.7559775Z Successfully installed pathspec-1.1.1 pyyaml-6.0.3 yamllint-1.38.0
+2026-10-26T13:16:55.0605894Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.0884726Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.1284719Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.1535074Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.1747709Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.1970013Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.2122737Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.2322545Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.2551086Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.2871361Z python3: can't open file '/home/runner/work/node/node/tools/getnodeversion.py': [Errno 2] No such file or directory
+2026-10-26T13:16:55.2952214Z find: 'doc': No such file or directory
+2026-10-26T13:16:55.2958801Z find: 'src': No such file or directory
+2026-10-26T13:16:55.2963280Z find: 'lib': No such file or directory
+2026-10-26T13:16:55.2969930Z find: 'benchmark': No such file or directory
+2026-10-26T13:16:55.2985970Z find: 'tools/doc': No such file or directory
+2026-10-26T13:16:55.2996142Z find: 'tools/icu': No such file or directory
+2026-10-26T13:16:55.3037441Z Running YAML linter...
+2026-10-26T13:16:55.3038248Z PYTHONPATH=tools/pip tools/pip/site-packages/bin/yamllint .
+2026-10-26T13:16:56.2981557Z ##[group]./.github/workflows/tools.yml
+2026-10-26T13:16:56.3006646Z ##[warning]218:39 [comments] too few spaces before comment: expected 2
+2026-10-26T13:16:56.3048265Z ##[warning]297:36 [comments] too few spaces before comment: expected 2
+2026-10-26T13:16:56.3049378Z ##[endgroup]
+2026-10-26T13:16:56.3049528Z 
+2026-10-26T13:16:56.3049860Z ##[group]./.github/workflows/cross-build-perfetto-tools.yml
+2026-10-26T13:16:56.3057252Z ##[error]103:1 [trailing-spaces] trailing spaces
+2026-10-26T13:16:56.3058277Z ##[endgroup]
+2026-10-26T13:16:56.3058417Z 
+2026-10-26T13:16:56.3058688Z ##[group]./.github/workflows/nix-changes.yml
+2026-10-26T13:16:56.3061992Z ##[warning]51:37 [comments] too few spaces before comment: expected 2
+2026-10-26T13:16:56.3096515Z ##[endgroup]
+2026-10-26T13:16:56.3096644Z 
+2026-10-26T13:16:56.3319671Z make: *** [Makefile:1732: lint-yaml] Error 1
+2026-10-26T13:16:56.3342878Z ##[error]Process completed with exit code 2.
+2026-10-26T13:16:56.3607817Z Post job cleanup.
+2026-10-26T13:16:56.4769178Z [command]/usr/bin/git version
+2026-10-26T13:16:56.4833621Z git version 2.43.0
+2026-10-26T13:16:56.4892018Z Temporarily overriding HOME='/home/runner/work/_temp/c5489fa8-fe3d-4271-84e9-73987f75bef6' before making global git config changes
+2026-10-26T13:16:56.4895942Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:16:56.4905896Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/node/node
+2026-10-26T13:16:56.4951563Z Removing SSH command configuration
+2026-10-26T13:16:56.4962416Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:16:56.5010587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:16:56.5287480Z Removing HTTP extra header
+2026-10-26T13:16:56.5299607Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:16:56.5397855Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:16:56.5887502Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:16:56.5895489Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:16:56.5936722Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:16:56.6397799Z Cleaning up orphan processes
+
+===== 8_lint-sh.txt =====
+﻿2026-10-26T13:16:07.7705572Z Current runner version: '2.338.0'
+2026-10-26T13:16:07.7872644Z ##[group]Runner Image Provisioner
+2026-10-26T13:16:07.7873655Z Hosted Compute Agent
+2026-10-26T13:16:07.7874387Z Version: 20261021.618
+2026-10-26T13:16:07.7875039Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T13:16:07.7875833Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T13:16:07.7876556Z Worker ID: {5f0944ed-a28d-4e7c-aba5-b8c0a928fbef}
+2026-10-26T13:16:07.7877289Z Region: eastus
+2026-10-26T13:16:07.7888515Z Cloud: Azure
+2026-10-26T13:16:07.7889089Z ##[endgroup]
+2026-10-26T13:16:07.7891059Z ##[group]VM Image
+2026-10-26T13:16:07.7891702Z - OS: Linux (x64)
+2026-10-26T13:16:07.7892295Z - Source: Docker
+2026-10-26T13:16:07.7892913Z - Name: ubuntu:24.04
+2026-10-26T13:16:07.7908470Z - Version: 20261021.31.1
+2026-10-26T13:16:07.7909239Z ##[endgroup]
+2026-10-26T13:16:07.7911027Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T13:16:07.7928137Z Contents: read
+2026-10-26T13:16:07.7935761Z Metadata: read
+2026-10-26T13:16:07.7936840Z ##[endgroup]
+2026-10-26T13:16:07.7976710Z Secret source: None
+2026-10-26T13:16:07.7994202Z Cache mode: write
+2026-10-26T13:16:07.7995246Z Prepare workflow directory
+2026-10-26T13:16:07.9862689Z Prepare all required actions
+2026-10-26T13:16:08.0014301Z Getting action download info
+2026-10-26T13:16:08.4389803Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-26T13:16:09.4111318Z Complete job name: lint-sh
+2026-10-26T13:16:09.5776173Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-26T13:16:09.5777851Z with:
+2026-10-26T13:16:09.5780296Z   persist-credentials: false
+2026-10-26T13:16:09.5782915Z   sparse-checkout: /tools/lint-sh.mjs
+*.sh
+
+2026-10-26T13:16:09.5783696Z   sparse-checkout-cone-mode: false
+2026-10-26T13:16:09.5784317Z   repository: nodejs/node
+2026-10-26T13:16:09.5789676Z   token: ***
+2026-10-26T13:16:09.5790197Z   ssh-strict: true
+2026-10-26T13:16:09.5791081Z   ssh-user: git
+2026-10-26T13:16:09.5791603Z   clean: true
+2026-10-26T13:16:09.5792066Z   fetch-depth: 1
+2026-10-26T13:16:09.5792532Z   fetch-tags: false
+2026-10-26T13:16:09.5793005Z   show-progress: true
+2026-10-26T13:16:09.5793488Z   lfs: false
+2026-10-26T13:16:09.5793934Z   submodules: false
+2026-10-26T13:16:09.5796322Z   set-safe-directory: true
+2026-10-26T13:16:09.5798353Z   allow-unsafe-pr-checkout: false
+2026-10-26T13:16:09.5799423Z env:
+2026-10-26T13:16:09.5801753Z   PYTHON_VERSION: 3.15
+2026-10-26T13:16:09.5802363Z   NODE_VERSION: lts/*
+2026-10-26T13:16:09.5802858Z ##[endgroup]
+2026-10-26T13:16:15.7646358Z Syncing repository: nodejs/node
+2026-10-26T13:16:15.7649155Z ##[group]Getting Git version info
+2026-10-26T13:16:15.7649961Z Working directory is '/home/runner/work/node/node'
+2026-10-26T13:16:15.7754739Z [command]/usr/bin/git version
+2026-10-26T13:16:15.9793398Z git version 2.43.0
+2026-10-26T13:16:15.9834651Z ##[endgroup]
+2026-10-26T13:16:15.9885965Z Temporarily overriding HOME='/home/runner/work/_temp/89c1ebb9-4a52-4414-898d-3a93fce32841' before making global git config changes
+2026-10-26T13:16:15.9895601Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:16:15.9915702Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/node/node
+2026-10-26T13:16:16.0061429Z Deleting the contents of '/home/runner/work/node/node'
+2026-10-26T13:16:16.0087052Z ##[group]Determining repository object format
+2026-10-26T13:16:16.0093022Z ##[endgroup]
+2026-10-26T13:16:16.0095497Z ##[group]Initializing the repository
+2026-10-26T13:16:16.0111171Z [command]/usr/bin/git init /home/runner/work/node/node
+2026-10-26T13:16:16.1805549Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-26T13:16:16.1814425Z hint: is subject to change. To configure the initial branch name to use in all
+2026-10-26T13:16:16.1819158Z hint: of your new repositories, which will suppress this warning, call:
+2026-10-26T13:16:16.1823059Z hint: 
+2026-10-26T13:16:16.1826653Z hint: 	git config --global init.defaultBranch <name>
+2026-10-26T13:16:16.1832571Z hint: 
+2026-10-26T13:16:16.1835643Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-26T13:16:16.1839932Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-26T13:16:16.1842868Z hint: 
+2026-10-26T13:16:16.1845196Z hint: 	git branch -m <name>
+2026-10-26T13:16:16.2758940Z Initialized empty Git repository in /home/runner/work/node/node/.git/
+2026-10-26T13:16:16.2761362Z [command]/usr/bin/git remote add origin https://github.com/nodejs/node
+2026-10-26T13:16:16.3240867Z ##[endgroup]
+2026-10-26T13:16:16.3244323Z ##[group]Disabling automatic garbage collection
+2026-10-26T13:16:16.3261102Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-26T13:16:16.3320256Z ##[endgroup]
+2026-10-26T13:16:16.3323111Z ##[group]Setting up auth
+2026-10-26T13:16:16.3331247Z Removing SSH command configuration
+2026-10-26T13:16:16.3348349Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:16:16.3416639Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:16:16.8719160Z Removing HTTP extra header
+2026-10-26T13:16:16.8726016Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:16:16.8870910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:16:16.9051962Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:16:16.9057248Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:16:16.9102603Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:16:16.9380343Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-26T13:16:16.9442983Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/node/node/.git.path /home/runner/work/_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:16.9486645Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/node/node/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:16.9704972Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:16.9767284Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:17.0829799Z ##[endgroup]
+2026-10-26T13:16:17.0830763Z ##[group]Fetching the repository
+2026-10-26T13:16:17.0832425Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +26c41ee192f8d2df5ce178a224c906d370af9432:refs/remotes/pull/65794/merge
+2026-10-26T13:16:19.6815374Z From https://github.com/nodejs/node
+2026-10-26T13:16:19.6817269Z  * [new ref]         26c41ee192f8d2df5ce178a224c906d370af9432 -> pull/65794/merge
+2026-10-26T13:16:19.7264745Z ##[endgroup]
+2026-10-26T13:16:19.7266408Z ##[group]Determining the checkout info
+2026-10-26T13:16:19.7312622Z ##[endgroup]
+2026-10-26T13:16:19.7313850Z ##[group]Setting up sparse checkout
+2026-10-26T13:16:19.7314938Z [command]/usr/bin/git config core.sparseCheckout true
+2026-10-26T13:16:19.7360766Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-10-26T13:16:19.7389420Z .git/info/sparse-checkout
+2026-10-26T13:16:19.7410781Z ##[endgroup]
+2026-10-26T13:16:19.7413008Z ##[group]Checking out the ref
+2026-10-26T13:16:19.7424346Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/65794/merge
+2026-10-26T13:16:21.6912227Z Updating files:   1% (2/118)
+2026-10-26T13:16:21.6918113Z Updating files:   2% (3/118)
+2026-10-26T13:16:21.6934171Z Updating files:   3% (4/118)
+2026-10-26T13:16:21.6962981Z Updating files:   4% (5/118)
+2026-10-26T13:16:21.6981530Z Updating files:   5% (6/118)
+2026-10-26T13:16:21.6988013Z Updating files:   6% (8/118)
+2026-10-26T13:16:21.6996799Z Updating files:   7% (9/118)
+2026-10-26T13:16:21.7003976Z Updating files:   8% (10/118)
+2026-10-26T13:16:21.7019972Z Updating files:   9% (11/118)
+2026-10-26T13:16:21.7027200Z Updating files:  10% (12/118)
+2026-10-26T13:16:21.7040539Z Updating files:  11% (13/118)
+2026-10-26T13:16:21.7055106Z Updating files:  12% (15/118)
+2026-10-26T13:16:21.7071297Z Updating files:  13% (16/118)
+2026-10-26T13:16:21.7089083Z Updating files:  14% (17/118)
+2026-10-26T13:16:21.7089666Z Updating files:  15% (18/118)
+2026-10-26T13:16:21.7090185Z Updating files:  16% (19/118)
+2026-10-26T13:16:21.7102110Z Updating files:  17% (21/118)
+2026-10-26T13:16:23.2701201Z Updating files:  18% (22/118)
+2026-10-26T13:16:24.6231443Z Updating files:  19% (23/118)
+2026-10-26T13:16:24.6232088Z Updating files:  20% (24/118)
+2026-10-26T13:16:24.6232568Z Updating files:  21% (25/118)
+2026-10-26T13:16:24.6232880Z Updating files:  22% (26/118)
+2026-10-26T13:16:24.6247992Z Updating files:  23% (28/118)
+2026-10-26T13:16:24.6260119Z Updating files:  24% (29/118)
+2026-10-26T13:16:24.6265500Z Updating files:  25% (30/118)
+2026-10-26T13:16:24.6271919Z Updating files:  26% (31/118)
+2026-10-26T13:16:24.6276032Z Updating files:  27% (32/118)
+2026-10-26T13:16:24.6281918Z Updating files:  28% (34/118)
+2026-10-26T13:16:24.6287120Z Updating files:  29% (35/118)
+2026-10-26T13:16:24.6292326Z Updating files:  30% (36/118)
+2026-10-26T13:16:24.6297086Z Updating files:  31% (37/118)
+2026-10-26T13:16:24.6300351Z Updating files:  32% (38/118)
+2026-10-26T13:16:24.6304454Z Updating files:  33% (39/118)
+2026-10-26T13:16:24.6307274Z Updating files:  34% (41/118)
+2026-10-26T13:16:24.6310283Z Updating files:  35% (42/118)
+2026-10-26T13:16:24.6313651Z Updating files:  36% (43/118)
+2026-10-26T13:16:24.6316780Z Updating files:  37% (44/118)
+2026-10-26T13:16:24.6320778Z Updating files:  38% (45/118)
+2026-10-26T13:16:24.6323211Z Updating files:  39% (47/118)
+2026-10-26T13:16:24.6326194Z Updating files:  40% (48/118)
+2026-10-26T13:16:24.6329077Z Updating files:  41% (49/118)
+2026-10-26T13:16:24.6332807Z Updating files:  42% (50/118)
+2026-10-26T13:16:24.6335658Z Updating files:  43% (51/118)
+2026-10-26T13:16:24.6339943Z Updating files:  44% (52/118)
+2026-10-26T13:16:24.6342461Z Updating files:  45% (54/118)
+2026-10-26T13:16:24.6345111Z Updating files:  46% (55/118)
+2026-10-26T13:16:24.6363938Z Updating files:  47% (56/118)
+2026-10-26T13:16:24.6367650Z Updating files:  48% (57/118)
+2026-10-26T13:16:24.6370584Z Updating files:  49% (58/118)
+2026-10-26T13:16:24.6374780Z Updating files:  50% (59/118)
+2026-10-26T13:16:24.6378883Z Updating files:  51% (61/118)
+2026-10-26T13:16:25.6761082Z Updating files:  52% (62/118)
+2026-10-26T13:16:25.6761665Z Updating files:  53% (63/118)
+2026-10-26T13:16:25.6770374Z Updating files:  54% (64/118)
+2026-10-26T13:16:25.6774636Z Updating files:  55% (65/118)
+2026-10-26T13:16:25.6778571Z Updating files:  56% (67/118)
+2026-10-26T13:16:25.6782087Z Updating files:  57% (68/118)
+2026-10-26T13:16:25.6785803Z Updating files:  58% (69/118)
+2026-10-26T13:16:25.6799426Z Updating files:  59% (70/118)
+2026-10-26T13:16:25.6804848Z Updating files:  60% (71/118)
+2026-10-26T13:16:25.6809258Z Updating files:  61% (72/118)
+2026-10-26T13:16:25.6813190Z Updating files:  62% (74/118)
+2026-10-26T13:16:25.6817190Z Updating files:  63% (75/118)
+2026-10-26T13:16:25.6821579Z Updating files:  64% (76/118)
+2026-10-26T13:16:25.6825702Z Updating files:  65% (77/118)
+2026-10-26T13:16:25.6830498Z Updating files:  66% (78/118)
+2026-10-26T13:16:25.6840699Z Updating files:  67% (80/118)
+2026-10-26T13:16:25.6844782Z Updating files:  68% (81/118)
+2026-10-26T13:16:25.6850192Z Updating files:  69% (82/118)
+2026-10-26T13:16:25.6856398Z Updating files:  70% (83/118)
+2026-10-26T13:16:25.6861068Z Updating files:  71% (84/118)
+2026-10-26T13:16:25.6865515Z Updating files:  72% (85/118)
+2026-10-26T13:16:25.6869655Z Updating files:  73% (87/118)
+2026-10-26T13:16:25.6873493Z Updating files:  74% (88/118)
+2026-10-26T13:16:25.6877997Z Updating files:  75% (89/118)
+2026-10-26T13:16:25.6880702Z Updating files:  76% (90/118)
+2026-10-26T13:16:25.6883886Z Updating files:  77% (91/118)
+2026-10-26T13:16:25.6901387Z Updating files:  78% (93/118)
+2026-10-26T13:16:25.6905751Z Updating files:  79% (94/118)
+2026-10-26T13:16:25.6908505Z Updating files:  80% (95/118)
+2026-10-26T13:16:25.6910772Z Updating files:  81% (96/118)
+2026-10-26T13:16:25.6913028Z Updating files:  82% (97/118)
+2026-10-26T13:16:25.6915723Z Updating files:  83% (98/118)
+2026-10-26T13:16:25.6918319Z Updating files:  84% (100/118)
+2026-10-26T13:16:25.6920761Z Updating files:  85% (101/118)
+2026-10-26T13:16:25.6923155Z Updating files:  86% (102/118)
+2026-10-26T13:16:25.6925458Z Updating files:  87% (103/118)
+2026-10-26T13:16:25.6930016Z Updating files:  88% (104/118)
+2026-10-26T13:16:25.6935807Z Updating files:  89% (106/118)
+2026-10-26T13:16:25.6939052Z Updating files:  90% (107/118)
+2026-10-26T13:16:25.6941732Z Updating files:  91% (108/118)
+2026-10-26T13:16:25.6944340Z Updating files:  92% (109/118)
+2026-10-26T13:16:25.6946940Z Updating files:  93% (110/118)
+2026-10-26T13:16:25.6950637Z Updating files:  94% (111/118)
+2026-10-26T13:16:25.6953203Z Updating files:  95% (113/118)
+2026-10-26T13:16:25.6955719Z Updating files:  96% (114/118)
+2026-10-26T13:16:25.6960492Z Updating files:  97% (115/118)
+2026-10-26T13:16:25.6963497Z Updating files:  98% (116/118)
+2026-10-26T13:16:25.6969521Z Updating files:  99% (117/118)
+2026-10-26T13:16:25.6974970Z Updating files: 100% (118/118)
+2026-10-26T13:16:25.6975585Z Updating files: 100% (118/118), done.
+2026-10-26T13:16:25.7691458Z Note: switching to 'refs/remotes/pull/65794/merge'.
+2026-10-26T13:16:25.7691799Z 
+2026-10-26T13:16:25.7692052Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-26T13:16:25.7696905Z changes and commit them, and you can discard any commits you make in this
+2026-10-26T13:16:25.7700305Z state without impacting any branches by switching back to a branch.
+2026-10-26T13:16:25.7701726Z 
+2026-10-26T13:16:25.7703466Z If you want to create a new branch to retain commits you create, you may
+2026-10-26T13:16:25.7707239Z do so (now or later) by using -c with the switch command. Example:
+2026-10-26T13:16:25.7707996Z 
+2026-10-26T13:16:25.7708253Z   git switch -c <new-branch-name>
+2026-10-26T13:16:25.7708534Z 
+2026-10-26T13:16:25.7708686Z Or undo this operation with:
+2026-10-26T13:16:25.7710703Z 
+2026-10-26T13:16:25.7710837Z   git switch -
+2026-10-26T13:16:25.7713064Z 
+2026-10-26T13:16:25.7718827Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-26T13:16:25.7719275Z 
+2026-10-26T13:16:25.7722677Z HEAD is now at 26c41ee Merge 75f32cb7ed53975625e5a8c57b6b0bced739e7d2 into ba3c34a93ac3e21eb15560d8ced6be13106ea373
+2026-10-26T13:16:25.7749992Z ##[endgroup]
+2026-10-26T13:16:25.8165344Z [command]/usr/bin/git log -1 --format=%H
+2026-10-26T13:16:25.8199911Z 26c41ee192f8d2df5ce178a224c906d370af9432
+2026-10-26T13:16:25.8213066Z ##[group]Removing auth
+2026-10-26T13:16:25.8213799Z Removing SSH command configuration
+2026-10-26T13:16:25.8219019Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:16:25.8246815Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:16:25.8498831Z Removing HTTP extra header
+2026-10-26T13:16:25.8500812Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:16:25.8530501Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:16:25.8810431Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:16:25.8813066Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:16:25.8838161Z includeif.gitdir:/home/runner/work/node/node/.git.path
+2026-10-26T13:16:25.8838756Z includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path
+2026-10-26T13:16:25.8839216Z includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:16:25.8839616Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:16:25.8853830Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/node/node/.git.path
+2026-10-26T13:16:25.8875520Z /home/runner/work/_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:25.8892884Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/node/node/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f0761dca\-e9f2\-40d2\-85e2\-2bf22fab1fda\.config
+2026-10-26T13:16:25.8934411Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path
+2026-10-26T13:16:25.8962705Z /home/runner/work/_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:25.9002084Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/node/node/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f0761dca\-e9f2\-40d2\-85e2\-2bf22fab1fda\.config
+2026-10-26T13:16:25.9275206Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:16:25.9361249Z /github/runner_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:25.9374627Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f0761dca\-e9f2\-40d2\-85e2\-2bf22fab1fda\.config
+2026-10-26T13:16:25.9409322Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:16:25.9434623Z /github/runner_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config
+2026-10-26T13:16:25.9492984Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f0761dca\-e9f2\-40d2\-85e2\-2bf22fab1fda\.config
+2026-10-26T13:16:25.9737932Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:16:26.0017221Z Removing credentials config '/home/runner/work/_temp/git-credentials-f0761dca-e9f2-40d2-85e2-2bf22fab1fda.config'
+2026-10-26T13:16:26.0030281Z ##[endgroup]
+2026-10-26T13:16:26.0473123Z ##[group]Run shellcheck -V
+2026-10-26T13:16:26.0473563Z [36;1mshellcheck -V[0m
+2026-10-26T13:16:26.0505626Z shell: /usr/bin/bash -e {0}
+2026-10-26T13:16:26.0505905Z env:
+2026-10-26T13:16:26.0506119Z   PYTHON_VERSION: 3.15
+2026-10-26T13:16:26.0506354Z   NODE_VERSION: lts/*
+2026-10-26T13:16:26.0506566Z ##[endgroup]
+2026-10-26T13:16:26.4284889Z ShellCheck - shell script analysis tool
+2026-10-26T13:16:26.4285541Z version: 0.9.0
+2026-10-26T13:16:26.4286229Z license: GNU General Public License, version 3
+2026-10-26T13:16:26.4286870Z website: https://www.shellcheck.net
+2026-10-26T13:16:26.4834809Z ##[group]Run tools/lint-sh.mjs .
+2026-10-26T13:16:26.4835168Z [36;1mtools/lint-sh.mjs .[0m
+2026-10-26T13:16:26.4840184Z shell: /usr/bin/bash -e {0}
+2026-10-26T13:16:26.4840440Z env:
+2026-10-26T13:16:26.4840642Z   PYTHON_VERSION: 3.15
+2026-10-26T13:16:26.4840863Z   NODE_VERSION: lts/*
+2026-10-26T13:16:26.4841079Z ##[endgroup]
+2026-10-26T13:16:39.4862815Z Running Shell scripts checker...
+2026-10-26T13:16:42.6352065Z ##[error]/home/runner/work/node/node/tools/dep_updaters/update-nixpkgs-pin.sh:43:1: COMPAT_VERSION_SHA1 appears unused. Verify use (or export if used externally).
+2026-10-26T13:16:42.6365790Z ##[error]/home/runner/work/node/node/tools/dep_updaters/update-nixpkgs-pin.sh:44:1: COMPAT_UPSTREAM_SHA1 appears unused. Verify use (or export if used externally).
+2026-10-26T13:16:42.7240332Z ##[error]Process completed with exit code 1.
+2026-10-26T13:16:42.7517783Z Post job cleanup.
+2026-10-26T13:16:42.8794259Z [command]/usr/bin/git version
+2026-10-26T13:16:42.8860503Z git version 2.43.0
+2026-10-26T13:16:42.9260152Z Temporarily overriding HOME='/home/runner/work/_temp/4b22ee9c-83ab-4192-8377-4bdd28e7a72d' before making global git config changes
+2026-10-26T13:16:42.9265418Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:16:42.9282523Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/node/node
+2026-10-26T13:16:42.9341187Z Removing SSH command configuration
+2026-10-26T13:16:42.9351906Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:16:42.9407698Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:16:42.9695960Z Removing HTTP extra header
+2026-10-26T13:16:42.9701316Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:16:42.9750782Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:16:43.0069865Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:16:43.0082562Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:16:43.0118136Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:16:43.0530834Z Cleaning up orphan processes

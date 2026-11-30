@@ -1,10 +1,469 @@
-===== Test Linux (nightly OpenBLAS)/system.txt =====
-2026-10-26T12:41:24.9110000Z Requested labels: ubuntu-latest
-2026-10-26T12:41:24.9110000Z Job defined at: numpy/numpy/.github/workflows/linux_blas.yml@refs/pull/33110/merge
-2026-10-26T12:41:24.9110000Z Waiting for a runner to pick up this job...
-2026-10-26T12:41:24.9090000Z Evaluating openblas32_nightly.if
-2026-10-26T12:41:24.9090000Z Evaluating: (success() && (((github.repository == 'numpy/numpy') && (github.base_ref == 'main'))))
-2026-10-26T12:41:24.9090000Z Expanded: (true && (('numpy/numpy' == 'numpy/numpy') && ('main' == 'main')))
-2026-10-26T12:41:24.9090000Z Result: true
-2026-10-26T12:41:25.4780000Z Job is about to start running on the hosted runner: GitHub Actions 1000569277
-2026-10-26T12:41:25.4780000Z Job is waiting for a hosted runner to come online.
+===== 0_Test Linux (nightly OpenBLAS).txt =====
+﻿2026-11-04T18:53:09.4142066Z Current runner version: '2.338.2'
+2026-11-04T18:53:09.4178573Z ##[group]Runner Image Provisioner
+2026-11-04T18:53:09.4179904Z Hosted Compute Agent
+2026-11-04T18:53:09.4181028Z Version: 20261028.624
+2026-11-04T18:53:09.4182037Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+2026-11-04T18:53:09.4183359Z Build Date: 2026-10-28T21:51:42Z
+2026-11-04T18:53:09.4184615Z Worker ID: {e1fd7ca2-d85a-4b29-8d9e-03cd1342ba2b}
+2026-11-04T18:53:09.4185802Z Region: eastus2
+2026-11-04T18:53:09.4187165Z Cloud: Azure
+2026-11-04T18:53:09.4188069Z ##[endgroup]
+2026-11-04T18:53:09.4190637Z ##[group]Operating System
+2026-11-04T18:53:09.4191742Z Ubuntu
+2026-11-04T18:53:09.4192597Z 24.04.5
+2026-11-04T18:53:09.4193599Z LTS
+2026-11-04T18:53:09.4194458Z ##[endgroup]
+2026-11-04T18:53:09.4195440Z ##[group]Runner Image
+2026-11-04T18:53:09.4196606Z Image: ubuntu-24.04
+2026-11-04T18:53:09.4197861Z Version: 20261101.360.1
+2026-11-04T18:53:09.4200087Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-04T18:53:09.4202897Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360
+2026-11-04T18:53:09.4204664Z ##[endgroup]
+2026-11-04T18:53:09.4206616Z ##[group]GITHUB_TOKEN Permissions
+2026-11-04T18:53:09.4209908Z Contents: read
+2026-11-04T18:53:09.4210974Z Metadata: read
+2026-11-04T18:53:09.4211965Z ##[endgroup]
+2026-11-04T18:53:09.4214967Z Secret source: None
+2026-11-04T18:53:09.4216529Z Cache mode: write
+2026-11-04T18:53:09.4218496Z Prepare workflow directory
+2026-11-04T18:53:09.4820713Z Prepare all required actions
+2026-11-04T18:53:09.4893741Z Getting action download info
+2026-11-04T18:53:09.7066217Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-04T18:53:09.8139631Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-11-04T18:53:09.9965088Z Complete job name: Test Linux (nightly OpenBLAS)
+2026-11-04T18:53:10.0871129Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-04T18:53:10.0873129Z with:
+2026-11-04T18:53:10.0873619Z   submodules: recursive
+2026-11-04T18:53:10.0874124Z   fetch-tags: true
+2026-11-04T18:53:10.0874616Z   persist-credentials: false
+2026-11-04T18:53:10.0875168Z   repository: numpy/numpy
+2026-11-04T18:53:10.0879607Z   token: ***
+2026-11-04T18:53:10.0880079Z   ssh-strict: true
+2026-11-04T18:53:10.0880534Z   ssh-user: git
+2026-11-04T18:53:10.0880974Z   clean: true
+2026-11-04T18:53:10.0881444Z   sparse-checkout-cone-mode: true
+2026-11-04T18:53:10.0881992Z   fetch-depth: 1
+2026-11-04T18:53:10.0882452Z   show-progress: true
+2026-11-04T18:53:10.0882928Z   lfs: false
+2026-11-04T18:53:10.0883381Z   set-safe-directory: true
+2026-11-04T18:53:10.0883925Z   allow-unsafe-pr-checkout: false
+2026-11-04T18:53:10.0884841Z env:
+2026-11-04T18:53:10.0885301Z   APT_TIMEOUT_MINUTES: 15
+2026-11-04T18:53:10.0885801Z ##[endgroup]
+2026-11-04T18:53:10.3643668Z Syncing repository: numpy/numpy
+2026-11-04T18:53:10.3645662Z ##[group]Getting Git version info
+2026-11-04T18:53:10.3646800Z Working directory is '/home/runner/work/numpy/numpy'
+2026-11-04T18:53:10.3647976Z [command]/usr/bin/git version
+2026-11-04T18:53:10.3709058Z git version 2.56.0
+2026-11-04T18:53:10.3734979Z ##[endgroup]
+2026-11-04T18:53:10.3745726Z Temporarily overriding HOME='/home/runner/work/_temp/f51f5f43-4514-454c-8164-b3a6d90a270e' before making global git config changes
+2026-11-04T18:53:10.3749209Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-04T18:53:10.3752794Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/numpy/numpy
+2026-11-04T18:53:10.3803477Z Deleting the contents of '/home/runner/work/numpy/numpy'
+2026-11-04T18:53:10.3807367Z ##[group]Determining repository object format
+2026-11-04T18:53:10.3809080Z ##[endgroup]
+2026-11-04T18:53:10.3810033Z ##[group]Initializing the repository
+2026-11-04T18:53:10.3813269Z [command]/usr/bin/git init /home/runner/work/numpy/numpy
+2026-11-04T18:53:10.3923086Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-04T18:53:10.3925015Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-04T18:53:10.3926256Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-04T18:53:10.3927794Z hint: call:
+2026-11-04T18:53:10.3928324Z hint:
+2026-11-04T18:53:10.3928970Z hint: 	git config --global init.defaultBranch <name>
+2026-11-04T18:53:10.3930009Z hint:
+2026-11-04T18:53:10.3930801Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-04T18:53:10.3931989Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-04T18:53:10.3933457Z hint:
+2026-11-04T18:53:10.3934338Z hint: 	git branch -m <name>
+2026-11-04T18:53:10.3935306Z hint:
+2026-11-04T18:53:10.3937063Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-04T18:53:10.3938568Z Initialized empty Git repository in /home/runner/work/numpy/numpy/.git/
+2026-11-04T18:53:10.3945953Z [command]/usr/bin/git remote add origin https://github.com/numpy/numpy
+2026-11-04T18:53:10.3994295Z ##[endgroup]
+2026-11-04T18:53:10.3995969Z ##[group]Disabling automatic garbage collection
+2026-11-04T18:53:10.3998252Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-04T18:53:10.4032895Z ##[endgroup]
+2026-11-04T18:53:10.4033763Z ##[group]Setting up auth
+2026-11-04T18:53:10.4034378Z Removing SSH command configuration
+2026-11-04T18:53:10.4040111Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-04T18:53:10.4080671Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-04T18:53:10.4453608Z Removing HTTP extra header
+2026-11-04T18:53:10.4460860Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-04T18:53:10.4505475Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-04T18:53:10.4780470Z Removing includeIf entries pointing to credentials config files
+2026-11-04T18:53:10.4785993Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T18:53:10.4827225Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-04T18:53:10.5084970Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b94fea43-d810-4067-bf79-fd94b3f62814.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-04T18:53:10.5134050Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/numpy/numpy/.git.path /home/runner/work/_temp/git-credentials-b94fea43-d810-4067-bf79-fd94b3f62814.config
+2026-11-04T18:53:10.5171957Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/numpy/numpy/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b94fea43-d810-4067-bf79-fd94b3f62814.config
+2026-11-04T18:53:10.5205750Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b94fea43-d810-4067-bf79-fd94b3f62814.config
+2026-11-04T18:53:10.5240463Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b94fea43-d810-4067-bf79-fd94b3f62814.config
+2026-11-04T18:53:10.5272332Z ##[endgroup]
+2026-11-04T18:53:10.5273975Z ##[group]Fetching the repository
+2026-11-04T18:53:10.5281678Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/tags/*:refs/tags/* +daad78d585d1b35d679005b1fa8e7f475c1944d1:refs/remotes/pull/33110/merge
+2026-11-04T18:53:22.0072002Z From https://github.com/numpy/numpy
+2026-11-04T18:53:22.0073243Z  * [new tag]           enable_separate_by_default -> enable_separate_by_default
+2026-11-04T18:53:22.0074688Z  * [new tag]           pre-removal-numpybook      -> pre-removal-numpybook
+2026-11-04T18:53:22.0075846Z  * [new tag]           v0.2.0                     -> v0.2.0
+2026-11-04T18:53:22.0077153Z  * [new tag]           v0.2.2                     -> v0.2.2
+2026-11-04T18:53:22.0078537Z  * [new tag]           v0.3.0                     -> v0.3.0
+2026-11-04T18:53:22.0079780Z  * [new tag]           v0.3.2                     -> v0.3.2
+2026-11-04T18:53:22.0080945Z  * [new tag]           v0.4.2b1                   -> v0.4.2b1
+2026-11-04T18:53:22.0082142Z  * [new tag]           v0.6.0                     -> v0.6.0
+2026-11-04T18:53:22.0083316Z  * [new tag]           v0.6.1                     -> v0.6.1
+2026-11-04T18:53:22.0084498Z  * [new tag]           v0.8.4                     -> v0.8.4
+2026-11-04T18:53:22.0085770Z  * [new tag]           v0.9.2                     -> v0.9.2
+2026-11-04T18:53:22.0087259Z  * [new tag]           v0.9.4                     -> v0.9.4
+2026-11-04T18:53:22.0088548Z  * [new tag]           v0.9.5                     -> v0.9.5
+2026-11-04T18:53:22.0089333Z  * [new tag]           v0.9.6                     -> v0.9.6
+2026-11-04T18:53:22.0090058Z  * [new tag]           v0.9.8                     -> v0.9.8
+2026-11-04T18:53:22.0090719Z  * [new tag]           v1.0                       -> v1.0
+2026-11-04T18:53:22.0091446Z  * [new tag]           v1.0.1                     -> v1.0.1
+2026-11-04T18:53:22.0092165Z  * [new tag]           v1.0.2                     -> v1.0.2
+2026-11-04T18:53:22.0092624Z  * [new tag]           v1.0.3                     -> v1.0.3
+2026-11-04T18:53:22.0093163Z  * [new tag]           v1.0.3.1                   -> v1.0.3.1
+2026-11-04T18:53:22.0093874Z  * [new tag]           v1.0.4                     -> v1.0.4
+2026-11-04T18:53:22.0094418Z  * [new tag]           v1.0b1                     -> v1.0b1
+2026-11-04T18:53:22.0096553Z  * [new tag]           v1.0b2                     -> v1.0b2
+2026-11-04T18:53:22.0097485Z  * [new tag]           v1.0b3                     -> v1.0b3
+2026-11-04T18:53:22.0097940Z  * [new tag]           v1.0b4                     -> v1.0b4
+2026-11-04T18:53:22.0098389Z  * [new tag]           v1.0b5                     -> v1.0b5
+2026-11-04T18:53:22.0098865Z  * [new tag]           v1.0rc1                    -> v1.0rc1
+2026-11-04T18:53:22.0099517Z  * [new tag]           v1.0rc2                    -> v1.0rc2
+2026-11-04T18:53:22.0100166Z  * [new tag]           v1.0rc3                    -> v1.0rc3
+2026-11-04T18:53:22.0100644Z  * [new tag]           v1.1.0                     -> v1.1.0
+2026-11-04T18:53:22.0101061Z  * [new tag]           v1.1.0rc1                  -> v1.1.0rc1
+2026-11-04T18:53:22.0101478Z  * [new tag]           v1.1.1                     -> v1.1.1
+2026-11-04T18:53:22.0101898Z  * [new tag]           v1.1.1rc1                  -> v1.1.1rc1
+2026-11-04T18:53:22.0102333Z  * [new tag]           v1.1.1rc2                  -> v1.1.1rc2
+2026-11-04T18:53:22.0102761Z  * [new tag]           v1.10.0                    -> v1.10.0
+2026-11-04T18:53:22.0103216Z  * [new tag]           v1.10.0.post2              -> v1.10.0.post2
+2026-11-04T18:53:22.0103666Z  * [new tag]           v1.10.0b1                  -> v1.10.0b1
+2026-11-04T18:53:22.0104138Z  * [new tag]           v1.10.0rc2                 -> v1.10.0rc2
+2026-11-04T18:53:22.0104647Z  * [new tag]           v1.10.1                    -> v1.10.1
+2026-11-04T18:53:22.0105140Z  * [new tag]           v1.10.2                    -> v1.10.2
+2026-11-04T18:53:22.0105569Z  * [new tag]           v1.10.2rc1                 -> v1.10.2rc1
+2026-11-04T18:53:22.0105990Z  * [new tag]           v1.10.2rc2                 -> v1.10.2rc2
+2026-11-04T18:53:22.0106407Z  * [new tag]           v1.10.3                    -> v1.10.3
+2026-11-04T18:53:22.0107102Z  * [new tag]           v1.10.4                    -> v1.10.4
+2026-11-04T18:53:22.0107543Z  * [new tag]           v1.11.0                    -> v1.11.0
+2026-11-04T18:53:22.0108212Z  * [new tag]           v1.11.0b1                  -> v1.11.0b1
+2026-11-04T18:53:22.0108633Z  * [new tag]           v1.11.0b2                  -> v1.11.0b2
+2026-11-04T18:53:22.0109047Z  * [new tag]           v1.11.0b3                  -> v1.11.0b3
+2026-11-04T18:53:22.0109464Z  * [new tag]           v1.11.0rc1                 -> v1.11.0rc1
+2026-11-04T18:53:22.0109892Z  * [new tag]           v1.11.0rc2                 -> v1.11.0rc2
+2026-11-04T18:53:22.0110353Z  * [new tag]           v1.11.1                    -> v1.11.1
+2026-11-04T18:53:22.0110772Z  * [new tag]           v1.11.1rc1                 -> v1.11.1rc1
+2026-11-04T18:53:22.0111185Z  * [new tag]           v1.11.2                    -> v1.11.2
+2026-11-04T18:53:22.0111592Z  * [new tag]           v1.11.2rc1                 -> v1.11.2rc1
+2026-11-04T18:53:22.0112004Z  * [new tag]           v1.11.3                    -> v1.11.3
+2026-11-04T18:53:22.0112405Z  * [new tag]           v1.12.0                    -> v1.12.0
+2026-11-04T18:53:22.0112841Z  * [new tag]           v1.12.0b1                  -> v1.12.0b1
+2026-11-04T18:53:22.0113264Z  * [new tag]           v1.12.0rc1                 -> v1.12.0rc1
+2026-11-04T18:53:22.0113679Z  * [new tag]           v1.12.0rc2                 -> v1.12.0rc2
+2026-11-04T18:53:22.0114089Z  * [new tag]           v1.12.1                    -> v1.12.1
+2026-11-04T18:53:22.0193513Z  * [new tag]           v1.12.1rc1                 -> v1.12.1rc1
+2026-11-04T18:53:22.0194616Z  * [new tag]           v1.13.0                    -> v1.13.0
+2026-11-04T18:53:22.0195501Z  * [new tag]           v1.13.0rc1                 -> v1.13.0rc1
+2026-11-04T18:53:22.0196392Z  * [new tag]           v1.13.0rc2                 -> v1.13.0rc2
+2026-11-04T18:53:22.0197389Z  * [new tag]           v1.13.1                    -> v1.13.1
+2026-11-04T18:53:22.0198185Z  * [new tag]           v1.13.2                    -> v1.13.2
+2026-11-04T18:53:22.0199080Z  * [new tag]           v1.13.3                    -> v1.13.3
+2026-11-04T18:53:22.0200345Z  * [new tag]           v1.14.0                    -> v1.14.0
+2026-11-04T18:53:22.0201158Z  * [new tag]           v1.14.0rc1                 -> v1.14.0rc1
+2026-11-04T18:53:22.0201947Z  * [new tag]           v1.14.1                    -> v1.14.1
+2026-11-04T18:53:22.0202740Z  * [new tag]           v1.14.2                    -> v1.14.2
+2026-11-04T18:53:22.0203498Z  * [new tag]           v1.14.3                    -> v1.14.3
+2026-11-04T18:53:22.0204252Z  * [new tag]           v1.14.4                    -> v1.14.4
+2026-11-04T18:53:22.0205029Z  * [new tag]           v1.14.5                    -> v1.14.5
+2026-11-04T18:53:22.0205811Z  * [new tag]           v1.14.6                    -> v1.14.6
+2026-11-04T18:53:22.0206583Z  * [new tag]           v1.15.0                    -> v1.15.0
+2026-11-04T18:53:22.0207728Z  * [new tag]           v1.15.0rc1                 -> v1.15.0rc1
+2026-11-04T18:53:22.0208533Z  * [new tag]           v1.15.0rc2                 -> v1.15.0rc2
+2026-11-04T18:53:22.0209344Z  * [new tag]           v1.15.1                    -> v1.15.1
+2026-11-04T18:53:22.0210086Z  * [new tag]           v1.15.2                    -> v1.15.2
+2026-11-04T18:53:22.0210917Z  * [new tag]           v1.15.3                    -> v1.15.3
+2026-11-04T18:53:22.0211675Z  * [new tag]           v1.15.4                    -> v1.15.4
+2026-11-04T18:53:22.0212430Z  * [new tag]           v1.16.0                    -> v1.16.0
+2026-11-04T18:53:22.0213182Z  * [new tag]           v1.16.0rc1                 -> v1.16.0rc1
+2026-11-04T18:53:22.0213979Z  * [new tag]           v1.16.0rc2                 -> v1.16.0rc2
+2026-11-04T18:53:22.0214753Z  * [new tag]           v1.16.1                    -> v1.16.1
+2026-11-04T18:53:22.0215321Z  * [new tag]           v1.16.2                    -> v1.16.2
+2026-11-04T18:53:22.0216045Z  * [new tag]           v1.16.3                    -> v1.16.3
+2026-11-04T18:53:22.0217043Z  * [new tag]           v1.16.4                    -> v1.16.4
+2026-11-04T18:53:22.0217824Z  * [new tag]           v1.16.5                    -> v1.16.5
+2026-11-04T18:53:22.0218844Z  * [new tag]           v1.16.6                    -> v1.16.6
+2026-11-04T18:53:22.0219554Z  * [new tag]           v1.17.0                    -> v1.17.0
+2026-11-04T18:53:22.0220275Z  * [new tag]           v1.17.0rc1                 -> v1.17.0rc1
+2026-11-04T18:53:22.0220858Z  * [new tag]           v1.17.0rc2                 -> v1.17.0rc2
+2026-11-04T18:53:22.0221326Z  * [new tag]           v1.17.1                    -> v1.17.1
+2026-11-04T18:53:22.0221772Z  * [new tag]           v1.17.2                    -> v1.17.2
+2026-11-04T18:53:22.0222206Z  * [new tag]           v1.17.3                    -> v1.17.3
+2026-11-04T18:53:22.0222641Z  * [new tag]           v1.17.4                    -> v1.17.4
+2026-11-04T18:53:22.0223077Z  * [new tag]           v1.17.5                    -> v1.17.5
+2026-11-04T18:53:22.0223520Z  * [new tag]           v1.18.0                    -> v1.18.0
+2026-11-04T18:53:22.0223956Z  * [new tag]           v1.18.0rc1                 -> v1.18.0rc1
+2026-11-04T18:53:22.0224414Z  * [new tag]           v1.18.1                    -> v1.18.1
+2026-11-04T18:53:22.0224858Z  * [new tag]           v1.18.2                    -> v1.18.2
+2026-11-04T18:53:22.0225299Z  * [new tag]           v1.18.3                    -> v1.18.3
+2026-11-04T18:53:22.0225737Z  * [new tag]           v1.18.4                    -> v1.18.4
+2026-11-04T18:53:22.0226169Z  * [new tag]           v1.18.5                    -> v1.18.5
+2026-11-04T18:53:22.0226598Z  * [new tag]           v1.19.0                    -> v1.19.0
+2026-11-04T18:53:22.0227331Z  * [new tag]           v1.19.0rc1                 -> v1.19.0rc1
+2026-11-04T18:53:22.0227801Z  * [new tag]           v1.19.0rc2                 -> v1.19.0rc2
+2026-11-04T18:53:22.0228245Z  * [new tag]           v1.19.1                    -> v1.19.1
+2026-11-04T18:53:22.0228675Z  * [new tag]           v1.19.2                    -> v1.19.2
+2026-11-04T18:53:22.0229102Z  * [new tag]           v1.19.3                    -> v1.19.3
+2026-11-04T18:53:22.0229716Z  * [new tag]           v1.19.4                    -> v1.19.4
+2026-11-04T18:53:22.0230158Z  * [new tag]           v1.19.5                    -> v1.19.5
+2026-11-04T18:53:22.0230589Z  * [new tag]           v1.2.0                     -> v1.2.0
+2026-11-04T18:53:22.0231032Z  * [new tag]           v1.2.0b1                   -> v1.2.0b1
+2026-11-04T18:53:22.0231486Z  * [new tag]           v1.2.0b2                   -> v1.2.0b2
+2026-11-04T18:53:22.0231932Z  * [new tag]           v1.2.0rc1                  -> v1.2.0rc1
+2026-11-04T18:53:22.0232386Z  * [new tag]           v1.2.0rc2                  -> v1.2.0rc2
+[... 2352 lines removed by TriageCore ...]
+2026-11-04T19:00:09.8081288Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 97%]
+2026-11-04T19:00:09.9032112Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 97%]
+2026-11-04T19:00:09.9771426Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mX[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 97%]
+2026-11-04T19:00:10.0561420Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 97%]
+2026-11-04T19:00:10.1301673Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 97%]
+2026-11-04T19:00:10.2153766Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 98%]
+2026-11-04T19:00:10.2911192Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 98%]
+2026-11-04T19:00:10.3751576Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 98%]
+2026-11-04T19:00:10.4362737Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 98%]
+2026-11-04T19:00:10.5327949Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 98%]
+2026-11-04T19:00:10.5972399Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 98%]
+2026-11-04T19:00:10.7001477Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 98%]
+2026-11-04T19:00:10.7968383Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 99%]
+2026-11-04T19:00:10.8298371Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 99%]
+2026-11-04T19:00:10.8941267Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 99%]
+2026-11-04T19:00:10.9841741Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 99%]
+2026-11-04T19:00:11.0771309Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 99%]
+2026-11-04T19:00:11.1515890Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 99%]
+2026-11-04T19:00:11.7389983Z [0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 99%]
+2026-11-04T19:00:16.5077103Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                              [100%][0m
+2026-11-04T19:00:16.5079215Z =================================== XPASSES ====================================
+2026-11-04T19:00:16.7445702Z ============================= slowest 10 durations =============================
+2026-11-04T19:00:16.7457912Z 46.17s call     build-install/usr/lib/python3.12/site-packages/numpy/_core/tests/test_limited_api.py::test_limited_api
+2026-11-04T19:00:16.7460039Z 19.55s call     build-install/usr/lib/python3.12/site-packages/numpy/_core/tests/test_records.py::TestFromrecords::test_recarray_fromfile_massive
+2026-11-04T19:00:16.7462365Z 16.06s setup    build-install/usr/lib/python3.12/site-packages/numpy/_core/tests/test_cython.py::test_is_timedelta64_object
+2026-11-04T19:00:16.7464698Z 4.99s call     build-install/usr/lib/python3.12/site-packages/numpy/_core/tests/test_multithreading.py::test_parallel_ufunc_execution
+2026-11-04T19:00:16.7467884Z 4.20s setup    build-install/usr/lib/python3.12/site-packages/numpy/f2py/tests/test_quoted_character.py::TestQuotedCharacter::test_quoted_character
+2026-11-04T19:00:16.7469783Z 4.00s call     build-install/usr/lib/python3.12/site-packages/numpy/_core/tests/test_multithreading.py::test_blas_gemm_thread_safety
+2026-11-04T19:00:16.7471291Z 3.94s call     build-install/usr/lib/python3.12/site-packages/numpy/f2py/tests/test_f2py2e.py::test_freethreading_compatible
+2026-11-04T19:00:16.7472870Z 3.94s setup    build-install/usr/lib/python3.12/site-packages/numpy/f2py/tests/test_assumed_shape.py::TestAssumedShapeSumExample::test_all
+2026-11-04T19:00:16.7474487Z 3.93s setup    build-install/usr/lib/python3.12/site-packages/numpy/f2py/tests/test_usercode.py::TestUserCode::test_user_code_success
+2026-11-04T19:00:16.7475740Z 3.78s setup    build-install/usr/lib/python3.12/site-packages/numpy/f2py/tests/test_size.py::TestSizeSumExample::test_all
+2026-11-04T19:00:16.8938321Z [36m[1m=========================== short test summary info ============================[0m
+2026-11-04T19:00:16.8940402Z [33mSKIPPED[0m [1] numpy/_core/tests/test_arrayprint.py:538: hypothesis is not installed
+2026-11-04T19:00:16.8942242Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7039: No French locale available
+2026-11-04T19:00:16.8943769Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7047: No French locale available
+2026-11-04T19:00:16.8945267Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7055: No French locale available
+2026-11-04T19:00:16.8946929Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7075: No French locale available
+2026-11-04T19:00:16.8948380Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7095: No French locale available
+2026-11-04T19:00:16.8949816Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7102: No French locale available
+2026-11-04T19:00:16.8951267Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7129: No French locale available
+2026-11-04T19:00:16.8952463Z [33mSKIPPED[0m [2] numpy/_core/tests/test_multiarray.py:7140: No French locale available
+2026-11-04T19:00:16.8953703Z [33mSKIPPED[0m [1] numpy/testing/_private/utils.py:2713: 20.0 GB memory required, but 13.930123264 GB available
+2026-11-04T19:00:16.8955031Z [33mSKIPPED[0m [3] numpy/testing/_private/utils.py:2713: 14.0 GB memory required, but 13.981708288 GB available
+2026-11-04T19:00:16.8956246Z [33mSKIPPED[0m [1] numpy/_core/tests/test_arrayprint.py:1343: numpy_quaddtype not installed
+2026-11-04T19:00:16.8957642Z [33mSKIPPED[0m [1] numpy/_core/tests/test_cpu_features.py:223: Only one non-baseline feature detected.
+2026-11-04T19:00:16.8958802Z [33mSKIPPED[0m [1] numpy/_core/tests/test_cpu_features.py:79: Only for Linux and Power
+2026-11-04T19:00:16.8959617Z [33mSKIPPED[0m [1] numpy/_core/tests/test_cpu_features.py:79: Only for Linux and IBM Z
+2026-11-04T19:00:16.8960261Z [33mSKIPPED[0m [1] numpy/_core/tests/test_cpu_features.py:79: Only for Linux and ARM
+2026-11-04T19:00:16.8960933Z [33mSKIPPED[0m [1] numpy/_core/tests/test_cpu_features.py:79: Only for Linux and LoongArch
+2026-11-04T19:00:16.8961596Z [33mSKIPPED[0m [1] numpy/_core/tests/test_cpu_features.py:79: Only for Linux and RISC-V
+2026-11-04T19:00:16.8962531Z [33mSKIPPED[0m [1] numpy/_core/tests/test_multiarray.py:12299: could not import 'concurrent.interpreters': No module named 'concurrent.interpreters'
+2026-11-04T19:00:16.8963384Z [33mSKIPPED[0m [1] numpy/_core/tests/test_numeric.py:2929: hypothesis is not installed
+2026-11-04T19:00:16.8964106Z [33mSKIPPED[0m [1] numpy/_core/tests/test_cython.py:407: Tests behavior that happens on Python 3.14 and newer
+2026-11-04T19:00:16.8964790Z [33mSKIPPED[0m [1] numpy/_core/tests/test_print.py:193: No French locale available
+2026-11-04T19:00:16.8965372Z [33mSKIPPED[0m [1] numpy/_core/tests/test_print.py:196: No French locale available
+2026-11-04T19:00:16.8965989Z [33mSKIPPED[0m [1] numpy/_core/tests/test_print.py:199: No French locale available
+2026-11-04T19:00:16.8967070Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:269: BUG #2376
+2026-11-04T19:00:16.8967775Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:276: BUG #2376
+2026-11-04T19:00:16.8968345Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:284: array repr problem
+2026-11-04T19:00:16.8968952Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:303: No French locale available
+2026-11-04T19:00:16.8969572Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:307: No French locale available
+2026-11-04T19:00:16.8970183Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:312: No French locale available
+2026-11-04T19:00:16.8970791Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:317: No French locale available
+2026-11-04T19:00:16.8971401Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:322: No French locale available
+2026-11-04T19:00:16.8972069Z [33mSKIPPED[0m [1] numpy/_core/tests/test_longdouble.py:353: only need to run on musllinux_x86_64
+2026-11-04T19:00:16.8972811Z [33mSKIPPED[0m [210] numpy/_core/tests/test_simd.py: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8973563Z [33mSKIPPED[0m [20] numpy/_core/tests/test_simd.py:696: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8974305Z [33mSKIPPED[0m [20] numpy/_core/tests/test_simd.py:716: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8975040Z [33mSKIPPED[0m [20] numpy/_core/tests/test_simd.py:736: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8975760Z [33mSKIPPED[0m [20] numpy/_core/tests/test_simd.py:762: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8976488Z [33mSKIPPED[0m [20] numpy/_core/tests/test_simd.py:799: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8977397Z [33mSKIPPED[0m [20] numpy/_core/tests/test_simd.py:838: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8978140Z [33mSKIPPED[0m [20] numpy/_core/tests/test_simd.py:885: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8978886Z [33mSKIPPED[0m [50] numpy/_core/tests/test_simd.py:1023: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8979639Z [33mSKIPPED[0m [160] numpy/_core/tests/test_simd.py:1086: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8980290Z [33mSKIPPED[0m [2] numpy/_core/tests/test_stringdtype.py:1058: no na support
+2026-11-04T19:00:16.8980876Z [33mSKIPPED[0m [1] numpy/_core/tests/test_mem_policy.py:382: too slow, see gh-23975
+2026-11-04T19:00:16.8981586Z [33mSKIPPED[0m [1] numpy/_core/tests/test_nep50_promotions.py:93: `huge_int -> string -> longdouble` failed
+2026-11-04T19:00:16.8982504Z [33mSKIPPED[0m [4] numpy/_core/tests/test_nep50_promotions.py:259: hypothesis is not installed
+2026-11-04T19:00:16.8983363Z [33mSKIPPED[0m [2] numpy/_core/tests/test_stringdtype.py:212: does not have an na object
+2026-11-04T19:00:16.8983995Z [33mSKIPPED[0m [1] numpy/_core/tests/test_numeric.py:249: Out of range of int32
+2026-11-04T19:00:16.8984606Z [33mSKIPPED[0m [1] numpy/_core/tests/test_scalarmath.py:877: hypothesis is not installed
+2026-11-04T19:00:16.8985236Z [33mSKIPPED[0m [1] numpy/_core/tests/test_scalarmath.py:890: hypothesis is not installed
+2026-11-04T19:00:16.8985858Z [33mSKIPPED[0m [1] numpy/_core/tests/test_scalarmath.py:903: hypothesis is not installed
+2026-11-04T19:00:16.8986479Z [33mSKIPPED[0m [7] numpy/_core/tests/test_scalarmath.py:980: broken on some platforms
+2026-11-04T19:00:16.8987448Z [33mSKIPPED[0m [1] numpy/_core/tests/test_scalarprint.py:332: only applies to ppc double-double values
+2026-11-04T19:00:16.8988207Z [33mSKIPPED[0m [32] numpy/_core/tests/test_simd.py:230: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8988941Z [33mSKIPPED[0m [40] numpy/_core/tests/test_simd.py:317: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8989676Z [33mSKIPPED[0m [8] numpy/_core/tests/test_simd.py:443: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8990695Z [33mSKIPPED[0m [12] numpy/_core/tests/test_simd.py:491: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8991429Z [33mSKIPPED[0m [8] numpy/_core/tests/test_simd.py:586: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8992162Z [33mSKIPPED[0m [12] numpy/_core/tests/test_simd.py:597: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8992890Z [33mSKIPPED[0m [32] numpy/_core/tests/test_simd.py:624: target 'X86_V4' isn't supported by current machine
+2026-11-04T19:00:16.8993798Z [33mSKIPPED[0m [1] numpy/_core/tests/test_multiarray.py:5336: this tests the error messages when trying toprotocol 5 although it is not available
+2026-11-04T19:00:16.8994684Z [33mSKIPPED[0m [42] numpy/_core/tests/test_strings.py:1098: Bytes dtype does not support non-ascii input
+2026-11-04T19:00:16.8995421Z [33mSKIPPED[0m [2] numpy/_core/tests/test_strings.py:443: Bytes dtype does not support non-ascii input
+2026-11-04T19:00:16.8996171Z [33mSKIPPED[0m [2] numpy/_core/tests/test_strings.py:466: Bytes dtype does not support non-ascii input
+2026-11-04T19:00:16.8997084Z [33mSKIPPED[0m [1] numpy/_core/tests/test_strings.py:511: Bytes dtype does not support non-ascii input
+2026-11-04T19:00:16.8997842Z [33mSKIPPED[0m [5] numpy/_core/tests/test_strings.py:677: Bytes dtype does not support non-ascii input
+2026-11-04T19:00:16.8998521Z [33mSKIPPED[0m [4] numpy/_core/tests/test_umath.py:5342: For generic signatures only
+2026-11-04T19:00:16.8999130Z [33mSKIPPED[0m [56] numpy/_core/tests/test_umath.py:5358: For generic signatures only
+2026-11-04T19:00:16.8999820Z [33mSKIPPED[0m [1] numpy/_core/tests/test_umath_complex.py:128: cexp(nan + 0I) is wrong on most platforms
+2026-11-04T19:00:16.9000653Z [33mSKIPPED[0m [1] numpy/_core/tests/test_umath_complex.py:496: Complex arithmetic with signed zero fails on most platforms
+2026-11-04T19:00:16.9001582Z [33mSKIPPED[0m [1] numpy/lib/tests/test_function_base.py:4427: hypothesis is not installed
+2026-11-04T19:00:16.9002270Z [33mSKIPPED[0m [36] numpy/lib/tests/test_function_base.py:4457: Weights not supported by method.
+2026-11-04T19:00:16.9002962Z [33mSKIPPED[0m [36] numpy/lib/tests/test_function_base.py:4494: Weights not supported by method.
+2026-11-04T19:00:16.9003634Z [33mSKIPPED[0m [1] numpy/lib/tests/test_function_base.py:4760: hypothesis is not installed
+2026-11-04T19:00:16.9004276Z [33mSKIPPED[0m [1] numpy/lib/tests/test_function_base.py:4779: hypothesis is not installed
+2026-11-04T19:00:16.9004911Z [33mSKIPPED[0m [1] numpy/lib/tests/test_function_base.py:4792: hypothesis is not installed
+2026-11-04T19:00:16.9005615Z [33mSKIPPED[0m [1] numpy/lib/tests/test_histograms.py:421: Bad memory reports lead to OOM in ci testing
+2026-11-04T19:00:16.9006372Z [33mSKIPPED[0m [1] numpy/f2py/tests/test_f2py2e.py:603: Consistently fails on CI; noisy so skip not xfail.
+2026-11-04T19:00:16.9007260Z [33mSKIPPED[0m [1] numpy/f2py/tests/test_f2py2e.py:826: Consistently fails on CI; noisy so skip not xfail.
+2026-11-04T19:00:16.9007964Z [33mSKIPPED[0m [1] numpy/lib/tests/test_function_base.py:2412: hypothesis is not installed
+2026-11-04T19:00:16.9008610Z [33mSKIPPED[0m [1] numpy/lib/tests/test_function_base.py:2422: hypothesis is not installed
+2026-11-04T19:00:16.9009258Z [33mSKIPPED[0m [1] numpy/lib/tests/test_function_base.py:2467: numpy_quaddtype not installed
+2026-11-04T19:00:16.9009969Z [33mSKIPPED[0m [14] numpy/lib/tests/test_nanfunctions.py:582: `axis != None` not supported for 0d arrays
+2026-11-04T19:00:16.9010711Z [33mSKIPPED[0m [14] numpy/lib/tests/test_nanfunctions.py:641: `axis != None` not supported for 0d arrays
+2026-11-04T19:00:16.9011454Z [33mSKIPPED[0m [14] numpy/lib/tests/test_nanfunctions.py:751: `axis != None` not supported for 0d arrays
+2026-11-04T19:00:16.9012191Z [33mSKIPPED[0m [8] numpy/lib/tests/test_nanfunctions.py:1197: `axis != None` not supported for 0d arrays
+2026-11-04T19:00:16.9013115Z [33mSKIPPED[0m [1] numpy/lib/tests/test_loadtxt.py:745: half assignment currently uses Python float converter
+2026-11-04T19:00:16.9013988Z [33mSKIPPED[0m [8] numpy/lib/tests/test_nanfunctions.py:1399: `axis != None` not supported for 0d arrays
+2026-11-04T19:00:16.9014672Z [33mSKIPPED[0m [1] numpy/linalg/tests/test_linalg.py:2128: Numpy xerbla not linked in.
+2026-11-04T19:00:16.9015363Z [33mSKIPPED[0m [1] numpy/linalg/tests/test_linalg.py:2366: Bad memory reports lead to OOM in ci testing
+2026-11-04T19:00:16.9016106Z [33mSKIPPED[0m [14] numpy/lib/tests/test_nanfunctions.py:149: `axis != None` not supported for 0d arrays
+2026-11-04T19:00:16.9016983Z [33mSKIPPED[0m [14] numpy/lib/tests/test_nanfunctions.py:302: `axis != None` not supported for 0d arrays
+2026-11-04T19:00:16.9017640Z [33mSKIPPED[0m [5] numpy/random/tests/test_direct.py:388: cffi not available
+2026-11-04T19:00:16.9018226Z [33mSKIPPED[0m [1] numpy/random/tests/test_extending.py:122: requires numba and cffi
+2026-11-04T19:00:16.9018804Z [33mSKIPPED[0m [1] numpy/random/tests/test_extending.py:127: requires cffi
+2026-11-04T19:00:16.9019414Z [33mSKIPPED[0m [1] numpy/random/tests/test_smoke.py:130: Advance is not supported by MT19937
+2026-11-04T19:00:16.9020076Z [33mSKIPPED[0m [1] numpy/random/tests/test_smoke.py:130: Advance is not supported by SFC64
+2026-11-04T19:00:16.9020721Z [33mSKIPPED[0m [1] numpy/random/tests/test_smoke.py:148: Jump is not supported by SFC64
+2026-11-04T19:00:16.9021392Z [33mSKIPPED[0m [1] numpy/tests/test_configtool.py:26: `numpy-config` not expected to be installed
+2026-11-04T19:00:16.9022091Z [33mSKIPPED[0m [1] numpy/tests/test_configtool.py:30: `numpy-config` not expected to be installed
+2026-11-04T19:00:16.9022789Z [33mSKIPPED[0m [1] numpy/tests/test_configtool.py:34: `numpy-config` not expected to be installed
+2026-11-04T19:00:16.9023505Z [33mSKIPPED[0m [1] numpy/tests/test_configtool.py:39: numpy must be installed to check its entrypoints
+2026-11-04T19:00:16.9024245Z [33mSKIPPED[0m [1] numpy/tests/test_configtool.py:46: numpy.pc is only available when numpy is installed
+2026-11-04T19:00:16.9024939Z [33mSKIPPED[0m [1] numpy/tests/test_ctypeslib.py:228: Broken in 3.12.0rc1, see gh-24399
+2026-11-04T19:00:16.9026483Z [33mXFAIL[0m numpy/_core/tests/test_arrayprint.py::[1mTestArrayRepr::test_object_subclass[0m - See gh-10544
+2026-11-04T19:00:16.9027728Z [33mXFAIL[0m numpy/_core/tests/test_datetime.py::[1mTestDateTime::test_limit_str_roundtrip[-1-W][0m - gh-13197
+2026-11-04T19:00:16.9028644Z [33mXFAIL[0m numpy/_core/tests/test_datetime.py::[1mTestDateTime::test_limit_str_roundtrip[-1-10D][0m - similar to gh-13197
+2026-11-04T19:00:16.9029544Z [33mXFAIL[0m numpy/_core/tests/test_datetime.py::[1mTestDateTime::test_limit_str_roundtrip[1-W][0m - gh-13197
+2026-11-04T19:00:16.9030432Z [33mXFAIL[0m numpy/_core/tests/test_datetime.py::[1mTestDateTime::test_limit_str_roundtrip[1-10D][0m - similar to gh-13197
+2026-11-04T19:00:16.9031326Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[b-V][0m - V -> b cast intentionally skipped
+2026-11-04T19:00:16.9032203Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[h-V][0m - V -> h cast intentionally skipped
+2026-11-04T19:00:16.9033052Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[i-V][0m - V -> i cast intentionally skipped
+2026-11-04T19:00:16.9033898Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[l-V][0m - V -> l cast intentionally skipped
+2026-11-04T19:00:16.9034748Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[q-V][0m - V -> q cast intentionally skipped
+2026-11-04T19:00:16.9035593Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[n-V][0m - V -> n cast intentionally skipped
+2026-11-04T19:00:16.9036442Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[p-V][0m - V -> p cast intentionally skipped
+2026-11-04T19:00:16.9037452Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[B-V][0m - V -> B cast intentionally skipped
+2026-11-04T19:00:16.9038585Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[H-V][0m - V -> H cast intentionally skipped
+2026-11-04T19:00:16.9039437Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[I-V][0m - V -> I cast intentionally skipped
+2026-11-04T19:00:16.9040284Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[L-V][0m - V -> L cast intentionally skipped
+2026-11-04T19:00:16.9041125Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[Q-V][0m - V -> Q cast intentionally skipped
+2026-11-04T19:00:16.9041956Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[N-V][0m - V -> N cast intentionally skipped
+2026-11-04T19:00:16.9042792Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[P-V][0m - V -> P cast intentionally skipped
+2026-11-04T19:00:16.9043652Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[e-V][0m - V -> e cast intentionally skipped
+2026-11-04T19:00:16.9044503Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[f-V][0m - V -> f cast intentionally skipped
+2026-11-04T19:00:16.9045343Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[d-V][0m - V -> d cast intentionally skipped
+2026-11-04T19:00:16.9046183Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[g-V][0m - V -> g cast intentionally skipped
+2026-11-04T19:00:16.9047197Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[F-V][0m - V -> F cast intentionally skipped
+2026-11-04T19:00:16.9048042Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[D-V][0m - V -> D cast intentionally skipped
+2026-11-04T19:00:16.9048877Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[G-V][0m - V -> G cast intentionally skipped
+2026-11-04T19:00:16.9050257Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[S-V][0m - V -> S50 cast intentionally skipped
+2026-11-04T19:00:16.9051811Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[U-V][0m - V -> U50 cast intentionally skipped
+2026-11-04T19:00:16.9053308Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[V-O][0m - O -> V50 cast intentionally skipped
+2026-11-04T19:00:16.9054420Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[M-V][0m - V -> M8[ms] cast intentionally skipped
+2026-11-04T19:00:16.9055301Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_copy_casts[m-V][0m - V -> m8[ms] cast intentionally skipped
+2026-11-04T19:00:16.9056189Z [33mXFAIL[0m numpy/_core/tests/test_nditer.py::[1mtest_iter_contig_flag_incorrect[0m - The contig flag was always buggy.
+2026-11-04T19:00:16.9057413Z [33mXFAIL[0m numpy/_core/tests/test_stringdtype.py::[1mtest_float_casts[longdouble][0m - numpy lacks an ld2a implementation
+2026-11-04T19:00:16.9058386Z [33mXFAIL[0m numpy/_core/tests/test_stringdtype.py::[1mtest_cfloat_casts[clongdouble][0m - numpy lacks an ld2a implementation
+2026-11-04T19:00:16.9059295Z [33mXFAIL[0m numpy/_core/tests/test_numeric.py::[1mTestNonarrayArgs::test_round_py_consistency[0m - gh-15896
+2026-11-04T19:00:16.9060292Z [33mXFAIL[0m numpy/_core/tests/test_ufunc.py::[1mtest_addition_reduce_negative_zero[False-e][0m - -0. propagation in sum currently requires initial
+2026-11-04T19:00:16.9061395Z [33mXFAIL[0m numpy/_core/tests/test_ufunc.py::[1mtest_addition_reduce_negative_zero[False-f][0m - -0. propagation in sum currently requires initial
+2026-11-04T19:00:16.9062550Z [33mXFAIL[0m numpy/_core/tests/test_ufunc.py::[1mtest_addition_reduce_negative_zero[False-d][0m - -0. propagation in sum currently requires initial
+2026-11-04T19:00:16.9063646Z [33mXFAIL[0m numpy/_core/tests/test_ufunc.py::[1mtest_addition_reduce_negative_zero[False-g][0m - -0. propagation in sum currently requires initial
+2026-11-04T19:00:16.9064910Z [33mXFAIL[0m numpy/_core/tests/test_ufunc.py::[1mtest_addition_reduce_negative_zero[False-F][0m - -0. propagation in sum currently requires initial
+2026-11-04T19:00:16.9066105Z [33mXFAIL[0m numpy/_core/tests/test_ufunc.py::[1mtest_addition_reduce_negative_zero[False-D][0m - -0. propagation in sum currently requires initial
+2026-11-04T19:00:16.9067337Z [33mXFAIL[0m numpy/_core/tests/test_ufunc.py::[1mtest_addition_reduce_negative_zero[False-G][0m - -0. propagation in sum currently requires initial
+2026-11-04T19:00:16.9068136Z [33mXFAIL[0m numpy/f2py/tests/test_f2py2e.py::[1mtest_f2py_skip[0m
+2026-11-04T19:00:16.9068917Z [33mXFAIL[0m numpy/lib/tests/test_loadtxt.py::[1mtest_nul_character_error[g][0m - longdouble/clongdouble assignment may misbehave.
+2026-11-04T19:00:16.9069890Z [33mXFAIL[0m numpy/lib/tests/test_loadtxt.py::[1mtest_nul_character_error[G][0m - longdouble/clongdouble assignment may misbehave.
+2026-11-04T19:00:16.9070871Z [33mXFAIL[0m numpy/lib/tests/test_loadtxt.py::[1mtest_no_thousands_support[G][0m - clongdouble assignment is buggy (uses `complex`?).
+2026-11-04T19:00:16.9071891Z [33mXFAIL[0m numpy/linalg/tests/test_linalg.py::[1mtest_blas64_geqrf_lwork_smoketest[0m - Numpy not compiled with 64-bit BLAS/LAPACK
+2026-11-04T19:00:16.9072806Z [33mXFAIL[0m numpy/ma/tests/test_core.py::[1mTestMaskedConstant::test_coercion_unicode[0m - See gh-9750
+2026-11-04T19:00:16.9073616Z [33mXFAIL[0m numpy/ma/tests/test_core.py::[1mTestMaskedConstant::test_coercion_bytes[0m - See gh-9750
+2026-11-04T19:00:16.9074334Z [33mXFAIL[0m numpy/tests/test_scripts.py::[1mtest_f2py[f2py][0m - Test is unreliable
+2026-11-04T19:00:16.9074995Z [33mXFAIL[0m numpy/tests/test_scripts.py::[1mtest_f2py[f2py3][0m - Test is unreliable
+2026-11-04T19:00:16.9075668Z [33mXFAIL[0m numpy/tests/test_scripts.py::[1mtest_f2py[f2py3.12][0m - Test is unreliable
+2026-11-04T19:00:16.9076358Z [33mXPASS[0m numpy/lib/tests/test_arraypad.py::[1mTestLinearRamp::test_object_array[0m
+2026-11-04T19:00:16.9077370Z [33m==== [32m49607 passed[0m, [33m[1m1071 skipped[0m, [33m[1m52 xfailed[0m, [33m[1m1 xpassed[0m[33m in 144.44s (0:02:24)[0m[33m ====[0m
+2026-11-04T19:00:19.2350687Z Post job cleanup.
+2026-11-04T19:00:19.3776980Z Post job cleanup.
+2026-11-04T19:00:19.4665369Z [command]/usr/bin/git version
+2026-11-04T19:00:19.4710976Z git version 2.56.0
+2026-11-04T19:00:19.4747566Z Temporarily overriding HOME='/home/runner/work/_temp/420c2d43-9d13-42b7-8c34-0a052bfdf2dc' before making global git config changes
+2026-11-04T19:00:19.4749342Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-04T19:00:19.4753503Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/numpy/numpy
+2026-11-04T19:00:19.4787892Z Removing SSH command configuration
+2026-11-04T19:00:19.4793940Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-04T19:00:19.4830785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-04T19:00:19.5058883Z Entering 'doc/source/_static/scipy-mathjax'
+2026-11-04T19:00:19.5105626Z Entering 'numpy/_core/src/common/pythoncapi-compat'
+2026-11-04T19:00:19.5152083Z Entering 'numpy/_core/src/highway'
+2026-11-04T19:00:19.5199499Z Entering 'numpy/_core/src/npysort/x86-simd-sort'
+2026-11-04T19:00:19.5248172Z Entering 'numpy/_core/src/umath/svml'
+2026-11-04T19:00:19.5294354Z Entering 'numpy/fft/pocketfft'
+2026-11-04T19:00:19.5341473Z Entering 'vendored-meson/meson'
+2026-11-04T19:00:19.5412658Z Removing HTTP extra header
+2026-11-04T19:00:19.5418806Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-04T19:00:19.5466226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-04T19:00:19.5718297Z Entering 'doc/source/_static/scipy-mathjax'
+2026-11-04T19:00:19.5766503Z Entering 'numpy/_core/src/common/pythoncapi-compat'
+2026-11-04T19:00:19.5814283Z Entering 'numpy/_core/src/highway'
+2026-11-04T19:00:19.5862264Z Entering 'numpy/_core/src/npysort/x86-simd-sort'
+2026-11-04T19:00:19.5911516Z Entering 'numpy/_core/src/umath/svml'
+2026-11-04T19:00:19.5958931Z Entering 'numpy/fft/pocketfft'
+2026-11-04T19:00:19.6006525Z Entering 'vendored-meson/meson'
+2026-11-04T19:00:19.6078321Z Removing includeIf entries pointing to credentials config files
+2026-11-04T19:00:19.6085586Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.6129293Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-04T19:00:19.6370777Z Entering 'doc/source/_static/scipy-mathjax'
+2026-11-04T19:00:19.6391800Z file:/home/runner/work/numpy/numpy/.git/modules/doc/source/_static/scipy-mathjax/config	remote.origin.url
+2026-11-04T19:00:19.6412489Z Entering 'numpy/_core/src/common/pythoncapi-compat'
+2026-11-04T19:00:19.6433182Z file:/home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/common/pythoncapi-compat/config	remote.origin.url
+2026-11-04T19:00:19.6453436Z Entering 'numpy/_core/src/highway'
+2026-11-04T19:00:19.6485610Z file:/home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/highway/config	remote.origin.url
+2026-11-04T19:00:19.6510338Z Entering 'numpy/_core/src/npysort/x86-simd-sort'
+2026-11-04T19:00:19.6532504Z file:/home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/npysort/x86-simd-sort/config	remote.origin.url
+2026-11-04T19:00:19.6554671Z Entering 'numpy/_core/src/umath/svml'
+2026-11-04T19:00:19.6577541Z file:/home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/umath/svml/config	remote.origin.url
+2026-11-04T19:00:19.6600359Z Entering 'numpy/fft/pocketfft'
+2026-11-04T19:00:19.6621155Z file:/home/runner/work/numpy/numpy/.git/modules/numpy/fft/pocketfft/config	remote.origin.url
+2026-11-04T19:00:19.6650219Z Entering 'vendored-meson/meson'
+2026-11-04T19:00:19.6676481Z file:/home/runner/work/numpy/numpy/.git/modules/vendored-meson/meson/config	remote.origin.url
+2026-11-04T19:00:19.6730904Z [command]/usr/bin/git config --file /home/runner/work/numpy/numpy/.git/modules/doc/source/_static/scipy-mathjax/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.6783949Z [command]/usr/bin/git config --file /home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/common/pythoncapi-compat/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.6822328Z [command]/usr/bin/git config --file /home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/highway/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.6857782Z [command]/usr/bin/git config --file /home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/npysort/x86-simd-sort/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.6893313Z [command]/usr/bin/git config --file /home/runner/work/numpy/numpy/.git/modules/numpy/_core/src/umath/svml/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.6927253Z [command]/usr/bin/git config --file /home/runner/work/numpy/numpy/.git/modules/numpy/fft/pocketfft/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.6960554Z [command]/usr/bin/git config --file /home/runner/work/numpy/numpy/.git/modules/vendored-meson/meson/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T19:00:19.7166588Z Cleaning up orphan processes

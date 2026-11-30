@@ -1,9 +1,475 @@
-===== Clang (ASAN_LSAN)/system.txt =====
-2026-11-02T04:59:48.2150000Z Evaluating Linux-LSan.if
-2026-11-02T04:59:48.2150000Z Evaluating: success()
-2026-11-02T04:59:48.2150000Z Result: true
-2026-11-02T04:59:48.4980000Z Job is waiting for a hosted runner to come online.
-2026-11-02T04:59:48.4980000Z Job is about to start running on the hosted runner: GitHub Actions 1001134455
-2026-11-02T04:59:48.4500000Z Requested labels: ubuntu-24.04
-2026-11-02T04:59:48.4500000Z Job defined at: pandas-dev/pandas/.github/workflows/unit-tests.yml@refs/pull/71823/merge
-2026-11-02T04:59:48.4500000Z Waiting for a runner to pick up this job...
+===== 27_Clang (ASAN_LSAN).txt =====
+﻿2026-11-02T04:59:50.4263022Z Current runner version: '2.338.2'
+2026-11-02T04:59:50.4278483Z ##[group]Runner Image Provisioner
+2026-11-02T04:59:50.4278998Z Hosted Compute Agent
+2026-11-02T04:59:50.4279342Z Version: 20261021.618
+2026-11-02T04:59:50.4279782Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T04:59:50.4280204Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T04:59:50.4280587Z Worker ID: {142d7867-63dd-4037-b55a-2c86e5f46965}
+2026-11-02T04:59:50.4281038Z Region: centralus
+2026-11-02T04:59:50.4281396Z Cloud: Azure
+2026-11-02T04:59:50.4281775Z ##[endgroup]
+2026-11-02T04:59:50.4282496Z ##[group]Operating System
+2026-11-02T04:59:50.4282836Z Ubuntu
+2026-11-02T04:59:50.4283196Z 24.04.5
+2026-11-02T04:59:50.4283500Z LTS
+2026-11-02T04:59:50.4283860Z ##[endgroup]
+2026-11-02T04:59:50.4284197Z ##[group]Runner Image
+2026-11-02T04:59:50.4284556Z Image: ubuntu-24.04
+2026-11-02T04:59:50.4284928Z Version: 20261025.353.1
+2026-11-02T04:59:50.4285703Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-02T04:59:50.4286820Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+2026-11-02T04:59:50.4287355Z ##[endgroup]
+2026-11-02T04:59:50.4288040Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T04:59:50.4289221Z Contents: read
+2026-11-02T04:59:50.4289616Z Metadata: read
+2026-11-02T04:59:50.4289950Z ##[endgroup]
+2026-11-02T04:59:50.4291466Z Secret source: None
+2026-11-02T04:59:50.4291995Z Cache mode: write
+2026-11-02T04:59:50.4292497Z Prepare workflow directory
+2026-11-02T04:59:50.4555576Z Prepare all required actions
+2026-11-02T04:59:50.4586299Z Getting action download info
+2026-11-02T04:59:50.6633264Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-02T04:59:50.7529792Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-11-02T04:59:50.9496350Z Complete job name: Clang (ASAN/LSAN)
+2026-11-02T04:59:50.9842143Z ##[group]Checking docker version
+2026-11-02T04:59:50.9849939Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-11-02T04:59:51.0612063Z '1.48'
+2026-11-02T04:59:51.0627200Z Docker daemon API version: '1.48'
+2026-11-02T04:59:51.0627609Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-11-02T04:59:51.0751482Z '1.48'
+2026-11-02T04:59:51.0764242Z Docker client API version: '1.48'
+2026-11-02T04:59:51.0767553Z ##[endgroup]
+2026-11-02T04:59:51.0768776Z ##[group]Clean up resources from previous jobs
+2026-11-02T04:59:51.0772618Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=89d791"
+2026-11-02T04:59:51.0893482Z ##[command]/usr/bin/docker network prune --force --filter "label=89d791"
+2026-11-02T04:59:51.1010791Z ##[endgroup]
+2026-11-02T04:59:51.1011208Z ##[group]Create local container network
+2026-11-02T04:59:51.1019064Z ##[command]/usr/bin/docker network create --label 89d791 github_network_5c067f66cbec4178a4f649f9e2a9ba09
+2026-11-02T04:59:51.1376542Z bfaee75d52413fcac33fec74a20c228250e7314d91b4bd19e50bbe23ac7130e4
+2026-11-02T04:59:51.1394345Z ##[endgroup]
+2026-11-02T04:59:51.1410532Z ##[group]Starting job container
+2026-11-02T04:59:51.1425141Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_1c763427-e7aa-405d-bcaa-df8909161532 login ghcr.io -u aniyow07 --password-stdin
+2026-11-02T04:59:51.4926454Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_1c763427-e7aa-405d-bcaa-df8909161532 pull ghcr.io/nascheme/cpython-asan:3.14.7@sha256:5e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a
+2026-11-02T04:59:51.9018139Z ghcr.io/nascheme/cpython-asan@sha256:5e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a: Pulling from nascheme/cpython-asan
+2026-11-02T04:59:51.9024187Z 617772c7d19b: Pulling fs layer
+2026-11-02T04:59:51.9024510Z a7fb98a8eddd: Pulling fs layer
+2026-11-02T04:59:51.9024830Z c4ff001acf85: Pulling fs layer
+2026-11-02T04:59:51.9025385Z d4c804b4abde: Pulling fs layer
+2026-11-02T04:59:51.9025687Z 663968204262: Pulling fs layer
+2026-11-02T04:59:51.9025971Z c5b8c69c8da7: Pulling fs layer
+2026-11-02T04:59:51.9026419Z 300e12d045fe: Pulling fs layer
+2026-11-02T04:59:51.9026702Z 72e680241f50: Pulling fs layer
+2026-11-02T04:59:51.9026984Z b1f6c429e6ce: Pulling fs layer
+2026-11-02T04:59:51.9027270Z d7d9390decaa: Pulling fs layer
+2026-11-02T04:59:51.9027568Z 5c6e6eb74c78: Pulling fs layer
+2026-11-02T04:59:51.9027851Z d4c804b4abde: Waiting
+2026-11-02T04:59:51.9028114Z 663968204262: Waiting
+2026-11-02T04:59:51.9028372Z c5b8c69c8da7: Waiting
+2026-11-02T04:59:51.9028623Z 300e12d045fe: Waiting
+2026-11-02T04:59:51.9028874Z 72e680241f50: Waiting
+2026-11-02T04:59:51.9029137Z b1f6c429e6ce: Waiting
+2026-11-02T04:59:51.9029387Z d7d9390decaa: Waiting
+2026-11-02T04:59:51.9029638Z 5c6e6eb74c78: Waiting
+2026-11-02T04:59:52.0680253Z a7fb98a8eddd: Verifying Checksum
+2026-11-02T04:59:52.0681794Z a7fb98a8eddd: Download complete
+2026-11-02T04:59:52.1683842Z c4ff001acf85: Verifying Checksum
+2026-11-02T04:59:52.1685089Z c4ff001acf85: Download complete
+2026-11-02T04:59:52.2356762Z 617772c7d19b: Verifying Checksum
+2026-11-02T04:59:52.2359816Z 617772c7d19b: Download complete
+2026-11-02T04:59:52.3966934Z 663968204262: Verifying Checksum
+2026-11-02T04:59:52.3967375Z 663968204262: Download complete
+2026-11-02T04:59:52.4438981Z c5b8c69c8da7: Verifying Checksum
+2026-11-02T04:59:52.4440440Z c5b8c69c8da7: Download complete
+2026-11-02T04:59:52.6409919Z 300e12d045fe: Verifying Checksum
+2026-11-02T04:59:52.6410492Z 300e12d045fe: Download complete
+2026-11-02T04:59:52.8194750Z b1f6c429e6ce: Verifying Checksum
+2026-11-02T04:59:52.8196892Z b1f6c429e6ce: Download complete
+2026-11-02T04:59:53.0980581Z d7d9390decaa: Verifying Checksum
+2026-11-02T04:59:53.0982141Z d7d9390decaa: Download complete
+2026-11-02T04:59:53.3437469Z 5c6e6eb74c78: Verifying Checksum
+2026-11-02T04:59:53.3437803Z 5c6e6eb74c78: Download complete
+2026-11-02T04:59:53.6630834Z 617772c7d19b: Pull complete
+2026-11-02T04:59:53.9221117Z 72e680241f50: Verifying Checksum
+2026-11-02T04:59:53.9221400Z 72e680241f50: Download complete
+2026-11-02T04:59:56.2781034Z d4c804b4abde: Download complete
+2026-11-02T04:59:57.7802366Z a7fb98a8eddd: Pull complete
+2026-11-02T04:59:57.7893766Z c4ff001acf85: Pull complete
+2026-11-02T05:00:05.9814322Z d4c804b4abde: Pull complete
+2026-11-02T05:00:06.0097899Z 663968204262: Pull complete
+2026-11-02T05:00:06.0193674Z c5b8c69c8da7: Pull complete
+2026-11-02T05:00:06.3556930Z 300e12d045fe: Pull complete
+2026-11-02T05:00:10.4930345Z 72e680241f50: Pull complete
+2026-11-02T05:00:10.5003725Z b1f6c429e6ce: Pull complete
+2026-11-02T05:00:10.7004228Z d7d9390decaa: Pull complete
+2026-11-02T05:00:10.7069155Z 5c6e6eb74c78: Pull complete
+2026-11-02T05:00:10.7094619Z Digest: sha256:5e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a
+2026-11-02T05:00:10.7099991Z Status: Downloaded newer image for ghcr.io/nascheme/cpython-asan@sha256:5e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a
+2026-11-02T05:00:10.7106620Z ghcr.io/nascheme/cpython-asan:3.14.7@sha256:5e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a
+2026-11-02T05:00:10.7171105Z ##[command]/usr/bin/docker create --name 02157a05a3ac4f1782e871cf6b0be0a9_ghcrionaschemecpythonasan3147sha2565e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a_490b0a --label 89d791 --workdir /__w/pandas/pandas --network github_network_5c067f66cbec4178a4f649f9e2a9ba09 --shm-size=2g -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" ghcr.io/nascheme/cpython-asan:3.14.7@sha256:5e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a "-f" "/dev/null"
+2026-11-02T05:00:10.7361349Z ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d
+2026-11-02T05:00:10.7379654Z ##[command]/usr/bin/docker start ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d
+2026-11-02T05:00:10.8839577Z ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d
+2026-11-02T05:00:10.8861541Z ##[command]/usr/bin/docker ps --all --filter id=ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-11-02T05:00:10.8955757Z ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d Up Less than a second
+2026-11-02T05:00:10.8972819Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d
+2026-11-02T05:00:10.9067124Z HOME=/github/home
+2026-11-02T05:00:10.9067407Z GITHUB_ACTIONS=true
+2026-11-02T05:00:10.9067675Z CI=true
+2026-11-02T05:00:10.9068032Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/work/.pyenv/bin:/work/.pyenv/shims
+2026-11-02T05:00:10.9068436Z DEBIAN_FRONTEND=noninteractive
+2026-11-02T05:00:10.9068632Z CC=clang-21
+2026-11-02T05:00:10.9068786Z CXX=clang++-21
+2026-11-02T05:00:10.9068943Z WORK=/work
+2026-11-02T05:00:10.9069104Z PYENV_ROOT=/work/.pyenv
+2026-11-02T05:00:10.9069298Z PYENV_BIN=/work/.pyenv/bin
+2026-11-02T05:00:10.9069494Z PYENV_SHIMS=/work/.pyenv/shims
+2026-11-02T05:00:10.9084683Z ##[endgroup]
+2026-11-02T05:00:10.9090944Z ##[group]Waiting for all services to be ready
+2026-11-02T05:00:10.9091992Z ##[endgroup]
+2026-11-02T05:00:10.9324267Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-02T05:00:10.9324583Z with:
+2026-11-02T05:00:10.9324694Z   fetch-depth: 0
+2026-11-02T05:00:10.9324817Z   persist-credentials: false
+2026-11-02T05:00:10.9324958Z   repository: pandas-dev/pandas
+2026-11-02T05:00:10.9326765Z   token: ***
+2026-11-02T05:00:10.9326875Z   ssh-strict: true
+2026-11-02T05:00:10.9326985Z   ssh-user: git
+2026-11-02T05:00:10.9327102Z   clean: true
+2026-11-02T05:00:10.9327219Z   sparse-checkout-cone-mode: true
+2026-11-02T05:00:10.9327356Z   fetch-tags: false
+2026-11-02T05:00:10.9327466Z   show-progress: true
+2026-11-02T05:00:10.9327578Z   lfs: false
+2026-11-02T05:00:10.9327678Z   submodules: false
+2026-11-02T05:00:10.9327788Z   set-safe-directory: true
+2026-11-02T05:00:10.9327919Z   allow-unsafe-pr-checkout: false
+2026-11-02T05:00:10.9328135Z env:
+2026-11-02T05:00:10.9328242Z   ASAN_OPTIONS: detect_leaks=0
+2026-11-02T05:00:10.9328371Z ##[endgroup]
+2026-11-02T05:00:10.9365270Z ##[command]/usr/bin/docker exec  ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d sh -c "cat /etc/*release | grep ^ID"
+2026-11-02T05:00:11.2196538Z Syncing repository: pandas-dev/pandas
+2026-11-02T05:00:11.2197704Z ##[group]Getting Git version info
+2026-11-02T05:00:11.2197963Z Working directory is '/__w/pandas/pandas'
+2026-11-02T05:00:11.2198344Z [command]/usr/bin/git version
+2026-11-02T05:00:11.2198550Z git version 2.53.0
+2026-11-02T05:00:11.2199038Z ##[endgroup]
+2026-11-02T05:00:11.2203431Z Temporarily overriding HOME='/__w/_temp/b1f3767d-c63a-4e3e-9f56-cdad9c1a58d4' before making global git config changes
+2026-11-02T05:00:11.2203975Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T05:00:11.2206896Z [command]/usr/bin/git config --global --add safe.directory /__w/pandas/pandas
+2026-11-02T05:00:11.2230282Z Deleting the contents of '/__w/pandas/pandas'
+2026-11-02T05:00:11.2232463Z ##[group]Determining repository object format
+2026-11-02T05:00:11.2233918Z ##[endgroup]
+2026-11-02T05:00:11.2234216Z ##[group]Initializing the repository
+2026-11-02T05:00:11.2235418Z [command]/usr/bin/git init /__w/pandas/pandas
+2026-11-02T05:00:11.2284104Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-02T05:00:11.2284526Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-02T05:00:11.2284822Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-02T05:00:11.2285262Z hint: call:
+2026-11-02T05:00:11.2285365Z hint:
+2026-11-02T05:00:11.2285520Z hint: 	git config --global init.defaultBranch <name>
+2026-11-02T05:00:11.2285729Z hint:
+2026-11-02T05:00:11.2285915Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-02T05:00:11.2286391Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-02T05:00:11.2286585Z hint:
+2026-11-02T05:00:11.2286698Z hint: 	git branch -m <name>
+2026-11-02T05:00:11.2286823Z hint:
+2026-11-02T05:00:11.2286995Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-02T05:00:11.2288092Z Initialized empty Git repository in /__w/pandas/pandas/.git/
+2026-11-02T05:00:11.2293087Z [command]/usr/bin/git remote add origin https://github.com/pandas-dev/pandas
+2026-11-02T05:00:11.2319329Z ##[endgroup]
+2026-11-02T05:00:11.2319658Z ##[group]Disabling automatic garbage collection
+2026-11-02T05:00:11.2321754Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-02T05:00:11.2346957Z ##[endgroup]
+2026-11-02T05:00:11.2347310Z ##[group]Setting up auth
+2026-11-02T05:00:11.2347571Z Removing SSH command configuration
+2026-11-02T05:00:11.2349835Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T05:00:11.2373534Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T05:00:11.2579610Z Removing HTTP extra header
+2026-11-02T05:00:11.2582769Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T05:00:11.2604040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T05:00:11.2806533Z Removing includeIf entries pointing to credentials config files
+2026-11-02T05:00:11.2826913Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T05:00:11.2829348Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T05:00:11.3037844Z [command]/usr/bin/git config --file /__w/_temp/git-credentials-2ce84aeb-602a-43b6-9b82-e03701cf8632.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-02T05:00:11.3065197Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/pandas/pandas/.git.path /__w/_temp/git-credentials-2ce84aeb-602a-43b6-9b82-e03701cf8632.config
+2026-11-02T05:00:11.3090652Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/pandas/pandas/.git/worktrees/*.path /__w/_temp/git-credentials-2ce84aeb-602a-43b6-9b82-e03701cf8632.config
+2026-11-02T05:00:11.3115971Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2ce84aeb-602a-43b6-9b82-e03701cf8632.config
+2026-11-02T05:00:11.3141275Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2ce84aeb-602a-43b6-9b82-e03701cf8632.config
+2026-11-02T05:00:11.3164234Z ##[endgroup]
+2026-11-02T05:00:11.3164538Z ##[group]Fetching the repository
+2026-11-02T05:00:11.3168882Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +a48d740bdaf1e79cf268d2c1a3111e4711ff9e81:refs/remotes/pull/71823/merge
+2026-11-02T05:00:31.8584274Z From https://github.com/pandas-dev/pandas
+2026-11-02T05:00:31.8584980Z  * [new branch]            0.19.x              -> origin/0.19.x
+2026-11-02T05:00:31.8606630Z  * [new branch]            0.20.x              -> origin/0.20.x
+2026-11-02T05:00:31.8607003Z  * [new branch]            0.21.x              -> origin/0.21.x
+2026-11-02T05:00:31.8607368Z  * [new branch]            0.22.x              -> origin/0.22.x
+2026-11-02T05:00:31.8608062Z  * [new branch]            0.23.x              -> origin/0.23.x
+2026-11-02T05:00:31.8608367Z  * [new branch]            0.24.x              -> origin/0.24.x
+2026-11-02T05:00:31.8608683Z  * [new branch]            0.25.x              -> origin/0.25.x
+2026-11-02T05:00:31.8608992Z  * [new branch]            1.0.x               -> origin/1.0.x
+2026-11-02T05:00:31.8609306Z  * [new branch]            1.1.x               -> origin/1.1.x
+2026-11-02T05:00:31.8609643Z  * [new branch]            1.2.x               -> origin/1.2.x
+2026-11-02T05:00:31.8610608Z  * [new branch]            1.3.x               -> origin/1.3.x
+2026-11-02T05:00:31.8610898Z  * [new branch]            1.4.x               -> origin/1.4.x
+2026-11-02T05:00:31.8611182Z  * [new branch]            1.5.x               -> origin/1.5.x
+2026-11-02T05:00:31.8611521Z  * [new branch]            2.0.x               -> origin/2.0.x
+2026-11-02T05:00:31.8611830Z  * [new branch]            2.1.x               -> origin/2.1.x
+2026-11-02T05:00:31.8612138Z  * [new branch]            2.2.x               -> origin/2.2.x
+2026-11-02T05:00:31.8612448Z  * [new branch]            2.3.x               -> origin/2.3.x
+2026-11-02T05:00:31.8612749Z  * [new branch]            3.0.x               -> origin/3.0.x
+2026-11-02T05:00:31.8613049Z  * [new branch]            3.1.x               -> origin/3.1.x
+2026-11-02T05:00:31.8613413Z  * [new branch]            ci/update-pixi-lock -> origin/ci/update-pixi-lock
+2026-11-02T05:00:31.8614188Z  * [new branch]            dependabot/github_actions/actions/setup-python-7.1.0 -> origin/dependabot/github_actions/actions/setup-python-7.1.0
+2026-11-02T05:00:31.8614729Z  * [new branch]            main                -> origin/main
+2026-11-02T05:00:31.8615024Z  * [new tag]               0.3.0               -> 0.3.0
+2026-11-02T05:00:31.8615314Z  * [new tag]               debian/0.4.0-1      -> debian/0.4.0-1
+2026-11-02T05:00:31.8615628Z  * [new tag]               debian/0.4.1-1      -> debian/0.4.1-1
+2026-11-02T05:00:31.8615936Z  * [new tag]               debian/0.4.3-1      -> debian/0.4.3-1
+2026-11-02T05:00:31.8616428Z  * [new tag]               debian/0.5.0+git7-gcf32be2-1 -> debian/0.5.0+git7-gcf32be2-1
+2026-11-02T05:00:31.8616801Z  * [new tag]               debian/0.6.1-1      -> debian/0.6.1-1
+2026-11-02T05:00:31.8617118Z  * [new tag]               debian/0.7.0-1      -> debian/0.7.0-1
+2026-11-02T05:00:31.8617446Z  * [new tag]               debian/0.7.1+git1-ga2e86c2-1 -> debian/0.7.1+git1-ga2e86c2-1
+2026-11-02T05:00:31.8617782Z  * [new tag]               debian/0.7.3-1      -> debian/0.7.3-1
+[... 148107 lines removed by TriageCore ...]
+2026-11-02T05:44:10.5580735Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_fields[us-'dateutil/Asia/Singapore'-is_leap_year] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5581445Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-B-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5582034Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_repr[us-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5582626Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-B-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5583276Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-B-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5583870Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_repr[us-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5584506Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-B-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5585153Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-B-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5585803Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-B-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5586469Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_period[s-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5587077Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/US/Pacific'-scalar0] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5587734Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-B-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5588329Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_period[s-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5588973Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-W-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5589635Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/US/Pacific'-scalar1] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5590319Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-B-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5591000Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/US/Pacific'-scalar2] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5591708Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-W-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5592312Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_period[ms-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5592938Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-W-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5593596Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/US/Pacific'-scalar3] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5594214Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_period[ms-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5594828Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-W-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5595475Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-W-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5596294Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/US/Pacific'-scalar4] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5596903Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_period[us-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5597502Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-W-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5598169Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/US/Pacific'-scalar5] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5598822Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-W-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5599422Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_period[us-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5600031Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-ME-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5600706Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/Asia/Singapore'-scalar0] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5601405Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-W-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5601987Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_iter[s-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5602578Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-ME-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5603253Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/Asia/Singapore'-scalar1] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5603985Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-W-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5604604Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_iter[s-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5605256Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/Asia/Singapore'-scalar2] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5605930Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-ME-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5606707Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-ME-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5607300Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_iter[ms-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5607911Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/Asia/Singapore'-scalar3] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5608627Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-ME-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5609304Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/Asia/Singapore'-scalar4] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5609923Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_iter[ms-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5610515Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-ME-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5611166Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-QE-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5611833Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[s-'dateutil/Asia/Singapore'-scalar5] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5612444Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_iter[us-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5613067Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-ME-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5613714Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-QE-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5614317Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_iter[us-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5614902Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-ME-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5615584Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-QE-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5616313Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/US/Pacific'-scalar0] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5616967Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_astype_object[s-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5617595Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-ME-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5618274Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-QE-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5618945Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/US/Pacific'-scalar1] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5619571Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_astype_object[s-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5620219Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-QE-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5620863Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-YE-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5621528Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/US/Pacific'-scalar2] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5622148Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_astype_object[ms-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5622753Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-QE-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5623403Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-YE-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5624073Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/US/Pacific'-scalar3] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5624737Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_astype_object[ms-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5625368Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/US/Pacific'-scalar4] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5626027Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-QE-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5626730Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-YE-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5627377Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_astype_object[us-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5627997Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/US/Pacific'-scalar5] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5628717Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_numeric_raises['dateutil/Asia/Singapore'-YE-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5629366Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-QE-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5629971Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_astype_object[us-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5630609Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/Asia/Singapore'-scalar0] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5631307Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-QE-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5632002Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/Asia/Singapore'-scalar1] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5632664Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_pydatetime[s-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5633263Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-YE-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5633929Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/Asia/Singapore'-scalar2] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5634563Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_pydatetime[s-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5635195Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/Asia/Singapore'-scalar3] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5635823Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_pydatetime[ms-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5636558Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-YE-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5637263Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/Asia/Singapore'-scalar4] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5637900Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_pydatetime[ms-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5638505Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/US/Pacific'-D] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5639136Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-YE-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5639839Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[ms-'dateutil/Asia/Singapore'-scalar5] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5640464Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_pydatetime[us-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5641100Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/US/Pacific'-B] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5641732Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-YE-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5642336Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_to_pydatetime[us-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5642937Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/US/Pacific'-W] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5643589Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/US/Pacific'-scalar0] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5644317Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/US/Pacific'-YE-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5644944Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[s-'dateutil/US/Pacific'-time] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5645561Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/US/Pacific'-scalar1] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5646338Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/US/Pacific'-ME] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5646994Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-D-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5647610Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[s-'dateutil/US/Pacific'-timetz] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5648229Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/US/Pacific'-scalar2] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5648925Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/US/Pacific'-QE] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5649515Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[s-'dateutil/US/Pacific'-date] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5650122Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-D-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5650790Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/US/Pacific'-scalar3] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5651481Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/US/Pacific'-YE] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5652085Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[s-'dateutil/Asia/Singapore'-time] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5652735Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-D-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5653405Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/US/Pacific'-scalar4] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5654034Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[s-'dateutil/Asia/Singapore'-timetz] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5654647Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/Asia/Singapore'-D] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5655305Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/US/Pacific'-scalar5] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5656003Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-D-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5656674Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[s-'dateutil/Asia/Singapore'-date] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5657281Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/Asia/Singapore'-B] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5657951Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/Asia/Singapore'-scalar0] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5658651Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-D-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5659352Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/Asia/Singapore'-scalar1] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5660022Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/Asia/Singapore'-W] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5660669Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[ms-'dateutil/US/Pacific'-time] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5661276Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-B-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5661947Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/Asia/Singapore'-scalar2] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5662582Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[ms-'dateutil/US/Pacific'-timetz] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5663190Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/Asia/Singapore'-ME] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5663880Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-B-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5664592Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/Asia/Singapore'-scalar3] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5665218Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[ms-'dateutil/US/Pacific'-date] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5665824Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/Asia/Singapore'-QE] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5666553Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/Asia/Singapore'-scalar4] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5667187Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[ms-'dateutil/Asia/Singapore'-time] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5667799Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-B-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5668485Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_shift_fill_int_deprecated['dateutil/Asia/Singapore'-YE] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5669157Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_add_timedeltalike_scalar_mismatched_reso[us-'dateutil/Asia/Singapore'-scalar5] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5669797Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[ms-'dateutil/Asia/Singapore'-timetz] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5670412Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-B-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5671024Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[ms-'dateutil/Asia/Singapore'-date] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5671663Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-B-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5672304Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_median['dateutil/US/Pacific'-D] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5672905Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[us-'dateutil/US/Pacific'-time] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5673513Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-W-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5680106Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[us-'dateutil/US/Pacific'-timetz] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5680729Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-W-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5681404Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[us-'dateutil/US/Pacific'-date] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5682015Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-W-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5682671Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[us-'dateutil/Asia/Singapore'-time] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5683285Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-W-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5683909Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_format_native_types[ms-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5684534Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[us-'dateutil/Asia/Singapore'-timetz] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5685103Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_repr[s-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5685726Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-W-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5686563Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_time_date[us-'dateutil/Asia/Singapore'-date] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5687123Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_repr[s-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5687685Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_format_native_types[us-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5688305Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-ME-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5688934Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_format_native_types[us-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5689521Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_format_native_types[s-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5690074Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_repr[ms-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5690709Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-ME-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5691337Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_format_native_types[s-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5691904Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_repr[ms-'dateutil/Asia/Singapore'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5692501Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-YE-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5693153Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-ME-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5693809Z ERROR pandas/tests/arrays/test_datetimes.py::TestNonNano::test_format_native_types[ms-'dateutil/US/Pacific'] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5694427Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-QE-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5695208Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-YE-array] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5695857Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-ME-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5696603Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-QE-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5697282Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-QE-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5697931Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-YE-list] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5698646Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-ME-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5699328Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-YE-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5700009Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-YE-NumpyExtensionArray] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5700689Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-QE-Index] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5701347Z ERROR pandas/tests/arrays/test_datetimelike.py::TestDatetimeArray::test_setitem_object_dtype['dateutil/Asia/Singapore'-QE-Series] - AttributeError: 'NoneType' object has no attribute 'total_seconds'
+2026-11-02T05:44:10.5701829Z = 2422 failed, 187362 passed, 22906 skipped, 669 xfailed, 1160 errors in 2348.98s (0:39:08) =
+2026-11-02T05:44:35.7947688Z ##[error]Process completed with exit code 1.
+2026-11-02T05:44:35.8002464Z ##[group]Run shopt -s nullglob
+2026-11-02T05:44:35.8002721Z [36;1mshopt -s nullglob[0m
+2026-11-02T05:44:35.8002859Z [36;1mlogs=(/tmp/sanitizer-logs/*)[0m
+2026-11-02T05:44:35.8003011Z [36;1mif [ ${#logs[@]} -eq 0 ]; then[0m
+2026-11-02T05:44:35.8003155Z [36;1m  echo "No sanitizer reports"[0m
+2026-11-02T05:44:35.8003289Z [36;1m  exit 0[0m
+2026-11-02T05:44:35.8003395Z [36;1mfi[0m
+2026-11-02T05:44:35.8003556Z [36;1mgrep -h "^SUMMARY:" "${logs[@]}" | sort | uniq -c | sort -rn || true[0m
+2026-11-02T05:44:35.8003753Z [36;1mfor f in "${logs[@]}"; do[0m
+2026-11-02T05:44:35.8003890Z [36;1m  echo "::group::$f"[0m
+2026-11-02T05:44:35.8004018Z [36;1m  cat "$f"[0m
+2026-11-02T05:44:35.8004135Z [36;1m  echo "::endgroup::"[0m
+2026-11-02T05:44:35.8004259Z [36;1mdone[0m
+2026-11-02T05:44:35.8004361Z [36;1mexit 1[0m
+2026-11-02T05:44:35.8004586Z shell: bash -euox pipefail {0}
+2026-11-02T05:44:35.8004714Z env:
+2026-11-02T05:44:35.8004881Z   ASAN_OPTIONS: detect_leaks=0
+2026-11-02T05:44:35.8005036Z ##[endgroup]
+2026-11-02T05:44:35.8935636Z + shopt -s nullglob
+2026-11-02T05:44:35.8935807Z + logs=(/tmp/sanitizer-logs/*)
+2026-11-02T05:44:35.8940325Z + '[' 0 -eq 0 ']'
+2026-11-02T05:44:35.8940481Z No sanitizer reports
+2026-11-02T05:44:35.8940814Z + echo 'No sanitizer reports'
+2026-11-02T05:44:35.8941028Z + exit 0
+2026-11-02T05:44:35.9024901Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-11-02T05:44:35.9025118Z with:
+2026-11-02T05:44:35.9025231Z   name: sanitizer-logs
+2026-11-02T05:44:35.9025357Z   path: /tmp/sanitizer-logs/
+2026-11-02T05:44:35.9025495Z   if-no-files-found: ignore
+2026-11-02T05:44:35.9025626Z   compression-level: 6
+2026-11-02T05:44:35.9025743Z   overwrite: false
+2026-11-02T05:44:35.9025859Z   include-hidden-files: false
+2026-11-02T05:44:35.9025986Z   archive: true
+2026-11-02T05:44:35.9026308Z env:
+2026-11-02T05:44:35.9026420Z   ASAN_OPTIONS: detect_leaks=0
+2026-11-02T05:44:35.9026563Z ##[endgroup]
+2026-11-02T05:44:35.9028853Z ##[command]/usr/bin/docker exec  ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d sh -c "cat /etc/*release | grep ^ID"
+2026-11-02T05:44:36.2337262Z No files were found with the provided path: /tmp/sanitizer-logs/. No artifacts will be uploaded.
+2026-11-02T05:44:36.2550190Z Post job cleanup.
+2026-11-02T05:44:36.2554483Z ##[command]/usr/bin/docker exec  ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d sh -c "cat /etc/*release | grep ^ID"
+2026-11-02T05:44:36.3822380Z [command]/usr/bin/git version
+2026-11-02T05:44:36.3911751Z git version 2.53.0
+2026-11-02T05:44:36.3929088Z Copying '/github/home/.gitconfig' to '/__w/_temp/566dc60e-7e78-4b1d-a43b-82b5230fee81/.gitconfig'
+2026-11-02T05:44:36.3938061Z Temporarily overriding HOME='/__w/_temp/566dc60e-7e78-4b1d-a43b-82b5230fee81' before making global git config changes
+2026-11-02T05:44:36.3938559Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T05:44:36.3938858Z [command]/usr/bin/git config --global --add safe.directory /__w/pandas/pandas
+2026-11-02T05:44:36.3987203Z Removing SSH command configuration
+2026-11-02T05:44:36.3990217Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T05:44:36.4019517Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T05:44:36.4359633Z Removing HTTP extra header
+2026-11-02T05:44:36.4359922Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T05:44:36.4385016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T05:44:36.4595173Z Removing includeIf entries pointing to credentials config files
+2026-11-02T05:44:36.4600288Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T05:44:36.4627891Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T05:44:36.5029883Z Stop and remove container: 02157a05a3ac4f1782e871cf6b0be0a9_ghcrionaschemecpythonasan3147sha2565e7cfa58bbaff0a31efc199d7d39902b80f99ab526c9c74104cd909ff075fd0a_490b0a
+2026-11-02T05:44:36.5032576Z ##[command]/usr/bin/docker rm --force ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d
+2026-11-02T05:44:37.9134366Z ed93cb592a386c46b84ffdf506cdd2c23c146be0d7529c3ef3510d78c2cdb05d
+2026-11-02T05:44:37.9167721Z Remove container network: github_network_5c067f66cbec4178a4f649f9e2a9ba09
+2026-11-02T05:44:37.9170378Z ##[command]/usr/bin/docker network rm github_network_5c067f66cbec4178a4f649f9e2a9ba09
+2026-11-02T05:44:37.9908469Z github_network_5c067f66cbec4178a4f649f9e2a9ba09
+2026-11-02T05:44:37.9973674Z Cleaning up orphan processes

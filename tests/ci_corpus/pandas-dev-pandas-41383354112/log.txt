@@ -1,10 +1,736 @@
-===== pandas-stubs tests against pandas nightly/system.txt =====
-2026-11-02T03:56:45.0390000Z Requested labels: ubuntu-24.04
-2026-11-02T03:56:45.0390000Z Job defined at: pandas-dev/pandas/.github/workflows/wheels.yml@refs/heads/main
-2026-11-02T03:56:45.0390000Z Waiting for a runner to pick up this job...
-2026-11-02T03:56:45.0360000Z Evaluating stubs_tests.if
-2026-11-02T03:56:45.0360000Z Evaluating: (!cancelled() && (((((github.event_name == 'schedule') && (github.repository == 'pandas-dev/pandas'))) || (((github.event_name == 'workflow_dispatch') && (((github.repository != 'pandas-dev/pandas') || (github.ref == 'refs/heads/main'))))))))
-2026-11-02T03:56:45.0360000Z Expanded: (!false && ((('schedule' == 'schedule') && ('pandas-dev/pandas' == 'pandas-dev/pandas')) || ((github.event_name == 'workflow_dispatch') && ((github.repository != 'pandas-dev/pandas') || (github.ref == 'refs/heads/main')))))
-2026-11-02T03:56:45.0360000Z Result: true
-2026-11-02T03:56:45.4560000Z Job is about to start running on the hosted runner: GitHub Actions 1001134428
-2026-11-02T03:56:45.4550000Z Job is waiting for a hosted runner to come online.
+===== 1_pandas-stubs tests against pandas nightly.txt =====
+﻿2026-11-02T03:56:47.7631881Z Current runner version: '2.338.2'
+2026-11-02T03:56:47.7656858Z ##[group]Runner Image Provisioner
+2026-11-02T03:56:47.7657780Z Hosted Compute Agent
+2026-11-02T03:56:47.7658475Z Version: 20261021.618
+2026-11-02T03:56:47.7659124Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T03:56:47.7659840Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T03:56:47.7660714Z Worker ID: {453c1058-ad5b-4647-979b-89018ca9947e}
+2026-11-02T03:56:47.7661493Z Region: westcentralus
+2026-11-02T03:56:47.7662108Z Cloud: Azure
+2026-11-02T03:56:47.7662709Z ##[endgroup]
+2026-11-02T03:56:47.7664155Z ##[group]Operating System
+2026-11-02T03:56:47.7664898Z Ubuntu
+2026-11-02T03:56:47.7665459Z 24.04.5
+2026-11-02T03:56:47.7666012Z LTS
+2026-11-02T03:56:47.7666993Z ##[endgroup]
+2026-11-02T03:56:47.7667616Z ##[group]Runner Image
+2026-11-02T03:56:47.7668303Z Image: ubuntu-24.04
+2026-11-02T03:56:47.7668916Z Version: 20261025.353.1
+2026-11-02T03:56:47.7670244Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-02T03:56:47.7672136Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+2026-11-02T03:56:47.7673269Z ##[endgroup]
+2026-11-02T03:56:47.7674453Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T03:56:47.7676792Z Contents: read
+2026-11-02T03:56:47.7677490Z Issues: write
+2026-11-02T03:56:47.7678141Z Metadata: read
+2026-11-02T03:56:47.7678746Z ##[endgroup]
+2026-11-02T03:56:47.7681154Z Secret source: Actions
+2026-11-02T03:56:47.7682201Z Cache mode: write
+2026-11-02T03:56:47.7683100Z Prepare workflow directory
+2026-11-02T03:56:47.8094562Z Prepare all required actions
+2026-11-02T03:56:47.8142827Z Getting action download info
+2026-11-02T03:56:48.1378335Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-02T03:56:48.2447517Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-11-02T03:56:48.7421723Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-11-02T03:56:48.8735459Z Download action repository 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-11-02T03:56:49.4231618Z Complete job name: pandas-stubs tests against pandas nightly
+2026-11-02T03:56:49.5255175Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-02T03:56:49.5257491Z with:
+2026-11-02T03:56:49.5258356Z   repository: pandas-dev/pandas-stubs
+2026-11-02T03:56:49.5259464Z   persist-credentials: false
+2026-11-02T03:56:49.5268705Z   token: ***
+2026-11-02T03:56:49.5269500Z   ssh-strict: true
+2026-11-02T03:56:49.5270311Z   ssh-user: git
+2026-11-02T03:56:49.5271092Z   clean: true
+2026-11-02T03:56:49.5271918Z   sparse-checkout-cone-mode: true
+2026-11-02T03:56:49.5272915Z   fetch-depth: 1
+2026-11-02T03:56:49.5273725Z   fetch-tags: false
+2026-11-02T03:56:49.5274587Z   show-progress: true
+2026-11-02T03:56:49.5275445Z   lfs: false
+2026-11-02T03:56:49.5276223Z   submodules: false
+2026-11-02T03:56:49.5277216Z   set-safe-directory: true
+2026-11-02T03:56:49.5278201Z   allow-unsafe-pr-checkout: false
+2026-11-02T03:56:49.5279509Z ##[endgroup]
+2026-11-02T03:56:49.8519393Z Syncing repository: pandas-dev/pandas-stubs
+2026-11-02T03:56:49.8523786Z ##[group]Getting Git version info
+2026-11-02T03:56:49.8525972Z Working directory is '/home/runner/work/pandas/pandas'
+2026-11-02T03:56:49.8530006Z [command]/usr/bin/git version
+2026-11-02T03:56:49.8594358Z git version 2.56.0
+2026-11-02T03:56:49.8621027Z ##[endgroup]
+2026-11-02T03:56:49.8636144Z Temporarily overriding HOME='/home/runner/work/_temp/78278855-b1c0-45a5-99de-d5c99f83d4ef' before making global git config changes
+2026-11-02T03:56:49.8641639Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T03:56:49.8646536Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pandas/pandas
+2026-11-02T03:56:49.8699042Z Deleting the contents of '/home/runner/work/pandas/pandas'
+2026-11-02T03:56:49.8702276Z ##[group]Determining repository object format
+2026-11-02T03:56:50.2313580Z ##[endgroup]
+2026-11-02T03:56:50.2316045Z ##[group]Initializing the repository
+2026-11-02T03:56:50.2322715Z [command]/usr/bin/git init /home/runner/work/pandas/pandas
+2026-11-02T03:56:50.2439686Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-02T03:56:50.2443137Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-02T03:56:50.2445511Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-02T03:56:50.2447752Z hint: call:
+2026-11-02T03:56:50.2448670Z hint:
+2026-11-02T03:56:50.2449875Z hint: 	git config --global init.defaultBranch <name>
+2026-11-02T03:56:50.2451357Z hint:
+2026-11-02T03:56:50.2452677Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-02T03:56:50.2454491Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-02T03:56:50.2455920Z hint:
+2026-11-02T03:56:50.2457168Z hint: 	git branch -m <name>
+2026-11-02T03:56:50.2458562Z hint:
+2026-11-02T03:56:50.2459790Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-02T03:56:50.2469067Z Initialized empty Git repository in /home/runner/work/pandas/pandas/.git/
+2026-11-02T03:56:50.2490373Z [command]/usr/bin/git remote add origin https://github.com/pandas-dev/pandas-stubs
+2026-11-02T03:56:50.2564911Z ##[endgroup]
+2026-11-02T03:56:50.2567639Z ##[group]Disabling automatic garbage collection
+2026-11-02T03:56:50.2569972Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-02T03:56:50.2614247Z ##[endgroup]
+2026-11-02T03:56:50.2615886Z ##[group]Setting up auth
+2026-11-02T03:56:50.2617240Z Removing SSH command configuration
+2026-11-02T03:56:50.2621649Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T03:56:50.2668892Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T03:56:50.3066028Z Removing HTTP extra header
+2026-11-02T03:56:50.3071794Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T03:56:50.3111678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T03:56:50.3343306Z Removing includeIf entries pointing to credentials config files
+2026-11-02T03:56:50.3347408Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T03:56:50.3383432Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T03:56:50.3638479Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-02T03:56:50.3687775Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pandas/pandas/.git.path /home/runner/work/_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:50.3728382Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:50.3767607Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:50.3807557Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:50.3841551Z ##[endgroup]
+2026-11-02T03:56:50.3844016Z ##[group]Determining the default branch
+2026-11-02T03:56:50.3846071Z Retrieving the default branch name
+2026-11-02T03:56:50.6360965Z Default branch 'main'
+2026-11-02T03:56:50.6363775Z ##[endgroup]
+2026-11-02T03:56:50.6366048Z ##[group]Fetching the repository
+2026-11-02T03:56:50.6369624Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+2026-11-02T03:56:51.3399259Z From https://github.com/pandas-dev/pandas-stubs
+2026-11-02T03:56:51.3400845Z  * [new branch]      main       -> origin/main
+2026-11-02T03:56:51.3405084Z ##[endgroup]
+2026-11-02T03:56:51.3406120Z ##[group]Determining the checkout info
+2026-11-02T03:56:51.3407421Z ##[endgroup]
+2026-11-02T03:56:51.3413597Z [command]/usr/bin/git sparse-checkout disable
+2026-11-02T03:56:51.3472931Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-02T03:56:51.3508143Z ##[group]Checking out the ref
+2026-11-02T03:56:51.3513307Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-02T03:56:51.3813843Z Switched to a new branch 'main'
+2026-11-02T03:56:51.3821055Z branch 'main' set up to track 'origin/main'.
+2026-11-02T03:56:51.3827632Z ##[endgroup]
+2026-11-02T03:56:51.3873299Z [command]/usr/bin/git log -1 --format=%H
+2026-11-02T03:56:51.3903835Z 968b40bfe98976270953900140c09e93714bb889
+2026-11-02T03:56:51.3913561Z ##[group]Removing auth
+2026-11-02T03:56:51.4002229Z Removing SSH command configuration
+2026-11-02T03:56:51.4017708Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T03:56:51.4021990Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T03:56:51.4218469Z Removing HTTP extra header
+2026-11-02T03:56:51.4222924Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T03:56:51.4262235Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T03:56:51.4495207Z Removing includeIf entries pointing to credentials config files
+2026-11-02T03:56:51.4506965Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T03:56:51.4543652Z includeif.gitdir:/home/runner/work/pandas/pandas/.git.path
+2026-11-02T03:56:51.4545007Z includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path
+2026-11-02T03:56:51.4546228Z includeif.gitdir:/github/workspace/.git.path
+2026-11-02T03:56:51.4547465Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T03:56:51.4553953Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pandas/pandas/.git.path
+2026-11-02T03:56:51.4582032Z /home/runner/work/_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:51.4591866Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pandas/pandas/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d28ebc94\-a48d\-4d3f\-9b80\-bda5e72bb9c1\.config
+2026-11-02T03:56:51.4631187Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path
+2026-11-02T03:56:51.4658261Z /home/runner/work/_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:51.4667849Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d28ebc94\-a48d\-4d3f\-9b80\-bda5e72bb9c1\.config
+2026-11-02T03:56:51.4704911Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-02T03:56:51.4733062Z /github/runner_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:51.4742758Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d28ebc94\-a48d\-4d3f\-9b80\-bda5e72bb9c1\.config
+2026-11-02T03:56:51.4784241Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T03:56:51.4811701Z /github/runner_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config
+2026-11-02T03:56:51.4822044Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d28ebc94\-a48d\-4d3f\-9b80\-bda5e72bb9c1\.config
+2026-11-02T03:56:51.4858978Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T03:56:51.5091832Z Removing credentials config '/home/runner/work/_temp/git-credentials-d28ebc94-a48d-4d3f-9b80-bda5e72bb9c1.config'
+2026-11-02T03:56:51.5128504Z ##[endgroup]
+2026-11-02T03:56:51.5457979Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-11-02T03:56:51.5458606Z with:
+2026-11-02T03:56:51.5458980Z   name: cp314-manylinux_x86_64
+2026-11-02T03:56:51.5459449Z   path: /home/runner/work/_temp/pandas-wheel
+2026-11-02T03:56:51.5459920Z   merge-multiple: false
+2026-11-02T03:56:51.5460324Z   repository: pandas-dev/pandas
+2026-11-02T03:56:51.5460730Z   run-id: 41383354112
+2026-11-02T03:56:51.5461113Z   skip-decompress: false
+2026-11-02T03:56:51.5461508Z   digest-mismatch: error
+2026-11-02T03:56:51.5461889Z ##[endgroup]
+2026-11-02T03:56:51.6903126Z Downloading single artifact
+2026-11-02T03:56:51.8915981Z Preparing to download the following artifacts:
+2026-11-02T03:56:51.8917610Z - cp314-manylinux_x86_64 (ID: 13115080625, Size: 12001726, Expected Digest: sha256:db23ba4abc1f516f46349437c103e03f1439f0fafad61d437ed248b514502d26)
+2026-11-02T03:56:52.2594076Z Redirecting to blob download url: https://productionresultssa11.blob.core.windows.net/actions-results/75204e99-abfe-866b-9f42-32844d34a5e9/workflow-job-run-c1419b0f-8076-5081-b217-765dab39e1ca/artifacts/170b17825faa37d461b37badf998cc902a4a4d76720e84f4362a9671f430b50b.zip
+2026-11-02T03:56:52.2596570Z Starting download of artifact to: /home/runner/work/_temp/pandas-wheel
+2026-11-02T03:56:52.4962255Z (node:2490) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-11-02T03:56:52.4963936Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-02T03:56:53.1610495Z SHA256 digest of downloaded artifact is db23ba4abc1f516f46349437c103e03f1439f0fafad61d437ed248b514502d26
+2026-11-02T03:56:53.1611477Z Artifact download completed successfully.
+2026-11-02T03:56:53.1611992Z Total of 1 artifact(s) downloaded
+2026-11-02T03:56:53.1618969Z Download artifact has finished successfully
+2026-11-02T03:56:53.1829417Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-11-02T03:56:53.1829859Z with:
+2026-11-02T03:56:53.1830067Z   python-version: 3.14
+2026-11-02T03:56:53.1830320Z   check-latest: false
+2026-11-02T03:56:53.1832947Z   token: ***
+2026-11-02T03:56:53.1833177Z   update-environment: true
+2026-11-02T03:56:53.1833433Z   allow-prereleases: false
+2026-11-02T03:56:53.1833671Z   freethreaded: false
+2026-11-02T03:56:53.1833888Z ##[endgroup]
+2026-11-02T03:56:53.3077205Z ##[group]Installed versions
+2026-11-02T03:56:53.3166962Z Successfully set up CPython (3.14.9)
+2026-11-02T03:56:53.3167790Z ##[endgroup]
+2026-11-02T03:56:53.3306579Z ##[group]Run python -m pip install poetry
+2026-11-02T03:56:53.3307016Z [36;1mpython -m pip install poetry[0m
+2026-11-02T03:56:53.3307328Z [36;1mpoetry install --no-root[0m
+2026-11-02T03:56:53.3343164Z shell: /usr/bin/bash -euxo pipefail {0}
+2026-11-02T03:56:53.3343502Z env:
+2026-11-02T03:56:53.3343803Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:56:53.3344482Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+2026-11-02T03:56:53.3344969Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:56:53.3345399Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:56:53.3345836Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:56:53.3346539Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+2026-11-02T03:56:53.3346922Z ##[endgroup]
+2026-11-02T03:56:53.3425151Z + python -m pip install poetry
+2026-11-02T03:56:54.4117619Z Collecting poetry
+2026-11-02T03:56:54.5109855Z   Downloading poetry-2.5.1-py3-none-any.whl.metadata (7.6 kB)
+2026-11-02T03:56:54.5444525Z Collecting build<2.0.0,>=1.2.1 (from poetry)
+2026-11-02T03:56:54.5654517Z   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+2026-11-02T03:56:54.6021621Z Collecting cachecontrol<0.15.0,>=0.14.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry)
+2026-11-02T03:56:54.6218943Z   Downloading cachecontrol-0.14.4-py3-none-any.whl.metadata (3.1 kB)
+2026-11-02T03:56:54.6528458Z Collecting cleo<3.0.0,>=2.1.0 (from poetry)
+2026-11-02T03:56:54.6718893Z   Downloading cleo-2.1.0-py3-none-any.whl.metadata (12 kB)
+2026-11-02T03:56:54.8843502Z Collecting dulwich<2,>=0.25.0 (from poetry)
+2026-11-02T03:56:54.9040080Z   Downloading dulwich-1.2.20-cp314-cp314-manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-11-02T03:56:54.9360870Z Collecting fastjsonschema<3.0.0,>=2.18.0 (from poetry)
+2026-11-02T03:56:54.9552406Z   Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+2026-11-02T03:56:54.9865779Z Collecting findpython<0.9.0,>=0.6.2 (from poetry)
+2026-11-02T03:56:55.0252330Z   Downloading findpython-0.8.0-py3-none-any.whl.metadata (5.4 kB)
+2026-11-02T03:56:55.0542655Z Collecting installer<2.0.0,>=0.7.0 (from poetry)
+2026-11-02T03:56:55.0739119Z   Downloading installer-1.1.0-py3-none-any.whl.metadata (1.3 kB)
+2026-11-02T03:56:55.1138643Z Collecting keyring<26.0.0,>=25.1.0 (from poetry)
+2026-11-02T03:56:55.1330724Z   Downloading keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+2026-11-02T03:56:55.1944866Z Collecting packaging>=24.2 (from poetry)
+2026-11-02T03:56:55.2134718Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-11-02T03:56:55.2597705Z Collecting pbs-installer>=2025.6.10 (from pbs-installer[download,install]>=2025.6.10->poetry)
+2026-11-02T03:56:55.2791909Z   Downloading pbs_installer-2026.10.25-py3-none-any.whl.metadata (1.2 kB)
+2026-11-02T03:56:55.3096868Z Collecting pkginfo<2.0,>=1.12 (from poetry)
+2026-11-02T03:56:55.3288272Z   Downloading pkginfo-1.13.3-py3-none-any.whl.metadata (14 kB)
+[... 164 lines removed by TriageCore ...]
+2026-11-02T03:57:15.4924663Z   - Installing defusedxml (0.7.1)
+2026-11-02T03:57:15.4930304Z   - Installing cachetools (7.2.8)
+2026-11-02T03:57:15.4934876Z   - Installing contourpy (1.4.0)
+2026-11-02T03:57:15.4940467Z   - Installing blosc2 (4.14.1)
+2026-11-02T03:57:15.4953674Z   - Installing cycler (0.12.1)
+2026-11-02T03:57:15.5692701Z   - Installing et-xmlfile (2.0.0)
+2026-11-02T03:57:15.5726814Z   - Installing fonttools (4.68.0)
+2026-11-02T03:57:15.5862302Z   - Installing fsspec (2026.9.0)
+2026-11-02T03:57:15.6067774Z   - Installing identify (2.6.20)
+2026-11-02T03:57:15.6077835Z   - Installing iniconfig (2.3.1)
+2026-11-02T03:57:15.6510223Z   - Installing kiwisolver (1.5.1)
+2026-11-02T03:57:15.6893040Z   - Installing librt (0.16.0)
+2026-11-02T03:57:15.6955217Z   - Installing markupsafe (3.0.4)
+2026-11-02T03:57:15.8995603Z   - Installing mmh3 (5.3.1)
+2026-11-02T03:57:15.9455858Z   - Installing mypy-extensions (1.1.0)
+2026-11-02T03:57:15.9665218Z   - Installing narwhals (2.28.0)
+2026-11-02T03:57:16.0083893Z   - Installing nodeenv (1.12.0)
+2026-11-02T03:57:16.0123119Z   - Installing optype (0.19.0)
+2026-11-02T03:57:16.0239234Z   - Installing pandas (3.1.0)
+2026-11-02T03:57:16.0351314Z   - Installing pathspec (1.1.1)
+2026-11-02T03:57:16.0939019Z   - Installing pillow (13.0.0)
+2026-11-02T03:57:16.1805311Z   - Installing pluggy (1.7.0)
+2026-11-02T03:57:16.1878763Z   - Installing py-cpuinfo (9.0.0)
+2026-11-02T03:57:16.2707070Z   - Installing pyarrow (26.0.0)
+2026-11-02T03:57:16.2715172Z   - Installing pyparsing (3.3.3)
+2026-11-02T03:57:16.2840701Z   - Installing pyroaring (1.2.0)
+2026-11-02T03:57:16.3962527Z   - Installing pytokens (0.4.1)
+2026-11-02T03:57:16.4921842Z   - Installing pyyaml (6.0.3)
+2026-11-02T03:57:16.5186584Z   - Installing requests (2.34.2)
+2026-11-02T03:57:16.6713596Z   - Installing six (1.17.0)
+2026-11-02T03:57:16.7138751Z   - Installing soupsieve (3.0.4)
+2026-11-02T03:57:16.7387317Z   - Installing strictyaml (1.7.3)
+2026-11-02T03:57:16.8041209Z   - Installing tenacity (9.2.1)
+2026-11-02T03:57:16.8145091Z   - Installing virtualenv (21.15.2)
+2026-11-02T03:57:16.9000839Z   - Installing webencodings (0.6.1)
+2026-11-02T03:57:16.9034475Z   - Installing zstandard (0.25.0)
+2026-11-02T03:57:18.5462101Z   - Installing beautifulsoup4 (4.15.0)
+2026-11-02T03:57:18.5467688Z   - Installing jinja2 (3.1.6)
+2026-11-02T03:57:18.5472698Z   - Installing black (26.10.1)
+2026-11-02T03:57:18.5478392Z   - Installing lxml (6.1.3)
+2026-11-02T03:57:18.5483083Z   - Installing loguru (0.7.3)
+2026-11-02T03:57:18.5516961Z   - Installing matplotlib (3.11.2)
+2026-11-02T03:57:18.5517469Z   - Installing html5lib (1.1)
+2026-11-02T03:57:18.5522587Z   - Installing isort (9.0.2)
+2026-11-02T03:57:18.6731087Z   - Installing mypy (2.4.1)
+2026-11-02T03:57:18.6902342Z   - Installing odfpy (1.4.1)
+2026-11-02T03:57:18.7087871Z   - Installing openpyxl (3.1.5)
+2026-11-02T03:57:18.7347936Z   - Installing poethepoet (0.49.0)
+2026-11-02T03:57:19.0292665Z   - Installing pre-commit (4.7.0)
+2026-11-02T03:57:19.1549442Z   - Installing pyarrow-stubs (20.0.0.20260819)
+2026-11-02T03:57:19.1796798Z   - Installing pyiceberg (0.12.0)
+2026-11-02T03:57:19.2807024Z   - Installing pyreadstat (1.3.7)
+2026-11-02T03:57:19.3011520Z   - Installing pyrefly (1.4.0)
+2026-11-02T03:57:19.4161282Z   - Installing pyright (1.1.411)
+2026-11-02T03:57:19.6729895Z   - Installing pytest (9.2.0)
+2026-11-02T03:57:19.7768737Z   - Installing python-calamine (0.9.0)
+2026-11-02T03:57:19.9266712Z   - Installing pytz (2026.6)
+2026-11-02T03:57:19.9732219Z   - Installing pyxlsb (1.0.10)
+2026-11-02T03:57:20.0532727Z   - Installing scipy (1.18.1)
+2026-11-02T03:57:20.0565270Z   - Installing scipy-stubs (1.18.1.1)
+2026-11-02T03:57:21.2423325Z   - Installing sqlalchemy (2.1.6)
+2026-11-02T03:57:21.3874238Z   - Installing tables (3.11.1)
+2026-11-02T03:57:21.4865945Z   - Installing tabulate (0.10.0)
+2026-11-02T03:57:21.5928849Z   - Installing ty (0.0.95)
+2026-11-02T03:57:21.5962524Z   - Installing types-python-dateutil (2.9.0.20261029)
+2026-11-02T03:57:21.7250897Z   - Installing types-pytz (2026.6.0.20261031)
+2026-11-02T03:57:21.8238633Z   - Installing xarray (2026.9.0)
+2026-11-02T03:57:21.9108549Z /tmp/tmpq4egfq32/.venv/lib/python3.14/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-02T03:57:21.9109544Z !!
+2026-11-02T03:57:21.9109995Z 
+2026-11-02T03:57:21.9110338Z         ********************************************************************************
+2026-11-02T03:57:21.9111331Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-02T03:57:21.9112044Z 
+2026-11-02T03:57:21.9112486Z         License :: OSI Approved :: Apache Software License
+2026-11-02T03:57:21.9113215Z         License :: OSI Approved :: GNU General Public License (GPL)
+2026-11-02T03:57:21.9114072Z         License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)
+2026-11-02T03:57:21.9114599Z 
+2026-11-02T03:57:21.9115075Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-02T03:57:21.9115924Z         ********************************************************************************
+2026-11-02T03:57:21.9116562Z 
+2026-11-02T03:57:21.9116705Z !!
+2026-11-02T03:57:21.9117035Z   self._finalize_license_expression()
+2026-11-02T03:57:22.4438448Z /tmp/tmpq4egfq32/.venv/lib/python3.14/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-11-02T03:57:22.4439548Z !!
+2026-11-02T03:57:22.4439725Z 
+2026-11-02T03:57:22.4439963Z         ********************************************************************************
+2026-11-02T03:57:22.4441160Z         Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-11-02T03:57:22.4441704Z 
+2026-11-02T03:57:22.4441893Z         License :: OSI Approved :: Apache Software License
+2026-11-02T03:57:22.4442317Z         License :: OSI Approved :: GNU General Public License (GPL)
+2026-11-02T03:57:22.4442800Z         License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)
+2026-11-02T03:57:22.4443294Z 
+2026-11-02T03:57:22.4443613Z         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-11-02T03:57:22.4444157Z         ********************************************************************************
+2026-11-02T03:57:22.4444392Z 
+2026-11-02T03:57:22.4444477Z !!
+2026-11-02T03:57:22.4444683Z   self._finalize_license_expression()
+2026-11-02T03:57:22.4458917Z /tmp/tmpq4egfq32/.venv/lib/python3.14/site-packages/setuptools/_distutils/cmd.py:119: BuildBackendWarning: bdist_wheel.universal is deprecated
+2026-11-02T03:57:22.4459964Z !!
+2026-11-02T03:57:22.4460144Z 
+2026-11-02T03:57:22.4460299Z         ********************************************************************************
+2026-11-02T03:57:22.4460876Z         With Python 2.7 end-of-life, support for building universal wheels
+2026-11-02T03:57:22.4461429Z         (i.e., wheels that support both Python 2 and Python 3)
+2026-11-02T03:57:22.4461868Z         is being obviated.
+2026-11-02T03:57:22.4462268Z         Please discontinue using this option, or if you still need it,
+2026-11-02T03:57:22.4463117Z         file an issue with pypa/setuptools describing your use case.
+2026-11-02T03:57:22.4463419Z 
+2026-11-02T03:57:22.4463757Z         This deprecation is overdue, please update your project and remove deprecated
+2026-11-02T03:57:22.4464552Z         calls to avoid build errors in the future.
+2026-11-02T03:57:22.4465171Z         ********************************************************************************
+2026-11-02T03:57:22.4465623Z 
+2026-11-02T03:57:22.4465776Z !!
+2026-11-02T03:57:22.4466153Z   self.finalize_options()
+2026-11-02T03:57:22.5634729Z   - Installing xlrd (2.0.2)
+2026-11-02T03:57:22.6253193Z   - Installing xlsxwriter (3.3.1)
+2026-11-02T03:57:24.6535148Z 
+2026-11-02T03:57:24.6535821Z Writing lock file
+2026-11-02T03:57:25.6287170Z ##[group]Run poetry run python -m pip install "$WHEEL_DIR"/*.whl
+2026-11-02T03:57:25.6287747Z [36;1mpoetry run python -m pip install "$WHEEL_DIR"/*.whl[0m
+2026-11-02T03:57:25.6288356Z [36;1mpoetry run python -c "import pandas; print(pandas.__version__)" | tee -a "$GITHUB_STEP_SUMMARY"[0m
+2026-11-02T03:57:25.6309249Z shell: /usr/bin/bash -euxo pipefail {0}
+2026-11-02T03:57:25.6309558Z env:
+2026-11-02T03:57:25.6309834Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:25.6310297Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+2026-11-02T03:57:25.6310924Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:25.6311494Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:25.6311912Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:25.6312331Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+2026-11-02T03:57:25.6312795Z   WHEEL_DIR: /home/runner/work/_temp/pandas-wheel
+2026-11-02T03:57:25.6313138Z ##[endgroup]
+2026-11-02T03:57:25.6357872Z + poetry run python -m pip install /home/runner/work/_temp/pandas-wheel/pandas-3.2.0.dev0+494.g11f0a53821-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+2026-11-02T03:57:27.3412178Z Processing /home/runner/work/_temp/pandas-wheel/pandas-3.2.0.dev0+494.g11f0a53821-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+2026-11-02T03:57:27.3745046Z Requirement already satisfied: numpy>=2.3.3 in /home/runner/.cache/pypoetry/virtualenvs/pandas-stubs--gN7E4JK-py3.14/lib/python3.14/site-packages (from pandas==3.2.0.dev0+494.g11f0a53821) (2.5.4)
+2026-11-02T03:57:27.3751083Z Requirement already satisfied: python-dateutil>=2.9.0 in /home/runner/.cache/pypoetry/virtualenvs/pandas-stubs--gN7E4JK-py3.14/lib/python3.14/site-packages (from pandas==3.2.0.dev0+494.g11f0a53821) (4.0.0)
+2026-11-02T03:57:27.3768983Z Requirement already satisfied: tzdata in /home/runner/.cache/pypoetry/virtualenvs/pandas-stubs--gN7E4JK-py3.14/lib/python3.14/site-packages (from python-dateutil>=2.9.0->pandas==3.2.0.dev0+494.g11f0a53821) (2026.6)
+2026-11-02T03:57:27.5357344Z Installing collected packages: pandas
+2026-11-02T03:57:27.5358927Z   Attempting uninstall: pandas
+2026-11-02T03:57:27.5393727Z     Found existing installation: pandas 3.1.0
+2026-11-02T03:57:27.6208918Z     Uninstalling pandas-3.1.0:
+2026-11-02T03:57:27.6286967Z       Successfully uninstalled pandas-3.1.0
+2026-11-02T03:57:34.8529932Z Successfully installed pandas-3.2.0.dev0+494.g11f0a53821
+2026-11-02T03:57:34.9243443Z + poetry run python -c 'import pandas; print(pandas.__version__)'
+2026-11-02T03:57:34.9244836Z + tee -a /home/runner/work/_temp/_runner_file_commands/step_summary_c98a7f27-ec37-4592-9ff3-bd0326ca00ae
+2026-11-02T03:57:36.3668449Z 3.2.0.dev0+494.g11f0a53821
+2026-11-02T03:57:36.4456856Z ##[group]Run poetry run pytest
+2026-11-02T03:57:36.4457295Z [36;1mpoetry run pytest[0m
+2026-11-02T03:57:36.4478188Z shell: /usr/bin/bash -euxo pipefail {0}
+2026-11-02T03:57:36.4478534Z env:
+2026-11-02T03:57:36.4478848Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:36.4479371Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+2026-11-02T03:57:36.4479922Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:36.4480385Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:36.4480849Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:57:36.4481309Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+2026-11-02T03:57:36.4481712Z ##[endgroup]
+2026-11-02T03:57:36.4526266Z + poetry run pytest
+2026-11-02T03:57:45.0069667Z ============================= test session starts ==============================
+2026-11-02T03:57:45.0070665Z platform linux -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+2026-11-02T03:57:45.0071361Z rootdir: /home/runner/work/pandas/pandas
+2026-11-02T03:57:45.0071922Z configfile: pyproject.toml
+2026-11-02T03:57:45.0072424Z plugins: anyio-4.16.0, platformdirs-4.14.3
+2026-11-02T03:57:45.0072936Z collected 3570 items
+2026-11-02T03:57:45.0073260Z 
+2026-11-02T03:57:45.0277096Z tests/arrays/test_arrow.py ...........................                   [  0%]
+2026-11-02T03:57:45.0634890Z tests/arrays/test_base_string_.py ...................................... [  1%]
+2026-11-02T03:57:45.1150109Z ....................................................                     [  3%]
+2026-11-02T03:57:45.1530543Z tests/arrays/test_boolean.py ........................................... [  4%]
+2026-11-02T03:57:45.1909417Z ..........................................                               [  5%]
+2026-11-02T03:57:45.2481272Z tests/arrays/test_categorical.py ...............................         [  6%]
+2026-11-02T03:57:45.2491381Z tests/arrays/test_cumul.py .                                             [  6%]
+2026-11-02T03:57:45.2901711Z tests/arrays/test_datetime_array.py .................................... [  7%]
+2026-11-02T03:57:45.3712149Z ........................................................................ [  9%]
+2026-11-02T03:57:45.4366717Z .......................................................                  [ 11%]
+2026-11-02T03:57:45.4388158Z tests/arrays/test_extension_array.py .                                   [ 11%]
+2026-11-02T03:57:45.4764226Z tests/arrays/test_floating.py .......................................... [ 12%]
+2026-11-02T03:57:45.5139202Z ............................................                             [ 13%]
+2026-11-02T03:57:45.5499943Z tests/arrays/test_integer.py ........................................... [ 14%]
+2026-11-02T03:57:45.5934227Z ..................................................                       [ 16%]
+2026-11-02T03:57:45.6224212Z tests/arrays/test_interval.py ....................................       [ 17%]
+2026-11-02T03:57:45.6563520Z tests/arrays/test_numpy_.py ............................................ [ 18%]
+2026-11-02T03:57:45.7114034Z ........................................................................ [ 20%]
+2026-11-02T03:57:45.7228643Z ..............                                                           [ 20%]
+2026-11-02T03:57:45.7464301Z tests/arrays/test_period.py ..............................               [ 21%]
+2026-11-02T03:57:45.7668227Z tests/arrays/test_sparse.py ........................                     [ 22%]
+2026-11-02T03:57:45.7781690Z tests/arrays/test_string_.py ............                                [ 22%]
+2026-11-02T03:57:45.7890548Z tests/arrays/test_string_arrow.py ...........                            [ 22%]
+2026-11-02T03:57:45.8180679Z tests/arrays/test_timedeltas.py ........................................ [ 24%]
+2026-11-02T03:57:45.8219991Z ....                                                                     [ 24%]
+2026-11-02T03:57:45.8558305Z tests/frame/test_arithmetic.py ...                                       [ 24%]
+2026-11-02T03:57:46.0346183Z tests/frame/test_frame.py .............................................. [ 25%]
+2026-11-02T03:57:46.6553846Z ......................................s................................. [ 27%]
+2026-11-02T03:57:46.8135401Z ........................................................                 [ 29%]
+2026-11-02T03:57:47.0092908Z tests/frame/test_groupby.py .......................                      [ 29%]
+2026-11-02T03:57:47.1107540Z tests/frame/test_indexing.py ........................................... [ 31%]
+2026-11-02T03:57:47.1466846Z ........                                                                 [ 31%]
+2026-11-02T03:57:47.1523468Z tests/indexes/bool/test_add.py ....                                      [ 31%]
+2026-11-02T03:57:47.1577913Z tests/indexes/bool/test_mul.py ....                                      [ 31%]
+2026-11-02T03:57:47.1624932Z tests/indexes/bool/test_sub.py ....                                      [ 31%]
+2026-11-02T03:57:47.1672280Z tests/indexes/bool/test_truediv.py ....                                  [ 31%]
+2026-11-02T03:57:47.1690767Z tests/indexes/categoricalindex/test_relops.py .                          [ 31%]
+2026-11-02T03:57:47.1741200Z tests/indexes/complex/test_add.py ....                                   [ 31%]
+2026-11-02T03:57:47.1904777Z tests/indexes/complex/test_dtypes.py .................                   [ 32%]
+2026-11-02T03:57:47.1957292Z tests/indexes/complex/test_mul.py ....                                   [ 32%]
+2026-11-02T03:57:47.1999008Z tests/indexes/complex/test_relops.py .....                               [ 32%]
+2026-11-02T03:57:47.2047737Z tests/indexes/complex/test_sub.py ....                                   [ 32%]
+2026-11-02T03:57:47.2096690Z tests/indexes/complex/test_truediv.py ....                               [ 32%]
+2026-11-02T03:57:47.2145200Z tests/indexes/datetimeindex/test_add.py ....                             [ 32%]
+2026-11-02T03:57:47.2168805Z tests/indexes/datetimeindex/test_relops.py ..                            [ 32%]
+2026-11-02T03:57:47.2267859Z tests/indexes/datetimeindex/test_sub.py ........                         [ 33%]
+2026-11-02T03:57:47.2318783Z tests/indexes/float/test_add.py ....                                     [ 33%]
+2026-11-02T03:57:47.2648830Z tests/indexes/float/test_dtypes.py ..................................... [ 34%]
+2026-11-02T03:57:47.2805159Z ................                                                         [ 34%]
+2026-11-02T03:57:47.2863308Z tests/indexes/float/test_floordiv.py ....                                [ 34%]
+2026-11-02T03:57:47.2922909Z tests/indexes/float/test_mul.py ....                                     [ 34%]
+2026-11-02T03:57:47.2933226Z tests/indexes/float/test_relops.py .                                     [ 35%]
+2026-11-02T03:57:47.2981203Z tests/indexes/float/test_sub.py ....                                     [ 35%]
+2026-11-02T03:57:47.3048877Z tests/indexes/float/test_truediv.py .....                                [ 35%]
+2026-11-02T03:57:47.3100965Z tests/indexes/int/test_add.py ....                                       [ 35%]
+2026-11-02T03:57:47.3490789Z tests/indexes/int/test_dtypes.py ....................................... [ 36%]
+2026-11-02T03:57:47.3860773Z .......................................                                  [ 37%]
+2026-11-02T03:57:47.3920242Z tests/indexes/int/test_floordiv.py ....                                  [ 37%]
+2026-11-02T03:57:47.3983539Z tests/indexes/int/test_mul.py ....                                       [ 37%]
+2026-11-02T03:57:47.4004164Z tests/indexes/int/test_relops.py ..                                      [ 37%]
+2026-11-02T03:57:47.4054511Z tests/indexes/int/test_sub.py ....                                       [ 37%]
+2026-11-02T03:57:47.4120443Z tests/indexes/int/test_truediv.py .....                                  [ 38%]
+2026-11-02T03:57:47.4168822Z tests/indexes/interval/test_relops.py ...                                [ 38%]
+2026-11-02T03:57:47.4224713Z tests/indexes/periodindex/test_add.py ....                               [ 38%]
+2026-11-02T03:57:47.4270730Z tests/indexes/periodindex/test_sub.py ....                               [ 38%]
+2026-11-02T03:57:47.4330268Z tests/indexes/str/test_add.py ....                                       [ 38%]
+2026-11-02T03:57:47.4384722Z tests/indexes/str/test_mul.py ....                                       [ 38%]
+2026-11-02T03:57:47.4466758Z tests/indexes/test_add.py .....                                          [ 38%]
+2026-11-02T03:57:47.4595501Z tests/indexes/test_categoricalindex.py ......                            [ 38%]
+2026-11-02T03:57:47.5735420Z tests/indexes/test_datetime_index.py .......F                            [ 39%]
+2026-11-02T03:57:47.5800826Z tests/indexes/test_floordiv.py ....                                      [ 39%]
+2026-11-02T03:57:47.6527612Z tests/indexes/test_indexes.py .......................................... [ 40%]
+2026-11-02T03:57:47.7234969Z ...................................................                      [ 41%]
+2026-11-02T03:57:47.7304312Z tests/indexes/test_mul.py .....                                          [ 42%]
+2026-11-02T03:57:47.7436362Z tests/indexes/test_multi_indexes.py ............                         [ 42%]
+2026-11-02T03:57:47.7474371Z tests/indexes/test_period_index.py ....                                  [ 42%]
+2026-11-02T03:57:47.7519813Z tests/indexes/test_rangeindex.py .......                                 [ 42%]
+2026-11-02T03:57:47.7588929Z tests/indexes/test_sub.py .....                                          [ 42%]
+2026-11-02T03:57:47.7681315Z tests/indexes/test_truediv.py .......                                    [ 42%]
+2026-11-02T03:57:47.7739836Z tests/indexes/timedeltaindex/test_add.py ....                            [ 43%]
+2026-11-02T03:57:47.7805344Z tests/indexes/timedeltaindex/test_floordiv.py .....                      [ 43%]
+2026-11-02T03:57:47.7856753Z tests/indexes/timedeltaindex/test_mul.py ....                            [ 43%]
+2026-11-02T03:57:47.7959114Z tests/indexes/timedeltaindex/test_sub.py ........                        [ 43%]
+2026-11-02T03:57:47.8020421Z tests/indexes/timedeltaindex/test_truediv.py .....                       [ 43%]
+2026-11-02T03:57:47.8049536Z tests/scalars/offsets/day/test_add.py ...                                [ 43%]
+2026-11-02T03:57:47.8075724Z tests/scalars/offsets/easter/test_add.py ...                             [ 43%]
+2026-11-02T03:57:47.8090151Z tests/scalars/offsets/test_offsets.py ..                                 [ 43%]
+2026-11-02T03:57:47.8116644Z tests/scalars/period/test_add.py ...                                     [ 44%]
+2026-11-02T03:57:47.8142037Z tests/scalars/period/test_sub.py ...                                     [ 44%]
+2026-11-02T03:57:47.8192907Z tests/scalars/test_interval.py ......                                    [ 44%]
+2026-11-02T03:57:47.8858771Z tests/scalars/test_scalars.py .......................................... [ 45%]
+2026-11-02T03:57:47.8874585Z ..                                                                       [ 45%]
+2026-11-02T03:57:47.8884953Z tests/scalars/timedelta/test_arithmetic.py .                             [ 45%]
+2026-11-02T03:57:47.8987104Z tests/series/bool/test_add.py .....                                      [ 45%]
+2026-11-02T03:57:47.9090833Z tests/series/bool/test_dtypes.py ..........                              [ 45%]
+2026-11-02T03:57:47.9195031Z tests/series/bool/test_mul.py .....                                      [ 46%]
+2026-11-02T03:57:47.9237567Z tests/series/bool/test_relops.py ...                                     [ 46%]
+2026-11-02T03:57:47.9325140Z tests/series/bool/test_sub.py .....                                      [ 46%]
+2026-11-02T03:57:47.9437202Z tests/series/bool/test_truediv.py .....                                  [ 46%]
+2026-11-02T03:57:47.9506103Z tests/series/bytes/test_dtypes.py ......                                 [ 46%]
+2026-11-02T03:57:47.9565461Z tests/series/bytes/test_relops.py ....                                   [ 46%]
+2026-11-02T03:57:47.9614104Z tests/series/categorical/test_dtypes.py ..                               [ 46%]
+2026-11-02T03:57:47.9639290Z tests/series/categorical/test_relops.py .                                [ 46%]
+2026-11-02T03:57:47.9738497Z tests/series/complex/test_add.py .....                                   [ 46%]
+2026-11-02T03:57:47.9908732Z tests/series/complex/test_dtypes.py .................                    [ 47%]
+2026-11-02T03:57:48.0010874Z tests/series/complex/test_mul.py .....                                   [ 47%]
+2026-11-02T03:57:48.0062500Z tests/series/complex/test_relops.py ......                               [ 47%]
+2026-11-02T03:57:48.0158456Z tests/series/complex/test_sub.py .....                                   [ 47%]
+2026-11-02T03:57:48.0282600Z tests/series/complex/test_truediv.py .....                               [ 48%]
+2026-11-02T03:57:48.0382420Z tests/series/float/test_add.py .....                                     [ 48%]
+2026-11-02T03:57:48.0727500Z tests/series/float/test_dtypes.py ...................................... [ 49%]
+2026-11-02T03:57:48.1000573Z ...........................                                              [ 50%]
+2026-11-02T03:57:48.1112683Z tests/series/float/test_floordiv.py .....                                [ 50%]
+2026-11-02T03:57:48.1250294Z tests/series/float/test_mul.py .....                                     [ 50%]
+2026-11-02T03:57:48.1337785Z tests/series/float/test_relops.py ........                               [ 50%]
+2026-11-02T03:57:48.1433375Z tests/series/float/test_sub.py .....                                     [ 50%]
+2026-11-02T03:57:48.1599914Z tests/series/float/test_truediv.py ......                                [ 50%]
+2026-11-02T03:57:48.1702892Z tests/series/int/test_add.py .....                                       [ 50%]
+2026-11-02T03:57:48.2085373Z tests/series/int/test_dtypes.py ........................................ [ 52%]
+2026-11-02T03:57:48.2443380Z ......................................                                   [ 53%]
+2026-11-02T03:57:48.2551188Z tests/series/int/test_floordiv.py .....                                  [ 53%]
+2026-11-02T03:57:48.2680436Z tests/series/int/test_mul.py .....                                       [ 53%]
+2026-11-02T03:57:48.2784508Z tests/series/int/test_relops.py .......                                  [ 53%]
+2026-11-02T03:57:48.2802474Z tests/series/int/test_series_int.py ..                                   [ 53%]
+2026-11-02T03:57:48.2899491Z tests/series/int/test_sub.py .....                                       [ 53%]
+2026-11-02T03:57:48.3055022Z tests/series/int/test_truediv.py ......                                  [ 53%]
+2026-11-02T03:57:48.3103238Z tests/series/interval/test_relops.py .                                   [ 54%]
+2026-11-02T03:57:48.3130518Z tests/series/interval/test_series_interval.py ..                         [ 54%]
+2026-11-02T03:57:48.3180650Z tests/series/object/test_dtypes.py .....                                 [ 54%]
+2026-11-02T03:57:48.3221474Z tests/series/object/test_relops.py ...                                   [ 54%]
+2026-11-02T03:57:48.3238555Z tests/series/period/test_sub.py .                                        [ 54%]
+2026-11-02T03:57:48.3333603Z tests/series/str/test_add.py .....                                       [ 54%]
+2026-11-02T03:57:48.3445899Z tests/series/str/test_dtypes.py ...........                              [ 54%]
+2026-11-02T03:57:48.3536083Z tests/series/str/test_mul.py .....                                       [ 54%]
+2026-11-02T03:57:48.3673864Z tests/series/str/test_relops.py .........                                [ 55%]
+2026-11-02T03:57:48.3804073Z tests/series/test_add.py ......                                          [ 55%]
+2026-11-02T03:57:48.3884994Z tests/series/test_agg.py ........                                        [ 55%]
+2026-11-02T03:57:48.3950058Z tests/series/test_cumul.py ........                                      [ 55%]
+2026-11-02T03:57:48.4070674Z tests/series/test_floordiv.py .....                                      [ 55%]
+2026-11-02T03:57:48.4401836Z tests/series/test_indexing.py .......................                    [ 56%]
+2026-11-02T03:57:48.4521697Z tests/series/test_mul.py ......                                          [ 56%]
+2026-11-02T03:57:48.4559384Z tests/series/test_properties.py ..                                       [ 56%]
+2026-11-02T03:57:48.5343090Z tests/series/test_series.py ............................................ [ 58%]
+2026-11-02T03:57:48.6769711Z ........................................................................ [ 60%]
+2026-11-02T03:57:48.7487020Z .............................................                            [ 61%]
+2026-11-02T03:57:48.7699255Z tests/series/test_sub.py .........                                       [ 61%]
+2026-11-02T03:57:48.7896905Z tests/series/test_truediv.py ........                                    [ 61%]
+2026-11-02T03:57:48.8026321Z tests/series/timedelta/test_add.py .......                               [ 61%]
+2026-11-02T03:57:48.8394556Z tests/series/timedelta/test_dtypes.py .................................. [ 62%]
+2026-11-02T03:57:48.8547922Z ..............                                                           [ 63%]
+2026-11-02T03:57:48.8663402Z tests/series/timedelta/test_floordiv.py ......                           [ 63%]
+2026-11-02T03:57:48.8755871Z tests/series/timedelta/test_mul.py .....                                 [ 63%]
+2026-11-02T03:57:48.8879445Z tests/series/timedelta/test_relops.py ......                             [ 63%]
+2026-11-02T03:57:48.8993904Z tests/series/timedelta/test_sub.py .......                               [ 63%]
+2026-11-02T03:57:48.9122755Z tests/series/timedelta/test_truediv.py ......                            [ 64%]
+2026-11-02T03:57:48.9219811Z tests/series/timestamp/test_add.py .......                               [ 64%]
+2026-11-02T03:57:48.9575427Z tests/series/timestamp/test_dtypes.py .................................. [ 65%]
+2026-11-02T03:57:48.9780917Z ....................                                                     [ 65%]
+2026-11-02T03:57:48.9912660Z tests/series/timestamp/test_relops.py ......                             [ 66%]
+2026-11-02T03:57:49.0025017Z tests/series/timestamp/test_sub.py .......                               [ 66%]
+2026-11-02T03:57:49.0062107Z tests/series/void/test_dtypes.py ...                                     [ 66%]
+2026-11-02T03:57:49.0328667Z tests/test_api_types.py ...................................              [ 67%]
+2026-11-02T03:57:51.5321407Z tests/test_api_typing.py ...................                             [ 67%]
+2026-11-02T03:57:51.7811946Z tests/test_check_operand_hierarchy.py .................................. [ 68%]
+2026-11-02T03:57:52.3438059Z ............................                                             [ 69%]
+2026-11-02T03:57:52.3540532Z tests/test_col.py .......                                                [ 69%]
+2026-11-02T03:57:52.3595014Z tests/test_config.py ........                                            [ 69%]
+2026-11-02T03:57:52.5194826Z tests/test_dtypes.py ................................................... [ 71%]
+2026-11-02T03:57:52.6259155Z ........................................................................ [ 73%]
+2026-11-02T03:57:52.7008541Z ........................................................................ [ 75%]
+2026-11-02T03:57:52.7763526Z ........................................................................ [ 77%]
+2026-11-02T03:57:52.8481643Z ........................................................................ [ 79%]
+2026-11-02T03:57:52.9165594Z ........................................................................ [ 81%]
+2026-11-02T03:57:52.9828145Z ........................................................................ [ 83%]
+2026-11-02T03:57:53.0467187Z ........................................................................ [ 85%]
+2026-11-02T03:57:53.0974791Z ............................................................             [ 87%]
+2026-11-02T03:57:53.1173330Z tests/test_errors.py .......................s............                [ 88%]
+2026-11-02T03:57:53.1216701Z tests/test_extension.py .....                                            [ 88%]
+2026-11-02T03:57:55.9679019Z tests/test_groupby.py ........................                           [ 89%]
+2026-11-02T03:57:55.9829898Z tests/test_holidays.py .......                                           [ 89%]
+2026-11-02T03:57:55.9881089Z tests/test_interval_index.py ......                                      [ 89%]
+2026-11-02T03:57:56.9177466Z tests/test_io.py ................ss..................................... [ 90%]
+2026-11-02T03:57:59.3255957Z ..........................s.......                                       [ 91%]
+2026-11-02T03:57:59.3543993Z tests/test_merge.py .                                                    [ 91%]
+2026-11-02T03:57:59.3598366Z tests/test_natype.py ..                                                  [ 91%]
+2026-11-02T03:58:00.0296184Z tests/test_pandas.py .....................................               [ 92%]
+2026-11-02T03:58:12.0935792Z tests/test_plotting.py ..............................                    [ 93%]
+2026-11-02T03:58:12.3013748Z tests/test_resampler.py ............................                     [ 94%]
+2026-11-02T03:58:12.3918512Z tests/test_string_accessors.py ......................                    [ 95%]
+2026-11-02T03:58:12.4369960Z tests/test_styler.py ..............................                      [ 96%]
+2026-11-02T03:58:12.4395009Z tests/test_testing.py ..                                                 [ 96%]
+2026-11-02T03:58:12.6506857Z tests/test_timefuncs.py ................................................ [ 97%]
+2026-11-02T03:58:12.6605088Z ..........                                                               [ 97%]
+2026-11-02T03:58:12.6998016Z tests/test_typing.py ................................................... [ 99%]
+2026-11-02T03:58:12.7008494Z .                                                                        [ 99%]
+2026-11-02T03:58:12.8914565Z tests/test_utility.py ....                                               [ 99%]
+2026-11-02T03:58:14.7718396Z tests/test_windowing.py ........................                         [100%]
+2026-11-02T03:58:14.7719678Z 
+2026-11-02T03:58:14.7720231Z =================================== FAILURES ===================================
+2026-11-02T03:58:14.7721386Z ___________________________ test_datetimeindex_snap ____________________________
+2026-11-02T03:58:14.7722217Z 
+2026-11-02T03:58:14.7722546Z     def test_datetimeindex_snap() -> None:
+2026-11-02T03:58:14.7723506Z         dti = pd.date_range("2023-01-01", "2023-02-01")
+2026-11-02T03:58:14.7724285Z >       check(assert_type(dti.snap("MS"), pd.DatetimeIndex), pd.DatetimeIndex)
+2026-11-02T03:58:14.7724918Z                           ^^^^^^^^^^^^^^
+2026-11-02T03:58:14.7725202Z 
+2026-11-02T03:58:14.7725387Z tests/indexes/test_datetime_index.py:122: 
+2026-11-02T03:58:14.7725943Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-02T03:58:14.7726667Z 
+2026-11-02T03:58:14.7727146Z self = DatetimeIndex(['2023-01-01', '2023-01-02', '2023-01-03', '2023-01-04',
+2026-11-02T03:58:14.7728383Z                '2023-01-05', '2023-01-06', '202...               '2023-01-29', '2023-01-30', '2023-01-31', '2023-02-01'],
+2026-11-02T03:58:14.7729503Z               dtype='datetime64[us]', freq='D')
+2026-11-02T03:58:14.7730245Z freq = 'MS'
+2026-11-02T03:58:14.7730541Z 
+2026-11-02T03:58:14.7730920Z     def snap(self, freq: Frequency = "S") -> DatetimeIndex:
+2026-11-02T03:58:14.7731596Z         """
+2026-11-02T03:58:14.7731988Z         Snap time stamps to nearest occurring frequency.
+2026-11-02T03:58:14.7732455Z     
+2026-11-02T03:58:14.7732720Z         .. deprecated:: 3.2.0
+2026-11-02T03:58:14.7733136Z             For fixed frequencies ``snap`` returns the values unchanged; use
+2026-11-02T03:58:14.7733892Z             :meth:`DatetimeIndex.round` if rounding was intended. For other
+2026-11-02T03:58:14.7734346Z             offsets, use::
+2026-11-02T03:58:14.7734609Z     
+2026-11-02T03:58:14.7734903Z                 offset = pd.tseries.frequencies.to_offset(freq)
+2026-11-02T03:58:14.7735413Z                 back, fwd = idx.map(offset.rollback), idx.map(offset.rollforward)
+2026-11-02T03:58:14.7735902Z                 fwd.where(fwd - idx <= idx - back, back)
+2026-11-02T03:58:14.7736251Z     
+2026-11-02T03:58:14.7736861Z         Each timestamp in the index is adjusted to the nearest occurrence of
+2026-11-02T03:58:14.7737605Z         the specified frequency, snapping backward or forward as appropriate.
+2026-11-02T03:58:14.7738165Z     
+2026-11-02T03:58:14.7738600Z         Parameters
+2026-11-02T03:58:14.7738976Z         ----------
+2026-11-02T03:58:14.7739521Z         freq : str, Timedelta, datetime.timedelta, or DateOffset, default 'S'
+2026-11-02T03:58:14.7740261Z             Frequency strings can have multiples, e.g. '5h'. See
+2026-11-02T03:58:14.7740940Z             :ref:`here <timeseries.offset_aliases>` for a list of
+2026-11-02T03:58:14.7741477Z             frequency aliases.
+2026-11-02T03:58:14.7741948Z     
+2026-11-02T03:58:14.7753000Z         Returns
+2026-11-02T03:58:14.7753263Z         -------
+2026-11-02T03:58:14.7753499Z         DatetimeIndex
+2026-11-02T03:58:14.7753788Z             Time stamps to nearest occurring `freq`.
+2026-11-02T03:58:14.7754243Z     
+2026-11-02T03:58:14.7754582Z         See Also
+2026-11-02T03:58:14.7754876Z         --------
+2026-11-02T03:58:14.7755334Z         DatetimeIndex.round : Perform round operation on the data to the
+2026-11-02T03:58:14.7755965Z             specified `freq`.
+2026-11-02T03:58:14.7756755Z         DatetimeIndex.floor : Perform floor operation on the data to the
+2026-11-02T03:58:14.7757371Z             specified `freq`.
+2026-11-02T03:58:14.7757740Z     
+2026-11-02T03:58:14.7758030Z         Examples
+2026-11-02T03:58:14.7758344Z         --------
+2026-11-02T03:58:14.7758668Z         >>> idx = pd.DatetimeIndex(
+2026-11-02T03:58:14.7759184Z         ...     ["2023-01-01", "2023-01-02", "2023-02-01", "2023-02-02"],
+2026-11-02T03:58:14.7759587Z         ...     dtype="M8[ns]",
+2026-11-02T03:58:14.7759834Z         ... )
+2026-11-02T03:58:14.7760042Z         >>> idx
+2026-11-02T03:58:14.7760354Z         DatetimeIndex(['2023-01-01', '2023-01-02', '2023-02-01', '2023-02-02'],
+2026-11-02T03:58:14.7760756Z         dtype='datetime64[ns]', freq=None)
+2026-11-02T03:58:14.7761067Z         >>> idx.snap("MS")  # doctest: +SKIP
+2026-11-02T03:58:14.7761454Z         DatetimeIndex(['2023-01-01', '2023-01-01', '2023-02-01', '2023-02-01'],
+2026-11-02T03:58:14.7761849Z         dtype='datetime64[ns]', freq=None)
+2026-11-02T03:58:14.7762123Z         """
+2026-11-02T03:58:14.7762328Z >       warnings.warn(
+2026-11-02T03:58:14.7762685Z             "DatetimeIndex.snap is deprecated and will be removed in a future "
+2026-11-02T03:58:14.7763169Z             "version. For non-fixed offsets, use the offset's rollback and "
+2026-11-02T03:58:14.7763653Z             "rollforward methods. For fixed frequencies snap returns the values "
+2026-11-02T03:58:14.7764227Z             "unchanged; use DatetimeIndex.round if rounding was intended.",
+2026-11-02T03:58:14.7764618Z             Pandas4Warning,
+2026-11-02T03:58:14.7764885Z             stacklevel=find_stack_level(),
+2026-11-02T03:58:14.7765155Z         )
+2026-11-02T03:58:14.7766218Z E       pandas.errors.Pandas4Warning: DatetimeIndex.snap is deprecated and will be removed in a future version. For non-fixed offsets, use the offset's rollback and rollforward methods. For fixed frequencies snap returns the values unchanged; use DatetimeIndex.round if rounding was intended.
+2026-11-02T03:58:14.7767787Z 
+2026-11-02T03:58:14.7768294Z ../../../.cache/pypoetry/virtualenvs/pandas-stubs--gN7E4JK-py3.14/lib/python3.14/site-packages/pandas/core/indexes/datetimes.py:2109: Pandas4Warning
+2026-11-02T03:58:14.7769046Z =========================== short test summary info ============================
+2026-11-02T03:58:14.7770638Z FAILED tests/indexes/test_datetime_index.py::test_datetimeindex_snap - pandas.errors.Pandas4Warning: DatetimeIndex.snap is deprecated and will be removed in a future version. For non-fixed offsets, use the offset's rollback and rollforward methods. For fixed frequencies snap returns the values unchanged; use DatetimeIndex.round if rounding was intended.
+2026-11-02T03:58:14.7772089Z ================== 1 failed, 3564 passed, 5 skipped in 36.05s ==================
+2026-11-02T03:58:15.7468960Z ##[error]Process completed with exit code 1.
+2026-11-02T03:58:15.7565124Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-11-02T03:58:15.7565540Z with:
+2026-11-02T03:58:15.7570334Z   script: const TITLE = 'CI: pandas-stubs tests fail against pandas nightly';
+const repo = { owner: context.repo.owner, repo: context.repo.repo };
+const runUrl = `${context.serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
+const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+  ...repo, state: 'open', creator: 'github-actions[bot]', per_page: 100,
+});
+const issue = openIssues.find(item => !item.pull_request && item.title === TITLE);
+
+if (process.env.FAILED !== 'true') {
+  if (issue) {
+    await github.rest.issues.createComment({
+      ...repo, issue_number: issue.number, body: `Passing again as of ${runUrl}`,
+    });
+    await github.rest.issues.update({
+      ...repo, issue_number: issue.number, state: 'closed', state_reason: 'completed',
+    });
+  }
+  return;
+}
+
+if (issue) {
+  await github.rest.issues.createComment({
+    ...repo, issue_number: issue.number, body: `Failing run: ${runUrl}`,
+  });
+} else {
+  await github.rest.issues.create({
+    ...repo,
+    title: TITLE,
+    labels: ['CI', 'Typing'],
+    body: [
+      '@pandas-dev/pandas-stubs-team the pandas-stubs tests are failing against pandas nightly.',
+      'This issue is managed by the `stubs_tests` job in',
+      '`.github/workflows/wheels.yml` and closes on the next passing run.',
+      'Closing it by hand while the tests still fail opens a new one on the next failing run.',
+      '',
+      `Failing run: ${runUrl}`,
+    ].join('\n'),
+  });
+}
+
+2026-11-02T03:58:15.7577735Z   github-token: ***
+2026-11-02T03:58:15.7577968Z   debug: false
+2026-11-02T03:58:15.7578195Z   user-agent: actions/github-script
+2026-11-02T03:58:15.7578469Z   result-encoding: json
+2026-11-02T03:58:15.7578691Z   retries: 0
+2026-11-02T03:58:15.7578930Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-11-02T03:58:15.7579228Z env:
+2026-11-02T03:58:15.7579486Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:58:15.7579911Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+2026-11-02T03:58:15.7580335Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:58:15.7580718Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:58:15.7581096Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+2026-11-02T03:58:15.7581479Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+2026-11-02T03:58:15.7581825Z   FAILED: true
+2026-11-02T03:58:15.7582020Z ##[endgroup]
+2026-11-02T03:58:16.7923498Z [@octokit/request] "POST https://api.github.com/repos/pandas-dev/pandas/issues" is deprecated. It is scheduled to be removed on Fri, 10 Mar 2028 00:00:00 GMT. See https://docs.github.com/en/rest/about-the-rest-api/api-versions
+2026-11-02T03:58:16.8138930Z Post job cleanup.
+2026-11-02T03:58:16.8992917Z [command]/usr/bin/git version
+2026-11-02T03:58:16.9042593Z git version 2.56.0
+2026-11-02T03:58:16.9078527Z Temporarily overriding HOME='/home/runner/work/_temp/f3147874-fc33-4575-a105-9367f4da373f' before making global git config changes
+2026-11-02T03:58:16.9080285Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T03:58:16.9083913Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pandas/pandas
+2026-11-02T03:58:16.9116693Z Removing SSH command configuration
+2026-11-02T03:58:16.9123073Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T03:58:16.9158827Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T03:58:16.9407667Z Removing HTTP extra header
+2026-11-02T03:58:16.9408642Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T03:58:16.9443128Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T03:58:16.9695820Z Removing includeIf entries pointing to credentials config files
+2026-11-02T03:58:16.9704314Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T03:58:16.9771899Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T03:58:17.0171256Z Cleaning up orphan processes

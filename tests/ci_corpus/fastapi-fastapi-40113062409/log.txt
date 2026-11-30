@@ -1,18 +1,947 @@
-===== pre-commit-alls-green/system.txt =====
-2026-10-24T16:46:38.9110000Z Requested labels: ubuntu-latest
-2026-10-24T16:46:38.9110000Z Job defined at: fastapi/fastapi/.github/workflows/pre-commit.yml@refs/pull/16615/merge
-2026-10-24T16:46:38.9110000Z Waiting for a runner to pick up this job...
-2026-10-24T16:46:38.9060000Z Evaluating pre-commit-alls-green.if
-2026-10-24T16:46:38.9060000Z Evaluating: always()
-2026-10-24T16:46:38.9060000Z Result: true
-2026-10-24T16:46:39.2650000Z Job is waiting for a hosted runner to come online.
-2026-10-24T16:46:39.2650000Z Job is about to start running on the hosted runner: GitHub Actions 1000495096
-===== pre-commit/system.txt =====
-2026-10-24T16:45:52.5950000Z Requested labels: ubuntu-latest
-2026-10-24T16:45:52.5950000Z Job defined at: fastapi/fastapi/.github/workflows/pre-commit.yml@refs/pull/16615/merge
-2026-10-24T16:45:52.5950000Z Waiting for a runner to pick up this job...
-2026-10-24T16:45:52.5940000Z Evaluating pre-commit.if
-2026-10-24T16:45:52.5940000Z Evaluating: success()
-2026-10-24T16:45:52.5940000Z Result: true
-2026-10-24T16:45:52.9570000Z Job is about to start running on the hosted runner: GitHub Actions 1000495071
-2026-10-24T16:45:52.9570000Z Job is waiting for a hosted runner to come online.
+===== 0_pre-commit-alls-green.txt =====
+﻿2026-10-24T16:46:41.7597116Z Current runner version: '2.338.0'
+2026-10-24T16:46:41.7622524Z ##[group]Runner Image Provisioner
+2026-10-24T16:46:41.7623531Z Hosted Compute Agent
+2026-10-24T16:46:41.7624178Z Version: 20261021.618
+2026-10-24T16:46:41.7624912Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-24T16:46:41.7625737Z Build Date: 2026-10-21T00:45:21Z
+2026-10-24T16:46:41.7626518Z Worker ID: {5de32117-50ca-476c-ad8e-8a3fb882a30a}
+2026-10-24T16:46:41.7627443Z Region: centralus
+2026-10-24T16:46:41.7628054Z Cloud: Azure
+2026-10-24T16:46:41.7628681Z ##[endgroup]
+2026-10-24T16:46:41.7630694Z ##[group]Operating System
+2026-10-24T16:46:41.7631431Z Ubuntu
+2026-10-24T16:46:41.7632118Z 24.04.5
+2026-10-24T16:46:41.7632695Z LTS
+2026-10-24T16:46:41.7633285Z ##[endgroup]
+2026-10-24T16:46:41.7633909Z ##[group]Runner Image
+2026-10-24T16:46:41.7634547Z Image: ubuntu-24.04
+2026-10-24T16:46:41.7635262Z Version: 20261012.334.1
+2026-10-24T16:46:41.7636678Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-24T16:46:41.7638517Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-24T16:46:41.7639759Z ##[endgroup]
+2026-10-24T16:46:41.7641013Z ##[group]GITHUB_TOKEN Permissions
+2026-10-24T16:46:41.7643417Z Metadata: read
+2026-10-24T16:46:41.7644156Z ##[endgroup]
+2026-10-24T16:46:41.7646420Z Secret source: None
+2026-10-24T16:46:41.7647555Z Cache mode: write
+2026-10-24T16:46:41.7648739Z Prepare workflow directory
+2026-10-24T16:46:41.8062958Z Prepare all required actions
+2026-10-24T16:46:41.8110026Z Getting action download info
+2026-10-24T16:46:42.0395168Z Download action repository 're-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35' (SHA:b5b5b37504aa4183270bd3d855c52a67f212be35)
+2026-10-24T16:46:42.3686697Z Complete job name: pre-commit-alls-green
+2026-10-24T16:46:42.4228497Z ##[group]Run echo "$GITHUB_CONTEXT"
+2026-10-24T16:46:42.4229128Z [36;1mecho "$GITHUB_CONTEXT"[0m
+2026-10-24T16:46:42.4385012Z shell: /usr/bin/bash -e {0}
+2026-10-24T16:46:42.4385800Z env:
+2026-10-24T16:46:42.4386262Z   CAN_PUSH: false
+2026-10-24T16:46:42.4527431Z   GITHUB_CONTEXT: {
+  "token": "***",
+  "job": "pre-commit-alls-green",
+  "ref": "refs/pull/16615/merge",
+  "sha": "3fceb075808e85b28613b71974f2ff69abe0d723",
+  "repository": "fastapi/fastapi",
+  "repository_owner": "fastapi",
+  "repository_owner_id": "156354296",
+  "repositoryUrl": "git://github.com/fastapi/fastapi.git",
+  "run_id": "40113062409",
+  "run_number": "4002",
+  "retention_days": "90",
+  "run_attempt": "1",
+  "artifact_cache_size_limit": "10",
+  "repository_visibility": "public",
+  "actor_id": "96657556",
+  "actor": "stupidprogrammer4",
+  "workflow": "pre-commit",
+  "head_ref": "fix/parameter-model-cache-identity",
+  "base_ref": "master",
+  "event_name": "pull_request",
+  "server_url": "https://github.com",
+  "api_url": "https://api.github.com",
+  "graphql_url": "https://api.github.com/graphql",
+  "ref_name": "16615/merge",
+  "ref_protected": false,
+  "ref_type": "branch",
+  "secret_source": "None",
+  "event": {
+    "action": "opened",
+    "number": 16615,
+    "organization": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+      "description": "FastAPI and friends open source projects. Created and managed by @tiangolo.",
+      "events_url": "https://api.github.com/orgs/fastapi/events",
+      "hooks_url": "https://api.github.com/orgs/fastapi/hooks",
+      "id": 156354296,
+      "issues_url": "https://api.github.com/orgs/fastapi/issues",
+      "login": "fastapi",
+      "members_url": "https://api.github.com/orgs/fastapi/members{/member}",
+      "node_id": "O_kgDOCVHG-A",
+      "public_members_url": "https://api.github.com/orgs/fastapi/public_members{/member}",
+      "repos_url": "https://api.github.com/orgs/fastapi/repos",
+      "url": "https://api.github.com/orgs/fastapi"
+    },
+    "pull_request": {
+      "_links": {
+        "comments": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/issues/16615/comments"
+        },
+        "commits": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/16615/commits"
+        },
+        "html": {
+          "href": "https://github.com/fastapi/fastapi/pull/16615"
+        },
+        "issue": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/issues/16615"
+        },
+        "review_comment": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/comments{/number}"
+        },
+        "review_comments": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/16615/comments"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/pulls/16615"
+        },
+        "statuses": {
+          "href": "https://api.github.com/repos/fastapi/fastapi/statuses/1d623a679c4d1ff89d84218e174686ccc979160c"
+        }
+      },
+      "active_lock_reason": null,
+      "additions": 66,
+      "assignee": null,
+      "assignees": [],
+      "author_association": "NONE",
+      "auto_merge": null,
+      "base": {
+        "label": "fastapi:master",
+        "ref": "master",
+        "repo": {
+          "allow_auto_merge": true,
+          "allow_forking": true,
+          "allow_merge_commit": false,
+          "allow_rebase_merge": false,
+          "allow_squash_merge": true,
+          "allow_update_branch": true,
+          "archive_url": "https://api.github.com/repos/fastapi/fastapi/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/fastapi/fastapi/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/fastapi/fastapi/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/fastapi/fastapi/branches{/branch}",
+          "clone_url": "https://github.com/fastapi/fastapi.git",
+          "collaborators_url": "https://api.github.com/repos/fastapi/fastapi/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/fastapi/fastapi/comments{/number}",
+          "commits_url": "https://api.github.com/repos/fastapi/fastapi/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/fastapi/fastapi/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/fastapi/fastapi/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/fastapi/fastapi/contributors",
+          "created_at": "2018-12-08T08:21:47Z",
+          "default_branch": "master",
+          "delete_branch_on_merge": true,
+          "deployments_url": "https://api.github.com/repos/fastapi/fastapi/deployments",
+          "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/fastapi/fastapi/downloads",
+          "events_url": "https://api.github.com/repos/fastapi/fastapi/events",
+          "fork": false,
+          "forks": 10115,
+          "forks_count": 10115,
+          "forks_url": "https://api.github.com/repos/fastapi/fastapi/forks",
+          "full_name": "fastapi/fastapi",
+          "git_commits_url": "https://api.github.com/repos/fastapi/fastapi/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/fastapi/fastapi/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/fastapi/fastapi/git/tags{/sha}",
+          "git_url": "git://github.com/fastapi/fastapi.git",
+          "has_discussions": true,
+          "has_downloads": false,
+          "has_issues": true,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": false,
+          "homepage": "https://fastapi.tiangolo.com/",
+          "hooks_url": "https://api.github.com/repos/fastapi/fastapi/hooks",
+          "html_url": "https://github.com/fastapi/fastapi",
+          "id": 160919119,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/fastapi/fastapi/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/fastapi/fastapi/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/fastapi/fastapi/issues{/number}",
+          "keys_url": "https://api.github.com/repos/fastapi/fastapi/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/fastapi/fastapi/labels{/name}",
+          "language": "Python",
+          "languages_url": "https://api.github.com/repos/fastapi/fastapi/languages",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "node_id": "MDc6TGljZW5zZTEz",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit"
+          },
+          "merge_commit_message": "PR_TITLE",
+          "merge_commit_title": "MERGE_MESSAGE",
+          "merges_url": "https://api.github.com/repos/fastapi/fastapi/merges",
+          "milestones_url": "https://api.github.com/repos/fastapi/fastapi/milestones{/number}",
+          "mirror_url": null,
+          "name": "fastapi",
+          "node_id": "MDEwOlJlcG9zaXRvcnkxNjA5MTkxMTk=",
+          "notifications_url": "https://api.github.com/repos/fastapi/fastapi/notifications{?since,all,participating}",
+          "open_issues": 61,
+          "open_issues_count": 61,
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+            "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+            "followers_url": "https://api.github.com/users/fastapi/followers",
+            "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+            "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/fastapi",
+            "id": 156354296,
+            "login": "fastapi",
+            "node_id": "O_kgDOCVHG-A",
+            "organizations_url": "https://api.github.com/users/fastapi/orgs",
+            "received_events_url": "https://api.github.com/users/fastapi/received_events",
+            "repos_url": "https://api.github.com/users/fastapi/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/fastapi",
+            "user_view_type": "public"
+          },
+          "private": false,
+          "pull_request_creation_policy": "all",
+          "pulls_url": "https://api.github.com/repos/fastapi/fastapi/pulls{/number}",
+          "pushed_at": "2026-10-23T23:46:14Z",
+          "releases_url": "https://api.github.com/repos/fastapi/fastapi/releases{/id}",
+          "size": 57058,
+          "squash_merge_commit_message": "BLANK",
+          "squash_merge_commit_title": "PR_TITLE",
+          "ssh_url": "git@github.com:fastapi/fastapi.git",
+          "stargazers_count": 104075,
+          "stargazers_url": "https://api.github.com/repos/fastapi/fastapi/stargazers",
+          "statuses_url": "https://api.github.com/repos/fastapi/fastapi/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/fastapi/fastapi/subscribers",
+          "subscription_url": "https://api.github.com/repos/fastapi/fastapi/subscription",
+          "svn_url": "https://github.com/fastapi/fastapi",
+          "tags_url": "https://api.github.com/repos/fastapi/fastapi/tags",
+          "teams_url": "https://api.github.com/repos/fastapi/fastapi/teams",
+          "topics": [
+            "api",
+            "async",
+            "asyncio",
+            "fastapi",
+            "framework",
+            "json",
+            "json-schema",
+            "openapi",
+            "openapi3",
+            "pydantic",
+            "python",
+            "python-types",
+            "python3",
+            "redoc",
+            "rest",
+            "starlette",
+            "swagger",
+            "swagger-ui",
+            "uvicorn",
+            "web"
+          ],
+          "trees_url": "https://api.github.com/repos/fastapi/fastapi/git/trees{/sha}",
+          "updated_at": "2026-10-24T14:39:20Z",
+          "url": "https://api.github.com/repos/fastapi/fastapi",
+          "use_squash_pr_title_as_default": true,
+          "visibility": "public",
+          "watchers": 104075,
+          "watchers_count": 104075,
+          "web_commit_signoff_required": false
+        },
+        "sha": "7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/156354296?v=4",
+          "events_url": "https://api.github.com/users/fastapi/events{/privacy}",
+          "followers_url": "https://api.github.com/users/fastapi/followers",
+          "following_url": "https://api.github.com/users/fastapi/following{/other_user}",
+          "gists_url": "https://api.github.com/users/fastapi/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/fastapi",
+          "id": 156354296,
+          "login": "fastapi",
+          "node_id": "O_kgDOCVHG-A",
+          "organizations_url": "https://api.github.com/users/fastapi/orgs",
+          "received_events_url": "https://api.github.com/users/fastapi/received_events",
+          "repos_url": "https://api.github.com/users/fastapi/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/fastapi/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/fastapi/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/fastapi",
+          "user_view_type": "public"
+        }
+      },
+      "body": "Generating `/openapi.json` with 129 distinct parameter models raises `KeyError: ModelField(...)`. The same app works with 128 models. This affects query, header and cookie models, and reproduces on current master.\n\n`get_cached_model_fields()` uses the default 128-entry LRU cache, while `ModelField` is identity-hashed. Schema collection and parameter rendering traverse the models separately. Once models are evicted, the second traversal creates different fields and cannot find their entries in `field_mapping`.\n\nUse `functools.cache` so a model keeps the same field objects across both traversals. This retains fields for the lifetime of each cached model; applications that dynamically create unbounded model classes would retain those entries as well.\n\nThe regression tests cover 128, 129 and 160 models for all three parameter locations, check every documented parameter and verify actual requests and validation errors. Before the fix: 3 passed, 6 failed. After the fix: 9 passed. The three existing parameter-model test modules also pass, for 61 tests total. Ruff lint and formatting pass.\n\nLocal validation used Python 3.13, Pydantic 2.12.5 and Starlette 0.52.1 rather than the full locked development environment. An unrelated AnyIO BlockingPortal alias deprecation was filtered for this local run; no warning filters or dependency changes are included in the PR. The full upstream suite has not been run locally.\n",
+      "changed_files": 2,
+      "closed_at": null,
+      "comments": 0,
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/16615/comments",
+      "commits": 1,
+      "commits_url": "https://api.github.com/repos/fastapi/fastapi/pulls/16615/commits",
+      "created_at": "2026-10-24T16:45:48Z",
+      "deletions": 2,
+      "diff_url": "https://github.com/fastapi/fastapi/pull/16615.diff",
+      "draft": false,
+      "head": {
+        "label": "stupidprogrammer4:fix/parameter-model-cache-identity",
+        "ref": "fix/parameter-model-cache-identity",
+        "repo": {
+          "allow_auto_merge": false,
+          "allow_forking": true,
+          "allow_merge_commit": true,
+          "allow_rebase_merge": true,
+          "allow_squash_merge": true,
+          "allow_update_branch": false,
+          "archive_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/branches{/branch}",
+          "clone_url": "https://github.com/stupidprogrammer4/fastapi.git",
+          "collaborators_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/comments{/number}",
+          "commits_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/contributors",
+          "created_at": "2026-10-24T14:17:34Z",
+          "default_branch": "master",
+          "delete_branch_on_merge": false,
+          "deployments_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/deployments",
+          "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/downloads",
+          "events_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/events",
+          "fork": true,
+          "forks": 0,
+          "forks_count": 0,
+          "forks_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/forks",
+          "full_name": "stupidprogrammer4/fastapi",
+          "git_commits_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/git/tags{/sha}",
+          "git_url": "git://github.com/stupidprogrammer4/fastapi.git",
+          "has_discussions": false,
+          "has_downloads": false,
+          "has_issues": false,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": false,
+          "homepage": "https://fastapi.tiangolo.com/",
+          "hooks_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/hooks",
+          "html_url": "https://github.com/stupidprogrammer4/fastapi",
+          "id": 1432255591,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/stupidprogrammer4/fastapi/issues/events{/number}",
+[... 2721 lines removed by TriageCore ...]
+2026-10-24T16:46:14.4994104Z  * [new tag]             0.5.1                   -> 0.5.1
+2026-10-24T16:46:14.4994385Z  * [new tag]             0.50.0                  -> 0.50.0
+2026-10-24T16:46:14.4994562Z  * [new tag]             0.51.0                  -> 0.51.0
+2026-10-24T16:46:14.4994735Z  * [new tag]             0.52.0                  -> 0.52.0
+2026-10-24T16:46:14.4994908Z  * [new tag]             0.53.0                  -> 0.53.0
+2026-10-24T16:46:14.4995084Z  * [new tag]             0.53.1                  -> 0.53.1
+2026-10-24T16:46:14.4995257Z  * [new tag]             0.53.2                  -> 0.53.2
+2026-10-24T16:46:14.4995430Z  * [new tag]             0.54.0                  -> 0.54.0
+2026-10-24T16:46:14.4995604Z  * [new tag]             0.54.1                  -> 0.54.1
+2026-10-24T16:46:14.4995777Z  * [new tag]             0.54.2                  -> 0.54.2
+2026-10-24T16:46:14.4995954Z  * [new tag]             0.55.0                  -> 0.55.0
+2026-10-24T16:46:14.4996129Z  * [new tag]             0.55.1                  -> 0.55.1
+2026-10-24T16:46:14.4996304Z  * [new tag]             0.56.0                  -> 0.56.0
+2026-10-24T16:46:14.4996572Z  * [new tag]             0.56.1                  -> 0.56.1
+2026-10-24T16:46:14.4996746Z  * [new tag]             0.57.0                  -> 0.57.0
+2026-10-24T16:46:14.4996921Z  * [new tag]             0.58.0                  -> 0.58.0
+2026-10-24T16:46:14.4997093Z  * [new tag]             0.58.1                  -> 0.58.1
+2026-10-24T16:46:14.4997269Z  * [new tag]             0.59.0                  -> 0.59.0
+2026-10-24T16:46:14.4997443Z  * [new tag]             0.6.0                   -> 0.6.0
+2026-10-24T16:46:14.4997625Z  * [new tag]             0.6.1                   -> 0.6.1
+2026-10-24T16:46:14.4997801Z  * [new tag]             0.6.2                   -> 0.6.2
+2026-10-24T16:46:14.4998165Z  * [new tag]             0.6.3                   -> 0.6.3
+2026-10-24T16:46:14.4998338Z  * [new tag]             0.6.4                   -> 0.6.4
+2026-10-24T16:46:14.4998513Z  * [new tag]             0.60.0                  -> 0.60.0
+2026-10-24T16:46:14.4998699Z  * [new tag]             0.60.1                  -> 0.60.1
+2026-10-24T16:46:14.4998874Z  * [new tag]             0.60.2                  -> 0.60.2
+2026-10-24T16:46:14.4999049Z  * [new tag]             0.61.0                  -> 0.61.0
+2026-10-24T16:46:14.4999223Z  * [new tag]             0.61.1                  -> 0.61.1
+2026-10-24T16:46:14.4999400Z  * [new tag]             0.61.2                  -> 0.61.2
+2026-10-24T16:46:14.4999571Z  * [new tag]             0.62.0                  -> 0.62.0
+2026-10-24T16:46:14.4999743Z  * [new tag]             0.63.0                  -> 0.63.0
+2026-10-24T16:46:14.4999918Z  * [new tag]             0.64.0                  -> 0.64.0
+2026-10-24T16:46:14.5000091Z  * [new tag]             0.65.0                  -> 0.65.0
+2026-10-24T16:46:14.5000264Z  * [new tag]             0.65.1                  -> 0.65.1
+2026-10-24T16:46:14.5000437Z  * [new tag]             0.65.2                  -> 0.65.2
+2026-10-24T16:46:14.5000611Z  * [new tag]             0.65.3                  -> 0.65.3
+2026-10-24T16:46:14.5000791Z  * [new tag]             0.66.0                  -> 0.66.0
+2026-10-24T16:46:14.5000964Z  * [new tag]             0.66.1                  -> 0.66.1
+2026-10-24T16:46:14.5001138Z  * [new tag]             0.67.0                  -> 0.67.0
+2026-10-24T16:46:14.5001311Z  * [new tag]             0.68.0                  -> 0.68.0
+2026-10-24T16:46:14.5001487Z  * [new tag]             0.68.1                  -> 0.68.1
+2026-10-24T16:46:14.5001659Z  * [new tag]             0.68.2                  -> 0.68.2
+2026-10-24T16:46:14.5001833Z  * [new tag]             0.69.0                  -> 0.69.0
+2026-10-24T16:46:14.5002008Z  * [new tag]             0.7.0                   -> 0.7.0
+2026-10-24T16:46:14.5002183Z  * [new tag]             0.7.1                   -> 0.7.1
+2026-10-24T16:46:14.5002360Z  * [new tag]             0.70.0                  -> 0.70.0
+2026-10-24T16:46:14.5002533Z  * [new tag]             0.70.1                  -> 0.70.1
+2026-10-24T16:46:14.5002711Z  * [new tag]             0.71.0                  -> 0.71.0
+2026-10-24T16:46:14.5003007Z  * [new tag]             0.72.0                  -> 0.72.0
+2026-10-24T16:46:14.5003182Z  * [new tag]             0.73.0                  -> 0.73.0
+2026-10-24T16:46:14.5003355Z  * [new tag]             0.74.0                  -> 0.74.0
+2026-10-24T16:46:14.5003530Z  * [new tag]             0.74.1                  -> 0.74.1
+2026-10-24T16:46:14.5003702Z  * [new tag]             0.75.0                  -> 0.75.0
+2026-10-24T16:46:14.5003878Z  * [new tag]             0.75.1                  -> 0.75.1
+2026-10-24T16:46:14.5004054Z  * [new tag]             0.75.2                  -> 0.75.2
+2026-10-24T16:46:14.5004228Z  * [new tag]             0.76.0                  -> 0.76.0
+2026-10-24T16:46:14.5004400Z  * [new tag]             0.77.0                  -> 0.77.0
+2026-10-24T16:46:14.5004574Z  * [new tag]             0.77.1                  -> 0.77.1
+2026-10-24T16:46:14.5004747Z  * [new tag]             0.78.0                  -> 0.78.0
+2026-10-24T16:46:14.5005015Z  * [new tag]             0.79.0                  -> 0.79.0
+2026-10-24T16:46:14.5005190Z  * [new tag]             0.79.1                  -> 0.79.1
+2026-10-24T16:46:14.5005363Z  * [new tag]             0.8.0                   -> 0.8.0
+2026-10-24T16:46:14.5005539Z  * [new tag]             0.80.0                  -> 0.80.0
+2026-10-24T16:46:14.5005712Z  * [new tag]             0.81.0                  -> 0.81.0
+2026-10-24T16:46:14.5005885Z  * [new tag]             0.82.0                  -> 0.82.0
+2026-10-24T16:46:14.5006058Z  * [new tag]             0.83.0                  -> 0.83.0
+2026-10-24T16:46:14.5006233Z  * [new tag]             0.84.0                  -> 0.84.0
+2026-10-24T16:46:14.5006407Z  * [new tag]             0.85.0                  -> 0.85.0
+2026-10-24T16:46:14.5006582Z  * [new tag]             0.85.1                  -> 0.85.1
+2026-10-24T16:46:14.5006756Z  * [new tag]             0.85.2                  -> 0.85.2
+2026-10-24T16:46:14.5006928Z  * [new tag]             0.86.0                  -> 0.86.0
+2026-10-24T16:46:14.5007110Z  * [new tag]             0.87.0                  -> 0.87.0
+2026-10-24T16:46:14.5007284Z  * [new tag]             0.88.0                  -> 0.88.0
+2026-10-24T16:46:14.5007455Z  * [new tag]             0.89.0                  -> 0.89.0
+2026-10-24T16:46:14.5007630Z  * [new tag]             0.89.1                  -> 0.89.1
+2026-10-24T16:46:14.5007807Z  * [new tag]             0.9.0                   -> 0.9.0
+2026-10-24T16:46:14.5008153Z  * [new tag]             0.9.1                   -> 0.9.1
+2026-10-24T16:46:14.5008328Z  * [new tag]             0.90.0                  -> 0.90.0
+2026-10-24T16:46:14.5008500Z  * [new tag]             0.90.1                  -> 0.90.1
+2026-10-24T16:46:14.5008676Z  * [new tag]             0.91.0                  -> 0.91.0
+2026-10-24T16:46:14.5008850Z  * [new tag]             0.92.0                  -> 0.92.0
+2026-10-24T16:46:14.5009022Z  * [new tag]             0.93.0                  -> 0.93.0
+2026-10-24T16:46:14.5009197Z  * [new tag]             0.94.0                  -> 0.94.0
+2026-10-24T16:46:14.5009370Z  * [new tag]             0.94.1                  -> 0.94.1
+2026-10-24T16:46:14.5009541Z  * [new tag]             0.95.0                  -> 0.95.0
+2026-10-24T16:46:14.5009718Z  * [new tag]             0.95.1                  -> 0.95.1
+2026-10-24T16:46:14.5009890Z  * [new tag]             0.95.2                  -> 0.95.2
+2026-10-24T16:46:14.5010063Z  * [new tag]             0.96.0                  -> 0.96.0
+2026-10-24T16:46:14.5010236Z  * [new tag]             0.96.1                  -> 0.96.1
+2026-10-24T16:46:14.5010407Z  * [new tag]             0.97.0                  -> 0.97.0
+2026-10-24T16:46:14.5010579Z  * [new tag]             0.98.0                  -> 0.98.0
+2026-10-24T16:46:14.5010755Z  * [new tag]             0.99.0                  -> 0.99.0
+2026-10-24T16:46:14.5010932Z  * [new tag]             0.99.1                  -> 0.99.1
+2026-10-24T16:46:14.5011111Z  * [new tag]             v0.1.16                 -> v0.1.16
+2026-10-24T16:46:14.5012052Z [command]/usr/bin/git rev-parse --verify --quiet 1d623a679c4d1ff89d84218e174686ccc979160c^{object}
+2026-10-24T16:46:14.5012684Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin 1d623a679c4d1ff89d84218e174686ccc979160c
+2026-10-24T16:46:14.9235325Z From https://github.com/fastapi/fastapi
+2026-10-24T16:46:14.9235636Z  * branch                1d623a679c4d1ff89d84218e174686ccc979160c -> FETCH_HEAD
+2026-10-24T16:46:14.9242256Z [command]/usr/bin/git rev-parse --verify --quiet 1d623a679c4d1ff89d84218e174686ccc979160c^{object}
+2026-10-24T16:46:14.9265541Z 1d623a679c4d1ff89d84218e174686ccc979160c
+2026-10-24T16:46:14.9268832Z ##[endgroup]
+2026-10-24T16:46:14.9269136Z ##[group]Determining the checkout info
+2026-10-24T16:46:14.9273134Z ##[endgroup]
+2026-10-24T16:46:14.9274230Z [command]/usr/bin/git sparse-checkout disable
+2026-10-24T16:46:14.9315590Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-24T16:46:14.9340462Z ##[group]Checking out the ref
+2026-10-24T16:46:14.9343374Z [command]/usr/bin/git checkout --progress --force 1d623a679c4d1ff89d84218e174686ccc979160c
+2026-10-24T16:46:15.1451549Z Note: switching to '1d623a679c4d1ff89d84218e174686ccc979160c'.
+2026-10-24T16:46:15.1451859Z 
+2026-10-24T16:46:15.1452052Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-24T16:46:15.1452472Z changes and commit them, and you can discard any commits you make in this
+2026-10-24T16:46:15.1452896Z state without impacting any branches by switching back to a branch.
+2026-10-24T16:46:15.1453145Z 
+2026-10-24T16:46:15.1453313Z If you want to create a new branch to retain commits you create, you may
+2026-10-24T16:46:15.1453716Z do so (now or later) by using -c with the switch command. Example:
+2026-10-24T16:46:15.1453926Z 
+2026-10-24T16:46:15.1454021Z   git switch -c <new-branch-name>
+2026-10-24T16:46:15.1454222Z 
+2026-10-24T16:46:15.1454316Z Or undo this operation with:
+2026-10-24T16:46:15.1454489Z 
+2026-10-24T16:46:15.1454567Z   git switch -
+2026-10-24T16:46:15.1454673Z 
+2026-10-24T16:46:15.1454871Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-24T16:46:15.1455135Z 
+2026-10-24T16:46:15.1455315Z HEAD is now at 1d623a679 Fix parameter model field identity after cache eviction
+2026-10-24T16:46:15.1477405Z ##[endgroup]
+2026-10-24T16:46:15.1520176Z [command]/usr/bin/git log -1 --format=%H
+2026-10-24T16:46:15.1544486Z 1d623a679c4d1ff89d84218e174686ccc979160c
+2026-10-24T16:46:15.1552706Z ##[group]Removing auth
+2026-10-24T16:46:15.1552953Z Removing SSH command configuration
+2026-10-24T16:46:15.1555606Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-24T16:46:15.1582830Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-24T16:46:15.1772298Z Removing HTTP extra header
+2026-10-24T16:46:15.1774996Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-24T16:46:15.1803701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-24T16:46:15.1992495Z Removing includeIf entries pointing to credentials config files
+2026-10-24T16:46:15.1996414Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-24T16:46:15.2054495Z includeif.gitdir:/home/runner/work/fastapi/fastapi/.git.path
+2026-10-24T16:46:15.2054941Z includeif.gitdir:/home/runner/work/fastapi/fastapi/.git/worktrees/*.path
+2026-10-24T16:46:15.2055310Z includeif.gitdir:/github/workspace/.git.path
+2026-10-24T16:46:15.2055625Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-24T16:46:15.2062327Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/fastapi/fastapi/.git.path
+2026-10-24T16:46:15.2082610Z /home/runner/work/_temp/git-credentials-2e994b5c-ffb8-45c0-b354-1105757ebe1f.config
+2026-10-24T16:46:15.2091102Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/fastapi/fastapi/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2e994b5c\-ffb8\-45c0\-b354\-1105757ebe1f\.config
+2026-10-24T16:46:15.2125842Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/fastapi/fastapi/.git/worktrees/*.path
+2026-10-24T16:46:15.2145246Z /home/runner/work/_temp/git-credentials-2e994b5c-ffb8-45c0-b354-1105757ebe1f.config
+2026-10-24T16:46:15.2156106Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/fastapi/fastapi/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2e994b5c\-ffb8\-45c0\-b354\-1105757ebe1f\.config
+2026-10-24T16:46:15.2185865Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-24T16:46:15.2205278Z /github/runner_temp/git-credentials-2e994b5c-ffb8-45c0-b354-1105757ebe1f.config
+2026-10-24T16:46:15.2210355Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2e994b5c\-ffb8\-45c0\-b354\-1105757ebe1f\.config
+2026-10-24T16:46:15.2237972Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-24T16:46:15.2269311Z /github/runner_temp/git-credentials-2e994b5c-ffb8-45c0-b354-1105757ebe1f.config
+2026-10-24T16:46:15.2279772Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2e994b5c\-ffb8\-45c0\-b354\-1105757ebe1f\.config
+2026-10-24T16:46:15.2294467Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-24T16:46:15.2498850Z Removing credentials config '/home/runner/work/_temp/git-credentials-2e994b5c-ffb8-45c0-b354-1105757ebe1f.config'
+2026-10-24T16:46:15.2503019Z ##[endgroup]
+2026-10-24T16:46:15.2678504Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-10-24T16:46:15.2678747Z with:
+2026-10-24T16:46:15.2678878Z   python-version-file: .python-version
+2026-10-24T16:46:15.2679037Z   check-latest: false
+2026-10-24T16:46:15.2680462Z   token: ***
+2026-10-24T16:46:15.2680592Z   update-environment: true
+2026-10-24T16:46:15.2680737Z   allow-prereleases: false
+2026-10-24T16:46:15.2680870Z   freethreaded: false
+2026-10-24T16:46:15.2680996Z env:
+2026-10-24T16:46:15.2681108Z   CAN_PUSH: false
+2026-10-24T16:46:15.2681225Z ##[endgroup]
+2026-10-24T16:46:15.3524135Z Resolved .python-version as 3.11
+2026-10-24T16:46:15.3524945Z ##[group]Installed versions
+2026-10-24T16:46:15.3589490Z Successfully set up CPython (3.11.17)
+2026-10-24T16:46:15.3589908Z ##[endgroup]
+2026-10-24T16:46:15.3727121Z ##[group]Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+2026-10-24T16:46:15.3727366Z with:
+2026-10-24T16:46:15.3727489Z   version: latest-known
+2026-10-24T16:46:15.3727645Z   cache-dependency-glob: pyproject.toml
+uv.lock
+
+2026-10-24T16:46:15.3727833Z   activate-environment: false
+2026-10-24T16:46:15.3728159Z   no-project: false
+2026-10-24T16:46:15.3728314Z   working-directory: /home/runner/work/fastapi/fastapi
+2026-10-24T16:46:15.3729783Z   github-token: ***
+2026-10-24T16:46:15.3729905Z   enable-cache: auto
+2026-10-24T16:46:15.3730027Z   restore-cache: true
+2026-10-24T16:46:15.3730149Z   save-cache: auto
+2026-10-24T16:46:15.3730266Z   prune-cache: false
+2026-10-24T16:46:15.3730392Z   cache-python: false
+2026-10-24T16:46:15.3730526Z   ignore-nothing-to-cache: false
+2026-10-24T16:46:15.3730680Z   ignore-empty-workdir: false
+2026-10-24T16:46:15.3730834Z   download-from-astral-mirror: true
+2026-10-24T16:46:15.3730997Z   add-problem-matchers: true
+2026-10-24T16:46:15.3731160Z   quiet: false
+2026-10-24T16:46:15.3731281Z   resolution-strategy: highest
+2026-10-24T16:46:15.3731420Z env:
+2026-10-24T16:46:15.3731531Z   CAN_PUSH: false
+2026-10-24T16:46:15.3731686Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:15.3731958Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-24T16:46:15.3732199Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:15.3732419Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:15.3732640Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:15.3732859Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-24T16:46:15.3744662Z ##[endgroup]
+2026-10-24T16:46:15.4969823Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-10-24T16:46:15.5355491Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.12.17/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-10-24T16:46:15.7830722Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/3eb235c5-fb23-48d1-96fc-69f741944af2 -f /home/runner/work/_temp/07100ba6-4b59-4f5f-b043-a85970666157
+2026-10-24T16:46:16.3153705Z Added /home/runner/.local/bin to the path
+2026-10-24T16:46:16.3156173Z Added /opt/hostedtoolcache/uv/0.12.17/x86_64 to the path
+2026-10-24T16:46:16.3157150Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-10-24T16:46:16.3157584Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-10-24T16:46:16.3170690Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-10-24T16:46:16.3171086Z Successfully installed uv version 0.12.17
+2026-10-24T16:46:16.4033311Z Searching files using cache dependency glob: /home/runner/work/fastapi/fastapi/pyproject.toml,/home/runner/work/fastapi/fastapi/uv.lock
+2026-10-24T16:46:16.4070042Z /home/runner/work/fastapi/fastapi/pyproject.toml
+2026-10-24T16:46:16.4080641Z /home/runner/work/fastapi/fastapi/uv.lock
+2026-10-24T16:46:16.4095217Z Found 2 files to hash.
+2026-10-24T16:46:16.4144688Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.11.17-c0508b3ff2bbe67d6ca3923574f02a76f257cc1793c8626b41e7f55786fdd802
+2026-10-24T16:46:16.6084914Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.11.17-c0508b3ff2bbe67d6ca3923574f02a76f257cc1793c8626b41e7f55786fdd802
+2026-10-24T16:46:17.8655013Z Received 33554432 of 233266634 (14.4%), 32.0 MBs/sec
+2026-10-24T16:46:18.8713543Z Received 130023424 of 233266634 (55.7%), 61.9 MBs/sec
+2026-10-24T16:46:19.8671378Z Received 205520896 of 233266634 (88.1%), 65.3 MBs/sec
+2026-10-24T16:46:20.2565375Z Received 233266634 of 233266634 (100.0%), 65.6 MBs/sec
+2026-10-24T16:46:20.2565774Z Cache Size: ~222 MB (233266634 B)
+2026-10-24T16:46:20.2620316Z [command]/usr/bin/tar -xf /home/runner/work/_temp/bdf31812-4e83-49ca-8292-1114bfc4fd0c/cache.tzst -P -C /home/runner/work/fastapi/fastapi --use-compress-program unzstd
+2026-10-24T16:46:21.6874749Z Cache restored successfully
+2026-10-24T16:46:21.6975045Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.11.17-c0508b3ff2bbe67d6ca3923574f02a76f257cc1793c8626b41e7f55786fdd802
+2026-10-24T16:46:21.8106513Z ##[group]Run uv sync --locked --extra all
+2026-10-24T16:46:21.8106751Z [36;1muv sync --locked --extra all[0m
+2026-10-24T16:46:21.8160986Z shell: /usr/bin/bash -e {0}
+2026-10-24T16:46:21.8161142Z env:
+2026-10-24T16:46:21.8161266Z   CAN_PUSH: false
+2026-10-24T16:46:21.8161431Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:21.8161684Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-24T16:46:21.8161926Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:21.8162150Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:21.8162371Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:21.8162594Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-24T16:46:21.8162823Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-10-24T16:46:21.8163053Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-10-24T16:46:21.8163265Z ##[endgroup]
+2026-10-24T16:46:21.8618259Z Using CPython 3.11.17 interpreter at: /opt/hostedtoolcache/Python/3.11.17/x64/bin/python3.11
+2026-10-24T16:46:21.8618605Z Creating virtual environment at: .venv
+2026-10-24T16:46:21.8671220Z Resolved 208 packages in 1ms
+2026-10-24T16:46:21.8771872Z    Building fastapi @ file:///home/runner/work/fastapi/fastapi
+2026-10-24T16:46:21.9413136Z Downloading uvloop (3.6MiB)
+2026-10-24T16:46:22.2438331Z  Downloaded uvloop
+2026-10-24T16:46:22.5606728Z       Built fastapi @ file:///home/runner/work/fastapi/fastapi
+2026-10-24T16:46:22.5615783Z Prepared 10 packages in 686ms
+2026-10-24T16:46:22.8846220Z Installed 203 packages in 322ms
+2026-10-24T16:46:22.8846854Z  + a2wsgi==1.10.10
+2026-10-24T16:46:22.8847122Z  + aiofile==3.9.0
+2026-10-24T16:46:22.8847381Z  + annotated-doc==0.0.5
+2026-10-24T16:46:22.8847661Z  + annotated-types==0.7.0
+2026-10-24T16:46:22.8848341Z  + anthropic==1.11.0
+2026-10-24T16:46:22.8848561Z  + anyio==4.14.2
+2026-10-24T16:46:22.8848806Z  + argcomplete==3.6.3
+2026-10-24T16:46:22.8849015Z  + argon2-cffi==25.1.0
+2026-10-24T16:46:22.8849236Z  + argon2-cffi-bindings==25.1.0
+2026-10-24T16:46:22.8849486Z  + asgiref==3.12.1
+2026-10-24T16:46:22.8849727Z  + ast-serialize==0.6.0
+2026-10-24T16:46:22.8849963Z  + asttokens==3.0.1
+2026-10-24T16:46:22.8850162Z  + attrs==25.4.0
+2026-10-24T16:46:22.8850369Z  + authlib==1.7.2
+2026-10-24T16:46:22.8850560Z  + backports-tarfile==1.2.0
+2026-10-24T16:46:22.8850746Z  + beartype==0.22.9
+2026-10-24T16:46:22.8851006Z  + black==26.5.1
+2026-10-24T16:46:22.8851215Z  + blinker==1.9.0
+2026-10-24T16:46:22.8851464Z  + cachetools==7.0.0
+2026-10-24T16:46:22.8851732Z  + caio==0.9.25
+2026-10-24T16:46:22.8851937Z  + cairocffi==1.7.1
+2026-10-24T16:46:22.8852173Z  + cairosvg==2.9.1
+2026-10-24T16:46:22.8852392Z  + certifi==2026.10.19
+2026-10-24T16:46:22.8852636Z  + cffi==2.0.0
+2026-10-24T16:46:22.8852855Z  + charset-normalizer==3.4.4
+2026-10-24T16:46:22.8853174Z  + click==8.2.1
+2026-10-24T16:46:22.8853368Z  + coverage==7.13.3
+2026-10-24T16:46:22.8853614Z  + cross-web==0.7.0
+2026-10-24T16:46:22.8853885Z  + cryptography==50.0.0
+2026-10-24T16:46:22.8854144Z  + cssselect2==0.8.0
+2026-10-24T16:46:22.8854354Z  + cyclic==1.0.0
+2026-10-24T16:46:22.8854574Z  + deepmerge==2.0
+2026-10-24T16:46:22.8854770Z  + defusedxml==0.7.1
+2026-10-24T16:46:22.8855026Z  + dirty-equals==0.11
+2026-10-24T16:46:22.8855300Z  + distro==1.9.0
+2026-10-24T16:46:22.8855626Z  + dnspython==2.8.0
+2026-10-24T16:46:22.8855949Z  + docstring-parser==0.17.0
+2026-10-24T16:46:22.8856247Z  + email-validator==2.3.0
+2026-10-24T16:46:22.8856634Z  + exceptiongroup==1.3.1
+2026-10-24T16:46:22.8856957Z  + execnet==2.1.2
+2026-10-24T16:46:22.8857154Z  + executing==2.2.1
+2026-10-24T16:46:22.8857477Z  + fastapi==0.162.0 (from file:///home/runner/work/fastapi/fastapi)
+2026-10-24T16:46:22.8857991Z  + fastapi-cli==0.0.32
+2026-10-24T16:46:22.8858221Z  + fastapi-cloud-cli==0.11.0
+2026-10-24T16:46:22.8858459Z  + fastar==0.12.0
+2026-10-24T16:46:22.8858653Z  + fastmcp-slim==3.3.1
+2026-10-24T16:46:22.8859069Z  + flask==3.1.3
+2026-10-24T16:46:22.8859283Z  + genai-prices==0.1.9
+2026-10-24T16:46:22.8859519Z  + ghp-import==2.1.0
+2026-10-24T16:46:22.8859757Z  + gitdb==4.0.12
+2026-10-24T16:46:22.8859964Z  + gitpython==3.1.62
+2026-10-24T16:46:22.8860189Z  + google-auth==2.57.0
+2026-10-24T16:46:22.8860402Z  + google-genai==2.30.1
+2026-10-24T16:46:22.8860651Z  + googleapis-common-protos==1.72.0
+2026-10-24T16:46:22.8860900Z  + graphql-core==3.2.7
+2026-10-24T16:46:22.8861092Z  + greenlet==3.3.1
+2026-10-24T16:46:22.8861292Z  + griffe-typingdoc==0.3.1
+2026-10-24T16:46:22.8861555Z  + griffe-warnings-deprecated==1.1.1
+2026-10-24T16:46:22.8861820Z  + griffelib==2.0.0
+2026-10-24T16:46:22.8862006Z  + h11==0.16.0
+2026-10-24T16:46:22.8862188Z  + httpcore==1.0.9
+2026-10-24T16:46:22.8862380Z  + httpcore2==2.13.1
+2026-10-24T16:46:22.8862580Z  + httptools==0.7.1
+2026-10-24T16:46:22.8862788Z  + httpx==0.28.1
+2026-10-24T16:46:22.8863068Z  + httpx-sse==0.4.3
+2026-10-24T16:46:22.8863346Z  + httpx2==2.13.1
+2026-10-24T16:46:22.8863558Z  + idna==3.18
+2026-10-24T16:46:22.8863786Z  + importlib-metadata==8.7.1
+2026-10-24T16:46:22.8864040Z  + iniconfig==2.3.0
+2026-10-24T16:46:22.8864273Z  + inline-snapshot==0.35.4
+2026-10-24T16:46:22.8864519Z  + itsdangerous==2.2.0
+2026-10-24T16:46:22.8864748Z  + jaraco-classes==3.4.0
+2026-10-24T16:46:22.8864976Z  + jaraco-context==6.1.0
+2026-10-24T16:46:22.8865201Z  + jaraco-functools==4.4.0
+2026-10-24T16:46:22.8865435Z  + jeepney==0.9.0
+2026-10-24T16:46:22.8865659Z  + jieba==0.42.1
+2026-10-24T16:46:22.8865895Z  + jinja2==3.1.6
+2026-10-24T16:46:22.8866143Z  + jiter==0.16.0
+2026-10-24T16:46:22.8866349Z  + joserfc==1.6.8
+2026-10-24T16:46:22.8866537Z  + jsonschema==4.26.0
+2026-10-24T16:46:22.8866764Z  + jsonschema-specifications==2025.9.1
+2026-10-24T16:46:22.8867021Z  + keyring==25.7.0
+2026-10-24T16:46:22.8867202Z  + librt==0.13.0
+2026-10-24T16:46:22.8867387Z  + logfire==5.1.0
+2026-10-24T16:46:22.8867727Z  + logfire-api==4.22.0
+2026-10-24T16:46:22.8868092Z  + markdown==3.10.1
+2026-10-24T16:46:22.8868322Z  + markdown-include-variants==0.0.8
+2026-10-24T16:46:22.8868579Z  + markdown-it-py==4.0.0
+2026-10-24T16:46:22.8868808Z  + markupsafe==3.0.3
+2026-10-24T16:46:22.8868997Z  + mcp==1.26.0
+2026-10-24T16:46:22.8869181Z  + mdurl==0.1.2
+2026-10-24T16:46:22.8869367Z  + mdx-include==1.4.2
+2026-10-24T16:46:22.8869564Z  + mergedeep==1.3.4
+2026-10-24T16:46:22.8869746Z  + mkdocs==1.6.1
+2026-10-24T16:46:22.8869957Z  + mkdocs-autorefs==1.4.3
+2026-10-24T16:46:22.8870211Z  + mkdocs-get-deps==0.2.0
+2026-10-24T16:46:22.8870447Z  + mkdocstrings==1.0.4
+2026-10-24T16:46:22.8870695Z  + mkdocstrings-python==2.0.3
+2026-10-24T16:46:22.8870969Z  + more-itertools==10.8.0
+2026-10-24T16:46:22.8871201Z  + mypy==2.3.1
+2026-10-24T16:46:22.8871449Z  + mypy-extensions==1.1.0
+2026-10-24T16:46:22.8871737Z  + openai==3.22.1
+2026-10-24T16:46:22.8872025Z  + opentelemetry-api==1.44.0
+2026-10-24T16:46:22.8872419Z  + opentelemetry-exporter-otlp-proto-common==1.44.0
+2026-10-24T16:46:22.8872842Z  + opentelemetry-exporter-otlp-proto-http==1.44.0
+2026-10-24T16:46:22.8873195Z  + opentelemetry-instrumentation==0.65b0
+2026-10-24T16:46:22.8873537Z  + opentelemetry-instrumentation-asgi==0.65b0
+2026-10-24T16:46:22.8873993Z  + opentelemetry-instrumentation-fastapi==0.65b0
+2026-10-24T16:46:22.8874398Z  + opentelemetry-instrumentation-httpx==0.65b0
+2026-10-24T16:46:22.8874737Z  + opentelemetry-proto==1.44.0
+2026-10-24T16:46:22.8874999Z  + opentelemetry-sdk==1.44.0
+2026-10-24T16:46:22.8875325Z  + opentelemetry-semantic-conventions==0.65b0
+2026-10-24T16:46:22.8875647Z  + opentelemetry-util-http==0.65b0
+2026-10-24T16:46:22.8875914Z  + outcome==1.3.0.post0
+2026-10-24T16:46:22.8876213Z  + packaging==25.0
+2026-10-24T16:46:22.8876494Z  + pathspec==1.0.4
+2026-10-24T16:46:22.8876694Z  + pillow==12.3.0
+2026-10-24T16:46:22.8876878Z  + platformdirs==4.5.1
+2026-10-24T16:46:22.8877105Z  + playwright==1.63.0
+2026-10-24T16:46:22.8877338Z  + pluggy==1.6.0
+2026-10-24T16:46:22.8877541Z  + prek==0.5.3
+2026-10-24T16:46:22.8877759Z  + prompt-toolkit==3.0.52
+2026-10-24T16:46:22.8878094Z  + protobuf==6.33.5
+2026-10-24T16:46:22.8878438Z  + psutil==7.2.2
+2026-10-24T16:46:22.8878642Z  + pwdlib==0.3.0
+2026-10-24T16:46:22.8878869Z  + py-key-value-aio==0.4.4
+2026-10-24T16:46:22.8879140Z  + pyasn1==0.6.4
+2026-10-24T16:46:22.8879374Z  + pyasn1-modules==0.4.2
+2026-10-24T16:46:22.8879613Z  + pycparser==3.0
+2026-10-24T16:46:22.8879831Z  + pydantic==2.13.5
+2026-10-24T16:46:22.8880056Z  + pydantic-ai==2.53.0
+2026-10-24T16:46:22.8880301Z  + pydantic-ai-slim==2.53.0
+2026-10-24T16:46:22.8880548Z  + pydantic-core==2.46.5
+2026-10-24T16:46:22.8880774Z  + pydantic-evals==2.53.0
+2026-10-24T16:46:22.8881000Z  + pydantic-extra-types==2.11.0
+2026-10-24T16:46:22.8881241Z  + pydantic-graph==2.53.0
+2026-10-24T16:46:22.8881478Z  + pydantic-settings==2.15.0
+2026-10-24T16:46:22.8881686Z  + pyee==13.0.0
+2026-10-24T16:46:22.8881871Z  + pygithub==2.10.0
+2026-10-24T16:46:22.8882060Z  + pygments==2.20.0
+2026-10-24T16:46:22.8882257Z  + pyjwt==2.15.0
+2026-10-24T16:46:22.8882476Z  + pymdown-extensions==11.0.1
+2026-10-24T16:46:22.8882727Z  + pynacl==1.6.2
+2026-10-24T16:46:22.8882942Z  + pyperclip==1.11.0
+2026-10-24T16:46:22.8883158Z  + pytest==9.1.1
+2026-10-24T16:46:22.8883376Z  + pytest-codspeed==5.0.3
+2026-10-24T16:46:22.8883615Z  + pytest-cov==7.1.0
+2026-10-24T16:46:22.8883852Z  + pytest-sugar==1.1.1
+2026-10-24T16:46:22.8884124Z  + pytest-timeout==2.4.0
+2026-10-24T16:46:22.8884476Z  + pytest-xdist==3.8.0
+2026-10-24T16:46:22.8884693Z  + python-dateutil==2.9.0.post0
+2026-10-24T16:46:22.8884976Z  + python-dotenv==1.2.2
+2026-10-24T16:46:22.8885268Z  + python-multipart==0.0.32
+2026-10-24T16:46:22.8885602Z  + python-slugify==9.1.1
+2026-10-24T16:46:22.8885819Z  + pytokens==0.4.1
+2026-10-24T16:46:22.8886005Z  + pyyaml==6.0.3
+2026-10-24T16:46:22.8886220Z  + pyyaml-env-tag==1.1
+2026-10-24T16:46:22.8886459Z  + rcslice==1.1.0
+2026-10-24T16:46:22.8886676Z  + referencing==0.36.2
+2026-10-24T16:46:22.8886960Z  + regex==2026.1.15
+2026-10-24T16:46:22.8887386Z  + requests==2.33.0
+2026-10-24T16:46:22.8887601Z  + rich==14.3.2
+2026-10-24T16:46:22.8887819Z  + rich-toolkit==0.18.1
+2026-10-24T16:46:22.8888161Z  + rignore==0.7.6
+2026-10-24T16:46:22.8888372Z  + rpds-py==0.30.0
+2026-10-24T16:46:22.8888622Z  + ruff==0.16.8
+2026-10-24T16:46:22.8888830Z  + secretstorage==3.5.0
+2026-10-24T16:46:22.8889121Z  + sentry-sdk==2.70.0
+2026-10-24T16:46:22.8889398Z  + shellingham==1.5.4
+2026-10-24T16:46:22.8889667Z  + six==1.17.0
+2026-10-24T16:46:22.8889934Z  + smmap==5.0.2
+2026-10-24T16:46:22.8890174Z  + sniffio==1.3.1
+2026-10-24T16:46:22.8890429Z  + sortedcontainers==2.4.0
+2026-10-24T16:46:22.8890676Z  + sqlalchemy==2.0.46
+2026-10-24T16:46:22.8890889Z  + sqlmodel==0.0.47
+2026-10-24T16:46:22.8891167Z  + sse-starlette==3.2.0
+2026-10-24T16:46:22.8891454Z  + starlette==1.7.0
+2026-10-24T16:46:22.8891691Z  + strawberry-graphql==0.327.7
+2026-10-24T16:46:22.8891911Z  + tenacity==9.1.3
+2026-10-24T16:46:22.8892109Z  + termcolor==3.3.0
+2026-10-24T16:46:22.8892348Z  + text-unidecode==1.3
+2026-10-24T16:46:22.8892585Z  + tiktoken==0.12.0
+2026-10-24T16:46:22.8892834Z  + tinycss2==1.5.1
+2026-10-24T16:46:22.8893128Z  + tomli==2.4.0
+2026-10-24T16:46:22.8893353Z  + trio==0.32.0
+2026-10-24T16:46:22.8893608Z  + truststore==0.10.4
+2026-10-24T16:46:22.8893846Z  + ty==0.0.78
+2026-10-24T16:46:22.8894073Z  + typer==0.27.2
+2026-10-24T16:46:22.8894280Z  + typing-extensions==4.16.0
+2026-10-24T16:46:22.8894541Z  + typing-inspection==0.4.4
+2026-10-24T16:46:22.8894803Z  + urllib3==2.8.0
+2026-10-24T16:46:22.8895002Z  + uvicorn==0.40.0
+2026-10-24T16:46:22.8895282Z  + uvloop==0.22.1
+2026-10-24T16:46:22.8895477Z  + watchdog==6.0.0
+2026-10-24T16:46:22.8895736Z  + watchfiles==1.1.1
+2026-10-24T16:46:22.8895937Z  + wcwidth==0.5.3
+2026-10-24T16:46:22.8896209Z  + webencodings==0.5.1
+2026-10-24T16:46:22.8896446Z  + websockets==15.0.1
+2026-10-24T16:46:22.8896747Z  + werkzeug==3.1.9
+2026-10-24T16:46:22.8896932Z  + wrapt==1.17.3
+2026-10-24T16:46:22.8897169Z  + zensical==0.0.65
+2026-10-24T16:46:22.8897450Z  + zipp==3.23.0
+2026-10-24T16:46:22.8897720Z  + zizmor==1.30.1
+2026-10-24T16:46:22.8982561Z ##[group]Run uv run prek run --from-ref origin/${GITHUB_BASE_REF} --to-ref HEAD --show-diff-on-failure
+2026-10-24T16:46:22.8983317Z [36;1muv run prek run --from-ref origin/${GITHUB_BASE_REF} --to-ref HEAD --show-diff-on-failure[0m
+2026-10-24T16:46:22.9055645Z shell: /usr/bin/bash -e {0}
+2026-10-24T16:46:22.9055899Z env:
+2026-10-24T16:46:22.9056088Z   CAN_PUSH: false
+2026-10-24T16:46:22.9056356Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:22.9056763Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-24T16:46:22.9057218Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:22.9057590Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:22.9058496Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:22.9058746Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-24T16:46:22.9059064Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-10-24T16:46:22.9059314Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-10-24T16:46:22.9059496Z ##[endgroup]
+2026-10-24T16:46:35.0375066Z check for added large files..............................................Passed
+2026-10-24T16:46:35.0375597Z check toml...........................................(no files to check)Skipped
+2026-10-24T16:46:35.0376034Z check yaml...........................................(no files to check)Skipped
+2026-10-24T16:46:35.0376412Z fix end of files.........................................................Passed
+2026-10-24T16:46:35.0376738Z trim trailing whitespace.................................................Passed
+2026-10-24T16:46:35.0377126Z typos....................................................................Passed
+2026-10-24T16:46:35.0377491Z ruff check...............................................................Passed
+2026-10-24T16:46:35.0378012Z ruff format..............................................................Passed
+2026-10-24T16:46:35.0378832Z mypy check...............................................................Passed
+2026-10-24T16:46:35.0379253Z ty check.................................................................Failed
+2026-10-24T16:46:35.0379562Z - hook id: local-ty
+2026-10-24T16:46:35.0379782Z - exit code: 1
+2026-10-24T16:46:35.0379856Z 
+2026-10-24T16:46:35.0380004Z   error[invalid-argument-type]: Argument to bound method `Client.get` is incorrect
+2026-10-24T16:46:35.0380278Z     --> tests/test_parameter_model_cache_capacity.py:58:54
+2026-10-24T16:46:35.0380462Z      |
+2026-10-24T16:46:35.0380626Z   58 |             response = client.get(f"/items/{index}", **options)
+2026-10-24T16:46:35.0380898Z      |                                                      ^^^^^^^^^ Expected `bool | UseClientDefault`, found `dict[str, str]`
+2026-10-24T16:46:35.0381173Z   info: Method defined here
+2026-10-24T16:46:35.0381378Z       --> .venv/lib/python3.11/site-packages/httpx2/_client.py:1096:9
+2026-10-24T16:46:35.0381583Z        |
+2026-10-24T16:46:35.0381701Z   1096 |     def get(
+2026-10-24T16:46:35.0381827Z        |         ^^^
+2026-10-24T16:46:35.0381946Z        |
+2026-10-24T16:46:35.0382141Z       ::: .venv/lib/python3.11/site-packages/httpx2/_client.py:1104:9
+2026-10-24T16:46:35.0382327Z        |
+2026-10-24T16:46:35.0382499Z   1104 |         follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+2026-10-24T16:46:35.0382785Z        |         -------------------------------------------------------------- Parameter declared here
+2026-10-24T16:46:35.0382957Z 
+2026-10-24T16:46:35.0383093Z   error[invalid-argument-type]: Argument to bound method `Client.get` is incorrect
+2026-10-24T16:46:35.0383358Z     --> tests/test_parameter_model_cache_capacity.py:58:54
+2026-10-24T16:46:35.0383530Z      |
+2026-10-24T16:46:35.0383675Z   58 |             response = client.get(f"/items/{index}", **options)
+2026-10-24T16:46:35.0384388Z      |                                                      ^^^^^^^^^ Expected `float | None | tuple[float | None, float | None, float | None, float | None] | Timeout | UseClientDefault`, found `dict[str, str]`
+2026-10-24T16:46:35.0384751Z   info: Method defined here
+2026-10-24T16:46:35.0384943Z       --> .venv/lib/python3.11/site-packages/httpx2/_client.py:1096:9
+2026-10-24T16:46:35.0385129Z        |
+2026-10-24T16:46:35.0385233Z   1096 |     def get(
+2026-10-24T16:46:35.0385356Z        |         ^^^
+2026-10-24T16:46:35.0385471Z        |
+2026-10-24T16:46:35.0385626Z       ::: .venv/lib/python3.11/site-packages/httpx2/_client.py:1105:9
+2026-10-24T16:46:35.0385804Z        |
+2026-10-24T16:46:35.0385971Z   1105 |         timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT,
+2026-10-24T16:46:35.0386246Z        |         ------------------------------------------------------------- Parameter declared here
+2026-10-24T16:46:35.0386415Z 
+2026-10-24T16:46:35.0386546Z   error[invalid-argument-type]: Argument to bound method `Client.get` is incorrect
+2026-10-24T16:46:35.0386812Z     --> tests/test_parameter_model_cache_capacity.py:58:54
+2026-10-24T16:46:35.0386983Z      |
+2026-10-24T16:46:35.0387127Z   58 |             response = client.get(f"/items/{index}", **options)
+2026-10-24T16:46:35.0387490Z      |                                                      ^^^^^^^^^ Expected `tuple[str | bytes, str | bytes] | ((Request, /) -> Request) | Auth | UseClientDefault | None`, found `dict[str, str]`
+2026-10-24T16:46:35.0387820Z   info: Method defined here
+2026-10-24T16:46:35.0388194Z       --> .venv/lib/python3.11/site-packages/httpx2/_client.py:1096:9
+2026-10-24T16:46:35.0388382Z        |
+2026-10-24T16:46:35.0388487Z   1096 |     def get(
+2026-10-24T16:46:35.0388607Z        |         ^^^
+2026-10-24T16:46:35.0388723Z        |
+2026-10-24T16:46:35.0388876Z       ::: .venv/lib/python3.11/site-packages/httpx2/_client.py:1103:9
+2026-10-24T16:46:35.0389061Z        |
+2026-10-24T16:46:35.0389228Z   1103 |         auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT,
+2026-10-24T16:46:35.0389643Z        |         -------------------------------------------------------------- Parameter declared here
+2026-10-24T16:46:35.0389814Z 
+2026-10-24T16:46:35.0389866Z   Found 3 diagnostics
+2026-10-24T16:46:35.0390069Z add-permalinks-pages.................................(no files to check)Skipped
+2026-10-24T16:46:35.0390356Z generate README.md from index.md.....................(no files to check)Skipped
+2026-10-24T16:46:35.0390638Z render sponsor banner partial........................(no files to check)Skipped
+2026-10-24T16:46:35.0390909Z update languages.....................................(no files to check)Skipped
+2026-10-24T16:46:35.0391184Z ensure non-translated files are not modified.........(no files to check)Skipped
+2026-10-24T16:46:35.0391459Z fix translations.....................................(no files to check)Skipped
+2026-10-24T16:46:35.0391731Z add date to latest release header....................(no files to check)Skipped
+2026-10-24T16:46:35.0391990Z zizmor...............................................(no files to check)Skipped
+2026-10-24T16:46:35.0423762Z ##[error]Process completed with exit code 1.
+2026-10-24T16:46:35.0477593Z ##[group]Run if [[ -n "$(git status --porcelain)" ]]; then
+2026-10-24T16:46:35.0478237Z [36;1mif [[ -n "$(git status --porcelain)" ]]; then[0m
+2026-10-24T16:46:35.0478431Z [36;1m  echo "changed=true" >> "$GITHUB_OUTPUT"[0m
+2026-10-24T16:46:35.0478595Z [36;1melse[0m
+2026-10-24T16:46:35.0478730Z [36;1m  echo "changed=false" >> "$GITHUB_OUTPUT"[0m
+2026-10-24T16:46:35.0478895Z [36;1mfi[0m
+2026-10-24T16:46:35.0531386Z shell: /usr/bin/bash -e {0}
+2026-10-24T16:46:35.0531536Z env:
+2026-10-24T16:46:35.0531654Z   CAN_PUSH: false
+2026-10-24T16:46:35.0531814Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.0532058Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-24T16:46:35.0532300Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.0532525Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.0532760Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.0533020Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-24T16:46:35.0533246Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-10-24T16:46:35.0533456Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-10-24T16:46:35.0533632Z ##[endgroup]
+2026-10-24T16:46:35.1239857Z ##[group]Run pre-commit-ci/lite-action@5d6cc0eb514c891a40562a58a8e71576c5c7fb43
+2026-10-24T16:46:35.1240119Z with:
+2026-10-24T16:46:35.1240248Z   msg: 🎨 Auto format
+2026-10-24T16:46:35.1240373Z env:
+2026-10-24T16:46:35.1240483Z   CAN_PUSH: false
+2026-10-24T16:46:35.1240644Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.1240897Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-24T16:46:35.1241144Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.1241368Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.1241607Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.1241833Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-24T16:46:35.1242064Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-10-24T16:46:35.1242280Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-10-24T16:46:35.1242481Z ##[endgroup]
+2026-10-24T16:46:35.1827069Z nothing to do: no changes!
+2026-10-24T16:46:35.1966922Z ##[group]Run exit 1
+2026-10-24T16:46:35.1967096Z [36;1mexit 1[0m
+2026-10-24T16:46:35.2020872Z shell: /usr/bin/bash -e {0}
+2026-10-24T16:46:35.2021032Z env:
+2026-10-24T16:46:35.2021150Z   CAN_PUSH: false
+2026-10-24T16:46:35.2021319Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.2021575Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-10-24T16:46:35.2021820Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.2022229Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.2022454Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-10-24T16:46:35.2022677Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-10-24T16:46:35.2022907Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-10-24T16:46:35.2023124Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-10-24T16:46:35.2023303Z ##[endgroup]
+2026-10-24T16:46:35.2106241Z ##[error]Process completed with exit code 1.
+2026-10-24T16:46:35.2190492Z Post job cleanup.
+2026-10-24T16:46:35.2799079Z [command]/usr/bin/git version
+2026-10-24T16:46:35.2831081Z git version 2.55.0
+2026-10-24T16:46:35.2855087Z Temporarily overriding HOME='/home/runner/work/_temp/c0f21a1d-f0ea-4743-b79a-c4b4815641e8' before making global git config changes
+2026-10-24T16:46:35.2855837Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-24T16:46:35.2859454Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fastapi/fastapi
+2026-10-24T16:46:35.2888944Z Removing SSH command configuration
+2026-10-24T16:46:35.2893691Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-24T16:46:35.2923171Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-24T16:46:35.3112958Z Removing HTTP extra header
+2026-10-24T16:46:35.3118370Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-24T16:46:35.3147260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-24T16:46:35.3334666Z Removing includeIf entries pointing to credentials config files
+2026-10-24T16:46:35.3340465Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-24T16:46:35.3371590Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-24T16:46:35.3723793Z Cleaning up orphan processes
+2026-10-24T16:46:35.4026087Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: pre-commit-ci/lite-action@5d6cc0eb514c891a40562a58a8e71576c5c7fb43. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,10 +1,250 @@
-===== Run Quality Checks on a PR/system.txt =====
-2026-10-26T13:24:52.8770000Z Evaluating pr_quality.if
-2026-10-26T13:24:52.8770000Z Evaluating: (success() && (((github.event_name != 'schedule') || (github.repository == 'django/django'))))
-2026-10-26T13:24:52.8770000Z Expanded: (true && (('pull_request_target' != 'schedule') || (github.repository == 'django/django')))
-2026-10-26T13:24:52.8770000Z Result: true
-2026-10-26T13:24:52.8810000Z Requested labels: ubuntu-latest
-2026-10-26T13:24:52.8810000Z Job defined at: django/django/.github/workflows/check_pr_quality.yml@refs/heads/main
-2026-10-26T13:24:52.8810000Z Waiting for a runner to pick up this job...
-2026-10-26T13:24:52.9940000Z Job is about to start running on the hosted runner: GitHub Actions 1000125021
-2026-10-26T13:24:52.9920000Z Job is waiting for a hosted runner to come online.
+===== 0_Run Quality Checks on a PR.txt =====
+﻿2026-10-26T13:24:55.1407857Z Current runner version: '2.338.0'
+2026-10-26T13:24:55.1434263Z ##[group]Runner Image Provisioner
+2026-10-26T13:24:55.1435216Z Hosted Compute Agent
+2026-10-26T13:24:55.1435820Z Version: 20261021.618
+2026-10-26T13:24:55.1436766Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T13:24:55.1437549Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T13:24:55.1438279Z Worker ID: {3a69ecd9-ce2c-439f-a6cd-d886b50385c1}
+2026-10-26T13:24:55.1438970Z Region: northcentralus
+2026-10-26T13:24:55.1439610Z Cloud: Azure
+2026-10-26T13:24:55.1440145Z ##[endgroup]
+2026-10-26T13:24:55.1442029Z ##[group]Operating System
+2026-10-26T13:24:55.1442712Z Ubuntu
+2026-10-26T13:24:55.1443219Z 24.04.5
+2026-10-26T13:24:55.1443786Z LTS
+2026-10-26T13:24:55.1444284Z ##[endgroup]
+2026-10-26T13:24:55.1444851Z ##[group]Runner Image
+2026-10-26T13:24:55.1445487Z Image: ubuntu-24.04
+2026-10-26T13:24:55.1446038Z Version: 20261012.334.1
+2026-10-26T13:24:55.1447696Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T13:24:55.1449331Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T13:24:55.1450328Z ##[endgroup]
+2026-10-26T13:24:55.1451588Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T13:24:55.1453743Z Contents: read
+2026-10-26T13:24:55.1454350Z Metadata: read
+2026-10-26T13:24:55.1455049Z PullRequests: write
+2026-10-26T13:24:55.1455624Z ##[endgroup]
+2026-10-26T13:24:55.1458445Z Secret source: Actions
+2026-10-26T13:24:55.1459377Z Cache mode: read
+2026-10-26T13:24:55.1460386Z Prepare workflow directory
+2026-10-26T13:24:55.1896982Z Prepare all required actions
+2026-10-26T13:24:55.1969747Z Getting action download info
+2026-10-26T13:24:55.4308400Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-26T13:24:55.5301361Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-10-26T13:24:55.7070418Z Complete job name: Run Quality Checks on a PR
+2026-10-26T13:24:55.7859636Z ##[group]Run actions/checkout@v7
+2026-10-26T13:24:55.7860562Z with:
+2026-10-26T13:24:55.7861012Z   persist-credentials: false
+2026-10-26T13:24:55.7861543Z   ref: main
+2026-10-26T13:24:55.7862037Z   repository: django/django
+2026-10-26T13:24:55.7865882Z   token: ***
+2026-10-26T13:24:55.7866602Z   ssh-strict: true
+2026-10-26T13:24:55.7867102Z   ssh-user: git
+2026-10-26T13:24:55.7867581Z   clean: true
+2026-10-26T13:24:55.7868082Z   sparse-checkout-cone-mode: true
+2026-10-26T13:24:55.7868602Z   fetch-depth: 1
+2026-10-26T13:24:55.7869041Z   fetch-tags: false
+2026-10-26T13:24:55.7869490Z   show-progress: true
+2026-10-26T13:24:55.7869940Z   lfs: false
+2026-10-26T13:24:55.7870352Z   submodules: false
+2026-10-26T13:24:55.7870803Z   set-safe-directory: true
+2026-10-26T13:24:55.7871308Z   allow-unsafe-pr-checkout: false
+2026-10-26T13:24:55.7872147Z ##[endgroup]
+2026-10-26T13:24:55.8861553Z Syncing repository: django/django
+2026-10-26T13:24:55.8863343Z ##[group]Getting Git version info
+2026-10-26T13:24:55.8864120Z Working directory is '/home/runner/work/django/django'
+2026-10-26T13:24:55.8865082Z [command]/usr/bin/git version
+2026-10-26T13:24:55.8954236Z git version 2.55.0
+2026-10-26T13:24:55.8974695Z ##[endgroup]
+2026-10-26T13:24:55.8985373Z Temporarily overriding HOME='/home/runner/work/_temp/744ac4fe-a254-43e7-9550-6799a1e0a76b' before making global git config changes
+2026-10-26T13:24:55.8987903Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:24:55.8991579Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/django/django
+2026-10-26T13:24:55.9039527Z Deleting the contents of '/home/runner/work/django/django'
+2026-10-26T13:24:55.9042962Z ##[group]Determining repository object format
+2026-10-26T13:24:56.1482628Z ##[endgroup]
+2026-10-26T13:24:56.1484648Z ##[group]Initializing the repository
+2026-10-26T13:24:56.1491855Z [command]/usr/bin/git init /home/runner/work/django/django
+2026-10-26T13:24:56.1640279Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-26T13:24:56.1642009Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-26T13:24:56.1648630Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-26T13:24:56.1650625Z hint: call:
+2026-10-26T13:24:56.1651857Z hint:
+2026-10-26T13:24:56.1653264Z hint: 	git config --global init.defaultBranch <name>
+2026-10-26T13:24:56.1654814Z hint:
+2026-10-26T13:24:56.1656446Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-26T13:24:56.1658602Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-26T13:24:56.1660834Z hint:
+2026-10-26T13:24:56.1662186Z hint: 	git branch -m <name>
+2026-10-26T13:24:56.1663728Z hint:
+2026-10-26T13:24:56.1665971Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-26T13:24:56.1668885Z Initialized empty Git repository in /home/runner/work/django/django/.git/
+2026-10-26T13:24:56.1672649Z [command]/usr/bin/git remote add origin https://github.com/django/django
+2026-10-26T13:24:56.1740878Z ##[endgroup]
+2026-10-26T13:24:56.1742958Z ##[group]Disabling automatic garbage collection
+2026-10-26T13:24:56.1745750Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-26T13:24:56.1783796Z ##[endgroup]
+2026-10-26T13:24:56.1785706Z ##[group]Setting up auth
+2026-10-26T13:24:56.1787640Z Removing SSH command configuration
+2026-10-26T13:24:56.1791633Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:24:56.1832844Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:24:56.2231755Z Removing HTTP extra header
+2026-10-26T13:24:56.2237661Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:24:56.2278297Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:24:56.2514534Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:24:56.2515663Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:24:56.2541001Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:24:56.2768982Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-26T13:24:56.2808295Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/django/django/.git.path /home/runner/work/_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:56.2840464Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/django/django/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:56.2877353Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:56.2911850Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:56.2944086Z ##[endgroup]
+2026-10-26T13:24:56.2945437Z ##[group]Fetching the repository
+2026-10-26T13:24:56.2951607Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-10-26T13:24:58.7552624Z From https://github.com/django/django
+2026-10-26T13:24:58.7555328Z  * [new branch]      main       -> origin/main
+2026-10-26T13:24:58.7559965Z ##[endgroup]
+2026-10-26T13:24:58.7561249Z ##[group]Determining the checkout info
+2026-10-26T13:24:58.7563619Z [command]/usr/bin/git branch --list --remote origin/main
+2026-10-26T13:24:58.7594733Z   origin/main
+2026-10-26T13:24:58.7599984Z ##[endgroup]
+2026-10-26T13:24:58.7605281Z [command]/usr/bin/git sparse-checkout disable
+2026-10-26T13:24:58.7664786Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-26T13:24:58.7700771Z ##[group]Checking out the ref
+2026-10-26T13:24:58.7703413Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-10-26T13:24:59.3028943Z Switched to a new branch 'main'
+2026-10-26T13:24:59.3032722Z branch 'main' set up to track 'origin/main'.
+2026-10-26T13:24:59.3047906Z ##[endgroup]
+2026-10-26T13:24:59.3106960Z [command]/usr/bin/git log -1 --format=%H
+2026-10-26T13:24:59.3129873Z 45fe4636d8d147b87040170a6cee4ab036ed2324
+2026-10-26T13:24:59.3141064Z ##[group]Removing auth
+2026-10-26T13:24:59.3141609Z Removing SSH command configuration
+2026-10-26T13:24:59.3146918Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:24:59.3190345Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:24:59.3457183Z Removing HTTP extra header
+2026-10-26T13:24:59.3462466Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:24:59.3503355Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:24:59.3741975Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:24:59.3753269Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:24:59.3786816Z includeif.gitdir:/home/runner/work/django/django/.git.path
+2026-10-26T13:24:59.3787480Z includeif.gitdir:/home/runner/work/django/django/.git/worktrees/*.path
+2026-10-26T13:24:59.3787908Z includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:24:59.3788369Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:24:59.3795071Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/django/django/.git.path
+2026-10-26T13:24:59.3821356Z /home/runner/work/_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:59.3831232Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/django/django/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4aa5b2e6\-181f\-474b\-8eff\-7831e777ecc9\.config
+2026-10-26T13:24:59.3864394Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/django/django/.git/worktrees/*.path
+2026-10-26T13:24:59.3887799Z /home/runner/work/_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:59.3895503Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/django/django/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4aa5b2e6\-181f\-474b\-8eff\-7831e777ecc9\.config
+2026-10-26T13:24:59.3929492Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:24:59.4015580Z /github/runner_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:59.4020348Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4aa5b2e6\-181f\-474b\-8eff\-7831e777ecc9\.config
+2026-10-26T13:24:59.4048980Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:24:59.4066543Z /github/runner_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config
+2026-10-26T13:24:59.4076416Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4aa5b2e6\-181f\-474b\-8eff\-7831e777ecc9\.config
+2026-10-26T13:24:59.4110501Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:24:59.4339734Z Removing credentials config '/home/runner/work/_temp/git-credentials-4aa5b2e6-181f-474b-8eff-7831e777ecc9.config'
+2026-10-26T13:24:59.4347962Z ##[endgroup]
+2026-10-26T13:24:59.4681772Z ##[group]Run actions/setup-python@v6
+2026-10-26T13:24:59.4682094Z with:
+2026-10-26T13:24:59.4682303Z   python-version: 3.15
+2026-10-26T13:24:59.4682537Z   check-latest: false
+2026-10-26T13:24:59.4685110Z   token: ***
+2026-10-26T13:24:59.4685330Z   update-environment: true
+2026-10-26T13:24:59.4685575Z   allow-prereleases: false
+2026-10-26T13:24:59.4685797Z   freethreaded: false
+2026-10-26T13:24:59.4686014Z ##[endgroup]
+2026-10-26T13:24:59.6009676Z ##[group]Installed versions
+2026-10-26T13:24:59.6097270Z Version 3.15 was not found in the local cache
+2026-10-26T13:25:00.3536640Z Version 3.15 is available for downloading
+2026-10-26T13:25:00.3537830Z Download from "https://github.com/actions/python-versions/releases/download/3.15.1-39619321210/python-3.15.1-linux-24.04-x64.tar.gz"
+2026-10-26T13:25:01.1381314Z Extract downloaded archive
+2026-10-26T13:25:01.1515524Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/0f92e0a5-9df1-4371-8ccd-cd3d07555be9 -f /home/runner/work/_temp/504d2d33-35fa-44cd-9c8a-3f13a3c00233
+2026-10-26T13:25:03.5777759Z Execute installation script
+2026-10-26T13:25:03.5877068Z Check if Python hostedtoolcache folder exist...
+2026-10-26T13:25:03.5877815Z Create Python 3.15.1 folder
+2026-10-26T13:25:03.5893775Z Copy Python binaries to hostedtoolcache folder
+2026-10-26T13:25:04.1548906Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-10-26T13:25:04.1594135Z Upgrading pip...
+2026-10-26T13:25:06.2507267Z Collecting pip
+2026-10-26T13:25:06.2994076Z Downloading pip-26.2.2-py3-none-any.whl.metadata (4.6 kB)
+2026-10-26T13:25:06.3477124Z Downloading pip-26.2.2-py3-none-any.whl (1.8 MB)
+2026-10-26T13:25:06.3851492Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 112.4 MB/s  0:00:00
+2026-10-26T13:25:06.3851992Z 
+2026-10-26T13:25:06.5406964Z Installing collected packages: pip
+2026-10-26T13:25:06.5407544Z Attempting uninstall: pip
+2026-10-26T13:25:06.5429157Z Found existing installation: pip 26.2.2
+2026-10-26T13:25:06.5743263Z Uninstalling pip-26.2.2:
+2026-10-26T13:25:06.5803187Z Successfully uninstalled pip-26.2.2
+2026-10-26T13:25:07.7679367Z Successfully installed pip-26.2.2
+2026-10-26T13:25:07.8539248Z Create complete file
+2026-10-26T13:25:07.8593380Z Successfully set up CPython (3.15.1)
+2026-10-26T13:25:07.8594732Z ##[endgroup]
+2026-10-26T13:25:07.8791270Z ##[group]Run python scripts/pr_quality/check_pr.py
+2026-10-26T13:25:07.8791737Z [36;1mpython scripts/pr_quality/check_pr.py[0m
+2026-10-26T13:25:07.9052023Z shell: /usr/bin/bash -e {0}
+2026-10-26T13:25:07.9052340Z env:
+2026-10-26T13:25:07.9052663Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:25:07.9053203Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.15.1/x64/lib/pkgconfig
+2026-10-26T13:25:07.9053714Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:25:07.9054163Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:25:07.9054617Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.1/x64
+2026-10-26T13:25:07.9055079Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.15.1/x64/lib
+2026-10-26T13:25:07.9058994Z   GITHUB_TOKEN: ***
+2026-10-26T13:25:07.9059214Z   RECHECK: false
+2026-10-26T13:25:07.9059427Z   PR_AUTHOR: May2367
+2026-10-26T13:25:07.9065228Z   PR_BODY: ## Trac ticket number
+ticket-37457
+
+## Branch description
+Fixed `forms.JSONField` handling of oversized JSON integers that exceed Python's integer string
+conversion limit. The patch catches `ValueError` from `json.loads()` in the form field decoding paths
+and adds regression coverage for validation, redisplay, `has_changed()`, and custom decoders.
+
+## AI Assistance Disclosure (REQUIRED)
+- [ ] **No AI tools were used** in preparing this PR.
+- [x] **If AI tools were used**, I have disclosed which ones, and fully reviewed and verified their
+output.
+
+OpenAI Codex was used to help inspect the ticket and code paths, draft the regression test, implement the small fix, and run verification checks. I reviewed and verified the generated code and test output.
+
+## Checklist
+- [x] This PR follows the [contribution guidelines](https://docs.djangoproject.com/en/stable/internals/contributing/writing-code/submitting-patches/).
+- [x] This PR **does not** disclose a security vulnerability (see [vulnerability reporting](https://docs.djangoproject.com/en/stable/internals/security/)).
+- [x] This PR targets the `main` branch.
+- [x] The commit message is written in past tense, mentions the ticket number (if applicable), and ends with a period (see [guidelines](https://docs.djangoproject.com/en/dev/internals/contributing/committing-code/#committing-guidelines)).
+- [x] I have not requested, and will not request, an automated AI review for this PR.
+
+- [x] I have checked the "Has patch" ticket flag in the Trac system.
+- [x] I have added or updated relevant tests.
+- [ ] I have added or updated relevant docs, including release notes if applicable.
+- [ ] I have attached screenshots in both light and dark modes for any UI changes.
+2026-10-26T13:25:07.9071705Z   PR_TITLE: Fixed #37457 -- Handled oversized JSON integers in forms.JSONField.
+2026-10-26T13:25:07.9072113Z   PR_CREATED_AT: 2026-10-26T13:24:48Z
+2026-10-26T13:25:07.9072376Z   PR_NUMBER: 22200
+2026-10-26T13:25:07.9072583Z   PR_REPO: django/django
+2026-10-26T13:25:07.9072800Z   AUTOCLOSE: true
+2026-10-26T13:25:07.9073009Z   PYTHONPATH: scripts
+2026-10-26T13:25:07.9073222Z ##[endgroup]
+2026-10-26T13:25:08.4446556Z ##[notice]PR #22200 author has no commits -- setting size threshold to 0.
+2026-10-26T13:25:09.1963066Z ##[notice]Checking has_patch flag for ticket-37457 (elapsed: 0s) ...
+2026-10-26T13:25:09.1965453Z ##[notice]ticket-37457 has_patch flag is set.
+2026-10-26T13:25:10.1214202Z ##[warning]PR #22200 has 3 failure(s) and 0 warning(s), adding comment with details.
+2026-10-26T13:25:10.1340254Z ##[error]Process completed with exit code 1.
+2026-10-26T13:25:10.1492065Z Post job cleanup.
+2026-10-26T13:25:10.2346268Z [command]/usr/bin/git version
+2026-10-26T13:25:10.2383804Z git version 2.55.0
+2026-10-26T13:25:10.2419657Z Temporarily overriding HOME='/home/runner/work/_temp/620ba18c-77ea-4b5f-9d5c-7b09378eafb7' before making global git config changes
+2026-10-26T13:25:10.2421141Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:25:10.2425103Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/django/django
+2026-10-26T13:25:10.2463695Z Removing SSH command configuration
+2026-10-26T13:25:10.2467320Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:25:10.2495868Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:25:10.2729969Z Removing HTTP extra header
+2026-10-26T13:25:10.2735315Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:25:10.2767623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:25:10.2994726Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:25:10.3001208Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:25:10.3032989Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:25:10.3391319Z Cleaning up orphan processes

@@ -1,10 +1,833 @@
-===== Run_benchmarks/system.txt =====
-2026-10-26T12:55:37.7330000Z Evaluating Run_benchmarks.if
-2026-10-26T12:55:37.7330000Z Evaluating: (success() && (contains(github.event.pull_request.labels.*.name, 'benchmark')))
-2026-10-26T12:55:37.7330000Z Expanded: (true && contains(Array, 'benchmark'))
-2026-10-26T12:55:37.7330000Z Result: true
-2026-10-26T12:55:37.7340000Z Requested labels: ubuntu-latest
-2026-10-26T12:55:37.7340000Z Job defined at: django/django/.github/workflows/benchmark.yml@refs/pull/21982/merge
-2026-10-26T12:55:37.7340000Z Waiting for a runner to pick up this job...
-2026-10-26T12:55:37.9160000Z Job is about to start running on the hosted runner: GitHub Actions 1000125010
-2026-10-26T12:55:37.9140000Z Job is waiting for a hosted runner to come online.
+===== 0_Run_benchmarks.txt =====
+﻿2026-10-26T12:55:40.5408817Z Current runner version: '2.338.0'
+2026-10-26T12:55:40.5434583Z ##[group]Runner Image Provisioner
+2026-10-26T12:55:40.5435495Z Hosted Compute Agent
+2026-10-26T12:55:40.5436079Z Version: 20261021.618
+2026-10-26T12:55:40.5437088Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T12:55:40.5437854Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T12:55:40.5438578Z Worker ID: {d04aee55-fcaa-48c4-acab-078de1727472}
+2026-10-26T12:55:40.5439334Z Region: westcentralus
+2026-10-26T12:55:40.5439895Z Cloud: Azure
+2026-10-26T12:55:40.5440464Z ##[endgroup]
+2026-10-26T12:55:40.5441984Z ##[group]Operating System
+2026-10-26T12:55:40.5442600Z Ubuntu
+2026-10-26T12:55:40.5443239Z 24.04.5
+2026-10-26T12:55:40.5443746Z LTS
+2026-10-26T12:55:40.5444288Z ##[endgroup]
+2026-10-26T12:55:40.5444881Z ##[group]Runner Image
+2026-10-26T12:55:40.5445463Z Image: ubuntu-24.04
+2026-10-26T12:55:40.5446115Z Version: 20261012.334.1
+2026-10-26T12:55:40.5447596Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T12:55:40.5449273Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T12:55:40.5450226Z ##[endgroup]
+2026-10-26T12:55:40.5451392Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T12:55:40.5453267Z Contents: read
+2026-10-26T12:55:40.5454049Z Metadata: read
+2026-10-26T12:55:40.5454607Z ##[endgroup]
+2026-10-26T12:55:40.5457204Z Secret source: None
+2026-10-26T12:55:40.5458177Z Cache mode: write
+2026-10-26T12:55:40.5458913Z Prepare workflow directory
+2026-10-26T12:55:40.5805857Z Prepare all required actions
+2026-10-26T12:55:40.5854321Z Getting action download info
+2026-10-26T12:55:40.9207992Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-26T12:55:41.0193406Z Download action repository 'conda-incubator/setup-miniconda@835234971496cad1653abb28a638a281cf32541f' (SHA:835234971496cad1653abb28a638a281cf32541f)
+2026-10-26T12:55:41.6431629Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-10-26T12:55:41.8664568Z Complete job name: Run_benchmarks
+2026-10-26T12:55:41.9496134Z ##[group]Run actions/checkout@v7
+2026-10-26T12:55:41.9497436Z with:
+2026-10-26T12:55:41.9497950Z   repository: django/django-asv
+2026-10-26T12:55:41.9498509Z   path: .
+2026-10-26T12:55:41.9498973Z   persist-credentials: false
+2026-10-26T12:55:41.9503468Z   token: ***
+2026-10-26T12:55:41.9503960Z   ssh-strict: true
+2026-10-26T12:55:41.9504458Z   ssh-user: git
+2026-10-26T12:55:41.9504919Z   clean: true
+2026-10-26T12:55:41.9505415Z   sparse-checkout-cone-mode: true
+2026-10-26T12:55:41.9505999Z   fetch-depth: 1
+2026-10-26T12:55:41.9506657Z   fetch-tags: false
+2026-10-26T12:55:41.9507329Z   show-progress: true
+2026-10-26T12:55:41.9507937Z   lfs: false
+2026-10-26T12:55:41.9508494Z   submodules: false
+2026-10-26T12:55:41.9509212Z   set-safe-directory: true
+2026-10-26T12:55:41.9509878Z   allow-unsafe-pr-checkout: false
+2026-10-26T12:55:41.9511039Z ##[endgroup]
+2026-10-26T12:55:42.0507409Z Syncing repository: django/django-asv
+2026-10-26T12:55:42.0509846Z ##[group]Getting Git version info
+2026-10-26T12:55:42.0510975Z Working directory is '/home/runner/work/django/django'
+2026-10-26T12:55:42.0512393Z [command]/usr/bin/git version
+2026-10-26T12:55:42.0580539Z git version 2.55.0
+2026-10-26T12:55:42.0602162Z ##[endgroup]
+2026-10-26T12:55:42.0612784Z Temporarily overriding HOME='/home/runner/work/_temp/50090647-69fe-4612-9b30-46ffb29a60e1' before making global git config changes
+2026-10-26T12:55:42.0617982Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T12:55:42.0620250Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/django/django
+2026-10-26T12:55:42.0665716Z Deleting the contents of '/home/runner/work/django/django'
+2026-10-26T12:55:42.0669306Z ##[group]Determining repository object format
+2026-10-26T12:55:42.3977240Z ##[endgroup]
+2026-10-26T12:55:42.3979162Z ##[group]Initializing the repository
+2026-10-26T12:55:42.3987395Z [command]/usr/bin/git init /home/runner/work/django/django
+2026-10-26T12:55:42.4102711Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-26T12:55:42.4125402Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-26T12:55:42.4128640Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-26T12:55:42.4130559Z hint: call:
+2026-10-26T12:55:42.4132285Z hint:
+2026-10-26T12:55:42.4134018Z hint: 	git config --global init.defaultBranch <name>
+2026-10-26T12:55:42.4135762Z hint:
+2026-10-26T12:55:42.4138305Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-26T12:55:42.4140552Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-26T12:55:42.4142925Z hint:
+2026-10-26T12:55:42.4143947Z hint: 	git branch -m <name>
+2026-10-26T12:55:42.4144832Z hint:
+2026-10-26T12:55:42.4146103Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-26T12:55:42.4149231Z Initialized empty Git repository in /home/runner/work/django/django/.git/
+2026-10-26T12:55:42.4153872Z [command]/usr/bin/git remote add origin https://github.com/django/django-asv
+2026-10-26T12:55:42.4178831Z ##[endgroup]
+2026-10-26T12:55:42.4180533Z ##[group]Disabling automatic garbage collection
+2026-10-26T12:55:42.4182129Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-26T12:55:42.4221042Z ##[endgroup]
+2026-10-26T12:55:42.4222706Z ##[group]Setting up auth
+2026-10-26T12:55:42.4223954Z Removing SSH command configuration
+2026-10-26T12:55:42.4226115Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T12:55:42.4264861Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T12:55:42.4614737Z Removing HTTP extra header
+2026-10-26T12:55:42.4620519Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T12:55:42.4655668Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T12:55:42.4866800Z Removing includeIf entries pointing to credentials config files
+2026-10-26T12:55:42.4870935Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T12:55:42.4903261Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T12:55:42.5139833Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-26T12:55:42.5190325Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/django/django/.git.path /home/runner/work/_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:42.5224264Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/django/django/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:42.5261565Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:42.5299841Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:42.5334754Z ##[endgroup]
+2026-10-26T12:55:42.5337038Z ##[group]Determining the default branch
+2026-10-26T12:55:42.5338471Z Retrieving the default branch name
+2026-10-26T12:55:42.7939102Z Default branch 'main'
+2026-10-26T12:55:42.7940484Z ##[endgroup]
+2026-10-26T12:55:42.7941603Z ##[group]Fetching the repository
+2026-10-26T12:55:42.7946767Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+2026-10-26T12:55:45.3470398Z From https://github.com/django/django-asv
+2026-10-26T12:55:45.3481419Z  * [new branch]      main       -> origin/main
+2026-10-26T12:55:45.3484373Z ##[endgroup]
+2026-10-26T12:55:45.3485500Z ##[group]Determining the checkout info
+2026-10-26T12:55:45.3487268Z ##[endgroup]
+2026-10-26T12:55:45.3488543Z [command]/usr/bin/git sparse-checkout disable
+2026-10-26T12:55:45.3547781Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-26T12:55:45.3585846Z ##[group]Checking out the ref
+2026-10-26T12:55:45.3589452Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-10-26T12:55:46.0313986Z Switched to a new branch 'main'
+2026-10-26T12:55:46.0316988Z branch 'main' set up to track 'origin/main'.
+2026-10-26T12:55:46.0333987Z ##[endgroup]
+2026-10-26T12:55:46.0386589Z [command]/usr/bin/git log -1 --format=%H
+2026-10-26T12:55:46.0416656Z 5382f594d183d21d640c870f7950283aa785e887
+2026-10-26T12:55:46.0427966Z ##[group]Removing auth
+2026-10-26T12:55:46.0428908Z Removing SSH command configuration
+2026-10-26T12:55:46.0432626Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T12:55:46.0472887Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T12:55:46.0718435Z Removing HTTP extra header
+2026-10-26T12:55:46.0722105Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T12:55:46.0759451Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T12:55:46.0988268Z Removing includeIf entries pointing to credentials config files
+2026-10-26T12:55:46.0994439Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T12:55:46.1022093Z includeif.gitdir:/home/runner/work/django/django/.git.path
+2026-10-26T12:55:46.1023345Z includeif.gitdir:/home/runner/work/django/django/.git/worktrees/*.path
+2026-10-26T12:55:46.1024631Z includeif.gitdir:/github/workspace/.git.path
+2026-10-26T12:55:46.1025569Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T12:55:46.1031588Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/django/django/.git.path
+2026-10-26T12:55:46.1056239Z /home/runner/work/_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:46.1067184Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/django/django/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-b4f063d7\-ea75\-42e6\-b4f9\-1beb5a0c0fd1\.config
+2026-10-26T12:55:46.1103113Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/django/django/.git/worktrees/*.path
+2026-10-26T12:55:46.1127210Z /home/runner/work/_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:46.1134951Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/django/django/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-b4f063d7\-ea75\-42e6\-b4f9\-1beb5a0c0fd1\.config
+2026-10-26T12:55:46.1167948Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-26T12:55:46.1191763Z /github/runner_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:46.1200837Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b4f063d7\-ea75\-42e6\-b4f9\-1beb5a0c0fd1\.config
+2026-10-26T12:55:46.1238887Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T12:55:46.1262722Z /github/runner_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config
+2026-10-26T12:55:46.1271748Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b4f063d7\-ea75\-42e6\-b4f9\-1beb5a0c0fd1\.config
+2026-10-26T12:55:46.1305653Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T12:55:46.1604625Z Removing credentials config '/home/runner/work/_temp/git-credentials-b4f063d7-ea75-42e6-b4f9-1beb5a0c0fd1.config'
+2026-10-26T12:55:46.1626794Z ##[endgroup]
+2026-10-26T12:55:46.1944395Z ##[group]Run conda-incubator/setup-miniconda@835234971496cad1653abb28a638a281cf32541f
+2026-10-26T12:55:46.1944878Z with:
+2026-10-26T12:55:46.1945087Z   miniforge-version: 24.1.2-0
+2026-10-26T12:55:46.1945350Z   activate-environment: asv-bench
+2026-10-26T12:55:46.1945611Z   auto-activate-base: true
+2026-10-26T12:55:46.1945885Z   auto-update-conda: false
+2026-10-26T12:55:46.1946125Z   remove-profiles: true
+2026-10-26T12:55:46.1946726Z   conda-solver: libmamba
+2026-10-26T12:55:46.1947000Z   clean-patched-environment-file: true
+2026-10-26T12:55:46.1947283Z   run-post: true
+2026-10-26T12:55:46.1947501Z ##[endgroup]
+2026-10-26T12:55:46.2932425Z ##[group]Gathering Inputs...
+2026-10-26T12:55:46.2944050Z ##[endgroup]
+2026-10-26T12:55:46.2947072Z ##[group]Creating bootstrap condarc file in /home/runner/.condarc...
+2026-10-26T12:55:46.2959954Z ##[endgroup]
+2026-10-26T12:55:46.2960680Z ##[group]Ensuring installer...
+2026-10-26T12:55:46.2961607Z Can we use bundled Miniconda?
+2026-10-26T12:55:46.2963837Z Can we download a custom installer by URL?
+2026-10-26T12:55:46.2964802Z Can we download Miniforge?
+2026-10-26T12:55:46.2966415Z ... will download Miniforge.
+2026-10-26T12:55:46.2970094Z Will fetch Miniforge3 24.1.2-0 from https://github.com/conda-forge/miniforge/releases/download/24.1.2-0/Miniforge3-24.1.2-0-Linux-x86_64.sh
+2026-10-26T12:55:46.2971677Z Ensuring Installer...
+2026-10-26T12:55:46.2973355Z Checking for cached Miniforge3@24.1.2-0...
+2026-10-26T12:55:46.2987014Z Did not find Miniforge3-24.1.2-0-Linux-x86_64.sh 24.1.2-0 in cache
+2026-10-26T12:55:47.4282306Z Downloaded Miniforge3-24.1.2-0-Linux-x86_64.sh, ensuring extension .sh
+2026-10-26T12:55:47.4287134Z Caching Miniforge3@24.1.2-0...
+2026-10-26T12:55:47.4742500Z Cached Miniforge3@24.1.2-0: /opt/hostedtoolcache/Miniforge3/24.1.2-0/x86_64!
+2026-10-26T12:55:47.4744444Z ##[endgroup]
+2026-10-26T12:55:47.4745187Z ##[group]Running installer...
+2026-10-26T12:55:47.4777530Z [command]/usr/bin/bash /home/runner/work/_temp/571cbccb-fcc8-4d82-84c9-d3bf6a1247a6.sh -f -b -p /home/runner/miniconda3
+2026-10-26T12:55:47.4936725Z PREFIX=/home/runner/miniconda3
+2026-10-26T12:55:47.7584074Z Unpacking payload ...
+2026-10-26T12:55:48.0334869Z Extracting _libgcc_mutex-0.1-conda_forge.tar.bz2
+2026-10-26T12:55:48.0530470Z Extracting ca-certificates-2024.2.2-hbcca054_0.conda
+2026-10-26T12:55:48.0546894Z Extracting ld_impl_linux-64-2.40-h41732ed_0.conda
+2026-10-26T12:55:48.0614206Z Extracting libstdcxx-ng-13.2.0-h7e041cc_5.conda
+2026-10-26T12:55:48.0927924Z Extracting pybind11-abi-4-hd8ed1ab_3.tar.bz2
+2026-10-26T12:55:48.0966999Z Extracting python_abi-3.10-4_cp310.conda
+2026-10-26T12:55:48.0975947Z Extracting tzdata-2024a-h0c530f3_0.conda
+2026-10-26T12:55:48.1304274Z Extracting libgomp-13.2.0-h807b86a_5.conda
+2026-10-26T12:55:48.1358057Z Extracting _openmp_mutex-4.5-2_gnu.tar.bz2
+2026-10-26T12:55:48.1412820Z Extracting libgcc-ng-13.2.0-h807b86a_5.conda
+2026-10-26T12:55:48.1499143Z Extracting bzip2-1.0.8-hd590300_5.conda
+2026-10-26T12:55:48.1536567Z Extracting c-ares-1.27.0-hd590300_0.conda
+2026-10-26T12:55:48.1635314Z Extracting fmt-10.2.1-h00ab1b0_0.conda
+2026-10-26T12:55:48.1668558Z Extracting icu-73.2-h59595ed_0.conda
+2026-10-26T12:55:48.2640043Z Extracting keyutils-1.6.1-h166bdaf_0.tar.bz2
+2026-10-26T12:55:48.2795875Z Extracting libev-4.33-hd590300_2.conda
+2026-10-26T12:55:48.2814686Z Extracting libffi-3.4.2-h7f98852_5.tar.bz2
+2026-10-26T12:55:48.2888611Z Extracting libiconv-1.17-hd590300_2.conda
+2026-10-26T12:55:48.2985402Z Extracting libnsl-2.0.1-hd590300_0.conda
+2026-10-26T12:55:48.3002570Z Extracting libuuid-2.38.1-h0b41bf4_0.conda
+2026-10-26T12:55:48.3018140Z Extracting libxcrypt-4.4.36-hd590300_1.conda
+2026-10-26T12:55:48.3042147Z Extracting libzlib-1.2.13-hd590300_5.conda
+2026-10-26T12:55:48.3057280Z Extracting lz4-c-1.9.4-hcb278e6_0.conda
+2026-10-26T12:55:48.3085389Z Extracting lzo-2.10-h516909a_1000.tar.bz2
+2026-10-26T12:55:48.3478113Z Extracting ncurses-6.4.20240210-h59595ed_0.conda
+2026-10-26T12:55:48.5054861Z Extracting openssl-3.2.1-hd590300_1.conda
+2026-10-26T12:55:48.5328222Z Extracting reproc-14.2.4.post0-hd590300_1.conda
+2026-10-26T12:55:48.5351065Z Extracting xz-5.2.6-h166bdaf_0.tar.bz2
+2026-10-26T12:55:48.5891321Z Extracting yaml-cpp-0.8.0-h59595ed_0.conda
+2026-10-26T12:55:48.5942931Z Extracting libedit-3.1.20191231-he28a2e2_2.tar.bz2
+2026-10-26T12:55:48.6079635Z Extracting libnghttp2-1.58.0-h47da74e_1.conda
+2026-10-26T12:55:48.6137582Z Extracting libsolv-0.7.28-hfc55251_0.conda
+2026-10-26T12:55:48.6209183Z Extracting libsqlite-3.45.2-h2797004_0.conda
+2026-10-26T12:55:48.6266817Z Extracting libssh2-1.11.0-h0841786_0.conda
+2026-10-26T12:55:48.6402609Z Extracting libxml2-2.12.6-h232c23b_0.conda
+2026-10-26T12:55:48.6503267Z Extracting readline-8.2-h8228510_1.conda
+2026-10-26T12:55:48.6550870Z Extracting reproc-cpp-14.2.4.post0-h59595ed_1.conda
+2026-10-26T12:55:48.6579843Z Extracting tk-8.6.13-noxft_h4845f30_101.conda
+2026-10-26T12:55:48.7056123Z Extracting zstd-1.5.5-hfc55251_0.conda
+2026-10-26T12:55:48.7110951Z Extracting krb5-1.21.2-h659d440_0.conda
+2026-10-26T12:55:48.7290432Z Extracting libarchive-3.7.2-h2aa1ff5_1.conda
+2026-10-26T12:55:48.7406476Z Extracting python-3.10.14-hd12c33a_0_cpython.conda
+2026-10-26T12:55:49.0128749Z Extracting libcurl-8.6.0-hca28451_0.conda
+2026-10-26T12:55:49.0167752Z Extracting menuinst-2.0.2-py310hff52083_0.conda
+2026-10-26T12:55:49.0230042Z Extracting archspec-0.2.3-pyhd8ed1ab_0.conda
+2026-10-26T12:55:49.0282870Z Extracting boltons-23.1.1-pyhd8ed1ab_0.conda
+2026-10-26T12:55:49.0364267Z Extracting brotli-python-1.1.0-py310hc6cd4ac_1.conda
+2026-10-26T12:55:49.0403373Z Extracting certifi-2024.2.2-pyhd8ed1ab_0.conda
+2026-10-26T12:55:49.0424979Z Extracting charset-normalizer-3.3.2-pyhd8ed1ab_0.conda
+2026-10-26T12:55:49.0449961Z Extracting colorama-0.4.6-pyhd8ed1ab_0.tar.bz2
+2026-10-26T12:55:49.0495940Z Extracting distro-1.9.0-pyhd8ed1ab_0.conda
+2026-10-26T12:55:49.0655843Z Extracting idna-3.6-pyhd8ed1ab_0.conda
+2026-10-26T12:55:49.0677224Z Extracting jsonpointer-2.4-py310hff52083_3.conda
+[... 126 lines removed by TriageCore ...]
+2026-10-26T12:55:49.3203706Z 
+2026-10-26T12:55:49.3204037Z   + _libgcc_mutex                     0.1  conda_forge         conda-forge     Cached
+2026-10-26T12:55:49.3204825Z   + _openmp_mutex                     4.5  2_gnu               conda-forge     Cached
+2026-10-26T12:55:49.3205266Z   + archspec                        0.2.3  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3205912Z   + boltons                        23.1.1  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3206742Z   + brotli-python                   1.1.0  py310hc6cd4ac_1     conda-forge     Cached
+2026-10-26T12:55:49.3207552Z   + bzip2                           1.0.8  hd590300_5          conda-forge     Cached
+2026-10-26T12:55:49.3207979Z   + c-ares                         1.27.0  hd590300_0          conda-forge     Cached
+2026-10-26T12:55:49.3208596Z   + ca-certificates              2024.2.2  hbcca054_0          conda-forge     Cached
+2026-10-26T12:55:49.3209030Z   + certifi                      2024.2.2  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3209436Z   + cffi                           1.16.0  py310h2fee648_0     conda-forge     Cached
+2026-10-26T12:55:49.3209857Z   + charset-normalizer              3.3.2  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3210351Z   + colorama                        0.4.6  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3211106Z   + conda                          24.1.2  py310hff52083_0     conda-forge     Cached
+2026-10-26T12:55:49.3211777Z   + conda-libmamba-solver          24.1.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3212273Z   + conda-package-handling          2.2.0  pyh38be061_0        conda-forge     Cached
+2026-10-26T12:55:49.3212756Z   + conda-package-streaming         0.9.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3213219Z   + distro                          1.9.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3213615Z   + fmt                            10.2.1  h00ab1b0_0          conda-forge     Cached
+2026-10-26T12:55:49.3213984Z   + icu                              73.2  h59595ed_0          conda-forge     Cached
+2026-10-26T12:55:49.3214357Z   + idna                              3.6  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3214746Z   + jsonpatch                        1.33  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3215162Z   + jsonpointer                       2.4  py310hff52083_3     conda-forge     Cached
+2026-10-26T12:55:49.3215570Z   + keyutils                        1.6.1  h166bdaf_0          conda-forge     Cached
+2026-10-26T12:55:49.3215956Z   + krb5                           1.21.2  h659d440_0          conda-forge     Cached
+2026-10-26T12:55:49.3216527Z   + ld_impl_linux-64                 2.40  h41732ed_0          conda-forge     Cached
+2026-10-26T12:55:49.3217341Z   + libarchive                      3.7.2  h2aa1ff5_1          conda-forge     Cached
+2026-10-26T12:55:49.3218041Z   + libcurl                         8.6.0  hca28451_0          conda-forge     Cached
+2026-10-26T12:55:49.3218632Z   + libedit                  3.1.20191231  he28a2e2_2          conda-forge     Cached
+2026-10-26T12:55:49.3219025Z   + libev                            4.33  hd590300_2          conda-forge     Cached
+2026-10-26T12:55:49.3219409Z   + libffi                          3.4.2  h7f98852_5          conda-forge     Cached
+2026-10-26T12:55:49.3219800Z   + libgcc-ng                      13.2.0  h807b86a_5          conda-forge     Cached
+2026-10-26T12:55:49.3220207Z   + libgomp                        13.2.0  h807b86a_5          conda-forge     Cached
+2026-10-26T12:55:49.3220600Z   + libiconv                         1.17  hd590300_2          conda-forge     Cached
+2026-10-26T12:55:49.3220997Z   + libmamba                        1.5.7  had39da4_0          conda-forge     Cached
+2026-10-26T12:55:49.3221410Z   + libmambapy                      1.5.7  py310h39ff949_0     conda-forge     Cached
+2026-10-26T12:55:49.3221994Z   + libnghttp2                     1.58.0  h47da74e_1          conda-forge     Cached
+2026-10-26T12:55:49.3222757Z   + libnsl                          2.0.1  hd590300_0          conda-forge     Cached
+2026-10-26T12:55:49.3223169Z   + libsolv                        0.7.28  hfc55251_0          conda-forge     Cached
+2026-10-26T12:55:49.3223583Z   + libsqlite                      3.45.2  h2797004_0          conda-forge     Cached
+2026-10-26T12:55:49.3224151Z   + libssh2                        1.11.0  h0841786_0          conda-forge     Cached
+2026-10-26T12:55:49.3224920Z   + libstdcxx-ng                   13.2.0  h7e041cc_5          conda-forge     Cached
+2026-10-26T12:55:49.3225617Z   + libuuid                        2.38.1  h0b41bf4_0          conda-forge     Cached
+2026-10-26T12:55:49.3226651Z   + libxcrypt                      4.4.36  hd590300_1          conda-forge     Cached
+2026-10-26T12:55:49.3227597Z   + libxml2                        2.12.6  h232c23b_0          conda-forge     Cached
+2026-10-26T12:55:49.3228067Z   + libzlib                        1.2.13  hd590300_5          conda-forge     Cached
+2026-10-26T12:55:49.3228469Z   + lz4-c                           1.9.4  hcb278e6_0          conda-forge     Cached
+2026-10-26T12:55:49.3228854Z   + lzo                              2.10  h516909a_1000       conda-forge     Cached
+2026-10-26T12:55:49.3229236Z   + mamba                           1.5.7  py310h51d5547_0     conda-forge     Cached
+2026-10-26T12:55:49.3229661Z   + menuinst                        2.0.2  py310hff52083_0     conda-forge     Cached
+2026-10-26T12:55:49.3230185Z   + ncurses                  6.4.20240210  h59595ed_0          conda-forge     Cached
+2026-10-26T12:55:49.3230589Z   + openssl                         3.2.1  hd590300_1          conda-forge     Cached
+2026-10-26T12:55:49.3230992Z   + packaging                        24.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3231387Z   + pip                              24.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3231798Z   + platformdirs                    4.2.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3232209Z   + pluggy                          1.4.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3232607Z   + pybind11-abi                        4  hd8ed1ab_3          conda-forge     Cached
+2026-10-26T12:55:49.3233009Z   + pycosat                         0.6.6  py310h2372a71_0     conda-forge     Cached
+2026-10-26T12:55:49.3233419Z   + pycparser                        2.21  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3233819Z   + pysocks                         1.7.1  pyha2e5f31_6        conda-forge     Cached
+2026-10-26T12:55:49.3234214Z   + python                        3.10.14  hd12c33a_0_cpython  conda-forge     Cached
+2026-10-26T12:55:49.3234612Z   + python_abi                       3.10  4_cp310             conda-forge     Cached
+2026-10-26T12:55:49.3235031Z   + readline                          8.2  h8228510_1          conda-forge     Cached
+2026-10-26T12:55:49.3235452Z   + reproc                   14.2.4.post0  hd590300_1          conda-forge     Cached
+2026-10-26T12:55:49.3235880Z   + reproc-cpp               14.2.4.post0  h59595ed_1          conda-forge     Cached
+2026-10-26T12:55:49.3236472Z   + requests                       2.31.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3236894Z   + ruamel.yaml                    0.18.6  py310h2372a71_0     conda-forge     Cached
+2026-10-26T12:55:49.3237324Z   + ruamel.yaml.clib                0.2.8  py310h2372a71_0     conda-forge     Cached
+2026-10-26T12:55:49.3237750Z   + setuptools                     69.2.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3238145Z   + tk                             8.6.13  noxft_h4845f30_101  conda-forge     Cached
+2026-10-26T12:55:49.3238526Z   + tqdm                           4.66.2  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3238930Z   + truststore                      0.8.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3239330Z   + tzdata                          2024a  h0c530f3_0          conda-forge     Cached
+2026-10-26T12:55:49.3239720Z   + urllib3                         2.2.1  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3240114Z   + wheel                          0.43.0  pyhd8ed1ab_0        conda-forge     Cached
+2026-10-26T12:55:49.3240490Z   + xz                              5.2.6  h166bdaf_0          conda-forge     Cached
+2026-10-26T12:55:49.3240880Z   + yaml-cpp                        0.8.0  h59595ed_0          conda-forge     Cached
+2026-10-26T12:55:49.3241285Z   + zstandard                      0.22.0  py310h1275a96_0     conda-forge     Cached
+2026-10-26T12:55:49.3241683Z   + zstd                            1.5.5  hfc55251_0          conda-forge     Cached
+2026-10-26T12:55:49.3241922Z 
+2026-10-26T12:55:49.3242129Z   Summary:
+2026-10-26T12:55:49.3242235Z 
+2026-10-26T12:55:49.3242326Z   Install: 78 packages
+2026-10-26T12:55:49.3242458Z 
+2026-10-26T12:55:49.3242545Z   Total download: 0 B
+2026-10-26T12:55:49.3242676Z 
+2026-10-26T12:55:49.3243025Z ───────────────────────────────────────────────────────────────────────────────────────
+2026-10-26T12:55:49.3243296Z 
+2026-10-26T12:55:49.3243299Z 
+2026-10-26T12:55:49.3243303Z 
+2026-10-26T12:55:49.3243385Z Transaction starting
+2026-10-26T12:55:49.3243633Z Linking _libgcc_mutex-0.1-conda_forge
+2026-10-26T12:55:49.3243938Z Linking ca-certificates-2024.2.2-hbcca054_0
+2026-10-26T12:55:49.3244234Z Linking ld_impl_linux-64-2.40-h41732ed_0
+2026-10-26T12:55:49.3244630Z Linking libstdcxx-ng-13.2.0-h7e041cc_5
+2026-10-26T12:55:49.3244904Z Linking pybind11-abi-4-hd8ed1ab_3
+2026-10-26T12:55:49.3245167Z Linking python_abi-3.10-4_cp310
+2026-10-26T12:55:49.3245417Z Linking tzdata-2024a-h0c530f3_0
+2026-10-26T12:55:49.3474815Z Linking libgomp-13.2.0-h807b86a_5
+2026-10-26T12:55:49.3485694Z Linking _openmp_mutex-4.5-2_gnu
+2026-10-26T12:55:49.3498710Z Linking libgcc-ng-13.2.0-h807b86a_5
+2026-10-26T12:55:49.3508256Z Linking bzip2-1.0.8-hd590300_5
+2026-10-26T12:55:49.3522668Z Linking c-ares-1.27.0-hd590300_0
+2026-10-26T12:55:49.3592704Z Linking fmt-10.2.1-h00ab1b0_0
+2026-10-26T12:55:49.3607099Z Linking icu-73.2-h59595ed_0
+2026-10-26T12:55:49.3750950Z Linking keyutils-1.6.1-h166bdaf_0
+2026-10-26T12:55:49.3785992Z Linking libev-4.33-hd590300_2
+2026-10-26T12:55:49.3791399Z Linking libffi-3.4.2-h7f98852_5
+2026-10-26T12:55:49.3800088Z Linking libiconv-1.17-hd590300_2
+2026-10-26T12:55:49.3844577Z Linking libnsl-2.0.1-hd590300_0
+2026-10-26T12:55:49.3852983Z Linking libuuid-2.38.1-h0b41bf4_0
+2026-10-26T12:55:49.3859673Z Linking libxcrypt-4.4.36-hd590300_1
+2026-10-26T12:55:49.3870191Z Linking libzlib-1.2.13-hd590300_5
+2026-10-26T12:55:49.3873706Z Linking lz4-c-1.9.4-hcb278e6_0
+2026-10-26T12:55:49.3885440Z Linking lzo-2.10-h516909a_1000
+2026-10-26T12:55:49.3902498Z Linking ncurses-6.4.20240210-h59595ed_0
+2026-10-26T12:55:50.9025127Z Linking openssl-3.2.1-hd590300_1
+2026-10-26T12:55:50.9196590Z Linking reproc-14.2.4.post0-hd590300_1
+2026-10-26T12:55:50.9205141Z Linking xz-5.2.6-h166bdaf_0
+2026-10-26T12:55:50.9319031Z Linking yaml-cpp-0.8.0-h59595ed_0
+2026-10-26T12:55:50.9341850Z Linking libedit-3.1.20191231-he28a2e2_2
+2026-10-26T12:55:50.9378875Z Linking libnghttp2-1.58.0-h47da74e_1
+2026-10-26T12:55:50.9401865Z Linking libsolv-0.7.28-hfc55251_0
+2026-10-26T12:55:50.9428970Z Linking libsqlite-3.45.2-h2797004_0
+2026-10-26T12:55:50.9435296Z Linking libssh2-1.11.0-h0841786_0
+2026-10-26T12:55:50.9525880Z Linking libxml2-2.12.6-h232c23b_0
+2026-10-26T12:55:50.9575000Z Linking readline-8.2-h8228510_1
+2026-10-26T12:55:50.9591070Z Linking reproc-cpp-14.2.4.post0-h59595ed_1
+2026-10-26T12:55:50.9602574Z Linking tk-8.6.13-noxft_h4845f30_101
+2026-10-26T12:55:50.9846251Z Linking zstd-1.5.5-hfc55251_0
+2026-10-26T12:55:50.9862156Z Linking krb5-1.21.2-h659d440_0
+2026-10-26T12:55:50.9991394Z Linking libarchive-3.7.2-h2aa1ff5_1
+2026-10-26T12:55:51.0019325Z Linking python-3.10.14-hd12c33a_0_cpython
+2026-10-26T12:55:51.1508798Z Linking libcurl-8.6.0-hca28451_0
+2026-10-26T12:55:51.1533234Z Linking menuinst-2.0.2-py310hff52083_0
+2026-10-26T12:55:51.1567591Z Linking archspec-0.2.3-pyhd8ed1ab_0
+2026-10-26T12:55:51.1769413Z Linking boltons-23.1.1-pyhd8ed1ab_0
+2026-10-26T12:55:51.1791242Z Linking brotli-python-1.1.0-py310hc6cd4ac_1
+2026-10-26T12:55:51.1800351Z Linking certifi-2024.2.2-pyhd8ed1ab_0
+2026-10-26T12:55:51.1810624Z Linking charset-normalizer-3.3.2-pyhd8ed1ab_0
+2026-10-26T12:55:51.1826994Z Linking colorama-0.4.6-pyhd8ed1ab_0
+2026-10-26T12:55:51.1841675Z Linking distro-1.9.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.1852543Z Linking idna-3.6-pyhd8ed1ab_0
+2026-10-26T12:55:51.1863810Z Linking jsonpointer-2.4-py310hff52083_3
+2026-10-26T12:55:51.1873424Z Linking libmamba-1.5.7-had39da4_0
+2026-10-26T12:55:51.1915811Z Linking packaging-24.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.1933165Z Linking platformdirs-4.2.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.1944095Z Linking pluggy-1.4.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.1960378Z Linking pycosat-0.6.6-py310h2372a71_0
+2026-10-26T12:55:51.1971405Z Linking pycparser-2.21-pyhd8ed1ab_0
+2026-10-26T12:55:51.2101663Z Linking pysocks-1.7.1-pyha2e5f31_6
+2026-10-26T12:55:51.2112759Z Linking ruamel.yaml.clib-0.2.8-py310h2372a71_0
+2026-10-26T12:55:51.2122919Z Linking setuptools-69.2.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.2260038Z Linking truststore-0.8.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.2270791Z Linking wheel-0.43.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.2291896Z Linking cffi-1.16.0-py310h2fee648_0
+2026-10-26T12:55:51.2316679Z Linking jsonpatch-1.33-pyhd8ed1ab_0
+2026-10-26T12:55:51.2326770Z Linking libmambapy-1.5.7-py310h39ff949_0
+2026-10-26T12:55:51.2337476Z Linking pip-24.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.2691747Z Linking ruamel.yaml-0.18.6-py310h2372a71_0
+2026-10-26T12:55:51.2779831Z Linking tqdm-4.66.2-pyhd8ed1ab_0
+2026-10-26T12:55:51.2820550Z Linking urllib3-2.2.1-pyhd8ed1ab_0
+2026-10-26T12:55:51.2847812Z Linking requests-2.31.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.2936933Z Linking zstandard-0.22.0-py310h1275a96_0
+2026-10-26T12:55:51.2937854Z Linking conda-package-streaming-0.9.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.2967018Z Linking conda-package-handling-2.2.0-pyh38be061_0
+2026-10-26T12:55:51.2986185Z Linking conda-24.1.2-py310hff52083_0
+2026-10-26T12:55:51.3347932Z Linking conda-libmamba-solver-24.1.0-pyhd8ed1ab_0
+2026-10-26T12:55:51.3385779Z Linking mamba-1.5.7-py310h51d5547_0
+2026-10-26T12:55:51.9399845Z Transaction finished
+2026-10-26T12:55:52.0059908Z installation finished.
+2026-10-26T12:55:52.0075459Z Mamba was found in the `base` env
+2026-10-26T12:55:52.0076472Z ##[endgroup]
+2026-10-26T12:55:52.0077055Z ##[group]Setup environment variables...
+2026-10-26T12:55:52.0078212Z Add "/home/runner/miniconda3/condabin" to PATH
+2026-10-26T12:55:52.0080083Z Set 'CONDA="/home/runner/miniconda3"'
+2026-10-26T12:55:52.0081702Z ##[endgroup]
+2026-10-26T12:55:52.0082290Z ##[group]Parsing environment...
+2026-10-26T12:55:52.0083491Z ##[endgroup]
+2026-10-26T12:55:52.0084130Z ##[group]Applying initial configuration...
+2026-10-26T12:55:52.0108900Z ##[warning]The 'defaults' channel might have been added implicitly. If this is intentional, add 'defaults' to the 'channels' list. Otherwise, consider setting 'conda-remove-defaults' to 'true'.
+2026-10-26T12:55:52.0116658Z Adding pkgs_dir '/home/runner/conda_pkgs_dir'
+2026-10-26T12:55:52.0117277Z [command]/home/runner/miniconda3/condabin/conda config --add pkgs_dirs /home/runner/conda_pkgs_dir
+2026-10-26T12:55:52.2860936Z auto_activate: true
+2026-10-26T12:55:52.2870106Z [command]/home/runner/miniconda3/condabin/conda config --set auto_activate true
+2026-10-26T12:55:52.5372090Z ##[warning]
+CondaValueError: Key 'auto_activate' is not a known primitive parameter.
+
+
+2026-10-26T12:55:52.5373850Z 
+2026-10-26T12:55:52.5374422Z CondaValueError: Key 'auto_activate' is not a known primitive parameter.
+2026-10-26T12:55:52.5374887Z 
+2026-10-26T12:55:52.5750212Z [command]/home/runner/miniconda3/condabin/conda config --set auto_activate_base true
+2026-10-26T12:55:52.8446245Z auto_update_conda: false
+2026-10-26T12:55:52.8452701Z [command]/home/runner/miniconda3/condabin/conda config --set auto_update_conda false
+2026-10-26T12:55:53.1156207Z solver: libmamba
+2026-10-26T12:55:53.1162183Z [command]/home/runner/miniconda3/condabin/conda config --set solver libmamba
+2026-10-26T12:55:53.3900150Z always_yes: true
+2026-10-26T12:55:53.3907197Z [command]/home/runner/miniconda3/condabin/conda config --set always_yes true
+2026-10-26T12:55:53.6662530Z changeps1: false
+2026-10-26T12:55:53.6669255Z [command]/home/runner/miniconda3/condabin/conda config --set changeps1 false
+2026-10-26T12:55:53.9446600Z [command]/home/runner/miniconda3/condabin/conda config --show-sources
+2026-10-26T12:55:54.1828986Z ==> /home/runner/miniconda3/.condarc <==
+2026-10-26T12:55:54.1829463Z channels:
+2026-10-26T12:55:54.1829713Z   - conda-forge
+2026-10-26T12:55:54.1829878Z 
+2026-10-26T12:55:54.1829994Z ==> /home/runner/.condarc <==
+2026-10-26T12:55:54.1830305Z auto_update_conda: False
+2026-10-26T12:55:54.1831000Z auto_activate_base: True
+2026-10-26T12:55:54.1831311Z notify_outdated_conda: False
+2026-10-26T12:55:54.1831568Z changeps1: False
+2026-10-26T12:55:54.1831786Z pkgs_dirs:
+2026-10-26T12:55:54.1832004Z   - /home/runner/conda_pkgs_dir
+2026-10-26T12:55:54.1832267Z always_yes: True
+2026-10-26T12:55:54.1832485Z solver: libmamba
+2026-10-26T12:55:54.1832607Z 
+2026-10-26T12:55:54.2111409Z [command]/home/runner/miniconda3/condabin/conda config --show
+2026-10-26T12:55:54.4512050Z add_anaconda_token: True
+2026-10-26T12:55:54.4512683Z add_pip_as_python_dependency: True
+2026-10-26T12:55:54.4513256Z aggressive_update_packages:
+2026-10-26T12:55:54.4513638Z   - ca-certificates
+2026-10-26T12:55:54.4514298Z   - certifi
+2026-10-26T12:55:54.4514534Z   - openssl
+2026-10-26T12:55:54.4514782Z allow_conda_downgrades: False
+2026-10-26T12:55:54.4515078Z allow_cycles: True
+2026-10-26T12:55:54.4515337Z allow_non_channel_urls: False
+2026-10-26T12:55:54.4515636Z allow_softlinks: False
+2026-10-26T12:55:54.4515920Z allowlist_channels: []
+2026-10-26T12:55:54.4516239Z always_copy: False
+2026-10-26T12:55:54.4516686Z always_softlink: False
+2026-10-26T12:55:54.4516923Z always_yes: True
+2026-10-26T12:55:54.4517151Z anaconda_upload: None
+2026-10-26T12:55:54.4517394Z auto_activate_base: True
+2026-10-26T12:55:54.4517638Z auto_stack: 0
+2026-10-26T12:55:54.4517855Z auto_update_conda: False
+2026-10-26T12:55:54.4518092Z bld_path: 
+2026-10-26T12:55:54.4518302Z changeps1: False
+2026-10-26T12:55:54.4518577Z channel_alias: https://conda.anaconda.org
+2026-10-26T12:55:54.4518907Z channel_priority: flexible
+2026-10-26T12:55:54.4519160Z channel_settings: []
+2026-10-26T12:55:54.4519384Z channels:
+2026-10-26T12:55:54.4519606Z   - conda-forge
+2026-10-26T12:55:54.4519826Z client_ssl_cert: None
+2026-10-26T12:55:54.4520061Z client_ssl_cert_key: None
+2026-10-26T12:55:54.4520301Z clobber: False
+2026-10-26T12:55:54.4520512Z conda_build: {}
+2026-10-26T12:55:54.4520737Z create_default_packages: []
+2026-10-26T12:55:54.4521017Z croot: /home/runner/miniconda3/conda-bld
+2026-10-26T12:55:54.4521314Z custom_channels:
+2026-10-26T12:55:54.4521568Z   pkgs/main: https://repo.anaconda.com
+2026-10-26T12:55:54.4522187Z   pkgs/r: https://repo.anaconda.com
+2026-10-26T12:55:54.4522624Z   pkgs/pro: https://repo.anaconda.com
+2026-10-26T12:55:54.4523094Z custom_multichannels:
+2026-10-26T12:55:54.4523445Z   defaults: 
+2026-10-26T12:55:54.4523841Z     - https://repo.anaconda.com/pkgs/main
+2026-10-26T12:55:54.4524363Z     - https://repo.anaconda.com/pkgs/r
+2026-10-26T12:55:54.4524832Z   local: 
+2026-10-26T12:55:54.4525132Z debug: False
+2026-10-26T12:55:54.4525538Z default_channels:
+2026-10-26T12:55:54.4525949Z   - https://repo.anaconda.com/pkgs/main
+2026-10-26T12:55:54.4526700Z   - https://repo.anaconda.com/pkgs/r
+2026-10-26T12:55:54.4527129Z default_python: 3.10
+2026-10-26T12:55:54.4527344Z default_threads: None
+2026-10-26T12:55:54.4527552Z deps_modifier: not_set
+2026-10-26T12:55:54.4527761Z dev: False
+2026-10-26T12:55:54.4527950Z disallowed_packages: []
+2026-10-26T12:55:54.4528173Z download_only: False
+2026-10-26T12:55:54.4528372Z dry_run: False
+2026-10-26T12:55:54.4528572Z enable_private_envs: False
+2026-10-26T12:55:54.4528802Z env_prompt: ({default_env}) 
+2026-10-26T12:55:54.4529024Z envs_dirs:
+2026-10-26T12:55:54.4529222Z   - /home/runner/miniconda3/envs
+2026-10-26T12:55:54.4529475Z   - /home/runner/.conda/envs
+2026-10-26T12:55:54.4529799Z error_upload_url: https://conda.io/conda-post/unexpected-error
+2026-10-26T12:55:54.4530149Z execute_threads: 1
+2026-10-26T12:55:54.4530348Z experimental: []
+2026-10-26T12:55:54.4530550Z extra_safety_checks: False
+2026-10-26T12:55:54.4530769Z fetch_threads: 5
+2026-10-26T12:55:54.4530954Z force: False
+2026-10-26T12:55:54.4531140Z force_32bit: False
+2026-10-26T12:55:54.4531337Z force_reinstall: False
+2026-10-26T12:55:54.4531544Z force_remove: False
+2026-10-26T12:55:54.4531741Z ignore_pinned: False
+2026-10-26T12:55:54.4531944Z json: False
+2026-10-26T12:55:54.4532128Z local_repodata_ttl: 1
+2026-10-26T12:55:54.4532341Z migrated_channel_aliases: []
+2026-10-26T12:55:54.4532832Z migrated_custom_channels: {}
+2026-10-26T12:55:54.4533052Z no_lock: False
+2026-10-26T12:55:54.4533241Z no_plugins: False
+2026-10-26T12:55:54.4533437Z non_admin_enabled: True
+2026-10-26T12:55:54.4533657Z notify_outdated_conda: False
+2026-10-26T12:55:54.4533884Z number_channel_notices: 5
+2026-10-26T12:55:54.4534094Z offline: False
+2026-10-26T12:55:54.4534289Z override_channels_enabled: True
+2026-10-26T12:55:54.4534528Z path_conflict: clobber
+2026-10-26T12:55:54.4534744Z pinned_packages: []
+2026-10-26T12:55:54.4534952Z pip_interop_enabled: False
+2026-10-26T12:55:54.4535170Z pkgs_dirs:
+2026-10-26T12:55:54.4535363Z   - /home/runner/conda_pkgs_dir
+2026-10-26T12:55:54.4535717Z proxy_servers: {}
+2026-10-26T12:55:54.4535915Z quiet: False
+2026-10-26T12:55:54.4536098Z register_envs: True
+2026-10-26T12:55:54.4536451Z remote_backoff_factor: 1
+2026-10-26T12:55:54.4536687Z remote_connect_timeout_secs: 9.15
+2026-10-26T12:55:54.4536931Z remote_max_retries: 3
+2026-10-26T12:55:54.4537146Z remote_read_timeout_secs: 60.0
+2026-10-26T12:55:54.4537383Z repodata_fns:
+2026-10-26T12:55:54.4537593Z   - current_repodata.json
+2026-10-26T12:55:54.4537814Z   - repodata.json
+2026-10-26T12:55:54.4538014Z repodata_threads: None
+2026-10-26T12:55:54.4538225Z repodata_use_zst: True
+2026-10-26T12:55:54.4538432Z report_errors: None
+2026-10-26T12:55:54.4538634Z restore_free_channel: False
+2026-10-26T12:55:54.4538859Z rollback_enabled: True
+2026-10-26T12:55:54.4539082Z root_prefix: /home/runner/miniconda3
+2026-10-26T12:55:54.4539332Z safety_checks: warn
+2026-10-26T12:55:54.4539526Z sat_solver: pycosat
+2026-10-26T12:55:54.4539733Z separate_format_cache: False
+2026-10-26T12:55:54.4539958Z shortcuts: True
+2026-10-26T12:55:54.4540151Z shortcuts_only: []
+2026-10-26T12:55:54.4540350Z show_channel_urls: None
+2026-10-26T12:55:54.4540566Z signing_metadata_url_base: None
+2026-10-26T12:55:54.4540790Z solver: libmamba
+2026-10-26T12:55:54.4540993Z solver_ignore_timestamps: False
+2026-10-26T12:55:54.4541214Z ssl_verify: True
+2026-10-26T12:55:54.4541403Z subdir: linux-64
+2026-10-26T12:55:54.4541586Z subdirs:
+2026-10-26T12:55:54.4541759Z   - linux-64
+2026-10-26T12:55:54.4541936Z   - noarch
+2026-10-26T12:55:54.4542120Z target_prefix_override: 
+2026-10-26T12:55:54.4542332Z trace: False
+2026-10-26T12:55:54.4542520Z track_features: []
+2026-10-26T12:55:54.4542722Z unsatisfiable_hints: True
+2026-10-26T12:55:54.4542955Z unsatisfiable_hints_check_depth: 2
+2026-10-26T12:55:54.4543209Z update_modifier: update_specs
+2026-10-26T12:55:54.4543440Z use_index_cache: False
+2026-10-26T12:55:54.4543641Z use_local: False
+2026-10-26T12:55:54.4543829Z use_only_tar_bz2: False
+2026-10-26T12:55:54.4544032Z verbosity: 0
+2026-10-26T12:55:54.4544214Z verify_threads: 1
+2026-10-26T12:55:54.4809095Z ##[endgroup]
+2026-10-26T12:55:54.4809849Z ##[group]Initializing conda shell integration...
+2026-10-26T12:55:54.4814713Z Removing "/home/runner/.bashrc"
+2026-10-26T12:55:54.4830739Z Removing "/home/runner/.bash_profile"
+2026-10-26T12:55:54.4834017Z Removing "/home/runner/.profile"
+2026-10-26T12:55:54.4842908Z [command]/home/runner/miniconda3/condabin/conda init --all
+2026-10-26T12:55:57.5838964Z no change     /home/runner/miniconda3/condabin/conda
+2026-10-26T12:55:57.5839561Z no change     /home/runner/miniconda3/bin/conda
+2026-10-26T12:55:57.5841011Z no change     /home/runner/miniconda3/bin/conda-env
+2026-10-26T12:55:57.5841620Z no change     /home/runner/miniconda3/bin/activate
+2026-10-26T12:55:57.5842173Z no change     /home/runner/miniconda3/bin/deactivate
+2026-10-26T12:55:57.5842670Z no change     /home/runner/miniconda3/etc/profile.d/conda.sh
+2026-10-26T12:55:57.5843092Z no change     /home/runner/miniconda3/etc/fish/conf.d/conda.fish
+2026-10-26T12:55:57.5843551Z no change     /home/runner/miniconda3/shell/condabin/Conda.psm1
+2026-10-26T12:55:57.5843974Z modified      /home/runner/miniconda3/shell/condabin/conda-hook.ps1
+2026-10-26T12:55:57.5844465Z no change     /home/runner/miniconda3/lib/python3.10/site-packages/xontrib/conda.xsh
+2026-10-26T12:55:57.5844932Z no change     /home/runner/miniconda3/etc/profile.d/conda.csh
+2026-10-26T12:55:57.5845530Z modified      /home/runner/.bashrc
+2026-10-26T12:55:57.5845797Z modified      /home/runner/.zshrc
+2026-10-26T12:55:57.5846091Z modified      /home/runner/.config/fish/config.fish
+2026-10-26T12:55:57.5846729Z modified      /home/runner/.xonshrc
+2026-10-26T12:55:57.5847001Z modified      /home/runner/.tcshrc
+2026-10-26T12:55:57.5847315Z modified      /home/runner/.config/powershell/profile.ps1
+2026-10-26T12:55:57.5847554Z 
+2026-10-26T12:55:57.5847750Z ==> For changes to take effect, close and re-open your current shell. <==
+2026-10-26T12:55:57.5848044Z 
+2026-10-26T12:55:57.6143266Z Renaming "/home/runner/.bashrc" to "/home/runner/.profile"
+2026-10-26T12:55:57.6143797Z 
+2026-10-26T12:55:57.6148192Z Append to "/home/runner/.profile":
+2026-10-26T12:55:57.6148639Z  
+2026-10-26T12:55:57.6149107Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6149693Z   # Conda Setup Action: Basic configuration
+2026-10-26T12:55:57.6150153Z   set -eo pipefail
+2026-10-26T12:55:57.6150497Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6150946Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6151440Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6151901Z 
+2026-10-26T12:55:57.6152103Z Append to "/home/runner/.zshrc":
+2026-10-26T12:55:57.6152532Z  
+2026-10-26T12:55:57.6152872Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6153273Z   # Conda Setup Action: Basic configuration
+2026-10-26T12:55:57.6153570Z   set -eo pipefail
+2026-10-26T12:55:57.6153825Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6154130Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6154469Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6154756Z 
+2026-10-26T12:55:57.6154890Z Append to "/home/runner/.config/fish/config.fish":
+2026-10-26T12:55:57.6155201Z  
+2026-10-26T12:55:57.6155475Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6156015Z   # Conda Setup Action: Basic configuration
+2026-10-26T12:55:57.6156579Z   set -eo pipefail
+2026-10-26T12:55:57.6156828Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6157124Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6157458Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6157717Z 
+2026-10-26T12:55:57.6157819Z Append to "/home/runner/.tcshrc":
+2026-10-26T12:55:57.6158178Z  
+2026-10-26T12:55:57.6158452Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6158813Z   # Conda Setup Action: Basic configuration
+2026-10-26T12:55:57.6159087Z   set -eo pipefail
+2026-10-26T12:55:57.6159419Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6159700Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6159999Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6160327Z 
+2026-10-26T12:55:57.6160460Z Append to "/home/runner/.xonshrc":
+2026-10-26T12:55:57.6160695Z  
+2026-10-26T12:55:57.6160930Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6161271Z   # Conda Setup Action: Basic configuration
+2026-10-26T12:55:57.6161587Z   set -eo pipefail
+2026-10-26T12:55:57.6161851Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6162114Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6162401Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6162704Z 
+2026-10-26T12:55:57.6162903Z Append to "/home/runner/.config/powershell/profile.ps1":
+2026-10-26T12:55:57.6163212Z  
+2026-10-26T12:55:57.6163472Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6163805Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6164064Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6164578Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6164838Z 
+2026-10-26T12:55:57.6165149Z Append to "/home/runner/miniconda3/etc/profile.d/conda.sh":
+2026-10-26T12:55:57.6165679Z  
+2026-10-26T12:55:57.6166105Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6166908Z   # Conda Setup Action: Basic configuration
+2026-10-26T12:55:57.6167186Z   set -eo pipefail
+2026-10-26T12:55:57.6167402Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6167782Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6168267Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6168530Z 
+2026-10-26T12:55:57.6168708Z Append to "/home/runner/miniconda3/etc/fish/conf.d/conda.fish":
+2026-10-26T12:55:57.6169034Z  
+2026-10-26T12:55:57.6169328Z   # ----------------------------------------------------------------------------
+2026-10-26T12:55:57.6169763Z   # Conda Setup Action: Basic configuration
+2026-10-26T12:55:57.6170029Z   set -eo pipefail
+2026-10-26T12:55:57.6170242Z   # Conda Setup Action: Custom activation
+2026-10-26T12:55:57.6170507Z   conda activate "asv-bench"
+2026-10-26T12:55:57.6170905Z   # ---------------------------------------------------------------------------- 
+2026-10-26T12:55:57.6171161Z 
+2026-10-26T12:55:57.6171471Z ##[endgroup]
+2026-10-26T12:55:57.6171844Z ##[group]Adding tools to 'base' env...
+2026-10-26T12:55:57.6172107Z Do we need to update conda?
+2026-10-26T12:55:57.6172337Z Do we need to update mamba?
+2026-10-26T12:55:57.6172559Z ... we will update mamba.
+2026-10-26T12:55:57.6172974Z ... we will perform post-install steps after we update mamba.
+2026-10-26T12:55:57.6173307Z Do we need to update python?
+2026-10-26T12:55:57.6173544Z Do we need to update conda-build?
+2026-10-26T12:55:57.6173951Z No tools were installed in 'base' env.
+2026-10-26T12:55:57.6174598Z ##[endgroup]
+2026-10-26T12:55:57.6175134Z ##[group]Ensuring environment...
+2026-10-26T12:55:57.6175554Z Can we conda create (from explicit)?
+2026-10-26T12:55:57.6175825Z Can we conda create (simple)?
+2026-10-26T12:55:57.6176058Z ... will conda create (simple).
+2026-10-26T12:55:57.6176810Z ##[group]Updating 'asv-bench' env from conda create (simple)...
+2026-10-26T12:55:57.6181256Z [command]/home/runner/miniconda3/condabin/mamba create --name asv-bench
+2026-10-26T12:55:58.0926004Z 
+2026-10-26T12:55:58.0926885Z Looking for: []
+2026-10-26T12:55:58.0927158Z 
+2026-10-26T12:55:58.0927817Z Preparing transaction: ...working... done
+2026-10-26T12:55:58.2433014Z Verifying transaction: ...working... done
+2026-10-26T12:55:58.2439538Z Executing transaction: ...working... done
+2026-10-26T12:55:58.2444101Z 
+2026-10-26T12:55:58.2444369Z To activate this environment, use
+2026-10-26T12:55:58.2444683Z 
+2026-10-26T12:55:58.2444843Z      $ mamba activate asv-bench
+2026-10-26T12:55:58.2445098Z 
+2026-10-26T12:55:58.2445648Z To deactivate an active environment, use
+2026-10-26T12:55:58.2445936Z 
+2026-10-26T12:55:58.2446074Z      $ mamba deactivate
+2026-10-26T12:55:58.2446540Z 
+2026-10-26T12:55:58.2902085Z ##[endgroup]
+2026-10-26T12:55:58.2902667Z ##[endgroup]
+2026-10-26T12:55:58.2902897Z setup-miniconda ran successfully
+2026-10-26T12:55:58.3082221Z ##[group]Run pip install -r requirements.txt
+2026-10-26T12:55:58.3082629Z [36;1mpip install -r requirements.txt[0m
+2026-10-26T12:55:58.3343806Z shell: /usr/bin/bash -e {0}
+2026-10-26T12:55:58.3344102Z env:
+2026-10-26T12:55:58.3344316Z   INPUT_RUN_POST: true
+2026-10-26T12:55:58.3344578Z   CONDA: /home/runner/miniconda3
+2026-10-26T12:55:58.3344858Z ##[endgroup]
+2026-10-26T12:55:58.7537766Z Defaulting to user installation because normal site-packages is not writeable
+2026-10-26T12:55:59.1925203Z Collecting asv==0.6.6 (from -r requirements.txt (line 1))
+2026-10-26T12:55:59.2699804Z   Downloading asv-0.6.6-cp36-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.9 kB)
+2026-10-26T12:55:59.3411668Z Collecting pre-commit (from -r requirements.txt (line 2))
+2026-10-26T12:55:59.3600693Z   Downloading pre_commit-4.7.0-py2.py3-none-any.whl.metadata (1.2 kB)
+2026-10-26T12:55:59.4141619Z Collecting asv-runner>=0.2.5 (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:55:59.4342844Z   Downloading asv_runner-0.3.2-py3-none-any.whl.metadata (2.7 kB)
+2026-10-26T12:55:59.4757948Z Collecting json5 (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:55:59.4948643Z   Downloading json5-0.17.3-py3-none-any.whl.metadata (27 kB)
+2026-10-26T12:55:59.5446878Z Collecting build (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:55:59.5636055Z   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+2026-10-26T12:55:59.5967175Z Collecting tabulate (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:55:59.6155887Z   Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+2026-10-26T12:55:59.6244371Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 kB 4.9 MB/s eta 0:00:00
+2026-10-26T12:55:59.7444155Z Collecting virtualenv (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:55:59.7635495Z   Downloading virtualenv-21.14.13-py3-none-any.whl.metadata (4.1 kB)
+2026-10-26T12:55:59.7673095Z Requirement already satisfied: packaging in /usr/lib/python3/dist-packages (from asv==0.6.6->-r requirements.txt (line 1)) (24.0)
+2026-10-26T12:55:59.8352989Z Collecting importlib-metadata (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:55:59.8545596Z   Downloading importlib_metadata-10.1.0-py3-none-any.whl.metadata (4.5 kB)
+2026-10-26T12:55:59.8588843Z Requirement already satisfied: pyyaml in /usr/lib/python3/dist-packages (from asv==0.6.6->-r requirements.txt (line 1)) (6.0.1)
+2026-10-26T12:55:59.8903586Z Collecting pympler (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:55:59.9101036Z   Downloading Pympler-1.1-py3-none-any.whl.metadata (3.6 kB)
+2026-10-26T12:55:59.9488771Z Collecting cfgv>=2.0.0 (from pre-commit->-r requirements.txt (line 2))
+2026-10-26T12:55:59.9677519Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+2026-10-26T12:56:00.0544030Z Collecting identify>=1.0.0 (from pre-commit->-r requirements.txt (line 2))
+2026-10-26T12:56:00.0734634Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+2026-10-26T12:56:00.1122669Z Collecting nodeenv>=0.11.1 (from pre-commit->-r requirements.txt (line 2))
+2026-10-26T12:56:00.1310291Z   Downloading nodeenv-1.11.0-py2.py3-none-any.whl.metadata (40 kB)
+2026-10-26T12:56:00.1368475Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.0/41.0 kB 8.0 MB/s eta 0:00:00
+2026-10-26T12:56:00.2047779Z Collecting distlib<1,>=0.4.3 (from virtualenv->asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:56:00.2236196Z   Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+2026-10-26T12:56:00.2279081Z Requirement already satisfied: filelock<5,>=3.24.2 in /usr/local/lib/python3.12/dist-packages (from virtualenv->asv==0.6.6->-r requirements.txt (line 1)) (4.1.1)
+2026-10-26T12:56:00.2684615Z Collecting packaging (from asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:56:00.2871971Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-10-26T12:56:00.2909989Z Requirement already satisfied: platformdirs<5,>=4.4 in /usr/local/lib/python3.12/dist-packages (from virtualenv->asv==0.6.6->-r requirements.txt (line 1)) (4.13.0)
+2026-10-26T12:56:00.3239518Z Collecting python-discovery>=1.6.1 (from virtualenv->asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:56:00.3430061Z   Downloading python_discovery-1.6.4-py3-none-any.whl.metadata (5.1 kB)
+2026-10-26T12:56:00.3857770Z Collecting pyproject_hooks (from build->asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:56:00.4044142Z   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+2026-10-26T12:56:00.4619068Z Collecting zipp>=3.20 (from importlib-metadata->asv==0.6.6->-r requirements.txt (line 1))
+2026-10-26T12:56:00.4810134Z   Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+2026-10-26T12:56:00.5356018Z Downloading asv-0.6.6-cp36-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (280 kB)
+2026-10-26T12:56:00.5959759Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 280.3/280.3 kB 4.6 MB/s eta 0:00:00
+2026-10-26T12:56:00.6155336Z Downloading pre_commit-4.7.0-py2.py3-none-any.whl (226 kB)
+2026-10-26T12:56:00.6375607Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.3/226.3 kB 10.7 MB/s eta 0:00:00
+2026-10-26T12:56:00.6572551Z Downloading asv_runner-0.3.2-py3-none-any.whl (51 kB)
+2026-10-26T12:56:00.6611832Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.0/52.0 kB 21.0 MB/s eta 0:00:00
+2026-10-26T12:56:00.6802271Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+2026-10-26T12:56:00.7006877Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+2026-10-26T12:56:00.7051212Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 99.5/99.5 kB 35.8 MB/s eta 0:00:00
+2026-10-26T12:56:00.7239678Z Downloading nodeenv-1.11.0-py2.py3-none-any.whl (34 kB)
+2026-10-26T12:56:00.7449646Z Downloading virtualenv-21.14.13-py3-none-any.whl (5.6 MB)
+2026-10-26T12:56:00.8584557Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 49.9 MB/s eta 0:00:00
+2026-10-26T12:56:00.8779950Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-10-26T12:56:00.8823374Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 50.5 MB/s eta 0:00:00
+2026-10-26T12:56:00.9019633Z Downloading build-1.6.1-py3-none-any.whl (31 kB)
+2026-10-26T12:56:00.9235173Z Downloading importlib_metadata-10.1.0-py3-none-any.whl (32 kB)
+2026-10-26T12:56:00.9445083Z Downloading json5-0.17.3-py3-none-any.whl (34 kB)
+2026-10-26T12:56:00.9676016Z Downloading Pympler-1.1-py3-none-any.whl (165 kB)
+2026-10-26T12:56:00.9719979Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 165.8/165.8 kB 62.3 MB/s eta 0:00:00
+2026-10-26T12:56:00.9919465Z Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+2026-10-26T12:56:01.0134834Z Downloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+2026-10-26T12:56:01.0193969Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 472.1/472.1 kB 120.5 MB/s eta 0:00:00
+2026-10-26T12:56:01.0387355Z Downloading python_discovery-1.6.4-py3-none-any.whl (39 kB)
+2026-10-26T12:56:01.0601212Z Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+2026-10-26T12:56:01.0812410Z Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+2026-10-26T12:56:01.4252696Z Installing collected packages: distlib, zipp, tabulate, python-discovery, pyproject_hooks, pympler, packaging, nodeenv, json5, identify, cfgv, asv-runner, virtualenv, importlib-metadata, build, pre-commit, asv
+2026-10-26T12:56:02.1470394Z Successfully installed asv-0.6.6 asv-runner-0.3.2 build-1.6.1 cfgv-3.5.0 distlib-0.4.4 identify-2.6.20 importlib-metadata-10.1.0 json5-0.17.3 nodeenv-1.11.0 packaging-26.3 pre-commit-4.7.0 pympler-1.1 pyproject_hooks-1.3.3 python-discovery-1.6.4 tabulate-0.10.0 virtualenv-21.14.13 zipp-4.1.2
+2026-10-26T12:56:02.2359696Z ##[group]Run actions/cache@v6
+2026-10-26T12:56:02.2359977Z with:
+2026-10-26T12:56:02.2360173Z   path: Django/*
+2026-10-26T12:56:02.2360374Z   key: Django
+2026-10-26T12:56:02.2360584Z   enableCrossOsArchive: false
+2026-10-26T12:56:02.2361023Z   fail-on-cache-miss: false
+2026-10-26T12:56:02.2361263Z   lookup-only: false
+2026-10-26T12:56:02.2361475Z   save-always: false
+2026-10-26T12:56:02.2361679Z env:
+2026-10-26T12:56:02.2361867Z   INPUT_RUN_POST: true
+2026-10-26T12:56:02.2362093Z   CONDA: /home/runner/miniconda3
+2026-10-26T12:56:02.2362333Z ##[endgroup]
+2026-10-26T12:56:02.5424109Z Cache not found for input keys: Django
+2026-10-26T12:56:02.5588110Z ##[group]Run asv machine --machine ubuntu-latest --yes > /dev/null
+2026-10-26T12:56:02.5588628Z [36;1masv machine --machine ubuntu-latest --yes > /dev/null[0m
+2026-10-26T12:56:02.5589003Z [36;1mecho 'Beginning benchmarks...'[0m
+2026-10-26T12:56:02.5589491Z [36;1masv continuous --interleave-processes -a processes=2 --split --show-stderr 'HEAD^' 'HEAD' |\[0m
+2026-10-26T12:56:02.5590059Z [36;1msed -n -E '/(before.*after.*ratio)|(BENCHMARKS)/,$p' >> out.txt[0m
+2026-10-26T12:56:02.5590419Z [36;1mecho 'Benchmarks Done.'[0m
+2026-10-26T12:56:02.5590693Z [36;1mecho '```' >> $GITHUB_STEP_SUMMARY[0m
+2026-10-26T12:56:02.5590992Z [36;1mcat out.txt >> $GITHUB_STEP_SUMMARY[0m
+2026-10-26T12:56:02.5591276Z [36;1mecho '```' >> $GITHUB_STEP_SUMMARY[0m
+2026-10-26T12:56:02.5591587Z [36;1mif grep -q "PERFORMANCE DECREASED" out.txt;[0m
+2026-10-26T12:56:02.5591887Z [36;1mthen[0m
+2026-10-26T12:56:02.5592072Z [36;1m  exit 1[0m
+2026-10-26T12:56:02.5592256Z [36;1mfi[0m
+2026-10-26T12:56:02.5657116Z shell: /usr/bin/bash -l {0}
+2026-10-26T12:56:02.5657381Z env:
+2026-10-26T12:56:02.5657579Z   INPUT_RUN_POST: true
+2026-10-26T12:56:02.5657823Z   CONDA: /home/runner/miniconda3
+2026-10-26T12:56:02.5658075Z ##[endgroup]
+2026-10-26T12:56:03.0976664Z Beginning benchmarks...
+2026-10-26T13:13:58.6699987Z ##[error]Process completed with exit code 1.
+2026-10-26T13:13:58.6835191Z Post job cleanup.
+2026-10-26T13:13:58.7834343Z [command]/usr/bin/git version
+2026-10-26T13:13:58.7891838Z git version 2.55.0
+2026-10-26T13:13:58.7947376Z Temporarily overriding HOME='/home/runner/work/_temp/5fb55fdc-5ec4-4010-9215-c183170c1c97' before making global git config changes
+2026-10-26T13:13:58.7949085Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:13:58.7955713Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/django/django
+2026-10-26T13:13:58.8000046Z Removing SSH command configuration
+2026-10-26T13:13:58.8007404Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:13:58.8044018Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:13:58.8288622Z Removing HTTP extra header
+2026-10-26T13:13:58.8294301Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:13:58.8333471Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:13:58.8564747Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:13:58.8572840Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:13:58.8618547Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:13:58.9082808Z Cleaning up orphan processes
+2026-10-26T13:13:58.9442619Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: conda-incubator/setup-miniconda@835234971496cad1653abb28a638a281cf32541f. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

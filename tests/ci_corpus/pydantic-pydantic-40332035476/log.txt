@@ -1,9 +1,415 @@
-===== Dependabot/system.txt =====
-2026-10-26T13:36:19.5420000Z Evaluating Dependabot.if
-2026-10-26T13:36:19.5420000Z Evaluating: success()
-2026-10-26T13:36:19.5420000Z Result: true
-2026-10-26T13:36:19.6750000Z Requested labels: ubuntu-latest
-2026-10-26T13:36:19.6750000Z Job defined at: /dynamic/dependabot/dependabot-updates@refs/heads/main
-2026-10-26T13:36:19.6750000Z Waiting for a runner to pick up this job...
-2026-10-26T13:36:20.0160000Z Job is waiting for a hosted runner to come online.
-2026-10-26T13:36:20.0170000Z Job is about to start running on the hosted runner: GitHub Actions 1003297182
+===== 0_Dependabot.txt =====
+﻿2026-10-26T13:36:23.6016228Z Current runner version: '2.338.0'
+2026-10-26T13:36:23.6042174Z ##[group]Runner Image Provisioner
+2026-10-26T13:36:23.6043466Z Hosted Compute Agent
+2026-10-26T13:36:23.6044124Z Version: 20261021.618
+2026-10-26T13:36:23.6044876Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T13:36:23.6045709Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T13:36:23.6046439Z Worker ID: {154269be-d308-49b1-bbfb-25e13f4c39ec}
+2026-10-26T13:36:23.6047295Z Region: westus
+2026-10-26T13:36:23.6047977Z Cloud: Azure
+2026-10-26T13:36:23.6048617Z ##[endgroup]
+2026-10-26T13:36:23.6050135Z ##[group]Operating System
+2026-10-26T13:36:23.6050936Z Ubuntu
+2026-10-26T13:36:23.6051535Z 24.04.5
+2026-10-26T13:36:23.6052146Z LTS
+2026-10-26T13:36:23.6052793Z ##[endgroup]
+2026-10-26T13:36:23.6053973Z ##[group]Runner Image
+2026-10-26T13:36:23.6055066Z Image: ubuntu-24.04
+2026-10-26T13:36:23.6055874Z Version: 20261012.334.1
+2026-10-26T13:36:23.6057827Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T13:36:23.6059842Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T13:36:23.6060966Z ##[endgroup]
+2026-10-26T13:36:23.6062277Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T13:36:23.6064655Z Contents: read
+2026-10-26T13:36:23.6065305Z Metadata: read
+2026-10-26T13:36:23.6066020Z Packages: read
+2026-10-26T13:36:23.6066658Z ##[endgroup]
+2026-10-26T13:36:23.6069121Z Secret source: None
+2026-10-26T13:36:23.6070256Z Cache mode: read
+2026-10-26T13:36:23.6071283Z Prepare workflow directory
+2026-10-26T13:36:23.6475810Z Prepare all required actions
+2026-10-26T13:36:23.6543717Z Getting action download info
+2026-10-26T13:36:24.0024417Z Download action repository 'github/dependabot-action@main' (SHA:3dfaa53a2da572ae1c31f7a876e2e397271acd2e)
+2026-10-26T13:36:24.5317945Z Complete job name: Dependabot
+2026-10-26T13:36:24.6215340Z ##[group]Run mkdir -p  ./dependabot-job-1655015960-1793021776
+2026-10-26T13:36:24.6216289Z [36;1mmkdir -p  ./dependabot-job-1655015960-1793021776[0m
+2026-10-26T13:36:24.6493399Z shell: /usr/bin/bash -e {0}
+2026-10-26T13:36:24.6494451Z ##[endgroup]
+2026-10-26T13:36:24.6828223Z ##[group]Run github/dependabot-action@main
+2026-10-26T13:36:24.6828965Z env:
+2026-10-26T13:36:24.6829439Z   DEPENDABOT_DISABLE_CLEANUP: 1
+2026-10-26T13:36:24.6830050Z   DEPENDABOT_ENABLE_CONNECTIVITY_CHECK: 0
+2026-10-26T13:36:24.6834433Z   GITHUB_TOKEN: ***
+2026-10-26T13:36:24.6835522Z   GITHUB_DEPENDABOT_JOB_TOKEN: ***
+2026-10-26T13:36:24.6836590Z   GITHUB_DEPENDABOT_CRED_TOKEN: ***
+2026-10-26T13:36:24.6837209Z   GITHUB_REGISTRIES_PROXY: ***
+2026-10-26T13:36:24.6837760Z ##[endgroup]
+2026-10-26T13:36:24.8546209Z 🤖 ~ starting update ~
+2026-10-26T13:36:24.8569068Z Fetching job details
+2026-10-26T13:36:27.3592336Z ##[group]Pulling updater images
+2026-10-26T13:36:27.3633534Z Pulling image ghcr.io/dependabot/dependabot-updater-uv:6a3658a32b7469821154ecea310fe559bc628515 (attempt 1)...
+2026-10-26T13:36:27.5834873Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2026-10-26T13:36:54.2068220Z Pulled image ghcr.io/dependabot/dependabot-updater-uv:6a3658a32b7469821154ecea310fe559bc628515
+2026-10-26T13:36:54.2085267Z Pulling image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6 (attempt 1)...
+2026-10-26T13:36:54.4351741Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2026-10-26T13:36:55.1609211Z Pulled image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6
+2026-10-26T13:36:55.1611427Z ##[endgroup]
+2026-10-26T13:36:55.1611919Z Starting update process
+2026-10-26T13:36:55.3661750Z Created proxy container: 75c23a1dd528898e3b43c2b9d4768cfa4018d4be206b553a530e33541ef0fc5c
+2026-10-26T13:36:55.6255169Z   proxy | 2026/10/26 13:36:55 proxy starting, commit: 5f186c538117cf00c0efad3d07dc14ed32dfa42c
+2026-10-26T13:36:55.6260444Z   proxy | 2026/10/26 13:36:55 Listening (:1080)
+2026-10-26T13:36:55.8288216Z Created container: d385bcaea8a667cb263b22ee237e7a6309561e6a56616ca717d8647d6983401a
+2026-10-26T13:36:55.9309017Z Started container d385bcaea8a667cb263b22ee237e7a6309561e6a56616ca717d8647d6983401a
+2026-10-26T13:36:55.9675454Z updater | Updating certificates in /etc/ssl/certs...
+2026-10-26T13:36:56.5392579Z updater | rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-10-26T13:36:56.5441072Z updater | 1 added, 0 removed; done.
+2026-10-26T13:36:56.5442600Z updater | Running hooks in /etc/ca-certificates/update.d...
+2026-10-26T13:36:56.5451254Z updater | done.
+2026-10-26T13:36:56.8161600Z updater | fetch_files command is no longer used directly
+2026-10-26T13:36:58.8432355Z updater | 2026/10/26 13:36:58 INFO <job_1655015960> Starting job processing
+2026-10-26T13:36:58.8458646Z updater | 2026/10/26 13:36:58 INFO <job_1655015960> Job definition: {"job":{"command":"security","allowed-updates":[{"dependency-type":"direct","update-type":"all"}],"commit-message-options":{"prefix":null,"prefix-development":null,"include-scope":null},"credentials-metadata":[{"type":"git_source","host":"github.com"}],"debug":null,"dependencies":["virtualenv"],"dependency-groups":[],"dependency-group-to-refresh":null,"existing-pull-requests":[],"existing-group-pull-requests":[],"experiments":{"record-ecosystem-versions":true,"record-update-job-unknown-error":true,"azure-registry-backup":true,"automatic-github-packages-auth":true,"blocked-versions":true,"workflow-job-summary":true,"async-retry":true,"enable-npmrc-credential-generation":true,"proxy-read-only-git-credentials":true,"proxy-egress-observe":true,"proxy-egress-enforce":true,"github-actions-lockfile":true,"maven-wrapper-updater":true,"prioritize-scm-source":true,"enable-yarn-berry-conflicting-dependencies":true},"ignore-conditions":[],"lockfile-only":false,"package-manager":"uv","requirements-update-strategy":null,"reject-external-code":false,"security-advisories":[{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 21.14.8, < 21.14.10"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 21.14.9"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 21.14.9, < 21.14.13"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["<= 21.14.6"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["<= 21.14.3"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["<= 21.14.1"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 20.26.6, <= 21.14.1"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["<= 21.7.12"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["<= 21.7.11"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["<= 21.7.10"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 20.36.1"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 20.26.6"]},{"dependency-name":"virtualenv","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 1.5"]}],"security-updates-only":true,"source":{"provider":"github","repo":"pydantic/pydantic","branch":null,"api-endpoint":"https://api.github.com/","hostname":"github.com","directories":["/pydantic-core"]},"updating-a-pull-request":false,"update-subdependencies":false,"vendor-dependencies":false,"enable-beta-ecosystems":false,"repo-private":true,"multi-ecosystem-update":false,"exclude-paths":[]}}
+2026-10-26T13:36:59.0375969Z   proxy | 2026/10/26 13:36:59 [002] GET https://github.com:443/pydantic/pydantic.git/info/refs?service=git-upload-pack
+2026-10-26T13:36:59.0377956Z   proxy | 2026/10/26 13:36:59 [002] * authenticating git server request (host: github.com)
+2026-10-26T13:36:59.2345272Z   proxy | 2026/10/26 13:36:59 [002] 200 https://github.com:443/pydantic/pydantic.git/info/refs?service=git-upload-pack
+2026-10-26T13:36:59.4649172Z updater | 2026/10/26 13:36:59 INFO <job_1655015960> Started process PID: 999 with command: {} git clone --no-tags --depth 1 --recurse-submodules --shallow-submodules https://github.com/pydantic/pydantic /home/dependabot/dependabot-updater/repo {}
+2026-10-26T13:36:59.5071514Z   proxy | 2026/10/26 13:36:59 [004] GET https://github.com:443/pydantic/pydantic/info/refs?service=git-upload-pack
+2026-10-26T13:36:59.5073479Z 2026/10/26 13:36:59 [004] * authenticating git server request (host: github.com)
+2026-10-26T13:36:59.6419458Z   proxy | 2026/10/26 13:36:59 [004] 200 https://github.com:443/pydantic/pydantic/info/refs?service=git-upload-pack
+2026-10-26T13:36:59.6428858Z   proxy | 2026/10/26 13:36:59 [005] POST https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:36:59.6430694Z   proxy | 2026/10/26 13:36:59 [005] * authenticating git server request (host: github.com)
+2026-10-26T13:36:59.7983502Z   proxy | 2026/10/26 13:36:59 [005] 200 https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:36:59.8018513Z   proxy | 2026/10/26 13:36:59 [006] POST https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:36:59.8021649Z   proxy | 2026/10/26 13:36:59 [006] * authenticating git server request (host: github.com)
+2026-10-26T13:37:00.1943671Z   proxy | 2026/10/26 13:37:00 [006] 200 https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:37:00.4855110Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> Process PID: 999 completed with status: pid 999 exit 0
+2026-10-26T13:37:00.4856476Z 2026/10/26 13:37:00 INFO <job_1655015960> Total execution time: 1.02 seconds
+2026-10-26T13:37:00.4866011Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> Started process PID: 1041 with command: {} git -C /home/dependabot/dependabot-updater/repo ls-files --stage {}
+2026-10-26T13:37:00.4917406Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> Process PID: 1041 completed with status: pid 1041 exit 0
+2026-10-26T13:37:00.4918456Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> Total execution time: 0.01 seconds
+2026-10-26T13:37:00.5466381Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> Started process PID: 1135 with command: {} git rev-parse HEAD {}
+2026-10-26T13:37:00.5500819Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> Process PID: 1135 completed with status: pid 1135 exit 0
+2026-10-26T13:37:00.5501520Z 2026/10/26 13:37:00 INFO <job_1655015960> Total execution time: 0.0 seconds
+2026-10-26T13:37:00.6911599Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> DEBUG filter_excluded: entries=19, exclude_paths=[]
+2026-10-26T13:37:00.6928729Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> DEBUG filter_excluded: entries=1, exclude_paths=[]
+2026-10-26T13:37:00.6932824Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> DEBUG filter_excluded: entries=1, exclude_paths=[]
+2026-10-26T13:37:00.6934247Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> DEBUG filter_excluded: entries=1, exclude_paths=[]
+2026-10-26T13:37:00.6944873Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> DEBUG filter_excluded: entries=16, exclude_paths=[]
+2026-10-26T13:37:00.6949024Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> DEBUG filter_excluded: entries=20, exclude_paths=[]
+2026-10-26T13:37:00.6955649Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> DEBUG filter_excluded: entries=4, exclude_paths=[]
+2026-10-26T13:37:00.9620920Z updater | 2026/10/26 13:37:00 INFO <job_1655015960> Dependabot is using Python version '3.10.20'.
+2026-10-26T13:37:01.1258060Z   proxy | 2026/10/26 13:37:01 [008] POST /update_jobs/1655015960/record_ecosystem_versions
+2026-10-26T13:37:01.5842953Z   proxy | 2026/10/26 13:37:01 [008] 204 /update_jobs/1655015960/record_ecosystem_versions
+2026-10-26T13:37:01.5849703Z updater | 2026/10/26 13:37:01 INFO <job_1655015960> Base commit SHA: 8459f597aac7f86bf44338b7a140010f9471368f
+2026-10-26T13:37:01.5851358Z 2026/10/26 13:37:01 INFO <job_1655015960> Finished job processing
+2026-10-26T13:37:01.5865484Z updater | 2026/10/26 13:37:01 INFO <job_1655015960> Starting job processing
+2026-10-26T13:37:01.6699315Z   proxy | 2026/10/26 13:37:01 [010] GET /update_jobs/1655015960/blocked_versions?package-manager=uv
+2026-10-26T13:37:01.7940630Z   proxy | 2026/10/26 13:37:01 [010] 200 /update_jobs/1655015960/blocked_versions?package-manager=uv
+2026-10-26T13:37:01.7969464Z updater | 2026/10/26 13:37:01 INFO <job_1655015960> Started process PID: 1142 with command: {} pyenv exec uv --version {}
+2026-10-26T13:37:01.8583510Z updater | 2026/10/26 13:37:01 INFO <job_1655015960> Process PID: 1142 completed with status: pid 1142 exit 0
+2026-10-26T13:37:01.8584624Z 2026/10/26 13:37:01 INFO <job_1655015960> Total execution time: 0.06 seconds
+2026-10-26T13:37:01.8586926Z updater | 2026/10/26 13:37:01 INFO <job_1655015960> Package manager uv, Info : uv 0.13.5 (x86_64-unknown-linux-gnu)
+2026-10-26T13:37:01.8587759Z 
+2026-10-26T13:37:02.0039539Z updater | 2026/10/26 13:37:02 INFO <job_1655015960> Started process PID: 1189 with command: {} pyenv exec python --version {}
+2026-10-26T13:37:02.0616807Z updater | 2026/10/26 13:37:02 INFO <job_1655015960> Process PID: 1189 completed with status: pid 1189 exit 0
+2026-10-26T13:37:02.0617995Z 2026/10/26 13:37:02 INFO <job_1655015960> Total execution time: 0.06 seconds
+2026-10-26T13:37:02.1590486Z updater | 2026/10/26 13:37:02 INFO <job_1655015960> Started process PID: 1236 with command: pyenv exec python3 /opt/python/run.py
+2026-10-26T13:37:05.4732001Z updater | 2026/10/26 13:37:05 INFO <job_1655015960> Process PID: 1236 completed with status: pid 1236 exit 0
+2026-10-26T13:37:05.4733866Z 2026/10/26 13:37:05 INFO <job_1655015960> Total execution time: 3.31 seconds
+2026-10-26T13:37:06.3924235Z   proxy | 2026/10/26 13:37:06 [012] POST /update_jobs/1655015960/update_dependency_list
+2026-10-26T13:37:06.8372429Z   proxy | 2026/10/26 13:37:06 [012] 204 /update_jobs/1655015960/update_dependency_list
+2026-10-26T13:37:06.9198961Z   proxy | 2026/10/26 13:37:06 [014] POST /update_jobs/1655015960/increment_metric
+2026-10-26T13:37:07.0117207Z   proxy | 2026/10/26 13:37:07 [014] 204 /update_jobs/1655015960/increment_metric
+2026-10-26T13:37:07.0125748Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Starting security update job for pydantic/pydantic
+2026-10-26T13:37:07.0160916Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Checking if virtualenv 20.33.0 needs updating
+2026-10-26T13:37:07.1113337Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Fetching release information from json registry at https://pypi.org/pypi/ for virtualenv
+2026-10-26T13:37:07.2321298Z   proxy | 2026/10/26 13:37:07 [016] GET https://pypi.org:443/pypi/virtualenv/json
+2026-10-26T13:37:07.2423191Z   proxy | 2026/10/26 13:37:07 [016] 200 https://pypi.org:443/pypi/virtualenv/json
+2026-10-26T13:37:07.4699317Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Filtered out 3 yanked versions
+2026-10-26T13:37:07.4711473Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Filtered out 5 pre-release versions
+2026-10-26T13:37:07.4810722Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Latest version is 21.14.13
+2026-10-26T13:37:07.5012131Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Filtered out 3 yanked versions
+2026-10-26T13:37:07.7854426Z updater | 2026/10/26 13:37:07 INFO <job_1655015960> Fetching release information from json registry at https://pypi.org/pypi/ for virtualenv
+2026-10-26T13:37:07.8677429Z   proxy | 2026/10/26 13:37:07 [018] GET https://pypi.org:443/pypi/virtualenv/json
+2026-10-26T13:37:07.8678467Z   proxy | 2026/10/26 13:37:07 [018] 200 https://pypi.org:443/pypi/virtualenv/json (cached)
+2026-10-26T13:37:08.0021786Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Filtered out 3 yanked versions
+2026-10-26T13:37:08.0837652Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Started process PID: 1284 with command: {} git reset HEAD --hard {}
+2026-10-26T13:37:08.1790856Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Process PID: 1284 completed with status: pid 1284 exit 0
+2026-10-26T13:37:08.1791527Z 2026/10/26 13:37:08 INFO <job_1655015960> Total execution time: 0.1 seconds
+2026-10-26T13:37:08.1799291Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Started process PID: 1291 with command: {} git clean -fx {}
+2026-10-26T13:37:08.1858741Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Process PID: 1291 completed with status: pid 1291 exit 0
+2026-10-26T13:37:08.1862825Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Total execution time: 0.01 seconds
+2026-10-26T13:37:08.2857072Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Setting up Python environment using LanguageVersionManager
+2026-10-26T13:37:08.2865283Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Started process PID: 1385 with command: {} pyenv versions {}
+2026-10-26T13:37:08.3326291Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Process PID: 1385 completed with status: pid 1385 exit 0
+2026-10-26T13:37:08.3327415Z 2026/10/26 13:37:08 INFO <job_1655015960> Total execution time: 0.05 seconds
+2026-10-26T13:37:08.4634319Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Started process PID: 1429 with command: {} tar -axf /usr/local/.pyenv/versions/3.10.20.tar.zst -C /usr/local/.pyenv/versions {}
+2026-10-26T13:37:08.9962268Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Process PID: 1429 completed with status: pid 1429 exit 0
+2026-10-26T13:37:08.9963405Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Total execution time: 0.54 seconds
+2026-10-26T13:37:08.9963970Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Setting Python version to 3.10.20
+2026-10-26T13:37:08.9976023Z updater | 2026/10/26 13:37:08 INFO <job_1655015960> Started process PID: 1434 with command: {} pyenv local 3.10.20 {}
+2026-10-26T13:37:09.0229493Z updater | 2026/10/26 13:37:09 INFO <job_1655015960> Process PID: 1434 completed with status: pid 1434 exit 0
+2026-10-26T13:37:09.0230748Z updater | 2026/10/26 13:37:09 INFO <job_1655015960> Total execution time: 0.03 seconds
+2026-10-26T13:37:09.0232037Z updater | 2026/10/26 13:37:09 INFO <job_1655015960> Using pre-installed uv package
+2026-10-26T13:37:09.8071133Z updater | 2026/10/26 13:37:09 INFO <job_1655015960> Running command: pyenv exec uv lock --upgrade-package virtualenv==21.14.13 
+2026-10-26T13:37:09.8074434Z updater | 2026/10/26 13:37:09 INFO <job_1655015960> Started process PID: 1460 with command: {} pyenv exec uv lock --upgrade-package virtualenv\=\=21.14.13 {}
+[... 929 lines removed by TriageCore ...]
+2026-10-26T13:37:14.2990425Z   proxy | 2026/10/26 13:37:14 [579] 200 https://pypi.org:443/simple/sortedcontainers/
+2026-10-26T13:37:14.2992182Z 2026/10/26 13:37:14 [594] GET https://files.pythonhosted.org:443/packages/87/ba/576aac29b10dfa49a6ce650001d1bb31f81e734660555eaf144bfe5b8995/tokenize_rt-6.1.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.2998728Z   proxy | 2026/10/26 13:37:14 [582] 200 https://files.pythonhosted.org:443/packages/15/df/31098c5aeb4d966b553641472bd55fcf5fdfac953549894b8a765ba44e91/filelock-3.32.7-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3000392Z   proxy | 2026/10/26 13:37:14 [578] 200 https://pypi.org:443/simple/cfgv/
+2026-10-26T13:37:14.3001523Z 2026/10/26 13:37:14 [553] 200 https://pypi.org:443/simple/py-cpuinfo/
+2026-10-26T13:37:14.3003399Z 2026/10/26 13:37:14 [595] GET https://files.pythonhosted.org:443/packages/e1/67/921ec3024056483db83953ae8e48079ad62b92db7880013ca77632921dd0/readme_renderer-44.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3005823Z   proxy | 2026/10/26 13:37:14 [596] GET https://files.pythonhosted.org:443/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3008566Z   proxy | 2026/10/26 13:37:14 [597] GET https://files.pythonhosted.org:443/packages/3f/51/d4db610ef29373b879047326cbf6fa98b6c1969d6f6dc423279de2b1be2c/requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3011578Z   proxy | 2026/10/26 13:37:14 [573] 200 https://pypi.org:443/simple/keyring/
+2026-10-26T13:37:14.3069856Z   proxy | 2026/10/26 13:37:14 [599] GET https://files.pythonhosted.org:443/packages/42/77/de194443bf38daed9452139e960c632b0ef9f9a5dd9ce605fdf18ca9f1b1/id-1.6.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3091633Z   proxy | 2026/10/26 13:37:14 [598] 200 https://files.pythonhosted.org:443/packages/ef/a6/62565a6e1cf69e10f5727360368e451d4b7f58beeac6173dc9db836a5b46/iniconfig-2.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3104214Z   proxy | 2026/10/26 13:37:14 [600] GET https://files.pythonhosted.org:443/packages/d3/4a/bd0bfb7aabdada073774b4c7203069de4ba5cc515a92e489d3014c6a14d2/pyodide_lock-0.2.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3112174Z   proxy | 2026/10/26 13:37:14 [592] 200 https://pypi.org:443/simple/aiohttp/
+2026-10-26T13:37:14.3125216Z   proxy | 2026/10/26 13:37:14 [601] GET https://files.pythonhosted.org:443/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3142613Z   proxy | 2026/10/26 13:37:14 [602] GET https://pypi.org:443/simple/leb128/
+2026-10-26T13:37:14.3154212Z   proxy | 2026/10/26 13:37:14 [603] GET https://files.pythonhosted.org:443/packages/fe/ba/e2081de779ca30d473f21f5b30e0e737c438205440784c7dfc81efc2b029/async_timeout-5.0.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3160420Z   proxy | 2026/10/26 13:37:14 [596] 200 https://files.pythonhosted.org:443/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3167754Z   proxy | 2026/10/26 13:37:14 [604] GET https://files.pythonhosted.org:443/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3180503Z   proxy | 2026/10/26 13:37:14 [605] GET https://files.pythonhosted.org:443/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3184351Z   proxy | 2026/10/26 13:37:14 [606] GET https://files.pythonhosted.org:443/packages/b7/1a/7e4798e9339adc931158c9d69ecc34f5e6791489d469f5e50ec15e35f458/zipp-3.21.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3191814Z   proxy | 2026/10/26 13:37:14 [607] GET https://files.pythonhosted.org:443/packages/e0/a9/023730ba63db1e494a271cb018dcd361bd2c917ba7004c3e49d5daf795a2/py_cpuinfo-9.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3198190Z   proxy | 2026/10/26 13:37:14 [608] GET https://files.pythonhosted.org:443/packages/42/d7/1ec15b46af6af88f19b8e5ffea08fa375d433c998b8a7639e76935c14f1f/markdown_it_py-3.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3204854Z   proxy | 2026/10/26 13:37:14 [609] GET https://files.pythonhosted.org:443/packages/6f/bb/5deac77a9af870143c684ab46a7934038a53eb4aa975bc0687ed6ca2c610/requests_oauthlib-1.3.1-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3211910Z   proxy | 2026/10/26 13:37:14 [599] 200 https://files.pythonhosted.org:443/packages/42/77/de194443bf38daed9452139e960c632b0ef9f9a5dd9ce605fdf18ca9f1b1/id-1.6.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3219109Z   proxy | 2026/10/26 13:37:14 [601] 200 https://files.pythonhosted.org:443/packages/c4/51/29046e48f693c54e5b7412216d447a1d8362c9653148d98c02cdf65fa733/certifi-2026.10.19-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3225531Z   proxy | 2026/10/26 13:37:14 [593] 200 https://files.pythonhosted.org:443/packages/ff/9a/9afaade874b2fa6c752c36f1548f718b5b83af81ed9b76628329dab81c1b/rfc3986-2.0.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3232810Z   proxy | 2026/10/26 13:37:14 [610] GET https://files.pythonhosted.org:443/packages/7b/d6/3185ab5ad1280319b31986898f3206dd7227cd75e293d4dba2a5e6bf27a0/soupsieve-2.9-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3253532Z   proxy | 2026/10/26 13:37:14 [611] GET https://files.pythonhosted.org:443/packages/81/db/e655086b7f3a705df045bf0933bdd9c2f79bb3c97bfef1384598bb79a217/keyring-25.7.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3259235Z   proxy | 2026/10/26 13:37:14 [595] 200 https://files.pythonhosted.org:443/packages/e1/67/921ec3024056483db83953ae8e48079ad62b92db7880013ca77632921dd0/readme_renderer-44.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3262136Z 2026/10/26 13:37:14 [602] 200 https://pypi.org:443/simple/leb128/
+2026-10-26T13:37:14.3264669Z 2026/10/26 13:37:14 [612] GET https://files.pythonhosted.org:443/packages/c5/55/51844dd50c4fc7a33b653bfaba4c2456f06955289ca770a5dbd5fd267374/cfgv-3.4.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3268205Z 2026/10/26 13:37:14 [613] GET https://files.pythonhosted.org:443/packages/0f/1c/e5fd8f973d4f375adb21565739498e2e9a1e54c858a97b9a8ccfdc81da9b/identify-2.6.15-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3270657Z   proxy | 2026/10/26 13:37:14 [594] 200 https://files.pythonhosted.org:443/packages/87/ba/576aac29b10dfa49a6ce650001d1bb31f81e734660555eaf144bfe5b8995/tokenize_rt-6.1.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3278464Z   proxy | 2026/10/26 13:37:14 [597] 200 https://files.pythonhosted.org:443/packages/3f/51/d4db610ef29373b879047326cbf6fa98b6c1969d6f6dc423279de2b1be2c/requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3282499Z   proxy | 2026/10/26 13:37:14 [605] 200 https://files.pythonhosted.org:443/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3286847Z   proxy | 2026/10/26 13:37:14 [607] 200 https://files.pythonhosted.org:443/packages/e0/a9/023730ba63db1e494a271cb018dcd361bd2c917ba7004c3e49d5daf795a2/py_cpuinfo-9.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3290690Z   proxy | 2026/10/26 13:37:14 [606] 200 https://files.pythonhosted.org:443/packages/b7/1a/7e4798e9339adc931158c9d69ecc34f5e6791489d469f5e50ec15e35f458/zipp-3.21.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3308665Z   proxy | 2026/10/26 13:37:14 [603] 200 https://files.pythonhosted.org:443/packages/fe/ba/e2081de779ca30d473f21f5b30e0e737c438205440784c7dfc81efc2b029/async_timeout-5.0.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3316381Z   proxy | 2026/10/26 13:37:14 [611] 200 https://files.pythonhosted.org:443/packages/81/db/e655086b7f3a705df045bf0933bdd9c2f79bb3c97bfef1384598bb79a217/keyring-25.7.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3324101Z   proxy | 2026/10/26 13:37:14 [604] 200 https://files.pythonhosted.org:443/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3329868Z   proxy | 2026/10/26 13:37:14 [612] 200 https://files.pythonhosted.org:443/packages/c5/55/51844dd50c4fc7a33b653bfaba4c2456f06955289ca770a5dbd5fd267374/cfgv-3.4.0-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3339716Z   proxy | 2026/10/26 13:37:14 [610] 200 https://files.pythonhosted.org:443/packages/7b/d6/3185ab5ad1280319b31986898f3206dd7227cd75e293d4dba2a5e6bf27a0/soupsieve-2.9-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3346088Z   proxy | 2026/10/26 13:37:14 [609] 200 https://files.pythonhosted.org:443/packages/6f/bb/5deac77a9af870143c684ab46a7934038a53eb4aa975bc0687ed6ca2c610/requests_oauthlib-1.3.1-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3350523Z   proxy | 2026/10/26 13:37:14 [608] 200 https://files.pythonhosted.org:443/packages/42/d7/1ec15b46af6af88f19b8e5ffea08fa375d433c998b8a7639e76935c14f1f/markdown_it_py-3.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3354373Z   proxy | 2026/10/26 13:37:14 [600] 200 https://files.pythonhosted.org:443/packages/d3/4a/bd0bfb7aabdada073774b4c7203069de4ba5cc515a92e489d3014c6a14d2/pyodide_lock-0.2.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3357285Z   proxy | 2026/10/26 13:37:14 [613] 200 https://files.pythonhosted.org:443/packages/0f/1c/e5fd8f973d4f375adb21565739498e2e9a1e54c858a97b9a8ccfdc81da9b/identify-2.6.15-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3426838Z   proxy | 2026/10/26 13:37:14 [614] GET https://files.pythonhosted.org:443/packages/0c/f6/62cd379fe8527c6d685013ebed11c85fd4fced125bde9b3c80ebd5759850/leb128-1.0.9-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3480714Z   proxy | 2026/10/26 13:37:14 [614] 200 https://files.pythonhosted.org:443/packages/0c/f6/62cd379fe8527c6d685013ebed11c85fd4fced125bde9b3c80ebd5759850/leb128-1.0.9-py2.py3-none-any.whl.metadata
+2026-10-26T13:37:14.3523189Z   proxy | 2026/10/26 13:37:14 [615] GET https://files.pythonhosted.org:443/packages/0d/58/5580c1716040bc89206c77d8f74418caf82ce519aae06450393ca73475d1/charset_normalizer-3.4.1-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.3557973Z   proxy | 2026/10/26 13:37:14 [615] 200 https://files.pythonhosted.org:443/packages/0d/58/5580c1716040bc89206c77d8f74418caf82ce519aae06450393ca73475d1/charset_normalizer-3.4.1-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.3616930Z   proxy | 2026/10/26 13:37:14 [616] GET https://files.pythonhosted.org:443/packages/c0/e9/6d7724983b3d5a0908dbf74f64038ade77c18646ff6636ec7894fd392ce1/cffi-2.1.0-cp310-cp310-macosx_10_15_x86_64.whl.metadata
+2026-10-26T13:37:14.3646253Z   proxy | 2026/10/26 13:37:14 [616] 200 https://files.pythonhosted.org:443/packages/c0/e9/6d7724983b3d5a0908dbf74f64038ade77c18646ff6636ec7894fd392ce1/cffi-2.1.0-cp310-cp310-macosx_10_15_x86_64.whl.metadata
+2026-10-26T13:37:14.3694134Z   proxy | 2026/10/26 13:37:14 [617] GET https://pypi.org:443/simple/jaraco-functools/
+2026-10-26T13:37:14.3695491Z 2026/10/26 13:37:14 [618] GET https://pypi.org:443/simple/nh3/
+2026-10-26T13:37:14.3697559Z 2026/10/26 13:37:14 [619] GET https://pypi.org:443/simple/pywin32-ctypes/
+2026-10-26T13:37:14.3698631Z 2026/10/26 13:37:14 [620] GET https://pypi.org:443/simple/jaraco-classes/
+2026-10-26T13:37:14.3699658Z 2026/10/26 13:37:14 [621] GET https://pypi.org:443/simple/pytokens/
+2026-10-26T13:37:14.3700556Z 2026/10/26 13:37:14 [622] GET https://pypi.org:443/simple/jeepney/
+2026-10-26T13:37:14.3701344Z 2026/10/26 13:37:14 [623] GET https://pypi.org:443/simple/jaraco-context/
+2026-10-26T13:37:14.3702137Z 2026/10/26 13:37:14 [617] 200 https://pypi.org:443/simple/jaraco-functools/
+2026-10-26T13:37:14.3702978Z 2026/10/26 13:37:14 [624] GET https://pypi.org:443/simple/secretstorage/
+2026-10-26T13:37:14.3704036Z   proxy | 2026/10/26 13:37:14 [619] 200 https://pypi.org:443/simple/pywin32-ctypes/
+2026-10-26T13:37:14.3719703Z   proxy | 2026/10/26 13:37:14 [625] GET https://pypi.org:443/simple/docutils/
+2026-10-26T13:37:14.3720617Z 2026/10/26 13:37:14 [626] GET https://pypi.org:443/simple/pycparser/
+2026-10-26T13:37:14.3755450Z   proxy | 2026/10/26 13:37:14 [627] GET https://files.pythonhosted.org:443/packages/fd/c4/813bb09f0985cb21e959f21f2464169eca882656849adf727ac7bb7e1767/jaraco_functools-4.4.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3757434Z 2026/10/26 13:37:14 [620] 200 https://pypi.org:443/simple/jaraco-classes/
+2026-10-26T13:37:14.3758708Z 2026/10/26 13:37:14 [618] 200 https://pypi.org:443/simple/nh3/
+2026-10-26T13:37:14.3770544Z   proxy | 2026/10/26 13:37:14 [628] GET https://files.pythonhosted.org:443/packages/de/3d/8161f7711c017e01ac9f008dfddd9410dff3674334c233bde66e7ba65bbf/pywin32_ctypes-0.2.3-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3776645Z   proxy | 2026/10/26 13:37:14 [627] 200 https://files.pythonhosted.org:443/packages/fd/c4/813bb09f0985cb21e959f21f2464169eca882656849adf727ac7bb7e1767/jaraco_functools-4.4.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3787432Z   proxy | 2026/10/26 13:37:14 [629] GET https://files.pythonhosted.org:443/packages/7f/66/b15ce62552d84bbfcec9a4873ab79d993a1dd4edb922cbfccae192bd5b5f/jaraco.classes-3.4.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3829808Z   proxy | 2026/10/26 13:37:14 [628] 200 https://files.pythonhosted.org:443/packages/de/3d/8161f7711c017e01ac9f008dfddd9410dff3674334c233bde66e7ba65bbf/pywin32_ctypes-0.2.3-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3837758Z   proxy | 2026/10/26 13:37:14 [621] 200 https://pypi.org:443/simple/pytokens/
+2026-10-26T13:37:14.3846079Z   proxy | 2026/10/26 13:37:14 [625] 200 https://pypi.org:443/simple/docutils/
+2026-10-26T13:37:14.3853523Z   proxy | 2026/10/26 13:37:14 [623] 200 https://pypi.org:443/simple/jaraco-context/
+2026-10-26T13:37:14.3855266Z 2026/10/26 13:37:14 [622] 200 https://pypi.org:443/simple/jeepney/
+2026-10-26T13:37:14.3856273Z 2026/10/26 13:37:14 [624] 200 https://pypi.org:443/simple/secretstorage/
+2026-10-26T13:37:14.3863751Z   proxy | 2026/10/26 13:37:14 [629] 200 https://files.pythonhosted.org:443/packages/7f/66/b15ce62552d84bbfcec9a4873ab79d993a1dd4edb922cbfccae192bd5b5f/jaraco.classes-3.4.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3869936Z   proxy | 2026/10/26 13:37:14 [626] 200 https://pypi.org:443/simple/pycparser/
+2026-10-26T13:37:14.3917872Z   proxy | 2026/10/26 13:37:14 [630] GET https://files.pythonhosted.org:443/packages/fd/5e/c400663d14be2216bc084ed2befc871b7b12563f85d40904f2a4bf0dd2b7/nh3-0.3.4-cp314-cp314t-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl.metadata
+2026-10-26T13:37:14.3933793Z   proxy | 2026/10/26 13:37:14 [631] GET https://files.pythonhosted.org:443/packages/b2/a3/e137168c9c44d18eff0376253da9f1e9234d0239e0ee230d2fee6cea8e55/jeepney-0.9.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3945679Z   proxy | 2026/10/26 13:37:14 [630] 200 https://files.pythonhosted.org:443/packages/fd/5e/c400663d14be2216bc084ed2befc871b7b12563f85d40904f2a4bf0dd2b7/nh3-0.3.4-cp314-cp314t-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl.metadata
+2026-10-26T13:37:14.3965730Z   proxy | 2026/10/26 13:37:14 [631] 200 https://files.pythonhosted.org:443/packages/b2/a3/e137168c9c44d18eff0376253da9f1e9234d0239e0ee230d2fee6cea8e55/jeepney-0.9.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3975598Z   proxy | 2026/10/26 13:37:14 [632] GET https://files.pythonhosted.org:443/packages/f2/58/bc8954bda5fcda97bd7c19be11b85f91973d67a706ed4a3aec33e7de22db/jaraco_context-6.1.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3981633Z   proxy | 2026/10/26 13:37:14 [633] GET https://files.pythonhosted.org:443/packages/42/24/f206113e05cb8ef51b3850e7ef88f20da6f4bf932190ceb48bd3da103e10/pytokens-0.4.1-cp310-cp310-macosx_11_0_arm64.whl.metadata
+2026-10-26T13:37:14.3990876Z   proxy | 2026/10/26 13:37:14 [634] GET https://files.pythonhosted.org:443/packages/b7/46/f5af3402b579fd5e11573ce652019a67074317e18c1935cc0b4ba9b35552/secretstorage-3.5.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.3993791Z 2026/10/26 13:37:14 [635] GET https://files.pythonhosted.org:443/packages/13/a3/a812df4e2dd5696d1f351d58b8fe16a405b234ad2886a0dab9183fb78109/pycparser-2.22-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4000549Z   proxy | 2026/10/26 13:37:14 [632] 200 https://files.pythonhosted.org:443/packages/f2/58/bc8954bda5fcda97bd7c19be11b85f91973d67a706ed4a3aec33e7de22db/jaraco_context-6.1.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4013791Z   proxy | 2026/10/26 13:37:14 [636] GET https://files.pythonhosted.org:443/packages/02/10/5da547df7a391dcde17f59520a231527b8571e6f46fc8efb02ccb370ab12/docutils-0.22.4-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4035733Z   proxy | 2026/10/26 13:37:14 [633] 200 https://files.pythonhosted.org:443/packages/42/24/f206113e05cb8ef51b3850e7ef88f20da6f4bf932190ceb48bd3da103e10/pytokens-0.4.1-cp310-cp310-macosx_11_0_arm64.whl.metadata
+2026-10-26T13:37:14.4038816Z   proxy | 2026/10/26 13:37:14 [634] 200 https://files.pythonhosted.org:443/packages/b7/46/f5af3402b579fd5e11573ce652019a67074317e18c1935cc0b4ba9b35552/secretstorage-3.5.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4051523Z   proxy | 2026/10/26 13:37:14 [635] 200 https://files.pythonhosted.org:443/packages/13/a3/a812df4e2dd5696d1f351d58b8fe16a405b234ad2886a0dab9183fb78109/pycparser-2.22-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4067671Z   proxy | 2026/10/26 13:37:14 [636] 200 https://files.pythonhosted.org:443/packages/02/10/5da547df7a391dcde17f59520a231527b8571e6f46fc8efb02ccb370ab12/docutils-0.22.4-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4489222Z   proxy | 2026/10/26 13:37:14 [637] GET https://files.pythonhosted.org:443/packages/ca/82/f7f0652e3a845e095d8505a2807a0fe5782abb71f99b2f516c93ff0be492/aiohttp-3.14.5-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.4521055Z   proxy | 2026/10/26 13:37:14 [637] 200 https://files.pythonhosted.org:443/packages/ca/82/f7f0652e3a845e095d8505a2807a0fe5782abb71f99b2f516c93ff0be492/aiohttp-3.14.5-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.4533925Z   proxy | 2026/10/26 13:37:14 [638] GET https://pypi.org:443/simple/aiohappyeyeballs/
+2026-10-26T13:37:14.4542451Z   proxy | 2026/10/26 13:37:14 [639] GET https://pypi.org:443/simple/cryptography/
+2026-10-26T13:37:14.4544246Z 2026/10/26 13:37:14 [641] GET https://pypi.org:443/simple/propcache/
+2026-10-26T13:37:14.4555303Z   proxy | 2026/10/26 13:37:14 [642] GET https://pypi.org:443/simple/multidict/
+2026-10-26T13:37:14.4564618Z   proxy | 2026/10/26 13:37:14 [643] GET https://pypi.org:443/simple/mdurl/
+2026-10-26T13:37:14.4566086Z 2026/10/26 13:37:14 [644] GET https://pypi.org:443/simple/frozenlist/
+2026-10-26T13:37:14.4567212Z 2026/10/26 13:37:14 [645] GET https://pypi.org:443/simple/oauthlib/
+2026-10-26T13:37:14.4568328Z 2026/10/26 13:37:14 [646] GET https://pypi.org:443/simple/yarl/
+2026-10-26T13:37:14.4569329Z 2026/10/26 13:37:14 [647] GET https://pypi.org:443/simple/aiosignal/
+2026-10-26T13:37:14.4570955Z 2026/10/26 13:37:14 [640] GET https://pypi.org:443/simple/more-itertools/
+2026-10-26T13:37:14.4571985Z 2026/10/26 13:37:14 [638] 200 https://pypi.org:443/simple/aiohappyeyeballs/
+2026-10-26T13:37:14.4581231Z   proxy | 2026/10/26 13:37:14 [639] 200 https://pypi.org:443/simple/cryptography/
+2026-10-26T13:37:14.4589976Z   proxy | 2026/10/26 13:37:14 [642] 200 https://pypi.org:443/simple/multidict/
+2026-10-26T13:37:14.4626477Z   proxy | 2026/10/26 13:37:14 [648] GET https://files.pythonhosted.org:443/packages/0f/15/5bf3b99495fb160b63f95972b81750f18f7f4e02ad051373b669d17d44f2/aiohappyeyeballs-2.6.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4628847Z 2026/10/26 13:37:14 [644] 200 https://pypi.org:443/simple/frozenlist/
+2026-10-26T13:37:14.4665229Z   proxy | 2026/10/26 13:37:14 [648] 200 https://files.pythonhosted.org:443/packages/0f/15/5bf3b99495fb160b63f95972b81750f18f7f4e02ad051373b669d17d44f2/aiohappyeyeballs-2.6.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4682325Z   proxy | 2026/10/26 13:37:14 [643] 200 https://pypi.org:443/simple/mdurl/
+2026-10-26T13:37:14.4688923Z   proxy | 2026/10/26 13:37:14 [645] 200 https://pypi.org:443/simple/oauthlib/
+2026-10-26T13:37:14.4690750Z 2026/10/26 13:37:14 [641] 200 https://pypi.org:443/simple/propcache/
+2026-10-26T13:37:14.4691870Z 2026/10/26 13:37:14 [646] 200 https://pypi.org:443/simple/yarl/
+2026-10-26T13:37:14.4732799Z   proxy | 2026/10/26 13:37:14 [640] 200 https://pypi.org:443/simple/more-itertools/
+2026-10-26T13:37:14.4774487Z   proxy | 2026/10/26 13:37:14 [649] GET https://files.pythonhosted.org:443/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4832744Z   proxy | 2026/10/26 13:37:14 [647] 200 https://pypi.org:443/simple/aiosignal/
+2026-10-26T13:37:14.4866147Z   proxy | 2026/10/26 13:37:14 [650] GET https://files.pythonhosted.org:443/packages/d9/f4/78229a1066068ca14fc60fb26cf7381cabe4382261392b90e5f9552722d4/oauthlib-4.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4869361Z 2026/10/26 13:37:14 [651] GET https://files.pythonhosted.org:443/packages/d8/f4/5e52c7319b8087acef603ed6e50dc325c02eaa999355414830468611f13c/more_itertools-11.0.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4872400Z 2026/10/26 13:37:14 [649] 200 https://files.pythonhosted.org:443/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4875454Z 2026/10/26 13:37:14 [650] 200 https://files.pythonhosted.org:443/packages/d9/f4/78229a1066068ca14fc60fb26cf7381cabe4382261392b90e5f9552722d4/oauthlib-4.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4897553Z   proxy | 2026/10/26 13:37:14 [652] GET https://files.pythonhosted.org:443/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4907401Z   proxy | 2026/10/26 13:37:14 [651] 200 https://files.pythonhosted.org:443/packages/d8/f4/5e52c7319b8087acef603ed6e50dc325c02eaa999355414830468611f13c/more_itertools-11.0.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.4927227Z   proxy | 2026/10/26 13:37:14 [652] 200 https://files.pythonhosted.org:443/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.5043352Z   proxy | 2026/10/26 13:37:14 [653] GET https://files.pythonhosted.org:443/packages/54/79/29d44c4af36b2b240725dce566b20f63f9b36ef267aaaa64ee7466f4f2f8/frozenlist-1.5.0-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5158660Z   proxy | 2026/10/26 13:37:14 [653] 200 https://files.pythonhosted.org:443/packages/54/79/29d44c4af36b2b240725dce566b20f63f9b36ef267aaaa64ee7466f4f2f8/frozenlist-1.5.0-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5163893Z   proxy | 2026/10/26 13:37:14 [654] GET https://files.pythonhosted.org:443/packages/a7/a5/0ea64c9426959ef145a938e38c832fc551843481d356713ececa9a8a64e8/propcache-0.2.1-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5199244Z   proxy | 2026/10/26 13:37:14 [654] 200 https://files.pythonhosted.org:443/packages/a7/a5/0ea64c9426959ef145a938e38c832fc551843481d356713ececa9a8a64e8/propcache-0.2.1-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5278558Z   proxy | 2026/10/26 13:37:14 [655] GET https://files.pythonhosted.org:443/packages/57/ef/8f2df13c7216bcad3e1c74e07f6e193d93e998e114f524a53877c9af27ad/cryptography-50.0.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata
+2026-10-26T13:37:14.5310455Z   proxy | 2026/10/26 13:37:14 [655] 200 https://files.pythonhosted.org:443/packages/57/ef/8f2df13c7216bcad3e1c74e07f6e193d93e998e114f524a53877c9af27ad/cryptography-50.0.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata
+2026-10-26T13:37:14.5352808Z   proxy | 2026/10/26 13:37:14 [656] GET https://files.pythonhosted.org:443/packages/29/68/259dee7fd14cf56a17c554125e534f6274c2860159692a414d0b402b9a6d/multidict-6.1.0-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5383252Z   proxy | 2026/10/26 13:37:14 [656] 200 https://files.pythonhosted.org:443/packages/29/68/259dee7fd14cf56a17c554125e534f6274c2860159692a414d0b402b9a6d/multidict-6.1.0-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5455365Z   proxy | 2026/10/26 13:37:14 [657] GET https://files.pythonhosted.org:443/packages/85/92/55fa9ee84cb8ec9930a910b5753936a926f918d8cc8965bdac571479c095/yarl-1.25.1-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5476162Z   proxy | 2026/10/26 13:37:14 [657] 200 https://files.pythonhosted.org:443/packages/85/92/55fa9ee84cb8ec9930a910b5753936a926f918d8cc8965bdac571479c095/yarl-1.25.1-cp310-cp310-macosx_10_9_universal2.whl.metadata
+2026-10-26T13:37:14.5518264Z   proxy | 2026/10/26 13:37:14 [658] GET https://pypi.org:443/simple/pytest-memray/
+2026-10-26T13:37:14.5524943Z   proxy | 2026/10/26 13:37:14 [659] GET https://pypi.org:443/simple/memray/
+2026-10-26T13:37:14.5549591Z   proxy | 2026/10/26 13:37:14 [658] 200 https://pypi.org:443/simple/pytest-memray/
+2026-10-26T13:37:14.5559676Z   proxy | 2026/10/26 13:37:14 [659] 200 https://pypi.org:443/simple/memray/
+2026-10-26T13:37:14.5580754Z   proxy | 2026/10/26 13:37:14 [660] GET https://files.pythonhosted.org:443/packages/24/1b/fe19affdc41e522aabc4e5df78edb0cd8f59cb6ae2fb151dec1797593a42/pytest_memray-1.7.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.5659414Z   proxy | 2026/10/26 13:37:14 [661] GET https://files.pythonhosted.org:443/packages/77/9a/262e81a1c5dba8c024049cc0d4b72bf695b5be38f92eaed0f3d6a720cf4e/memray-1.19.3-cp310-cp310-macosx_10_14_x86_64.whl.metadata
+2026-10-26T13:37:14.5689867Z   proxy | 2026/10/26 13:37:14 [661] 200 https://files.pythonhosted.org:443/packages/77/9a/262e81a1c5dba8c024049cc0d4b72bf695b5be38f92eaed0f3d6a720cf4e/memray-1.19.3-cp310-cp310-macosx_10_14_x86_64.whl.metadata
+2026-10-26T13:37:14.5705951Z   proxy | 2026/10/26 13:37:14 [662] GET https://pypi.org:443/simple/textual/
+2026-10-26T13:37:14.5734737Z   proxy | 2026/10/26 13:37:14 [662] 200 https://pypi.org:443/simple/textual/
+2026-10-26T13:37:14.5779796Z   proxy | 2026/10/26 13:37:14 [663] GET https://files.pythonhosted.org:443/packages/ac/bb/5fb6656c625019cd653d5215237d7cd6e0b12e7eae4195c3d1c91b2136fc/textual-1.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.5800608Z   proxy | 2026/10/26 13:37:14 [663] 200 https://files.pythonhosted.org:443/packages/ac/bb/5fb6656c625019cd653d5215237d7cd6e0b12e7eae4195c3d1c91b2136fc/textual-1.0.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6223464Z   proxy | 2026/10/26 13:37:14 [660] 200 https://files.pythonhosted.org:443/packages/24/1b/fe19affdc41e522aabc4e5df78edb0cd8f59cb6ae2fb151dec1797593a42/pytest_memray-1.7.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6236666Z   proxy | 2026/10/26 13:37:14 [664] GET https://pypi.org:443/simple/greenlet/
+2026-10-26T13:37:14.6248040Z   proxy | 2026/10/26 13:37:14 [665] GET https://pypi.org:443/simple/ruamel-yaml-clib/
+2026-10-26T13:37:14.6261021Z   proxy | 2026/10/26 13:37:14 [664] 200 https://pypi.org:443/simple/greenlet/
+2026-10-26T13:37:14.6274346Z   proxy | 2026/10/26 13:37:14 [665] 200 https://pypi.org:443/simple/ruamel-yaml-clib/
+2026-10-26T13:37:14.6347137Z   proxy | 2026/10/26 13:37:14 [666] GET https://files.pythonhosted.org:443/packages/f7/5a/4ab767cd42dcd65b83c323e1620d7c01ee60a52f4032fb7b61501f45f5c2/ruamel_yaml_clib-0.2.15-cp310-cp310-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.6376941Z   proxy | 2026/10/26 13:37:14 [666] 200 https://files.pythonhosted.org:443/packages/f7/5a/4ab767cd42dcd65b83c323e1620d7c01ee60a52f4032fb7b61501f45f5c2/ruamel_yaml_clib-0.2.15-cp310-cp310-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.6516685Z   proxy | 2026/10/26 13:37:14 [667] GET https://files.pythonhosted.org:443/packages/25/90/5234a78dc0ef6496a6eb97b67a42a8e96742a56f7dc808cb954a85390448/greenlet-3.1.1-cp310-cp310-macosx_11_0_universal2.whl.metadata
+2026-10-26T13:37:14.6545180Z   proxy | 2026/10/26 13:37:14 [667] 200 https://files.pythonhosted.org:443/packages/25/90/5234a78dc0ef6496a6eb97b67a42a8e96742a56f7dc808cb954a85390448/greenlet-3.1.1-cp310-cp310-macosx_11_0_universal2.whl.metadata
+2026-10-26T13:37:14.6565562Z   proxy | 2026/10/26 13:37:14 [668] GET https://pypi.org:443/simple/linkify-it-py/
+2026-10-26T13:37:14.6570220Z   proxy | 2026/10/26 13:37:14 [669] GET https://pypi.org:443/simple/mdit-py-plugins/
+2026-10-26T13:37:14.6591631Z   proxy | 2026/10/26 13:37:14 [669] 200 https://pypi.org:443/simple/mdit-py-plugins/
+2026-10-26T13:37:14.6607029Z   proxy | 2026/10/26 13:37:14 [670] GET https://files.pythonhosted.org:443/packages/a7/f7/7782a043553ee469c1ff49cfa1cdace2d6bf99a1f333cf38676b3ddf30da/mdit_py_plugins-0.4.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6617205Z   proxy | 2026/10/26 13:37:14 [668] 200 https://pypi.org:443/simple/linkify-it-py/
+2026-10-26T13:37:14.6626691Z   proxy | 2026/10/26 13:37:14 [671] GET https://files.pythonhosted.org:443/packages/04/1e/b832de447dee8b582cac175871d2f6c3d5077cc56d5575cadba1fd1cccfa/linkify_it_py-2.0.3-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6631493Z   proxy | 2026/10/26 13:37:14 [670] 200 https://files.pythonhosted.org:443/packages/a7/f7/7782a043553ee469c1ff49cfa1cdace2d6bf99a1f333cf38676b3ddf30da/mdit_py_plugins-0.4.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6645166Z   proxy | 2026/10/26 13:37:14 [671] 200 https://files.pythonhosted.org:443/packages/04/1e/b832de447dee8b582cac175871d2f6c3d5077cc56d5575cadba1fd1cccfa/linkify_it_py-2.0.3-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6654654Z   proxy | 2026/10/26 13:37:14 [672] GET https://pypi.org:443/simple/uc-micro-py/
+2026-10-26T13:37:14.6681401Z   proxy | 2026/10/26 13:37:14 [672] 200 https://pypi.org:443/simple/uc-micro-py/
+2026-10-26T13:37:14.6691902Z   proxy | 2026/10/26 13:37:14 [673] GET https://files.pythonhosted.org:443/packages/37/87/1f677586e8ac487e29672e4b17455758fce261de06a0d086167bb760361a/uc_micro_py-1.0.3-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6711157Z   proxy | 2026/10/26 13:37:14 [673] 200 https://files.pythonhosted.org:443/packages/37/87/1f677586e8ac487e29672e4b17455758fce261de06a0d086167bb760361a/uc_micro_py-1.0.3-py3-none-any.whl.metadata
+2026-10-26T13:37:14.6743384Z   proxy | 2026/10/26 13:37:14 [674] GET https://pypi.org:443/simple/numpy/
+2026-10-26T13:37:14.6744330Z   proxy | 2026/10/26 13:37:14 [675] GET https://pypi.org:443/simple/pandas/
+2026-10-26T13:37:14.6774949Z   proxy | 2026/10/26 13:37:14 [675] 200 https://pypi.org:443/simple/pandas/
+2026-10-26T13:37:14.6785396Z   proxy | 2026/10/26 13:37:14 [674] 200 https://pypi.org:443/simple/numpy/
+2026-10-26T13:37:14.7027309Z   proxy | 2026/10/26 13:37:14 [676] GET https://files.pythonhosted.org:443/packages/3d/f7/f425a00df4fcc22b292c6895c6831c0c8ae1d9fac1e024d16f98a9ce8749/pandas-2.3.3-cp310-cp310-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.7051354Z   proxy | 2026/10/26 13:37:14 [676] 200 https://files.pythonhosted.org:443/packages/3d/f7/f425a00df4fcc22b292c6895c6831c0c8ae1d9fac1e024d16f98a9ce8749/pandas-2.3.3-cp310-cp310-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.7212572Z   proxy | 2026/10/26 13:37:14 [677] GET https://files.pythonhosted.org:443/packages/60/e7/0e07379944aa8afb49a556a2b54587b828eb41dc9adc56fb7615b678ca53/numpy-2.3.4-cp311-cp311-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.7235552Z   proxy | 2026/10/26 13:37:14 [677] 200 https://files.pythonhosted.org:443/packages/60/e7/0e07379944aa8afb49a556a2b54587b828eb41dc9adc56fb7615b678ca53/numpy-2.3.4-cp311-cp311-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.7308796Z   proxy | 2026/10/26 13:37:14 [678] GET https://files.pythonhosted.org:443/packages/d3/2a/6ba05760bfd75b9773daaf849c4a70fd87b347a250eabe682e93322f7c8e/pyodide_build-0.19.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.7997969Z   proxy | 2026/10/26 13:37:14 [678] 200 https://files.pythonhosted.org:443/packages/d3/2a/6ba05760bfd75b9773daaf849c4a70fd87b347a250eabe682e93322f7c8e/pyodide_build-0.19.1-py3-none-any.whl.metadata
+2026-10-26T13:37:14.8013273Z   proxy | 2026/10/26 13:37:14 [679] GET https://pypi.org:443/simple/cython/
+2026-10-26T13:37:14.8029417Z   proxy | 2026/10/26 13:37:14 [679] 200 https://pypi.org:443/simple/cython/
+2026-10-26T13:37:14.8427831Z   proxy | 2026/10/26 13:37:14 [680] GET https://files.pythonhosted.org:443/packages/61/2e/9116c533bd9fd36db3faa50d60e95305b6a6f1ed4c4d2abb214b6db78ed7/Cython-0.29.37-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_24_aarch64.whl.metadata
+2026-10-26T13:37:14.8455559Z   proxy | 2026/10/26 13:37:14 [680] 200 https://files.pythonhosted.org:443/packages/61/2e/9116c533bd9fd36db3faa50d60e95305b6a6f1ed4c4d2abb214b6db78ed7/Cython-0.29.37-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_24_aarch64.whl.metadata
+2026-10-26T13:37:14.8478401Z   proxy | 2026/10/26 13:37:14 [681] GET https://pypi.org:443/simple/backports-tarfile/
+2026-10-26T13:37:14.8503920Z   proxy | 2026/10/26 13:37:14 [681] 200 https://pypi.org:443/simple/backports-tarfile/
+2026-10-26T13:37:14.8515447Z   proxy | 2026/10/26 13:37:14 [682] GET https://files.pythonhosted.org:443/packages/b9/fa/123043af240e49752f1c4bd24da5053b6bd00cad78c2be53c0d1e8b975bc/backports.tarfile-1.2.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.8531742Z   proxy | 2026/10/26 13:37:14 [682] 200 https://files.pythonhosted.org:443/packages/b9/fa/123043af240e49752f1c4bd24da5053b6bd00cad78c2be53c0d1e8b975bc/backports.tarfile-1.2.0-py3-none-any.whl.metadata
+2026-10-26T13:37:14.8568573Z   proxy | 2026/10/26 13:37:14 [683] GET https://pypi.org:443/simple/exceptiongroup/
+2026-10-26T13:37:14.8581901Z   proxy | 2026/10/26 13:37:14 [683] 200 https://pypi.org:443/simple/exceptiongroup/
+2026-10-26T13:37:14.8596079Z   proxy | 2026/10/26 13:37:14 [684] GET https://files.pythonhosted.org:443/packages/02/cc/b7e31358aac6ed1ef2bb790a9746ac2c69bcb3c8588b41616914eb106eaf/exceptiongroup-1.2.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.8616599Z   proxy | 2026/10/26 13:37:14 [684] 200 https://files.pythonhosted.org:443/packages/02/cc/b7e31358aac6ed1ef2bb790a9746ac2c69bcb3c8588b41616914eb106eaf/exceptiongroup-1.2.2-py3-none-any.whl.metadata
+2026-10-26T13:37:14.8631596Z   proxy | 2026/10/26 13:37:14 [685] GET https://files.pythonhosted.org:443/packages/9a/3e/ed6db5be21ce87955c0cbd3009f2803f59fa08df21b5df06862e2d8e2bdd/numpy-2.2.6-cp310-cp310-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.8654277Z   proxy | 2026/10/26 13:37:14 [685] 200 https://files.pythonhosted.org:443/packages/9a/3e/ed6db5be21ce87955c0cbd3009f2803f59fa08df21b5df06862e2d8e2bdd/numpy-2.2.6-cp310-cp310-macosx_10_9_x86_64.whl.metadata
+2026-10-26T13:37:14.8671291Z   proxy | 2026/10/26 13:37:14 [686] GET https://files.pythonhosted.org:443/packages/06/0c/0c411a0ec64ccb6d104dcabe0e713e05e153a9a2c3c2bd2b32ce412166fe/rpds_py-0.30.0-cp310-cp310-macosx_10_12_x86_64.whl.metadata
+2026-10-26T13:37:14.8692190Z   proxy | 2026/10/26 13:37:14 [686] 200 https://files.pythonhosted.org:443/packages/06/0c/0c411a0ec64ccb6d104dcabe0e713e05e153a9a2c3c2bd2b32ce412166fe/rpds_py-0.30.0-cp310-cp310-macosx_10_12_x86_64.whl.metadata
+2026-10-26T13:37:14.8713444Z   proxy | 2026/10/26 13:37:14 [687] GET https://files.pythonhosted.org:443/packages/f4/ba/223e00b885e960edd5d4b4d178c88acce019bd5b83786093681b8c393492/platformdirs-4.12.4-py3-none-any.whl.metadata
+2026-10-26T13:37:14.8732385Z   proxy | 2026/10/26 13:37:14 [687] 200 https://files.pythonhosted.org:443/packages/f4/ba/223e00b885e960edd5d4b4d178c88acce019bd5b83786093681b8c393492/platformdirs-4.12.4-py3-none-any.whl.metadata
+2026-10-26T13:37:14.9389487Z updater | 2026/10/26 13:37:14 INFO <job_1655015960> Process PID: 1460 completed with status: pid 1460 exit 0
+2026-10-26T13:37:14.9390543Z 2026/10/26 13:37:14 INFO <job_1655015960> Total execution time: 5.13 seconds
+2026-10-26T13:37:16.5961788Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Filtered out 3 yanked versions
+2026-10-26T13:37:16.6281323Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Filtered out 5 pre-release versions
+2026-10-26T13:37:16.7811119Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Started process PID: 1706 with command: {} git reset HEAD --hard {}
+2026-10-26T13:37:16.7969943Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Process PID: 1706 completed with status: pid 1706 exit 0
+2026-10-26T13:37:16.7971246Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Total execution time: 0.02 seconds
+2026-10-26T13:37:16.7975068Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Started process PID: 1713 with command: {} git clean -fx {}
+2026-10-26T13:37:16.8034471Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Process PID: 1713 completed with status: pid 1713 exit 0
+2026-10-26T13:37:16.8035768Z 2026/10/26 13:37:16 INFO <job_1655015960> Total execution time: 0.01 seconds
+2026-10-26T13:37:16.8997108Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Setting up Python environment using LanguageVersionManager
+2026-10-26T13:37:16.9004952Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Started process PID: 1806 with command: {} pyenv versions {}
+2026-10-26T13:37:16.9449272Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Process PID: 1806 completed with status: pid 1806 exit 0
+2026-10-26T13:37:16.9449934Z updater | 2026/10/26 13:37:16 INFO <job_1655015960> Total execution time: 0.05 seconds
+2026-10-26T13:37:17.1164306Z updater | 2026/10/26 13:37:17 INFO <job_1655015960> Setting Python version to 3.10.20
+2026-10-26T13:37:17.1168830Z updater | 2026/10/26 13:37:17 INFO <job_1655015960> Started process PID: 1850 with command: {} pyenv local 3.10.20 {}
+2026-10-26T13:37:17.1421704Z updater | 2026/10/26 13:37:17 INFO <job_1655015960> Process PID: 1850 completed with status: pid 1850 exit 0
+2026-10-26T13:37:17.1422517Z updater | 2026/10/26 13:37:17 INFO <job_1655015960> Total execution time: 0.03 seconds
+2026-10-26T13:37:17.1423476Z updater | 2026/10/26 13:37:17 INFO <job_1655015960> Using pre-installed uv package
+2026-10-26T13:37:17.9786406Z updater | 2026/10/26 13:37:17 INFO <job_1655015960> Running command: pyenv exec uv lock --upgrade-package virtualenv>=20.33.0,<=21.14.13,!=21.14.12,!=21.14.11,!=21.14.10,!=21.14.9,!=21.14.8,!=21.14.7,!=21.14.6,!=21.14.5,!=21.14.4,!=21.14.3,!=21.14.2,!=21.14.1,!=21.14.0,!=21.13.0,!=21.12.1,!=21.12.0,!=21.11.1,!=21.11.0,!=21.10.0,!=21.9.1,!=21.9.0,!=21.8.1,!=21.7.16,!=21.7.15,!=21.7.14,!=21.7.13,!=21.7.12,!=21.7.11,!=21.7.10,!=21.7.9,!=21.7.8,!=21.7.7,!=21.7.6,!=21.7.5,!=21.7.4,!=21.7.3,!=21.7.2,!=21.7.1,!=21.7.0,!=21.6.1,!=21.6.0,!=21.5.2,!=21.5.1,!=21.5.0,!=21.4.3,!=21.4.2,!=21.4.1,!=21.4.0,!=21.3.3,!=21.3.2,!=21.3.1,!=21.3.0,!=21.2.4,!=21.2.3,!=21.2.2,!=21.2.1,!=21.2.0,!=21.1.0,!=21.0.0,!=20.39.1,!=20.39.0,!=20.38.0,!=20.36.1,!=20.36.0,!=20.35.4,!=20.35.3,!=20.35.2,!=20.35.1,!=20.35.0,!=20.34.0,!=20.33.1 
+2026-10-26T13:37:17.9792858Z updater | 2026/10/26 13:37:17 INFO <job_1655015960> Started process PID: 1876 with command: {} pyenv exec uv lock --upgrade-package virtualenv\>\=20.33.0,\<\=21.14.13,\!\=21.14.12,\!\=21.14.11,\!\=21.14.10,\!\=21.14.9,\!\=21.14.8,\!\=21.14.7,\!\=21.14.6,\!\=21.14.5,\!\=21.14.4,\!\=21.14.3,\!\=21.14.2,\!\=21.14.1,\!\=21.14.0,\!\=21.13.0,\!\=21.12.1,\!\=21.12.0,\!\=21.11.1,\!\=21.11.0,\!\=21.10.0,\!\=21.9.1,\!\=21.9.0,\!\=21.8.1,\!\=21.7.16,\!\=21.7.15,\!\=21.7.14,\!\=21.7.13,\!\=21.7.12,\!\=21.7.11,\!\=21.7.10,\!\=21.7.9,\!\=21.7.8,\!\=21.7.7,\!\=21.7.6,\!\=21.7.5,\!\=21.7.4,\!\=21.7.3,\!\=21.7.2,\!\=21.7.1,\!\=21.7.0,\!\=21.6.1,\!\=21.6.0,\!\=21.5.2,\!\=21.5.1,\!\=21.5.0,\!\=21.4.3,\!\=21.4.2,\!\=21.4.1,\!\=21.4.0,\!\=21.3.3,\!\=21.3.2,\!\=21.3.1,\!\=21.3.0,\!\=21.2.4,\!\=21.2.3,\!\=21.2.2,\!\=21.2.1,\!\=21.2.0,\!\=21.1.0,\!\=21.0.0,\!\=20.39.1,\!\=20.39.0,\!\=20.38.0,\!\=20.36.1,\!\=20.36.0,\!\=20.35.4,\!\=20.35.3,\!\=20.35.2,\!\=20.35.1,\!\=20.35.0,\!\=20.34.0,\!\=20.33.1 {}
+2026-10-26T13:37:18.4483618Z   proxy | 2026/10/26 13:37:18 [689] GET https://raw.githubusercontent.com:443/pydantic/pydantic-docs/6f657b30593b00cf5f7c0b7eca74e83b3b6b7819/pyproject.toml
+2026-10-26T13:37:18.4486028Z   proxy | 2026/10/26 13:37:18 [689] 200 https://raw.githubusercontent.com:443/pydantic/pydantic-docs/6f657b30593b00cf5f7c0b7eca74e83b3b6b7819/pyproject.toml (cached)
+2026-10-26T13:37:18.4927042Z   proxy | 2026/10/26 13:37:18 [691] GET https://pypi.org:443/simple/virtualenv/
+2026-10-26T13:37:18.5088870Z   proxy | 2026/10/26 13:37:18 [691] 304 https://pypi.org:443/simple/virtualenv/
+2026-10-26T13:37:18.5605524Z updater | 2026/10/26 13:37:18 INFO <job_1655015960> Process PID: 1876 completed with status: pid 1876 exit 0
+2026-10-26T13:37:18.5606393Z 2026/10/26 13:37:18 INFO <job_1655015960> Total execution time: 0.58 seconds
+2026-10-26T13:37:20.4651358Z updater | 2026/10/26 13:37:20 INFO <job_1655015960> Requirements to unlock update_not_possible
+2026-10-26T13:37:20.4652736Z 2026/10/26 13:37:20 INFO <job_1655015960> Requirements update strategy bump_versions
+2026-10-26T13:37:20.4671078Z updater | 2026/10/26 13:37:20 INFO <job_1655015960> The latest possible version of virtualenv that can be installed is 20.33.0
+2026-10-26T13:37:20.4672132Z updater | 2026/10/26 13:37:20 INFO <job_1655015960> The earliest fixed version is 21.14.13.
+2026-10-26T13:37:20.5520200Z   proxy | 2026/10/26 13:37:20 [693] POST /update_jobs/1655015960/record_update_job_error
+2026-10-26T13:37:20.9819812Z   proxy | 2026/10/26 13:37:20 [693] 204 /update_jobs/1655015960/record_update_job_error
+2026-10-26T13:37:21.0669473Z   proxy | 2026/10/26 13:37:21 [695] POST /update_jobs/1655015960/record_ecosystem_meta
+2026-10-26T13:37:21.2869813Z   proxy | 2026/10/26 13:37:21 [695] 204 /update_jobs/1655015960/record_ecosystem_meta
+2026-10-26T13:37:21.3708920Z   proxy | 2026/10/26 13:37:21 [697] PATCH /update_jobs/1655015960/mark_as_processed
+2026-10-26T13:37:22.1897325Z   proxy | 2026/10/26 13:37:22 [697] 204 /update_jobs/1655015960/mark_as_processed
+2026-10-26T13:37:22.1903596Z updater | 2026/10/26 13:37:22 INFO <job_1655015960> Finished job processing
+2026-10-26T13:37:22.1918017Z updater | 2026/10/26 13:37:22 INFO Results:
+2026-10-26T13:37:22.1919074Z Dependabot encountered '1' error(s) during execution, please check the logs for more details.
+2026-10-26T13:37:22.1920212Z +-------------------------------------------------------------------------------+
+2026-10-26T13:37:22.1921210Z |                                    Errors                                     |
+2026-10-26T13:37:22.1921836Z +------------------------------+------------------------------------------------+
+2026-10-26T13:37:22.1922479Z | Type                         | Details                                        |
+2026-10-26T13:37:22.1923335Z +------------------------------+------------------------------------------------+
+2026-10-26T13:37:22.1924040Z | security_update_not_possible | {                                              |
+2026-10-26T13:37:22.1924698Z |                              |   "dependency-name": "virtualenv",             |
+2026-10-26T13:37:22.1925276Z |                              |   "latest-resolvable-version": "20.33.0",      |
+2026-10-26T13:37:22.1925857Z |                              |   "lowest-non-vulnerable-version": "21.14.13", |
+2026-10-26T13:37:22.1926462Z |                              |   "conflicting-dependencies": []               |
+2026-10-26T13:37:22.1927003Z |                              | }                                              |
+2026-10-26T13:37:22.1927563Z +------------------------------+------------------------------------------------+
+2026-10-26T13:37:22.3498571Z Failure running container d385bcaea8a667cb263b22ee237e7a6309561e6a56616ca717d8647d6983401a: Error: Command failed with exit code 1: /bin/sh -c $DEPENDABOT_HOME/dependabot-updater/bin/run update_files
+2026-10-26T13:37:23.7865834Z Cleaned up container d385bcaea8a667cb263b22ee237e7a6309561e6a56616ca717d8647d6983401a
+2026-10-26T13:37:23.8017539Z   proxy | 2026/10/26 13:37:23 2/575 calls cached (0%)
+2026-10-26T13:37:23.8018321Z   proxy | 2026/10/26 13:37:23 Posting metrics to remote API endpoint
+2026-10-26T13:37:23.8888211Z   proxy | 2026/10/26 13:37:23 Successfully posted metrics data via api client
+2026-10-26T13:37:24.9979484Z ##[error]Dependabot encountered an error performing the update
+
+Error: The updater encountered one or more errors.
+
+For more information see: https://github.com/pydantic/pydantic/network/updates/1655015960 (write access to the repository is required to view the log)
+2026-10-26T13:37:24.9992500Z 🤖 ~ finished: error reported to Dependabot ~
+2026-10-26T13:37:25.0138924Z Post job cleanup.
+2026-10-26T13:37:25.1580755Z Cleaning up orphan processes

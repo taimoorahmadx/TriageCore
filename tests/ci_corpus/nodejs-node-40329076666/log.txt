@@ -1,20 +1,884 @@
-===== aarch64-darwin dependencies diff/system.txt =====
-2026-10-26T13:15:54.8590000Z Evaluating diff.if
-2026-10-26T13:15:54.8590000Z Evaluating: (success() && ((github.event.pull_request.draft == false)))
-2026-10-26T13:15:54.8590000Z Expanded: (true && (false == false))
-2026-10-26T13:15:54.8590000Z Result: true
-2026-10-26T13:15:54.8670000Z Requested labels: macos-latest
-2026-10-26T13:15:54.8670000Z Job defined at: nodejs/node/.github/workflows/nix-changes.yml@refs/pull/65794/merge
-2026-10-26T13:15:54.8670000Z Waiting for a runner to pick up this job...
-2026-10-26T13:15:55.4400000Z Job is waiting for a hosted runner to come online.
-2026-10-26T13:15:55.4410000Z Job is about to start running on the hosted runner: GitHub Actions 1001264697
-===== x86_64-darwin dependencies diff/system.txt =====
-2026-10-26T13:15:54.9270000Z Requested labels: macos-15-intel
-2026-10-26T13:15:54.9270000Z Job defined at: nodejs/node/.github/workflows/nix-changes.yml@refs/pull/65794/merge
-2026-10-26T13:15:54.9270000Z Waiting for a runner to pick up this job...
-2026-10-26T13:15:54.8680000Z Evaluating diff.if
-2026-10-26T13:15:54.8680000Z Evaluating: (success() && ((github.event.pull_request.draft == false)))
-2026-10-26T13:15:54.8680000Z Expanded: (true && (false == false))
-2026-10-26T13:15:54.8680000Z Result: true
-2026-10-26T13:15:55.3060000Z Job is waiting for a hosted runner to come online.
-2026-10-26T13:15:55.3070000Z Job is about to start running on the hosted runner: GitHub Actions 1001264694
+===== 0_x86_64-darwin dependencies diff.txt =====
+﻿2026-10-26T13:15:57.2184150Z Current runner version: '2.338.0'
+2026-10-26T13:15:57.2227630Z ##[group]Runner Image Provisioner
+2026-10-26T13:15:57.2228980Z Hosted Compute Agent
+2026-10-26T13:15:57.2229840Z Version: 20260819.586
+2026-10-26T13:15:57.2230890Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+2026-10-26T13:15:57.2232010Z Build Date: 2026-08-18T23:20:18Z
+2026-10-26T13:15:57.2233010Z Worker ID: {87465b14-623c-4081-a547-37a851396a57}
+2026-10-26T13:15:57.2234140Z Azure Region: westus
+2026-10-26T13:15:57.2235000Z ##[endgroup]
+2026-10-26T13:15:57.2237420Z ##[group]Operating System
+2026-10-26T13:15:57.2238360Z macOS
+2026-10-26T13:15:57.2239100Z 15.7.9
+2026-10-26T13:15:57.2239870Z 24G830
+2026-10-26T13:15:57.2240630Z ##[endgroup]
+2026-10-26T13:15:57.2241420Z ##[group]Runner Image
+2026-10-26T13:15:57.2242330Z Image: macos-15
+2026-10-26T13:15:57.2245380Z Version: 20260824.0482.1
+2026-10-26T13:15:57.2248900Z Included Software: https://github.com/actions/runner-images/blob/macos-15/20260824.0482/images/macos/macos-15-Readme.md
+2026-10-26T13:15:57.2251520Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15%2F20260824.0482
+2026-10-26T13:15:57.2253830Z ##[endgroup]
+2026-10-26T13:15:57.2257960Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T13:15:57.2261290Z Contents: read
+2026-10-26T13:15:57.2262150Z Metadata: read
+2026-10-26T13:15:57.2262990Z ##[endgroup]
+2026-10-26T13:15:57.2266040Z Secret source: None
+2026-10-26T13:15:57.2267440Z Cache mode: write
+2026-10-26T13:15:57.2268880Z Prepare workflow directory
+2026-10-26T13:15:57.2775470Z Prepare all required actions
+2026-10-26T13:15:57.2911920Z Getting action download info
+2026-10-26T13:15:57.5385800Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-26T13:15:57.7446570Z Download action repository 'cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24' (SHA:13d8dd58da0234aa297dedd986986ccb8e7f3e24)
+2026-10-26T13:15:58.2468370Z Download action repository 'cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866' (SHA:38b082610b782e7e93e209c35fd730d399dee866)
+2026-10-26T13:15:59.0493530Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-10-26T13:15:59.5425820Z Complete job name: x86_64-darwin: dependencies diff
+2026-10-26T13:15:59.7039070Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-26T13:15:59.7042780Z with:
+2026-10-26T13:15:59.7045090Z   fetch-depth: 2
+2026-10-26T13:15:59.7047020Z   persist-credentials: true
+2026-10-26T13:15:59.7049320Z   sparse-checkout: shell.nix
+tools/nix/
+
+2026-10-26T13:15:59.7051870Z   sparse-checkout-cone-mode: false
+2026-10-26T13:15:59.7054180Z   repository: nodejs/node
+2026-10-26T13:15:59.7075200Z   token: ***
+2026-10-26T13:15:59.7077000Z   ssh-strict: true
+2026-10-26T13:15:59.7079260Z   ssh-user: git
+2026-10-26T13:15:59.7081250Z   clean: true
+2026-10-26T13:15:59.7083330Z   fetch-tags: false
+2026-10-26T13:15:59.7085480Z   show-progress: true
+2026-10-26T13:15:59.7087360Z   lfs: false
+2026-10-26T13:15:59.7089090Z   submodules: false
+2026-10-26T13:15:59.7091010Z   set-safe-directory: true
+2026-10-26T13:15:59.7093180Z   allow-unsafe-pr-checkout: false
+2026-10-26T13:15:59.7096530Z ##[endgroup]
+2026-10-26T13:16:00.0517110Z Syncing repository: nodejs/node
+2026-10-26T13:16:00.0522700Z ##[group]Getting Git version info
+2026-10-26T13:16:00.0525610Z Working directory is '/Users/runner/work/node/node'
+2026-10-26T13:16:00.0529850Z [command]/usr/local/bin/git version
+2026-10-26T13:16:00.0597970Z git version 2.55.0
+2026-10-26T13:16:00.0737250Z ##[endgroup]
+2026-10-26T13:16:00.0797940Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/f9276bab-5b5b-4d1d-910f-5ce70f50d3e9/.gitconfig'
+2026-10-26T13:16:00.0814170Z Temporarily overriding HOME='/Users/runner/work/_temp/f9276bab-5b5b-4d1d-910f-5ce70f50d3e9' before making global git config changes
+2026-10-26T13:16:00.0821130Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:16:00.0828870Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/node/node
+2026-10-26T13:16:00.1027870Z Deleting the contents of '/Users/runner/work/node/node'
+2026-10-26T13:16:00.1037420Z ##[group]Determining repository object format
+2026-10-26T13:16:00.1041590Z ##[endgroup]
+2026-10-26T13:16:00.1075390Z ##[group]Initializing the repository
+2026-10-26T13:16:00.1175050Z [command]/usr/local/bin/git init /Users/runner/work/node/node
+2026-10-26T13:16:00.1275210Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-26T13:16:00.1367670Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-26T13:16:00.1378060Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-26T13:16:00.1387920Z hint: call:
+2026-10-26T13:16:00.1389810Z hint:
+2026-10-26T13:16:00.1396160Z hint: 	git config --global init.defaultBranch <name>
+2026-10-26T13:16:00.1403290Z hint:
+2026-10-26T13:16:00.1411540Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-26T13:16:00.1417920Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-26T13:16:00.1421380Z hint:
+2026-10-26T13:16:00.1423920Z hint: 	git branch -m <name>
+2026-10-26T13:16:00.1425970Z hint:
+2026-10-26T13:16:00.1428760Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-26T13:16:00.1433900Z Initialized empty Git repository in /Users/runner/work/node/node/.git/
+2026-10-26T13:16:00.1441560Z [command]/usr/local/bin/git remote add origin https://github.com/nodejs/node
+2026-10-26T13:16:00.1465580Z ##[endgroup]
+2026-10-26T13:16:00.1471240Z ##[group]Disabling automatic garbage collection
+2026-10-26T13:16:00.1476360Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-10-26T13:16:00.1597420Z ##[endgroup]
+2026-10-26T13:16:00.1600610Z ##[group]Setting up auth
+2026-10-26T13:16:00.1606910Z Removing SSH command configuration
+2026-10-26T13:16:00.1610970Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:16:00.1756730Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:16:00.4046670Z Removing HTTP extra header
+2026-10-26T13:16:00.4102380Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:16:00.4147060Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:16:00.6313350Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:16:00.6365100Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:16:00.6582110Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:16:00.8616040Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-c0cca7ae-16e2-4cec-996b-28e2122a4426.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-26T13:16:01.0719010Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/node/node/.git.path /Users/runner/work/_temp/git-credentials-c0cca7ae-16e2-4cec-996b-28e2122a4426.config
+2026-10-26T13:16:01.0937430Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/node/node/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-c0cca7ae-16e2-4cec-996b-28e2122a4426.config
+2026-10-26T13:16:01.1230410Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c0cca7ae-16e2-4cec-996b-28e2122a4426.config
+2026-10-26T13:16:01.1305390Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c0cca7ae-16e2-4cec-996b-28e2122a4426.config
+2026-10-26T13:16:01.1400710Z ##[endgroup]
+2026-10-26T13:16:01.1416280Z ##[group]Fetching the repository
+2026-10-26T13:16:01.1455630Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +26c41ee192f8d2df5ce178a224c906d370af9432:refs/remotes/pull/65794/merge
+2026-10-26T13:16:02.0602140Z From https://github.com/nodejs/node
+2026-10-26T13:16:02.0604350Z  * [new ref]         26c41ee192f8d2df5ce178a224c906d370af9432 -> pull/65794/merge
+2026-10-26T13:16:02.0607860Z ##[endgroup]
+2026-10-26T13:16:02.0609030Z ##[group]Determining the checkout info
+2026-10-26T13:16:02.0610000Z ##[endgroup]
+2026-10-26T13:16:02.0611360Z ##[group]Setting up sparse checkout
+2026-10-26T13:16:02.0613590Z [command]/usr/local/bin/git config core.sparseCheckout true
+2026-10-26T13:16:02.0723970Z [command]/usr/local/bin/git rev-parse --git-path info/sparse-checkout
+2026-10-26T13:16:02.0820630Z .git/info/sparse-checkout
+2026-10-26T13:16:02.0832670Z ##[endgroup]
+2026-10-26T13:16:02.0833570Z ##[group]Checking out the ref
+2026-10-26T13:16:02.0838640Z [command]/usr/local/bin/git checkout --progress --force refs/remotes/pull/65794/merge
+2026-10-26T13:16:03.3718210Z Updating files:   7% (1/14)
+2026-10-26T13:16:03.3726180Z Updating files:  14% (2/14)
+2026-10-26T13:16:03.3728080Z Updating files:  21% (3/14)
+2026-10-26T13:16:03.3732850Z Updating files:  28% (4/14)
+2026-10-26T13:16:03.3742550Z Updating files:  35% (5/14)
+2026-10-26T13:16:03.3748100Z Updating files:  42% (6/14)
+2026-10-26T13:16:03.3752150Z Updating files:  50% (7/14)
+2026-10-26T13:16:03.3753640Z Updating files:  57% (8/14)
+2026-10-26T13:16:03.3755060Z Updating files:  64% (9/14)
+2026-10-26T13:16:03.3756570Z Updating files:  71% (10/14)
+2026-10-26T13:16:03.3758580Z Updating files:  78% (11/14)
+2026-10-26T13:16:03.3760160Z Updating files:  85% (12/14)
+2026-10-26T13:16:03.3761940Z Updating files:  92% (13/14)
+2026-10-26T13:16:03.3763370Z Updating files: 100% (14/14)
+2026-10-26T13:16:03.3764820Z Updating files: 100% (14/14), done.
+2026-10-26T13:16:03.4509360Z HEAD is now at 26c41ee Merge 75f32cb7ed53975625e5a8c57b6b0bced739e7d2 into ba3c34a93ac3e21eb15560d8ced6be13106ea373
+2026-10-26T13:16:03.4658670Z ##[endgroup]
+2026-10-26T13:16:03.4679880Z [command]/usr/local/bin/git log -1 --format=%H
+2026-10-26T13:16:03.4789340Z 26c41ee192f8d2df5ce178a224c906d370af9432
+2026-10-26T13:16:03.5176730Z ##[group]Run cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24
+2026-10-26T13:16:03.5177580Z with:
+2026-10-26T13:16:03.5178140Z   extra_nix_config: sandbox = true
+2026-10-26T13:16:03.5178640Z   enable_kvm: true
+2026-10-26T13:16:03.5179030Z   set_as_trusted_user: true
+2026-10-26T13:16:03.5179450Z ##[endgroup]
+2026-10-26T13:16:03.5279330Z ##[start-action display=Run ${GITHUB_ACTION_PATH}/install-nix.sh;id=__cachix_install-nix-action.__run]
+2026-10-26T13:16:03.5384010Z ##[group]Run ${GITHUB_ACTION_PATH}/install-nix.sh
+2026-10-26T13:16:03.5384770Z [36;1m${GITHUB_ACTION_PATH}/install-nix.sh[0m
+2026-10-26T13:16:03.5459640Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-26T13:16:03.5460310Z env:
+2026-10-26T13:16:03.5460720Z   INPUT_EXTRA_NIX_CONFIG: sandbox = true
+2026-10-26T13:16:03.5461260Z   INPUT_GITHUB_ACCESS_TOKEN: 
+2026-10-26T13:16:03.5461720Z   INPUT_INSTALL_OPTIONS: 
+2026-10-26T13:16:03.5462350Z   INPUT_INSTALL_URL: 
+2026-10-26T13:16:03.5462860Z   INPUT_NIX_PATH: 
+2026-10-26T13:16:03.5463250Z   INPUT_ENABLE_KVM: true
+2026-10-26T13:16:03.5463710Z   INPUT_SET_AS_TRUSTED_USER: true
+2026-10-26T13:16:03.5469130Z   GITHUB_TOKEN: ***
+2026-10-26T13:16:03.5469620Z ##[endgroup]
+2026-10-26T13:16:03.5842500Z ##[group]Installing Nix
+2026-10-26T13:16:03.7497690Z installer options: --no-channel-add --nix-extra-conf-file /var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmp.SstECqmEDX/nix.conf --daemon --daemon-user-count 8
+2026-10-26T13:16:03.7880270Z * Host releases.nixos.org:443 was resolved.
+2026-10-26T13:16:03.7882390Z * IPv6: (none)
+2026-10-26T13:16:03.7883870Z * IPv4: 151.101.193.91, 151.101.1.91, 151.101.129.91, 151.101.65.91
+2026-10-26T13:16:03.7884630Z *   Trying 151.101.193.91:443...
+2026-10-26T13:16:03.7926890Z * ALPN: curl offers h2,http/1.1
+2026-10-26T13:16:03.7942270Z } [5 bytes data]
+2026-10-26T13:16:03.7943810Z * TLSv1.3 (OUT), TLS handshake, Client hello (1):
+2026-10-26T13:16:03.7945310Z } [1562 bytes data]
+2026-10-26T13:16:03.7949910Z * SSL Trust Anchors:
+2026-10-26T13:16:03.7952630Z *   Native: Apple SecTrust
+2026-10-26T13:16:03.8074770Z *   OpenSSL default paths (fallback)
+2026-10-26T13:16:03.8075610Z { [5 bytes data]
+2026-10-26T13:16:03.8076210Z * TLSv1.3 (IN), TLS handshake, Server hello (2):
+2026-10-26T13:16:03.8077110Z { [1210 bytes data]
+2026-10-26T13:16:03.8077940Z * TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+2026-10-26T13:16:03.8078700Z { [1 bytes data]
+2026-10-26T13:16:03.8079830Z * TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+2026-10-26T13:16:03.8080560Z { [19 bytes data]
+2026-10-26T13:16:03.8081400Z * TLSv1.3 (IN), TLS handshake, Certificate (11):
+2026-10-26T13:16:03.8082100Z { [4081 bytes data]
+2026-10-26T13:16:03.8088090Z * TLSv1.3 (IN), TLS handshake, CERT verify (15):
+2026-10-26T13:16:03.8089550Z { [264 bytes data]
+2026-10-26T13:16:03.8090110Z * TLSv1.3 (IN), TLS handshake, Finished (20):
+2026-10-26T13:16:03.8090730Z { [36 bytes data]
+2026-10-26T13:16:03.8091360Z * TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+2026-10-26T13:16:03.8092090Z } [1 bytes data]
+2026-10-26T13:16:03.8092640Z * TLSv1.3 (OUT), TLS handshake, Finished (20):
+2026-10-26T13:16:03.8093350Z } [36 bytes data]
+2026-10-26T13:16:03.8094190Z * SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519MLKEM768 / RSASSA-PSS
+2026-10-26T13:16:03.8095500Z * ALPN: server accepted h2
+2026-10-26T13:16:03.8096420Z * Server certificate:
+2026-10-26T13:16:03.8097010Z *   subject: CN=releases.nixos.org
+2026-10-26T13:16:03.8097620Z *   start date: Sep  9 22:18:06 2026 GMT
+2026-10-26T13:16:03.8098680Z *   expire date: Dec  8 22:18:05 2026 GMT
+2026-10-26T13:16:03.8100040Z *   issuer: C=US; O=Let's Encrypt; CN=YR1
+2026-10-26T13:16:03.8101670Z *   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+2026-10-26T13:16:03.8103330Z *   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+2026-10-26T13:16:03.8106300Z *   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+2026-10-26T13:16:03.8107830Z *   Certificate level 3: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+2026-10-26T13:16:03.8109150Z *   subjectAltName: "releases.nixos.org" matches cert's "releases.nixos.org"
+2026-10-26T13:16:03.8110020Z * OpenSSL verify result: 0
+2026-10-26T13:16:03.8110760Z * SSL certificate verified via OpenSSL.
+2026-10-26T13:16:03.8112960Z * Established connection to releases.nixos.org (151.101.193.91 port 443) from 192.168.64.2 port 49168 
+2026-10-26T13:16:03.8114420Z * using HTTP/2
+2026-10-26T13:16:03.8115730Z * [HTTP/2] [1] OPENED stream for https://releases.nixos.org/nix/nix-2.35.2/install
+2026-10-26T13:16:03.8117610Z * [HTTP/2] [1] [:method: GET]
+2026-10-26T13:16:03.8118270Z * [HTTP/2] [1] [:scheme: https]
+2026-10-26T13:16:03.8119060Z * [HTTP/2] [1] [:authority: releases.nixos.org]
+2026-10-26T13:16:03.8120150Z * [HTTP/2] [1] [:path: /nix/nix-2.35.2/install]
+2026-10-26T13:16:03.8121090Z * [HTTP/2] [1] [user-agent: curl/8.21.0]
+2026-10-26T13:16:03.8121740Z * [HTTP/2] [1] [accept: */*]
+2026-10-26T13:16:03.8122380Z } [5 bytes data]
+2026-10-26T13:16:03.8123040Z > GET /nix/nix-2.35.2/install HTTP/2
+2026-10-26T13:16:03.8123630Z > Host: releases.nixos.org
+2026-10-26T13:16:03.8124280Z > User-Agent: curl/8.21.0
+2026-10-26T13:16:03.8124780Z > Accept: */*
+2026-10-26T13:16:03.8125190Z > 
+2026-10-26T13:16:03.8125610Z * Request completely sent off
+2026-10-26T13:16:03.8128750Z { [5 bytes data]
+2026-10-26T13:16:03.8130680Z * TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+2026-10-26T13:16:03.8132350Z { [201 bytes data]
+2026-10-26T13:16:03.8133020Z < HTTP/2 200 
+2026-10-26T13:16:03.8133530Z < last-modified: Wed, 12 Aug 2026 22:06:45 GMT
+2026-10-26T13:16:03.8134190Z < etag: "9f08ad80caddcb58f53e8551ff155b13"
+2026-10-26T13:16:03.8134870Z < x-amz-server-side-encryption: AES256
+2026-10-26T13:16:03.8135490Z < content-type: text/plain
+2026-10-26T13:16:03.8135990Z < server: AmazonS3
+2026-10-26T13:16:03.8136470Z < via: 1.1 varnish, 1.1 varnish
+2026-10-26T13:16:03.8137040Z < access-control-allow-origin: *
+2026-10-26T13:16:03.8137620Z < accept-ranges: bytes
+2026-10-26T13:16:03.8138130Z < date: Mon, 26 Oct 2026 13:16:04 GMT
+2026-10-26T13:16:03.8138670Z < age: 104518
+2026-10-26T13:16:03.8139420Z < x-served-by: cache-dub4323-DUB, cache-iad-kiad7000191-IAD
+2026-10-26T13:16:03.8140990Z < x-cache: HIT, HIT
+2026-10-26T13:16:03.8141500Z < x-cache-hits: 2, 10
+2026-10-26T13:16:03.8142350Z < content-length: 4499
+2026-10-26T13:16:03.8143000Z < 
+2026-10-26T13:16:03.8144250Z { [1120 bytes data]
+2026-10-26T13:16:03.8145050Z * Connection #0 to host releases.nixos.org:443 left intact
+2026-10-26T13:16:03.8408070Z downloading Nix 2.35.2 binary tarball for x86_64-darwin from 'https://releases.nixos.org/nix/nix-2.35.2/nix-2.35.2-x86_64-darwin.tar.xz' to '/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/nix-binary-tarball-unpack.XXXXXXXXXX.RMDQyh4yrB'...
+2026-10-26T13:16:03.8857510Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-10-26T13:16:03.8858730Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-10-26T13:16:03.8859330Z 
+2026-10-26T13:16:04.0443460Z   0      0   0      0   0      0      0      0                              0
+2026-10-26T13:16:04.0446060Z 100 18.89M 100 18.89M   0      0 104.0M      0                              0
+2026-10-26T13:16:04.0447810Z 100 18.89M 100 18.89M   0      0 103.9M      0                              0
+2026-10-26T13:16:04.0449630Z 100 18.89M 100 18.89M   0      0 103.9M      0                              0
+2026-10-26T13:16:06.2960840Z [1;31mSwitching to the Multi-user Installer[0m
+2026-10-26T13:16:06.3850650Z [32mWelcome to the Multi-User Nix Installation
+2026-10-26T13:16:06.3940570Z [0m
+2026-10-26T13:16:06.3946150Z This installation tool will set up your computer with the Nix package
+2026-10-26T13:16:06.3947100Z manager. This will happen in a few stages:
+2026-10-26T13:16:06.3950100Z 
+2026-10-26T13:16:06.3952920Z 1. Make sure your computer doesn't already have Nix. If it does, I
+2026-10-26T13:16:06.3956470Z    will show you instructions on how to clean up your old install.
+[... 722 lines removed by TriageCore ...]
+2026-10-26T13:16:03.1151800Z { [122 bytes data]
+2026-10-26T13:16:03.1153620Z * (304) (IN), TLS handshake, Unknown (8):
+2026-10-26T13:16:03.1154050Z { [19 bytes data]
+2026-10-26T13:16:03.1154500Z * (304) (IN), TLS handshake, Certificate (11):
+2026-10-26T13:16:03.1154900Z { [4081 bytes data]
+2026-10-26T13:16:03.1165880Z * (304) (IN), TLS handshake, CERT verify (15):
+2026-10-26T13:16:03.1167930Z { [264 bytes data]
+2026-10-26T13:16:03.1168720Z * (304) (IN), TLS handshake, Finished (20):
+2026-10-26T13:16:03.1169070Z { [36 bytes data]
+2026-10-26T13:16:03.1169420Z * (304) (OUT), TLS handshake, Finished (20):
+2026-10-26T13:16:03.1169750Z } [36 bytes data]
+2026-10-26T13:16:03.1170190Z * SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+2026-10-26T13:16:03.1170830Z * ALPN: server accepted h2
+2026-10-26T13:16:03.1171230Z * Server certificate:
+2026-10-26T13:16:03.1172710Z *  subject: CN=releases.nixos.org
+2026-10-26T13:16:03.1173470Z *  start date: Sep  9 22:18:06 2026 GMT
+2026-10-26T13:16:03.1174170Z *  expire date: Dec  8 22:18:05 2026 GMT
+2026-10-26T13:16:03.1175260Z *  subjectAltName: host "releases.nixos.org" matched cert's "releases.nixos.org"
+2026-10-26T13:16:03.1176270Z *  issuer: C=US; O=Let's Encrypt; CN=YR1
+2026-10-26T13:16:03.1177120Z *  SSL certificate verify ok.
+2026-10-26T13:16:03.1177750Z * using HTTP/2
+2026-10-26T13:16:03.1178620Z * [HTTP/2] [1] OPENED stream for https://releases.nixos.org/nix/nix-2.35.2/install
+2026-10-26T13:16:03.1179340Z * [HTTP/2] [1] [:method: GET]
+2026-10-26T13:16:03.1179630Z * [HTTP/2] [1] [:scheme: https]
+2026-10-26T13:16:03.1179910Z * [HTTP/2] [1] [:authority: releases.nixos.org]
+2026-10-26T13:16:03.1180260Z * [HTTP/2] [1] [:path: /nix/nix-2.35.2/install]
+2026-10-26T13:16:03.1180540Z * [HTTP/2] [1] [user-agent: curl/8.7.1]
+2026-10-26T13:16:03.1181600Z * [HTTP/2] [1] [accept: */*]
+2026-10-26T13:16:03.1181980Z > GET /nix/nix-2.35.2/install HTTP/2
+2026-10-26T13:16:03.1182310Z > Host: releases.nixos.org
+2026-10-26T13:16:03.1182530Z > User-Agent: curl/8.7.1
+2026-10-26T13:16:03.1182740Z > Accept: */*
+2026-10-26T13:16:03.1182920Z > 
+2026-10-26T13:16:03.1183260Z * Request completely sent off
+2026-10-26T13:16:03.1202560Z < HTTP/2 200 
+2026-10-26T13:16:03.1202830Z < last-modified: Wed, 12 Aug 2026 22:06:45 GMT
+2026-10-26T13:16:03.1203310Z < etag: "9f08ad80caddcb58f53e8551ff155b13"
+2026-10-26T13:16:03.1203630Z < x-amz-server-side-encryption: AES256
+2026-10-26T13:16:03.1203890Z < content-type: text/plain
+2026-10-26T13:16:03.1204130Z < server: AmazonS3
+2026-10-26T13:16:03.1204330Z < via: 1.1 varnish, 1.1 varnish
+2026-10-26T13:16:03.1204580Z < access-control-allow-origin: *
+2026-10-26T13:16:03.1204820Z < accept-ranges: bytes
+2026-10-26T13:16:03.1205040Z < date: Mon, 26 Oct 2026 13:16:03 GMT
+2026-10-26T13:16:03.1205270Z < age: 18037
+2026-10-26T13:16:03.1205520Z < x-served-by: cache-dub4323-DUB, cache-sjc10081-SJC
+2026-10-26T13:16:03.1205800Z < x-cache: HIT, HIT
+2026-10-26T13:16:03.1205990Z < x-cache-hits: 14, 1
+2026-10-26T13:16:03.1206200Z < content-length: 4499
+2026-10-26T13:16:03.1206390Z < 
+2026-10-26T13:16:03.1206560Z { [1369 bytes data]
+2026-10-26T13:16:03.1207620Z * Connection #0 to host releases.nixos.org left intact
+2026-10-26T13:16:03.1384490Z downloading Nix 2.35.2 binary tarball for aarch64-darwin from 'https://releases.nixos.org/nix/nix-2.35.2/nix-2.35.2-aarch64-darwin.tar.xz' to '/var/folders/n6/hn37q6pj7sj_9dmqqc2113800000gn/T/nix-binary-tarball-unpack.XXXXXXXXXX.Y0Nic3dkJq'...
+2026-10-26T13:16:03.1527870Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-10-26T13:16:03.1528640Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-10-26T13:16:03.3290720Z 
+2026-10-26T13:16:03.3291190Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-10-26T13:16:03.3393590Z 100 17.6M  100 17.6M    0     0   104M      0 --:--:-- --:--:-- --:--:--  105M
+2026-10-26T13:16:06.2705510Z [1;31mSwitching to the Multi-user Installer[0m
+2026-10-26T13:16:06.3439990Z [32mWelcome to the Multi-User Nix Installation
+2026-10-26T13:16:06.3526250Z [0m
+2026-10-26T13:16:06.3530350Z This installation tool will set up your computer with the Nix package
+2026-10-26T13:16:06.3530810Z manager. This will happen in a few stages:
+2026-10-26T13:16:06.3531030Z 
+2026-10-26T13:16:06.3531190Z 1. Make sure your computer doesn't already have Nix. If it does, I
+2026-10-26T13:16:06.3531590Z    will show you instructions on how to clean up your old install.
+2026-10-26T13:16:06.3531830Z 
+2026-10-26T13:16:06.3532070Z 2. Show you what I am going to install and where. Then I will ask
+2026-10-26T13:16:06.3532400Z    if you are ready to continue.
+2026-10-26T13:16:06.3532570Z 
+2026-10-26T13:16:06.3533010Z 3. Create the system users [34m(uids [351..356])[0m and groups [34m(gid 350)[0m
+2026-10-26T13:16:06.3533450Z    that the Nix daemon uses to run builds. To create system users
+2026-10-26T13:16:06.3533780Z    in a different range, exit and run this tool again with
+2026-10-26T13:16:06.3534120Z    NIX_FIRST_BUILD_UID set.
+2026-10-26T13:16:06.3534310Z 
+2026-10-26T13:16:06.3534430Z 4. Perform the basic installation of the Nix files daemon.
+2026-10-26T13:16:06.3534660Z 
+2026-10-26T13:16:06.3534860Z 5. Configure your shell to import special Nix Profile files, so you
+2026-10-26T13:16:06.3535200Z    can use Nix.
+2026-10-26T13:16:06.3535310Z 
+2026-10-26T13:16:06.3535410Z 6. Start the Nix daemon.
+2026-10-26T13:16:06.3535540Z 
+2026-10-26T13:16:06.3535820Z [32m[4;32mWould you like to see a more detailed list of what I will do?
+2026-10-26T13:16:06.3536210Z [0mNo TTY, assuming you would say yes :)
+2026-10-26T13:16:06.3582280Z 
+2026-10-26T13:16:06.3585110Z I will:
+2026-10-26T13:16:06.3585400Z 
+2026-10-26T13:16:06.3586220Z  - make sure your computer doesn't already have Nix files
+2026-10-26T13:16:06.3587170Z    (if it does, I will tell you how to clean them up.)
+2026-10-26T13:16:06.3589210Z  - create local users (see the list above for the users I'll make)
+2026-10-26T13:16:06.3590080Z  - create a local group (nixbld)
+2026-10-26T13:16:06.3590680Z  - install Nix in /nix
+2026-10-26T13:16:06.3591260Z  - create a configuration file in /etc/nix
+2026-10-26T13:16:06.3592250Z  - set up the "default profile" by creating some Nix-related files in
+2026-10-26T13:16:06.3593030Z    /var/root
+2026-10-26T13:16:06.3628350Z  - back up /etc/bashrc to /etc/bashrc.backup-before-nix
+2026-10-26T13:16:06.3628880Z  - update /etc/bashrc to include some Nix configuration
+2026-10-26T13:16:06.3685310Z  - back up /etc/zshrc to /etc/zshrc.backup-before-nix
+2026-10-26T13:16:06.3685860Z  - update /etc/zshrc to include some Nix configuration
+2026-10-26T13:16:06.3688890Z  - create a Nix volume and a LaunchDaemon to mount it
+2026-10-26T13:16:06.3690090Z  - create a LaunchDaemon (at /Library/LaunchDaemons/org.nixos.nix-daemon.plist) for nix-daemon
+2026-10-26T13:16:06.3690940Z 
+2026-10-26T13:16:06.3691620Z [32m[4;32mReady to continue?
+2026-10-26T13:16:06.3692400Z [0mNo TTY, assuming you would say yes :)
+2026-10-26T13:16:06.3749190Z 
+2026-10-26T13:16:06.3750580Z [34m---- let's talk about sudo -----------------------------------------------------
+2026-10-26T13:16:06.3793630Z [0mThis script is going to call sudo a lot. Normally, it would show you
+2026-10-26T13:16:06.3794940Z exactly what commands it is running and why. However, the script is
+2026-10-26T13:16:06.3795850Z run in a headless fashion, like this:
+2026-10-26T13:16:06.3796330Z 
+2026-10-26T13:16:06.3796770Z   $ curl -L https://nixos.org/nix/install | sh
+2026-10-26T13:16:06.3797310Z 
+2026-10-26T13:16:06.3797660Z or maybe in a CI pipeline. Because of that, I'm going to skip the
+2026-10-26T13:16:06.3798500Z verbose output in the interest of brevity.
+2026-10-26T13:16:06.3798940Z 
+2026-10-26T13:16:06.3799140Z If you would like to
+2026-10-26T13:16:06.3799620Z see the output, try like this:
+2026-10-26T13:16:06.3799970Z 
+2026-10-26T13:16:06.3800380Z   $ curl -L -o install-nix https://nixos.org/nix/install
+2026-10-26T13:16:06.3801060Z   $ sh ./install-nix
+2026-10-26T13:16:06.3801360Z 
+2026-10-26T13:16:06.3801360Z 
+2026-10-26T13:16:06.3801770Z [32m~~> Fixing any leftover Nix volume state
+2026-10-26T13:16:06.3832440Z [0mBefore I try to install, I'll check for any existing Nix volume config
+2026-10-26T13:16:06.3832980Z and ask for your permission to remove it (so that the installer can
+2026-10-26T13:16:06.3833660Z start fresh). I'll also ask for permission to fix any issues I spot.
+2026-10-26T13:16:06.4139800Z 
+2026-10-26T13:16:06.4141170Z [32m~~> Checking for artifacts of previous installs
+2026-10-26T13:16:06.4183210Z [0mBefore I try to install, I'll check for signs Nix already is or has
+2026-10-26T13:16:06.4184440Z been installed on this system.
+2026-10-26T13:16:06.4333520Z 
+2026-10-26T13:16:06.4334910Z [34m---- Nix config report ---------------------------------------------------------
+2026-10-26T13:16:06.4336310Z [0m[1m        Temp Dir[0m:	/var/folders/n6/hn37q6pj7sj_9dmqqc2113800000gn/T/tmp.XnWyOzAFJp
+2026-10-26T13:16:06.4337600Z [1m        Nix Root[0m:	/nix
+2026-10-26T13:16:06.4338330Z [1m     Build Users[0m:	6
+2026-10-26T13:16:06.4339170Z [1m  Build Group ID[0m:	350
+2026-10-26T13:16:06.4339960Z [1mBuild Group Name[0m:	nixbld
+2026-10-26T13:16:06.4340420Z 
+2026-10-26T13:16:06.4340870Z [4;34mbuild users:
+2026-10-26T13:16:06.4341650Z [0m[1m    Username[0m:	UID
+2026-10-26T13:16:06.4419080Z [1m     _nixbld1[0m:	351
+2026-10-26T13:16:06.4439390Z [1m     _nixbld2[0m:	352
+2026-10-26T13:16:06.4460320Z [1m     _nixbld3[0m:	353
+2026-10-26T13:16:06.4475240Z [1m     _nixbld4[0m:	354
+2026-10-26T13:16:06.4490780Z [1m     _nixbld5[0m:	355
+2026-10-26T13:16:06.4511950Z [1m     _nixbld6[0m:	356
+2026-10-26T13:16:06.4512260Z 
+2026-10-26T13:16:06.4512560Z [32m[4;32mReady to continue?
+2026-10-26T13:16:06.4512920Z [0mNo TTY, assuming you would say yes :)
+2026-10-26T13:16:06.4563070Z 
+2026-10-26T13:16:06.4565850Z [34m---- Preparing a Nix volume ----------------------------------------------------
+2026-10-26T13:16:06.4603640Z [0m    Nix traditionally stores its data in the root directory /nix, but
+2026-10-26T13:16:06.4605310Z     macOS now (starting in 10.15 Catalina) has a read-only root directory.
+2026-10-26T13:16:06.4606870Z     To support Nix, I will create a volume and configure macOS to mount it
+2026-10-26T13:16:06.4608120Z     at /nix.
+2026-10-26T13:16:06.4655150Z 
+2026-10-26T13:16:06.4656320Z [32m~~> Configuring /etc/synthetic.conf to make a mount-point at /nix
+2026-10-26T13:16:06.5676430Z [0m
+2026-10-26T13:16:06.5677250Z [32m~~> Creating a Nix volume
+2026-10-26T13:16:07.2949750Z [0mdisk2s7 was already unmounted
+2026-10-26T13:16:07.3049220Z 
+2026-10-26T13:16:07.3050120Z [32m~~> Configuring /etc/fstab to specify volume mount options
+2026-10-26T13:16:07.5020260Z [0m
+2026-10-26T13:16:07.5021210Z [32m~~> Configuring LaunchDaemon to mount 'Nix Store'
+2026-10-26T13:16:17.9783450Z 
+2026-10-26T13:16:17.9784830Z [32m~~> Setting up the build group nixbld
+2026-10-26T13:16:18.0305330Z [0m[1m            Created[0m:	Yes
+2026-10-26T13:16:18.0379300Z 
+2026-10-26T13:16:18.0380410Z [32m~~> Setting up the build user _nixbld1
+2026-10-26T13:16:18.1226080Z [0m[1m           Created[0m:	Yes
+2026-10-26T13:16:18.2076250Z [1m            Hidden[0m:	Yes
+2026-10-26T13:16:18.2679850Z [1m    Home Directory[0m:	/var/empty
+2026-10-26T13:16:18.3328710Z [1m              Note[0m:	Nix build user 1
+2026-10-26T13:16:18.3858540Z [1m   Logins Disabled[0m:	Yes
+2026-10-26T13:16:18.4313900Z [1m  Member of nixbld[0m:	Yes
+2026-10-26T13:16:18.4874290Z [1m    PrimaryGroupID[0m:	350
+2026-10-26T13:16:18.4888250Z 
+2026-10-26T13:16:18.4888900Z [32m~~> Setting up the build user _nixbld2
+2026-10-26T13:16:18.5475070Z [0m[1m           Created[0m:	Yes
+2026-10-26T13:16:18.6118300Z [1m            Hidden[0m:	Yes
+2026-10-26T13:16:18.6635470Z [1m    Home Directory[0m:	/var/empty
+2026-10-26T13:16:18.7422840Z [1m              Note[0m:	Nix build user 2
+2026-10-26T13:16:18.8047220Z [1m   Logins Disabled[0m:	Yes
+2026-10-26T13:16:18.8440740Z [1m  Member of nixbld[0m:	Yes
+2026-10-26T13:16:18.9067850Z [1m    PrimaryGroupID[0m:	350
+2026-10-26T13:16:18.9081820Z 
+2026-10-26T13:16:18.9082920Z [32m~~> Setting up the build user _nixbld3
+2026-10-26T13:16:18.9949940Z [0m[1m           Created[0m:	Yes
+2026-10-26T13:16:19.0766590Z [1m            Hidden[0m:	Yes
+2026-10-26T13:16:19.1375210Z [1m    Home Directory[0m:	/var/empty
+2026-10-26T13:16:19.2019890Z [1m              Note[0m:	Nix build user 3
+2026-10-26T13:16:19.2545600Z [1m   Logins Disabled[0m:	Yes
+2026-10-26T13:16:19.2983840Z [1m  Member of nixbld[0m:	Yes
+2026-10-26T13:16:19.3551830Z [1m    PrimaryGroupID[0m:	350
+2026-10-26T13:16:19.3566970Z 
+2026-10-26T13:16:19.3567920Z [32m~~> Setting up the build user _nixbld4
+2026-10-26T13:16:19.4174160Z [0m[1m           Created[0m:	Yes
+2026-10-26T13:16:19.4875090Z [1m            Hidden[0m:	Yes
+2026-10-26T13:16:19.5449600Z [1m    Home Directory[0m:	/var/empty
+2026-10-26T13:16:19.6149760Z [1m              Note[0m:	Nix build user 4
+2026-10-26T13:16:19.6625040Z [1m   Logins Disabled[0m:	Yes
+2026-10-26T13:16:19.7064670Z [1m  Member of nixbld[0m:	Yes
+2026-10-26T13:16:19.7706720Z [1m    PrimaryGroupID[0m:	350
+2026-10-26T13:16:19.7722680Z 
+2026-10-26T13:16:19.7723620Z [32m~~> Setting up the build user _nixbld5
+2026-10-26T13:16:19.8296910Z [0m[1m           Created[0m:	Yes
+2026-10-26T13:16:19.8917410Z [1m            Hidden[0m:	Yes
+2026-10-26T13:16:19.9430860Z [1m    Home Directory[0m:	/var/empty
+2026-10-26T13:16:20.0084320Z [1m              Note[0m:	Nix build user 5
+2026-10-26T13:16:20.0672480Z [1m   Logins Disabled[0m:	Yes
+2026-10-26T13:16:20.1100870Z [1m  Member of nixbld[0m:	Yes
+2026-10-26T13:16:20.1712150Z [1m    PrimaryGroupID[0m:	350
+2026-10-26T13:16:20.1763810Z 
+2026-10-26T13:16:20.1768120Z [32m~~> Setting up the build user _nixbld6
+2026-10-26T13:16:20.2303970Z [0m[1m           Created[0m:	Yes
+2026-10-26T13:16:20.2878110Z [1m            Hidden[0m:	Yes
+2026-10-26T13:16:20.3570150Z [1m    Home Directory[0m:	/var/empty
+2026-10-26T13:16:20.4043360Z [1m              Note[0m:	Nix build user 6
+2026-10-26T13:16:20.4620670Z [1m   Logins Disabled[0m:	Yes
+2026-10-26T13:16:20.5054490Z [1m  Member of nixbld[0m:	Yes
+2026-10-26T13:16:20.5675180Z [1m    PrimaryGroupID[0m:	350
+2026-10-26T13:16:20.5676980Z 
+2026-10-26T13:16:20.5681960Z [32m~~> Setting up the basic directory structure
+2026-10-26T13:16:20.6206160Z [0minstall: mkdir /nix/var
+2026-10-26T13:16:20.6206560Z install: mkdir /nix/var/log
+2026-10-26T13:16:20.6207010Z install: mkdir /nix/var/log/nix
+2026-10-26T13:16:20.6207460Z install: mkdir /nix/var/log/nix/drvs
+2026-10-26T13:16:20.6207790Z install: mkdir /nix/var/nix
+2026-10-26T13:16:20.6209300Z install: mkdir /nix/var/nix/db
+2026-10-26T13:16:20.6210220Z install: mkdir /nix/var/nix/gcroots
+2026-10-26T13:16:20.6211180Z install: mkdir /nix/var/nix/profiles
+2026-10-26T13:16:20.6212140Z install: mkdir /nix/var/nix/temproots
+2026-10-26T13:16:20.6212980Z install: mkdir /nix/var/nix/userpool
+2026-10-26T13:16:20.6213840Z install: mkdir /nix/var/nix/daemon-socket
+2026-10-26T13:16:20.6214710Z install: mkdir /nix/var/nix/gcroots/per-user
+2026-10-26T13:16:20.6217610Z install: mkdir /nix/var/nix/profiles/per-user
+2026-10-26T13:16:20.6414840Z install: mkdir /nix/store
+2026-10-26T13:16:20.6596260Z install: mkdir /etc/nix
+2026-10-26T13:16:20.6611560Z 
+2026-10-26T13:16:20.6612800Z [32m~~> Installing Nix
+2026-10-26T13:16:22.0919540Z [0m      Alright! We have our first nix at /nix/store/xbb13wrh7lv306phbapc006hfsscjd97-nix-2.35.2
+2026-10-26T13:16:23.0284020Z       Just finished getting the nix database ready.
+2026-10-26T13:16:23.0287780Z 
+2026-10-26T13:16:23.0288870Z [32m~~> Setting up shell profiles: /etc/bashrc /etc/profile.d/nix.sh /etc/zshrc /etc/bash.bashrc /etc/zsh/zshrc
+2026-10-26T13:16:23.0701770Z [0m
+2026-10-26T13:16:23.0702350Z # Nix
+2026-10-26T13:16:23.0703130Z if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+2026-10-26T13:16:23.0704290Z   . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+2026-10-26T13:16:23.0705050Z fi
+2026-10-26T13:16:23.0707080Z # End Nix
+2026-10-26T13:16:23.0707440Z 
+2026-10-26T13:16:23.0707790Z # System-wide .bashrc file for interactive bash(1) shells.
+2026-10-26T13:16:23.0710800Z if [ -z "$PS1" ]; then
+2026-10-26T13:16:23.0711400Z    return
+2026-10-26T13:16:23.0711890Z fi
+2026-10-26T13:16:23.0712160Z 
+2026-10-26T13:16:23.0712390Z PS1='\h:\W \u\$ '
+2026-10-26T13:16:23.0713030Z # Make bash check its window size after a process completes
+2026-10-26T13:16:23.0713900Z shopt -s checkwinsize
+2026-10-26T13:16:23.0714190Z 
+2026-10-26T13:16:23.0714560Z [ -r "/etc/bashrc_$TERM_PROGRAM" ] && . "/etc/bashrc_$TERM_PROGRAM"
+2026-10-26T13:16:23.1236380Z 
+2026-10-26T13:16:23.1236830Z # Nix
+2026-10-26T13:16:23.1237960Z if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+2026-10-26T13:16:23.1239770Z   . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+2026-10-26T13:16:23.1240910Z fi
+2026-10-26T13:16:23.1243390Z # End Nix
+2026-10-26T13:16:23.1245810Z 
+2026-10-26T13:16:23.1246100Z # System-wide profile for interactive zsh(1) shells.
+2026-10-26T13:16:23.1246460Z 
+2026-10-26T13:16:23.1246690Z # Setup user specific overrides for this in ~/.zshrc. See zshbuiltins(1)
+2026-10-26T13:16:23.1247170Z # and zshoptions(1) for more details.
+2026-10-26T13:16:23.1247470Z 
+2026-10-26T13:16:23.1247700Z # Correctly display UTF-8 with combining characters.  We'll assume UTF-8 if the
+2026-10-26T13:16:23.1248190Z # locale(1) binary is missing entirely.
+2026-10-26T13:16:23.1248690Z if [[ ! -x /usr/bin/locale ]] || [[ "$(locale LC_CTYPE)" == "UTF-8" ]]; then
+2026-10-26T13:16:23.1249140Z     setopt COMBINING_CHARS
+2026-10-26T13:16:23.1249410Z fi
+2026-10-26T13:16:23.1249530Z 
+2026-10-26T13:16:23.1249660Z # Disable the log builtin, so we don't conflict with /usr/bin/log
+2026-10-26T13:16:23.1249980Z disable log
+2026-10-26T13:16:23.1250110Z 
+2026-10-26T13:16:23.1250210Z # Save command history
+2026-10-26T13:16:23.1250960Z HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history
+2026-10-26T13:16:23.1251380Z HISTSIZE=2000
+2026-10-26T13:16:23.1253530Z SAVEHIST=1000
+2026-10-26T13:16:23.1253680Z 
+2026-10-26T13:16:23.1253810Z # Beep on error
+2026-10-26T13:16:23.1254050Z setopt BEEP
+2026-10-26T13:16:23.1254270Z 
+2026-10-26T13:16:23.1254450Z # Use keycodes (generated via zkbd) if present, otherwise fallback on
+2026-10-26T13:16:23.1254850Z # values from terminfo
+2026-10-26T13:16:23.1255110Z if [[ -r ${ZDOTDIR:-$HOME}/.zkbd/${TERM}-${VENDOR} ]] ; then
+2026-10-26T13:16:23.1255470Z     source ${ZDOTDIR:-$HOME}/.zkbd/${TERM}-${VENDOR}
+2026-10-26T13:16:23.1255740Z else
+2026-10-26T13:16:23.1255960Z     typeset -g -A key
+2026-10-26T13:16:23.1256100Z 
+2026-10-26T13:16:23.1256190Z     [[ -n "$terminfo[kf1]" ]] && key[F1]=$terminfo[kf1]
+2026-10-26T13:16:23.1256530Z     [[ -n "$terminfo[kf2]" ]] && key[F2]=$terminfo[kf2]
+2026-10-26T13:16:23.1256860Z     [[ -n "$terminfo[kf3]" ]] && key[F3]=$terminfo[kf3]
+2026-10-26T13:16:23.1257210Z     [[ -n "$terminfo[kf4]" ]] && key[F4]=$terminfo[kf4]
+2026-10-26T13:16:23.1257530Z     [[ -n "$terminfo[kf5]" ]] && key[F5]=$terminfo[kf5]
+2026-10-26T13:16:23.1257870Z     [[ -n "$terminfo[kf6]" ]] && key[F6]=$terminfo[kf6]
+2026-10-26T13:16:23.1258270Z     [[ -n "$terminfo[kf7]" ]] && key[F7]=$terminfo[kf7]
+2026-10-26T13:16:23.1258520Z     [[ -n "$terminfo[kf8]" ]] && key[F8]=$terminfo[kf8]
+2026-10-26T13:16:23.1259020Z     [[ -n "$terminfo[kf9]" ]] && key[F9]=$terminfo[kf9]
+2026-10-26T13:16:23.1259270Z     [[ -n "$terminfo[kf10]" ]] && key[F10]=$terminfo[kf10]
+2026-10-26T13:16:23.1259540Z     [[ -n "$terminfo[kf11]" ]] && key[F11]=$terminfo[kf11]
+2026-10-26T13:16:23.1259810Z     [[ -n "$terminfo[kf12]" ]] && key[F12]=$terminfo[kf12]
+2026-10-26T13:16:23.1260120Z     [[ -n "$terminfo[kf13]" ]] && key[F13]=$terminfo[kf13]
+2026-10-26T13:16:23.1260460Z     [[ -n "$terminfo[kf14]" ]] && key[F14]=$terminfo[kf14]
+2026-10-26T13:16:23.1260710Z     [[ -n "$terminfo[kf15]" ]] && key[F15]=$terminfo[kf15]
+2026-10-26T13:16:23.1261140Z     [[ -n "$terminfo[kf16]" ]] && key[F16]=$terminfo[kf16]
+2026-10-26T13:16:23.1261580Z     [[ -n "$terminfo[kf17]" ]] && key[F17]=$terminfo[kf17]
+2026-10-26T13:16:23.1261980Z     [[ -n "$terminfo[kf18]" ]] && key[F18]=$terminfo[kf18]
+2026-10-26T13:16:23.1262620Z     [[ -n "$terminfo[kf19]" ]] && key[F19]=$terminfo[kf19]
+2026-10-26T13:16:23.1262920Z     [[ -n "$terminfo[kf20]" ]] && key[F20]=$terminfo[kf20]
+2026-10-26T13:16:23.1263190Z     [[ -n "$terminfo[kbs]" ]] && key[Backspace]=$terminfo[kbs]
+2026-10-26T13:16:23.1263520Z     [[ -n "$terminfo[kich1]" ]] && key[Insert]=$terminfo[kich1]
+2026-10-26T13:16:23.1263910Z     [[ -n "$terminfo[kdch1]" ]] && key[Delete]=$terminfo[kdch1]
+2026-10-26T13:16:23.1264310Z     [[ -n "$terminfo[khome]" ]] && key[Home]=$terminfo[khome]
+2026-10-26T13:16:23.1264710Z     [[ -n "$terminfo[kend]" ]] && key[End]=$terminfo[kend]
+2026-10-26T13:16:23.1265000Z     [[ -n "$terminfo[kpp]" ]] && key[PageUp]=$terminfo[kpp]
+2026-10-26T13:16:23.1265280Z     [[ -n "$terminfo[knp]" ]] && key[PageDown]=$terminfo[knp]
+2026-10-26T13:16:23.1265600Z     [[ -n "$terminfo[kcuu1]" ]] && key[Up]=$terminfo[kcuu1]
+2026-10-26T13:16:23.1265960Z     [[ -n "$terminfo[kcub1]" ]] && key[Left]=$terminfo[kcub1]
+2026-10-26T13:16:23.1266280Z     [[ -n "$terminfo[kcud1]" ]] && key[Down]=$terminfo[kcud1]
+2026-10-26T13:16:23.1266600Z     [[ -n "$terminfo[kcuf1]" ]] && key[Right]=$terminfo[kcuf1]
+2026-10-26T13:16:23.1266910Z fi
+2026-10-26T13:16:23.1266980Z 
+2026-10-26T13:16:23.1267090Z # Default key bindings
+2026-10-26T13:16:23.1267390Z [[ -n ${key[Delete]} ]] && bindkey "${key[Delete]}" delete-char
+2026-10-26T13:16:23.1267740Z [[ -n ${key[Home]} ]] && bindkey "${key[Home]}" beginning-of-line
+2026-10-26T13:16:23.1268010Z [[ -n ${key[End]} ]] && bindkey "${key[End]}" end-of-line
+2026-10-26T13:16:23.1268380Z [[ -n ${key[Up]} ]] && bindkey "${key[Up]}" up-line-or-search
+2026-10-26T13:16:23.1268740Z [[ -n ${key[Down]} ]] && bindkey "${key[Down]}" down-line-or-search
+2026-10-26T13:16:23.1269120Z 
+2026-10-26T13:16:23.1269190Z # Default prompt
+2026-10-26T13:16:23.1269810Z PS1="%n@%m %1~ %# "
+2026-10-26T13:16:23.1269920Z 
+2026-10-26T13:16:23.1270140Z # Useful support for interacting with Terminal.app or other terminal programs
+2026-10-26T13:16:23.1270540Z [ -r "/etc/zshrc_$TERM_PROGRAM" ] && . "/etc/zshrc_$TERM_PROGRAM"
+2026-10-26T13:16:23.1726740Z 
+2026-10-26T13:16:23.1727570Z # Nix
+2026-10-26T13:16:23.1728320Z if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+2026-10-26T13:16:23.1730020Z   . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+2026-10-26T13:16:23.1732260Z fi
+2026-10-26T13:16:23.1732420Z # End Nix
+2026-10-26T13:16:23.1732500Z 
+2026-10-26T13:16:23.1757480Z 
+2026-10-26T13:16:23.1759460Z [32m~~> Setting up shell profiles for Fish with conf.d/nix.fish inside /etc/fish /usr/local/etc/fish /opt/homebrew/etc/fish /opt/local/etc/fish
+2026-10-26T13:16:23.2022750Z [0m
+2026-10-26T13:16:23.2023910Z [32m~~> Setting up the default profile
+2026-10-26T13:16:23.2919990Z [0minstalling 'nix-2.35.2'
+2026-10-26T13:16:23.3290500Z building '/nix/store/51lhlqx1rkrfnjihip1vli2rr2f3lpcz-user-environment.drv'...
+2026-10-26T13:16:23.4312040Z installing 'nix-manual-2.35.2-man'
+2026-10-26T13:16:23.4453680Z building '/nix/store/3wfmyfai9vggqs03z01g848kqkfh3nkp-user-environment.drv'...
+2026-10-26T13:16:23.5379130Z installing 'nss-cacert-3.123'
+2026-10-26T13:16:23.5529200Z building '/nix/store/c8s3b1bajazxzq110zpmdydfn5p57smf-user-environment.drv'...
+2026-10-26T13:16:23.6003090Z [0m
+2026-10-26T13:16:23.6004110Z [32m~~> Setting up the nix-daemon LaunchDaemon
+2026-10-26T13:16:33.6687810Z [0m[32mAlright! We're done!
+2026-10-26T13:16:33.6775540Z [0mTry it! Open a new terminal, and type:
+2026-10-26T13:16:33.6777780Z 
+2026-10-26T13:16:33.6778620Z   $ nix-shell -p nix-info --run "nix-info -m"
+2026-10-26T13:16:33.6779150Z 
+2026-10-26T13:16:33.6781390Z Thank you for using this installer. If you have any feedback or need
+2026-10-26T13:16:33.6782290Z help, don't hesitate:
+2026-10-26T13:16:33.6783110Z 
+2026-10-26T13:16:33.6783840Z You can open an issue at
+2026-10-26T13:16:33.6786840Z https://github.com/NixOS/nix/issues/new?labels=installer&template=installer.md
+2026-10-26T13:16:33.6790260Z 
+2026-10-26T13:16:33.6792350Z Or get in touch with the community: https://nixos.org/community
+2026-10-26T13:16:33.6827080Z 
+2026-10-26T13:16:33.6827810Z [34m---- Reminders -----------------------------------------------------------------
+2026-10-26T13:16:33.6828480Z [0m[34m[ 1 ][0m
+2026-10-26T13:16:33.6828790Z Nix won't work in active shell sessions until you restart them.
+2026-10-26T13:16:33.6829150Z 
+2026-10-26T13:16:33.8355890Z ##[endgroup]
+2026-10-26T13:16:33.8437640Z ##[end-action id=__cachix_install-nix-action.__run;outcome=success;conclusion=success;duration_ms=31045]
+2026-10-26T13:16:33.8598510Z ##[group]Run cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866
+2026-10-26T13:16:33.8598880Z with:
+2026-10-26T13:16:33.8599030Z   name: nodejs
+2026-10-26T13:16:33.8599170Z   skipPush: false
+2026-10-26T13:16:33.8599370Z   useDaemon: true
+2026-10-26T13:16:33.8599530Z   skipAddingSubstituter: false
+2026-10-26T13:16:33.8599750Z env:
+2026-10-26T13:16:33.8599970Z   NIX_PROFILES: /nix/var/nix/profiles/default /Users/runner/.nix-profile
+2026-10-26T13:16:33.8600260Z   NIX_SSL_CERT_FILE: /etc/ssl/cert.pem
+2026-10-26T13:16:33.8600530Z ##[endgroup]
+2026-10-26T13:16:34.2175360Z ##[group]Cachix: installing
+2026-10-26T13:16:34.2206880Z [command]/bin/bash -c nix-env --quiet -j8 -iA cachix -f https://cachix.org/api/v1/install
+2026-10-26T13:16:38.5599370Z ##[endgroup]
+2026-10-26T13:16:38.5612520Z ##[group]Cachix: checking version
+2026-10-26T13:16:38.5628480Z [command]/Users/runner/.nix-profile/bin/cachix --version
+2026-10-26T13:16:38.8994840Z cachix 1.11.1
+2026-10-26T13:16:38.9175960Z ##[endgroup]
+2026-10-26T13:16:38.9186890Z ##[group]Cachix: using cache nodejs
+2026-10-26T13:16:38.9188090Z [command]/Users/runner/.nix-profile/bin/cachix use nodejs
+2026-10-26T13:16:39.3678730Z No config at /Users/runner/.config/nix/nix.conf:
+2026-10-26T13:16:39.3679420Z 
+2026-10-26T13:16:39.3679990Z /Users/runner/.config/nix/nix.conf: openFile: does not exist (No such file or directory)
+2026-10-26T13:16:39.3680450Z 
+2026-10-26T13:16:39.3681940Z Configured https://nodejs.cachix.org binary cache in /Users/runner/.config/nix/nix.conf
+2026-10-26T13:16:39.3942600Z ##[endgroup]
+2026-10-26T13:16:39.4286310Z ##[group]Run ./tools/nix/list-requisites.sh > requisites-aarch64-darwin-after.list
+2026-10-26T13:16:39.4286900Z [36;1m./tools/nix/list-requisites.sh > requisites-aarch64-darwin-after.list[0m
+2026-10-26T13:16:39.4328940Z shell: /bin/bash -e {0}
+2026-10-26T13:16:39.4329120Z env:
+2026-10-26T13:16:39.4329420Z   NIX_PROFILES: /nix/var/nix/profiles/default /Users/runner/.nix-profile
+2026-10-26T13:16:39.4329810Z   NIX_SSL_CERT_FILE: /etc/ssl/cert.pem
+2026-10-26T13:16:39.4330030Z ##[endgroup]
+2026-10-26T13:16:39.4722860Z +++ dirname ./tools/nix/list-requisites.sh
+2026-10-26T13:16:39.4770860Z ++ cd ./tools/nix/../..
+2026-10-26T13:16:39.4772070Z ++ pwd
+2026-10-26T13:16:39.4772960Z + BASE_DIR=/Users/runner/work/node/node
+2026-10-26T13:16:39.4778210Z ++ nix-instantiate -I nixpkgs=/Users/runner/work/node/node/tools/nix/pkgs.nix --eval --strict --raw -E '
+2026-10-26T13:16:39.4778780Z   (import <nixpkgs> {}).lib.concatMapStrings
+2026-10-26T13:16:39.4779340Z     (n: '\'''\''--arg ${n} true '\'''\'')
+2026-10-26T13:16:39.4779900Z     (builtins.filter
+2026-10-26T13:16:39.4781880Z       (n: builtins.match '\'''\''with[A-Z].+'\'''\'' n != null)
+2026-10-26T13:16:39.4783120Z       (builtins.attrNames (builtins.functionArgs (import /Users/runner/work/node/node/shell.nix))))
+2026-10-26T13:16:39.4784650Z   '
+2026-10-26T13:16:39.8379340Z copying path '/nix/store/j55kmjndg118z812pv608a1i33j494h5-source' from 'https://cache.nixos.org'...
+2026-10-26T13:17:09.0338960Z + OPTIONAL_FLAGS='--arg withAmaro true --arg withFFI true --arg withLief true --arg withPerfetto true --arg withQuic true --arg withSQLite true --arg withSSL true --arg withTemporal true '
+2026-10-26T13:17:09.0345890Z ++ cd /Users/runner/work/node/node
+2026-10-26T13:17:09.0349890Z ++ nix-instantiate -I nixpkgs=./tools/nix/pkgs.nix shell.nix --arg withAmaro true --arg withFFI true --arg withLief true --arg withPerfetto true --arg withQuic true --arg withSQLite true --arg withSSL true --arg withTemporal true --arg sharedLibDeps '{
+2026-10-26T13:17:09.0361560Z       # Using an empty set as some build dependencies are required only in the absence of shared deps (e.g. Cargo).
+2026-10-26T13:17:09.0363180Z       # We pass the shared deps as devTools below so they are still accounted for.
+2026-10-26T13:17:09.0364850Z     }' --arg pkcs11 'import ./tools/nix/pkcs11.nix {
+2026-10-26T13:17:09.0366000Z       # Passing an import call rather than "true" to workaround sharedLibDeps being empty.
+2026-10-26T13:17:09.0367520Z     }' --arg devTools '
+2026-10-26T13:17:09.0368830Z       let
+2026-10-26T13:17:09.0369190Z         pkgs = import <nixpkgs> { };
+2026-10-26T13:17:09.0369530Z         sharedLibDepsFn = import ./tools/nix/sharedLibDeps.nix;
+2026-10-26T13:17:09.0370300Z       in
+2026-10-26T13:17:09.0370500Z       (import ./tools/nix/devTools.nix { })
+2026-10-26T13:17:09.0370770Z       ++ pkgs.lib.flatten (
+2026-10-26T13:17:09.0371100Z         with (pkgs.callPackage ./tools/nix/v8.nix { });
+2026-10-26T13:17:09.0422990Z         [
+2026-10-26T13:17:09.0424590Z           # We do not want to build V8 here, but still want to list its requisites.
+2026-10-26T13:17:09.0425970Z           buildInputs
+2026-10-26T13:17:09.0426430Z           nativeBuildInputs
+2026-10-26T13:17:09.0426960Z           propagatedBuildInputs
+2026-10-26T13:17:09.0427650Z           propagatedNativeBuildInputs
+2026-10-26T13:17:09.0428820Z           (pkgs.callPackage ./tools/nix/non-v8-deps-mock.nix { })
+2026-10-26T13:17:09.0429350Z         ]
+2026-10-26T13:17:09.0429720Z       )
+2026-10-26T13:17:09.0430020Z       ++ builtins.attrValues (
+2026-10-26T13:17:09.0430470Z         {
+2026-10-26T13:17:09.0430790Z           # Additional packages we are using across the codebase
+2026-10-26T13:17:09.0431810Z           inherit (pkgs) sccache;
+2026-10-26T13:17:09.0433020Z         }
+2026-10-26T13:17:09.0435750Z         // import ./tools/nix/openssl-matrix.nix { }
+2026-10-26T13:17:09.0436100Z         // sharedLibDepsFn (
+2026-10-26T13:17:09.0436570Z           pkgs.lib.filterAttrs (n: v: builtins.match "with[A-Z].+" n != null) (
+2026-10-26T13:17:09.0438960Z             builtins.functionArgs sharedLibDepsFn
+2026-10-26T13:17:09.0439570Z           )
+2026-10-26T13:17:09.0439800Z         )
+2026-10-26T13:17:09.0440100Z       )'
+2026-10-26T13:17:14.3926760Z copying path '/nix/store/49rlfpi9y1kbwg0lp1nvl3wiw002v3v6-source' from 'https://cache.nixos.org'...
+2026-10-26T13:17:56.6239400Z error:
+2026-10-26T13:17:56.6243470Z        … while calling the 'derivationStrict' builtin
+2026-10-26T13:17:56.6245020Z          at «nix-internal»/derivation-internal.nix:37:12:
+2026-10-26T13:17:56.6247110Z            36|
+2026-10-26T13:17:56.6247470Z            37|   strict = derivationStrict drvAttrs;
+2026-10-26T13:17:56.6247840Z              |            ^
+2026-10-26T13:17:56.6248230Z            38|
+2026-10-26T13:17:56.6248470Z 
+2026-10-26T13:17:56.6248670Z        … while evaluating derivation 'nix-shell'
+2026-10-26T13:17:56.6249500Z          whose name attribute is located at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/make-derivation.nix:651:11
+2026-10-26T13:17:56.6251380Z 
+2026-10-26T13:17:56.6252300Z        … while evaluating attribute 'nativeBuildInputs' of derivation 'nix-shell'
+2026-10-26T13:17:56.6253150Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/make-derivation.nix:719:11:
+2026-10-26T13:17:56.6253820Z           718|           depsBuildBuild = buildBuildOutputs;
+2026-10-26T13:17:56.6254380Z           719|           nativeBuildInputs = buildHostOutputs;
+2026-10-26T13:17:56.6254810Z              |           ^
+2026-10-26T13:17:56.6255210Z           720|           depsBuildTarget = buildTargetOutputs;
+2026-10-26T13:17:56.6255650Z 
+2026-10-26T13:17:56.6256030Z        … while calling the 'derivationStrict' builtin
+2026-10-26T13:17:56.6256560Z          at «nix-internal»/derivation-internal.nix:37:12:
+2026-10-26T13:17:56.6257100Z            36|
+2026-10-26T13:17:56.6257530Z            37|   strict = derivationStrict drvAttrs;
+2026-10-26T13:17:56.6267310Z              |            ^
+2026-10-26T13:17:56.6268300Z            38|
+2026-10-26T13:17:56.6268640Z 
+2026-10-26T13:17:56.6269290Z        … while evaluating derivation 'ccache-4.14.2'
+2026-10-26T13:17:56.6271040Z          whose name attribute is located at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/make-derivation.nix:651:11
+2026-10-26T13:17:56.6272460Z 
+2026-10-26T13:17:56.6275090Z        … while evaluating attribute 'nativeBuildInputs' of derivation 'ccache-4.14.2'
+2026-10-26T13:17:56.6276890Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/make-derivation.nix:719:11:
+2026-10-26T13:17:56.6278260Z           718|           depsBuildBuild = buildBuildOutputs;
+2026-10-26T13:17:56.6279240Z           719|           nativeBuildInputs = buildHostOutputs;
+2026-10-26T13:17:56.6280120Z              |           ^
+2026-10-26T13:17:56.6280830Z           720|           depsBuildTarget = buildTargetOutputs;
+2026-10-26T13:17:56.6281540Z 
+2026-10-26T13:17:56.6282630Z        … in the condition of the assert statement
+2026-10-26T13:17:56.6283760Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/lib/customisation.nix:437:13:
+2026-10-26T13:17:56.6284900Z           436|           outPath =
+2026-10-26T13:17:56.6285610Z           437|             assert condition;
+2026-10-26T13:17:56.6286430Z              |             ^
+2026-10-26T13:17:56.6287070Z           438|             drv.${outputName}.outPath;
+2026-10-26T13:17:56.6287660Z 
+2026-10-26T13:17:56.6288240Z        … while evaluating the attribute 'handled'
+2026-10-26T13:17:56.6289850Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/check-meta.nix:686:9:
+2026-10-26T13:17:56.6291120Z           685|         valid = "no";
+2026-10-26T13:17:56.6292100Z           686|         handled = handle {
+2026-10-26T13:17:56.6292550Z              |         ^
+2026-10-26T13:17:56.6292870Z           687|           inherit attrs meta;
+2026-10-26T13:17:56.6293090Z 
+2026-10-26T13:17:56.6293280Z        … from call site
+2026-10-26T13:17:56.6302410Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/check-meta.nix:686:19:
+2026-10-26T13:17:56.6303800Z           685|         valid = "no";
+2026-10-26T13:17:56.6304060Z           686|         handled = handle {
+2026-10-26T13:17:56.6304430Z              |                   ^
+2026-10-26T13:17:56.6304700Z           687|           inherit attrs meta;
+2026-10-26T13:17:56.6304880Z 
+2026-10-26T13:17:56.6305130Z        … while calling 'handle'
+2026-10-26T13:17:56.6305650Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/check-meta.nix:623:5:
+2026-10-26T13:17:56.6306160Z           622|   handle =
+2026-10-26T13:17:56.6306370Z           623|     {
+2026-10-26T13:17:56.6306630Z              |     ^
+2026-10-26T13:17:56.6306890Z           624|       attrs,
+2026-10-26T13:17:56.6307060Z 
+2026-10-26T13:17:56.6307320Z        … while calling the 'seq' builtin
+2026-10-26T13:17:56.6307850Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/check-meta.nix:657:5:
+2026-10-26T13:17:56.6308330Z           656|     # Give all warnings first, then error if any
+2026-10-26T13:17:56.6308770Z           657|     seq (foldl' giveWarning null warnings) withError;
+2026-10-26T13:17:56.6309230Z              |     ^
+2026-10-26T13:17:56.6309440Z           658|
+2026-10-26T13:17:56.6309590Z 
+2026-10-26T13:17:56.6309750Z        … while calling the 'throw' builtin
+2026-10-26T13:17:56.6310320Z          at /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/stdenv/generic/check-meta.nix:645:13:
+2026-10-26T13:17:56.6310810Z           644|           else
+2026-10-26T13:17:56.6311060Z           645|             throw msg;
+2026-10-26T13:17:56.6311300Z              |             ^
+2026-10-26T13:17:56.6311620Z           646|
+2026-10-26T13:17:56.6311710Z 
+2026-10-26T13:17:56.6312300Z        error: Refusing to evaluate package 'elfutils-0.195' in /nix/store/j55kmjndg118z812pv608a1i33j494h5-source/pkgs/by-name/el/elfutils/package.nix:153 because it is not available on the requested hostPlatform:
+2026-10-26T13:17:56.6314200Z          hostPlatform.system = "aarch64-darwin"
+2026-10-26T13:17:56.6314480Z          package.meta.platforms = [
+2026-10-26T13:17:56.6314790Z            "x86_64-linux"
+2026-10-26T13:17:56.6315060Z            "aarch64-linux"
+2026-10-26T13:17:56.6315330Z            "arc-linux"
+2026-10-26T13:17:56.6315630Z            "armv5tel-linux"
+2026-10-26T13:17:56.6315840Z            "armv6l-linux"
+2026-10-26T13:17:56.6316130Z            "armv7a-linux"
+2026-10-26T13:17:56.6316340Z            "armv7l-linux"
+2026-10-26T13:17:56.6316600Z            "i686-linux"
+2026-10-26T13:17:56.6316870Z            "loongarch64-linux"
+2026-10-26T13:17:56.6317230Z            "m68k-linux"
+2026-10-26T13:17:56.6317420Z            "sh4-linux"
+2026-10-26T13:17:56.6317670Z            "microblaze-linux"
+2026-10-26T13:17:56.6317950Z            "microblazeel-linux"
+2026-10-26T13:17:56.6318230Z            "mips-linux"
+2026-10-26T13:17:56.6318550Z            "mips64-linux"
+2026-10-26T13:17:56.6318780Z            "mips64el-linux"
+2026-10-26T13:17:56.6319060Z            "mipsel-linux"
+2026-10-26T13:17:56.6319330Z            "powerpc-linux"
+2026-10-26T13:17:56.6319610Z            "powerpc64-linux"
+2026-10-26T13:17:56.6319820Z            "powerpc64le-linux"
+2026-10-26T13:17:56.6320100Z            "riscv32-linux"
+2026-10-26T13:17:56.6320300Z            "riscv64-linux"
+2026-10-26T13:17:56.6320590Z            "s390-linux"
+2026-10-26T13:17:56.6320840Z            "s390x-linux"
+2026-10-26T13:17:56.6321180Z          ]
+2026-10-26T13:17:56.6321420Z          package.meta.badPlatforms = [
+2026-10-26T13:17:56.6321690Z            {
+2026-10-26T13:17:56.6321970Z              isStatic = true;
+2026-10-26T13:17:56.6322180Z              parsed = { };
+2026-10-26T13:17:56.6322450Z            }
+2026-10-26T13:17:56.6322620Z          ]
+2026-10-26T13:17:56.6322750Z 
+2026-10-26T13:17:56.6323050Z        a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+2026-10-26T13:17:56.6323700Z           for a single invocation of the nix tools.
+2026-10-26T13:17:56.6323980Z 
+2026-10-26T13:17:56.6324150Z             $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+2026-10-26T13:17:56.6324400Z 
+2026-10-26T13:17:56.6324610Z           Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+2026-10-26T13:17:56.6325050Z                 then pass `--impure` in order to allow use of environment variables.
+2026-10-26T13:17:56.6325330Z 
+2026-10-26T13:17:56.6325460Z        b) For `nixos-rebuild` you can set
+2026-10-26T13:17:56.6325760Z          { nixpkgs.config.allowUnsupportedSystem = true; }
+2026-10-26T13:17:56.6326130Z        in configuration.nix to override this.
+2026-10-26T13:17:56.6326340Z 
+2026-10-26T13:17:56.6326510Z        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+2026-10-26T13:17:56.6327030Z          { allowUnsupportedSystem = true; }
+2026-10-26T13:17:56.6327430Z        to ~/.config/nixpkgs/config.nix.
+2026-10-26T13:17:56.6535160Z + DRV=
+2026-10-26T13:17:56.6609990Z ##[error]Process completed with exit code 1.
+2026-10-26T13:17:56.7102510Z Post job cleanup.
+2026-10-26T13:17:57.1865290Z ##[group]Cachix: push
+2026-10-26T13:17:57.1865710Z Pushing is disabled.
+2026-10-26T13:17:57.1866140Z ##[endgroup]
+2026-10-26T13:17:57.2036960Z Post job cleanup.
+2026-10-26T13:17:57.3440530Z [command]/opt/homebrew/bin/git version
+2026-10-26T13:17:57.3847490Z git version 2.56.0
+2026-10-26T13:17:57.3875690Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/94d14398-994e-47c0-a25b-7ab2f6831de6/.gitconfig'
+2026-10-26T13:17:57.3888270Z Temporarily overriding HOME='/Users/runner/work/_temp/94d14398-994e-47c0-a25b-7ab2f6831de6' before making global git config changes
+2026-10-26T13:17:57.3889920Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T13:17:57.3897130Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/node/node
+2026-10-26T13:17:57.4050340Z Removing SSH command configuration
+2026-10-26T13:17:57.4055700Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T13:17:57.4147240Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T13:17:57.5706700Z Removing HTTP extra header
+2026-10-26T13:17:57.5718950Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T13:17:57.5855100Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T13:17:57.7005580Z Removing includeIf entries pointing to credentials config files
+2026-10-26T13:17:57.7006830Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T13:17:57.7092560Z includeif.gitdir:/Users/runner/work/node/node/.git.path
+2026-10-26T13:17:57.7096970Z includeif.gitdir:/Users/runner/work/node/node/.git/worktrees/*.path
+2026-10-26T13:17:57.7098170Z includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:17:57.7099230Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:17:57.7101720Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/node/node/.git.path
+2026-10-26T13:17:57.7175690Z /Users/runner/work/_temp/git-credentials-0c2fa293-c970-4273-92b9-095da697bbe2.config
+2026-10-26T13:17:57.7188490Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/node/node/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-0c2fa293\-c970\-4273\-92b9\-095da697bbe2\.config
+2026-10-26T13:17:57.7349890Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/node/node/.git/worktrees/*.path
+2026-10-26T13:17:57.7443030Z /Users/runner/work/_temp/git-credentials-0c2fa293-c970-4273-92b9-095da697bbe2.config
+2026-10-26T13:17:57.7448600Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/node/node/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-0c2fa293\-c970\-4273\-92b9\-095da697bbe2\.config
+2026-10-26T13:17:57.7534200Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-26T13:17:57.7587920Z /github/runner_temp/git-credentials-0c2fa293-c970-4273-92b9-095da697bbe2.config
+2026-10-26T13:17:57.7594100Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0c2fa293\-c970\-4273\-92b9\-095da697bbe2\.config
+2026-10-26T13:17:57.7667190Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T13:17:57.7734980Z /github/runner_temp/git-credentials-0c2fa293-c970-4273-92b9-095da697bbe2.config
+2026-10-26T13:17:57.7747270Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0c2fa293\-c970\-4273\-92b9\-095da697bbe2\.config
+2026-10-26T13:17:57.7830850Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T13:17:57.9255900Z Removing credentials config '/Users/runner/work/_temp/git-credentials-0c2fa293-c970-4273-92b9-095da697bbe2.config'
+2026-10-26T13:17:57.9377090Z Cleaning up orphan processes

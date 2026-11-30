@@ -1,9 +1,287 @@
-===== Dependabot/system.txt =====
-2026-10-26T09:34:50.9130000Z Evaluating Dependabot.if
-2026-10-26T09:34:50.9130000Z Evaluating: success()
-2026-10-26T09:34:50.9130000Z Result: true
-2026-10-26T09:34:50.9160000Z Requested labels: ubuntu-latest
-2026-10-26T09:34:50.9160000Z Job defined at: /dynamic/dependabot/dependabot-updates@refs/heads/main
-2026-10-26T09:34:50.9160000Z Waiting for a runner to pick up this job...
-2026-10-26T09:34:51.3380000Z Job is about to start running on the hosted runner: GitHub Actions 1021939645
-2026-10-26T09:34:51.3370000Z Job is waiting for a hosted runner to come online.
+===== 0_Dependabot.txt =====
+﻿2026-10-26T09:34:54.9097945Z Current runner version: '2.338.0'
+2026-10-26T09:34:54.9122651Z ##[group]Runner Image Provisioner
+2026-10-26T09:34:54.9123625Z Hosted Compute Agent
+2026-10-26T09:34:54.9124304Z Version: 20261021.618
+2026-10-26T09:34:54.9125122Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T09:34:54.9125908Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T09:34:54.9126694Z Worker ID: {326d2eb6-c720-4d94-8caf-720e1808c970}
+2026-10-26T09:34:54.9127513Z Region: canadaeast
+2026-10-26T09:34:54.9128122Z Cloud: Azure
+2026-10-26T09:34:54.9128815Z ##[endgroup]
+2026-10-26T09:34:54.9130371Z ##[group]Operating System
+2026-10-26T09:34:54.9131428Z Ubuntu
+2026-10-26T09:34:54.9132068Z 24.04.5
+2026-10-26T09:34:54.9132716Z LTS
+2026-10-26T09:34:54.9133372Z ##[endgroup]
+2026-10-26T09:34:54.9134002Z ##[group]Runner Image
+2026-10-26T09:34:54.9134760Z Image: ubuntu-24.04
+2026-10-26T09:34:54.9135392Z Version: 20261012.334.1
+2026-10-26T09:34:54.9136775Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T09:34:54.9138811Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T09:34:54.9139911Z ##[endgroup]
+2026-10-26T09:34:54.9141577Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T09:34:54.9143846Z Contents: read
+2026-10-26T09:34:54.9144489Z Metadata: read
+2026-10-26T09:34:54.9145267Z Packages: read
+2026-10-26T09:34:54.9145875Z ##[endgroup]
+2026-10-26T09:34:54.9148139Z Secret source: None
+2026-10-26T09:34:54.9149178Z Cache mode: read
+2026-10-26T09:34:54.9150011Z Prepare workflow directory
+2026-10-26T09:34:54.9493041Z Prepare all required actions
+2026-10-26T09:34:54.9542335Z Getting action download info
+2026-10-26T09:34:55.2209562Z Download action repository 'github/dependabot-action@main' (SHA:3dfaa53a2da572ae1c31f7a876e2e397271acd2e)
+2026-10-26T09:34:55.7704578Z Complete job name: Dependabot
+2026-10-26T09:34:55.8601510Z ##[group]Run mkdir -p  ./dependabot-job-1654183608-1793007287
+2026-10-26T09:34:55.8602517Z [36;1mmkdir -p  ./dependabot-job-1654183608-1793007287[0m
+2026-10-26T09:34:55.8861727Z shell: /usr/bin/bash -e {0}
+2026-10-26T09:34:55.8862705Z ##[endgroup]
+2026-10-26T09:34:55.9216278Z ##[group]Run github/dependabot-action@main
+2026-10-26T09:34:55.9217194Z env:
+2026-10-26T09:34:55.9217690Z   DEPENDABOT_DISABLE_CLEANUP: 1
+2026-10-26T09:34:55.9218341Z   DEPENDABOT_ENABLE_CONNECTIVITY_CHECK: 0
+2026-10-26T09:34:55.9222687Z   GITHUB_TOKEN: ***
+2026-10-26T09:34:55.9223582Z   GITHUB_DEPENDABOT_JOB_TOKEN: ***
+2026-10-26T09:34:55.9224552Z   GITHUB_DEPENDABOT_CRED_TOKEN: ***
+2026-10-26T09:34:55.9225204Z   GITHUB_REGISTRIES_PROXY: ***
+2026-10-26T09:34:55.9225772Z ##[endgroup]
+2026-10-26T09:34:56.0975980Z 🤖 ~ starting update ~
+2026-10-26T09:34:56.1000523Z Fetching job details
+2026-10-26T09:34:58.1948121Z ##[group]Pulling updater images
+2026-10-26T09:34:58.2002219Z Pulling image ghcr.io/dependabot/dependabot-updater-pip:6a3658a32b7469821154ecea310fe559bc628515 (attempt 1)...
+2026-10-26T09:34:58.3187050Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2026-10-26T09:35:24.2643414Z Pulled image ghcr.io/dependabot/dependabot-updater-pip:6a3658a32b7469821154ecea310fe559bc628515
+2026-10-26T09:35:24.2656773Z Pulling image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6 (attempt 1)...
+2026-10-26T09:35:24.3863003Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2026-10-26T09:35:25.0482863Z Pulled image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6
+2026-10-26T09:35:25.2119397Z ##[endgroup]
+2026-10-26T09:35:25.2119801Z Starting update process
+2026-10-26T09:35:25.2120338Z Created proxy container: 42675882cf40b7e0ed228a1fde9204640fd00ee57c6acdf0918ade45e46e1cdd
+2026-10-26T09:35:25.6760452Z   proxy | 2026/10/26 09:35:25 proxy starting, commit: 5f186c538117cf00c0efad3d07dc14ed32dfa42c
+2026-10-26T09:35:25.6762079Z   proxy | 2026/10/26 09:35:25 Listening (:1080)
+2026-10-26T09:35:25.9039358Z Created container: 345dfc44b281eeba59bc1f7625ac608529248bc9a6e30ea6f4f4245b3da3341a
+2026-10-26T09:35:26.0012939Z Started container 345dfc44b281eeba59bc1f7625ac608529248bc9a6e30ea6f4f4245b3da3341a
+2026-10-26T09:35:26.0374238Z updater | Updating certificates in /etc/ssl/certs...
+2026-10-26T09:35:26.6183767Z updater | rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-10-26T09:35:26.6232920Z updater | 1 added, 0 removed; done.
+2026-10-26T09:35:26.6234190Z Running hooks in /etc/ca-certificates/update.d...
+2026-10-26T09:35:26.6242947Z updater | done.
+2026-10-26T09:35:26.9020436Z updater | fetch_files command is no longer used directly
+2026-10-26T09:35:28.9311536Z updater | 2026/10/26 09:35:28 INFO <job_1654183608> Starting job processing
+2026-10-26T09:35:28.9327729Z updater | 2026/10/26 09:35:28 INFO <job_1654183608> Job definition: {"job":{"command":"security","allowed-updates":[{"dependency-type":"direct","update-type":"all"}],"commit-message-options":{"prefix":null,"prefix-development":null,"include-scope":null},"credentials-metadata":[{"type":"git_source","host":"github.com"}],"debug":null,"dependencies":["setuptools"],"dependency-groups":[],"dependency-group-to-refresh":null,"existing-pull-requests":[{"pr-number":1300,"dependencies":[{"dependency-name":"pygments","dependency-version":"2.20.0","directory":"/__tests__/data"}]},{"pr-number":1316,"dependencies":[{"dependency-name":"idna","dependency-version":"3.15","directory":"/__tests__/data"}]},{"pr-number":1366,"dependencies":[{"dependency-name":"urllib3","dependency-version":"2.8.0","directory":"/__tests__/data"}]},{"pr-number":1378,"dependencies":[{"dependency-name":"certifi","dependency-version":"2026.10.19","directory":"/__tests__/data"}]}],"existing-group-pull-requests":[],"experiments":{"record-ecosystem-versions":true,"record-update-job-unknown-error":true,"azure-registry-backup":true,"automatic-github-packages-auth":true,"blocked-versions":true,"workflow-job-summary":true,"async-retry":true,"enable-npmrc-credential-generation":true,"proxy-read-only-git-credentials":true,"proxy-egress-observe":true,"proxy-egress-enforce":true,"github-actions-lockfile":true,"maven-wrapper-updater":true,"prioritize-scm-source":true,"enable-yarn-berry-conflicting-dependencies":true},"ignore-conditions":[],"lockfile-only":false,"package-manager":"pip","requirements-update-strategy":null,"reject-external-code":false,"security-advisories":[{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 38.2.2, < 84.1.0"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 83.0.0"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 78.1.1"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 70.0.0"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 65.5.1"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 0.7"]}],"security-updates-only":true,"source":{"provider":"github","repo":"actions/setup-python","branch":null,"api-endpoint":"https://api.github.com/","hostname":"github.com","directories":["/__tests__/data"]},"updating-a-pull-request":false,"update-subdependencies":false,"vendor-dependencies":false,"enable-beta-ecosystems":false,"repo-private":false,"multi-ecosystem-update":false,"exclude-paths":null}}
+2026-10-26T09:35:29.1243186Z   proxy | 2026/10/26 09:35:29 [002] GET https://github.com:443/actions/setup-python.git/info/refs?service=git-upload-pack
+2026-10-26T09:35:29.1244098Z   proxy | 2026/10/26 09:35:29 [002] * authenticating git server request (host: github.com)
+2026-10-26T09:35:29.2938088Z   proxy | 2026/10/26 09:35:29 [002] 200 https://github.com:443/actions/setup-python.git/info/refs?service=git-upload-pack
+2026-10-26T09:35:29.4147968Z updater | 2026/10/26 09:35:29 INFO <job_1654183608> Started process PID: 1001 with command: {} git clone --no-tags --depth 1 --recurse-submodules --shallow-submodules https://github.com/actions/setup-python /home/dependabot/dependabot-updater/repo {}
+2026-10-26T09:35:29.4603147Z   proxy | 2026/10/26 09:35:29 [004] GET https://github.com:443/actions/setup-python/info/refs?service=git-upload-pack
+2026-10-26T09:35:29.4605066Z 2026/10/26 09:35:29 [004] * authenticating git server request (host: github.com)
+2026-10-26T09:35:29.5334030Z   proxy | 2026/10/26 09:35:29 [004] 200 https://github.com:443/actions/setup-python/info/refs?service=git-upload-pack
+2026-10-26T09:35:29.5345697Z   proxy | 2026/10/26 09:35:29 [005] POST https://github.com:443/actions/setup-python/git-upload-pack
+2026-10-26T09:35:29.5352406Z 2026/10/26 09:35:29 [005] * authenticating git server request (host: github.com)
+2026-10-26T09:35:29.6102986Z   proxy | 2026/10/26 09:35:29 [005] 200 https://github.com:443/actions/setup-python/git-upload-pack
+2026-10-26T09:35:29.6125849Z   proxy | 2026/10/26 09:35:29 [006] POST https://github.com:443/actions/setup-python/git-upload-pack
+2026-10-26T09:35:29.6127650Z   proxy | 2026/10/26 09:35:29 [006] * authenticating git server request (host: github.com)
+2026-10-26T09:35:29.7211810Z   proxy | 2026/10/26 09:35:29 [006] 200 https://github.com:443/actions/setup-python/git-upload-pack
+2026-10-26T09:35:30.0475982Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Process PID: 1001 completed with status: pid 1001 exit 0
+2026-10-26T09:35:30.0477027Z 2026/10/26 09:35:30 INFO <job_1654183608> Total execution time: 0.63 seconds
+2026-10-26T09:35:30.0489218Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Started process PID: 1043 with command: {} git -C /home/dependabot/dependabot-updater/repo ls-files --stage {}
+2026-10-26T09:35:30.0527457Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Process PID: 1043 completed with status: pid 1043 exit 0
+2026-10-26T09:35:30.0531701Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Total execution time: 0.0 seconds
+2026-10-26T09:35:30.1081645Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Started process PID: 1136 with command: {} git rev-parse HEAD {}
+2026-10-26T09:35:30.1109622Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Process PID: 1136 completed with status: pid 1136 exit 0
+2026-10-26T09:35:30.1111360Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Total execution time: 0.0 seconds
+2026-10-26T09:35:30.1163449Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> DEBUG filter_excluded: entries=11, exclude_paths=[]
+2026-10-26T09:35:30.1169336Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> DEBUG filter_excluded: entries=2, exclude_paths=[]
+2026-10-26T09:35:30.1464946Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Dependabot is using Python version '3.10.20'.
+2026-10-26T09:35:30.2667020Z   proxy | 2026/10/26 09:35:30 [008] POST /update_jobs/1654183608/record_ecosystem_versions
+2026-10-26T09:35:30.5811764Z   proxy | 2026/10/26 09:35:30 [008] 204 /update_jobs/1654183608/record_ecosystem_versions
+2026-10-26T09:35:30.5817777Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Base commit SHA: 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-10-26T09:35:30.5819074Z 2026/10/26 09:35:30 INFO <job_1654183608> Finished job processing
+2026-10-26T09:35:30.5837598Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Starting job processing
+2026-10-26T09:35:30.6670204Z   proxy | 2026/10/26 09:35:30 [010] GET /update_jobs/1654183608/blocked_versions?package-manager=pip
+2026-10-26T09:35:30.7352409Z   proxy | 2026/10/26 09:35:30 [010] 200 /update_jobs/1654183608/blocked_versions?package-manager=pip
+2026-10-26T09:35:30.7380000Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Started process PID: 1143 with command: {} pyenv versions {}
+2026-10-26T09:35:30.7868914Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Process PID: 1143 completed with status: pid 1143 exit 0
+2026-10-26T09:35:30.7870261Z 2026/10/26 09:35:30 INFO <job_1654183608> Total execution time: 0.05 seconds
+2026-10-26T09:35:30.8074659Z updater | 2026/10/26 09:35:30 INFO <job_1654183608> Started process PID: 1187 with command: {} tar -axf /usr/local/.pyenv/versions/3.10.20.tar.zst -C /usr/local/.pyenv/versions {}
+2026-10-26T09:35:31.3318207Z updater | 2026/10/26 09:35:31 INFO <job_1654183608> Process PID: 1187 completed with status: pid 1187 exit 0
+2026-10-26T09:35:31.3333681Z 2026/10/26 09:35:31 INFO <job_1654183608> Total execution time: 0.52 seconds
+2026-10-26T09:35:31.3335370Z updater | 2026/10/26 09:35:31 INFO <job_1654183608> Started process PID: 1192 with command: {} pyenv local 3.10 {}
+2026-10-26T09:35:31.3704465Z updater | 2026/10/26 09:35:31 INFO <job_1654183608> Process PID: 1192 completed with status: pid 1192 exit 0
+2026-10-26T09:35:31.3705841Z updater | 2026/10/26 09:35:31 INFO <job_1654183608> Total execution time: 0.04 seconds
+2026-10-26T09:35:31.3716569Z updater | 2026/10/26 09:35:31 INFO <job_1654183608> Started process PID: 1236 with command: {} pyenv exec pipenv --version {}
+2026-10-26T09:35:32.7314013Z updater | 2026/10/26 09:35:32 INFO <job_1654183608> Process PID: 1236 completed with status: pid 1236 exit 0
+2026-10-26T09:35:32.7315186Z 2026/10/26 09:35:32 INFO <job_1654183608> Total execution time: 1.36 seconds
+2026-10-26T09:35:32.7316262Z updater | 2026/10/26 09:35:32 INFO <job_1654183608> Package manager pipenv, Info : pipenv, version 2024.4.1
+2026-10-26T09:35:32.7331871Z 
+2026-10-26T09:35:32.7332870Z updater | 2026/10/26 09:35:32 INFO <job_1654183608> Started process PID: 1346 with command: {} pyenv exec pipenv --version {}
+2026-10-26T09:35:33.1820162Z updater | 2026/10/26 09:35:33 INFO <job_1654183608> Process PID: 1346 completed with status: pid 1346 exit 0
+2026-10-26T09:35:33.1821733Z updater | 2026/10/26 09:35:33 INFO <job_1654183608> Total execution time: 0.45 seconds
+2026-10-26T09:35:33.1822794Z 2026/10/26 09:35:33 INFO <job_1654183608> Package manager pipenv, Info : pipenv, version 2024.4.1
+2026-10-26T09:35:33.1823428Z 
+2026-10-26T09:35:33.1836090Z updater | 2026/10/26 09:35:33 INFO <job_1654183608> Started process PID: 1456 with command: {} pyenv exec python --version {}
+2026-10-26T09:35:33.2848738Z updater | 2026/10/26 09:35:33 INFO <job_1654183608> Process PID: 1456 completed with status: pid 1456 exit 0
+2026-10-26T09:35:33.2850061Z 2026/10/26 09:35:33 INFO <job_1654183608> Total execution time: 0.1 seconds
+2026-10-26T09:35:33.3816196Z updater | 2026/10/26 09:35:33 INFO <job_1654183608> Started process PID: 1565 with command: pyenv exec python3 /opt/python/run.py
+2026-10-26T09:35:35.4400206Z updater | 2026/10/26 09:35:35 INFO <job_1654183608> Process PID: 1565 completed with status: pid 1565 exit 0
+2026-10-26T09:35:35.4400839Z 2026/10/26 09:35:35 INFO <job_1654183608> Total execution time: 2.06 seconds
+2026-10-26T09:35:35.4419079Z updater | 2026/10/26 09:35:35 INFO <job_1654183608> Started process PID: 1675 with command: {} pyenv exec poetry show --only main {}
+2026-10-26T09:35:36.8217911Z updater | 2026/10/26 09:35:36 INFO <job_1654183608> Process PID: 1675 completed with status: pid 1675 exit 1
+2026-10-26T09:35:36.8219364Z 2026/10/26 09:35:36 INFO <job_1654183608> Total execution time: 1.38 seconds
+2026-10-26T09:35:36.8274840Z updater | 2026/10/26 09:35:36 INFO <job_1654183608> Started process PID: 1790 with command: pyenv exec python3 /opt/python/run.py
+2026-10-26T09:35:37.7693854Z updater | 2026/10/26 09:35:37 INFO <job_1654183608> Process PID: 1790 completed with status: pid 1790 exit 0
+2026-10-26T09:35:37.7695033Z updater | 2026/10/26 09:35:37 INFO <job_1654183608> Total execution time: 0.94 seconds
+2026-10-26T09:35:37.8334277Z   proxy | 2026/10/26 09:35:37 [012] POST /update_jobs/1654183608/update_dependency_list
+2026-10-26T09:35:38.0572864Z   proxy | 2026/10/26 09:35:38 [012] 204 /update_jobs/1654183608/update_dependency_list
+2026-10-26T09:35:38.1409288Z   proxy | 2026/10/26 09:35:38 [014] POST /update_jobs/1654183608/increment_metric
+2026-10-26T09:35:38.1824338Z   proxy | 2026/10/26 09:35:38 [014] 204 /update_jobs/1654183608/increment_metric
+2026-10-26T09:35:38.1834029Z updater | 2026/10/26 09:35:38 INFO <job_1654183608> Starting security update job for actions/setup-python
+2026-10-26T09:35:38.1859871Z updater | 2026/10/26 09:35:38 INFO <job_1654183608> Checking if setuptools 80.9.0 needs updating
+2026-10-26T09:35:38.1970020Z updater | 2026/10/26 09:35:38 INFO <job_1654183608> Fetching release information from json registry at https://pypi.org/pypi/ for setuptools
+2026-10-26T09:35:38.2956219Z   proxy | 2026/10/26 09:35:38 [016] GET https://pypi.org:443/pypi/setuptools/json
+2026-10-26T09:35:38.3191499Z   proxy | 2026/10/26 09:35:38 [016] 200 https://pypi.org:443/pypi/setuptools/json
+2026-10-26T09:35:38.6304807Z updater | 2026/10/26 09:35:38 INFO <job_1654183608> Filtered out 10 yanked versions
+2026-10-26T09:35:38.6323220Z updater | 2026/10/26 09:35:38 INFO <job_1654183608> Filtered out 16 pre-release versions
+2026-10-26T09:35:38.6408781Z updater | 2026/10/26 09:35:38 INFO <job_1654183608> Latest version is 84.2.1
+2026-10-26T09:35:38.7349594Z   proxy | 2026/10/26 09:35:38 [018] GET https://pypi.org:443/pypi/testactiontasks/json/
+2026-10-26T09:35:38.7395900Z   proxy | 2026/10/26 09:35:38 [018] 301 https://pypi.org:443/pypi/testactiontasks/json/
+2026-10-26T09:35:38.8238399Z   proxy | 2026/10/26 09:35:38 [020] GET https://pypi.org:443/pypi/testactiontasks/json
+2026-10-26T09:35:38.9123346Z   proxy | 2026/10/26 09:35:38 [020] 404 https://pypi.org:443/pypi/testactiontasks/json
+2026-10-26T09:35:38.9163170Z updater | 2026/10/26 09:35:38 INFO <job_1654183608> Filtered out 10 yanked versions
+2026-10-26T09:35:39.1948051Z updater | 2026/10/26 09:35:39 INFO <job_1654183608> Started process PID: 2009 with command: {} pyenv versions {}
+2026-10-26T09:35:39.2651501Z updater | 2026/10/26 09:35:39 INFO <job_1654183608> Process PID: 2009 completed with status: pid 2009 exit 0
+2026-10-26T09:35:39.2652658Z updater | 2026/10/26 09:35:39 INFO <job_1654183608> Total execution time: 0.07 seconds
+2026-10-26T09:35:39.2751017Z updater | 2026/10/26 09:35:39 INFO <job_1654183608> Started process PID: 2084 with command: {} pyenv exec poetry config system-git-client true {}
+2026-10-26T09:35:39.8658471Z updater | 2026/10/26 09:35:39 INFO <job_1654183608> Process PID: 2084 completed with status: pid 2084 exit 0
+2026-10-26T09:35:39.8659711Z 2026/10/26 09:35:39 INFO <job_1654183608> Total execution time: 0.59 seconds
+2026-10-26T09:35:39.8667675Z updater | 2026/10/26 09:35:39 INFO <job_1654183608> Started process PID: 2193 with command: {} pyenv exec poetry update setuptools --lock --no-interaction {}
+2026-10-26T09:35:40.9779425Z   proxy | 2026/10/26 09:35:40 [022] GET https://pypi.org:443/simple/setuptools/
+2026-10-26T09:35:40.9828009Z   proxy | 2026/10/26 09:35:40 [022] 200 https://pypi.org:443/simple/setuptools/
+2026-10-26T09:35:41.0411434Z   proxy | 2026/10/26 09:35:41 [023] GET https://pypi.org:443/pypi/setuptools/84.1.0/json
+2026-10-26T09:35:41.0462851Z   proxy | 2026/10/26 09:35:41 [023] 200 https://pypi.org:443/pypi/setuptools/84.1.0/json
+2026-10-26T09:35:41.1650452Z updater | 2026/10/26 09:35:41 INFO <job_1654183608> Process PID: 2193 completed with status: pid 2193 exit 1
+2026-10-26T09:35:41.1653444Z 2026/10/26 09:35:41 INFO <job_1654183608> Total execution time: 1.3 seconds
+2026-10-26T09:35:41.1655277Z updater | 2026/10/26 09:35:41 WARN <job_1654183608> The "poetry.dev-dependencies" section is deprecated and will be removed in a future version. Use "poetry.group.dev.dependencies" instead.
+2026-10-26T09:35:41.1657301Z Creating virtualenv testactiontasks-eax712di-py3.10 in /home/dependabot/.cache/pypoetry/virtualenvs
+2026-10-26T09:35:41.1658552Z Updating dependencies
+2026-10-26T09:35:41.1659355Z Resolving dependencies...
+2026-10-26T09:35:41.1659862Z 
+2026-10-26T09:35:41.1660633Z The current project's supported Python range (>=3.9,<3.15) is not compatible with some of the required packages Python requirement:
+2026-10-26T09:35:41.1662128Z   - setuptools requires Python >=3.10, so it will not be installable for Python >=3.9,<3.10
+2026-10-26T09:35:41.1662515Z 
+2026-10-26T09:35:41.1662965Z Because testactiontasks depends on setuptools (84.1.0) which requires Python >=3.10, version solving failed.
+2026-10-26T09:35:41.1663641Z 
+2026-10-26T09:35:41.1664051Z   * Check your dependencies Python requirement: The Python requirement can be specified via the `python` or `markers` properties
+2026-10-26T09:35:41.1664545Z 
+2026-10-26T09:35:41.1664817Z     For setuptools, a possible solution would be to set the `python` property to ">=3.10,<3.15"
+2026-10-26T09:35:41.1665174Z 
+2026-10-26T09:35:41.1665495Z     https://python-poetry.org/docs/dependency-specification/#python-restricted-dependencies,
+2026-10-26T09:35:41.1666169Z     https://python-poetry.org/docs/dependency-specification/#using-environment-markers
+2026-10-26T09:35:41.1722976Z updater | 2026/10/26 09:35:41 INFO <job_1654183608> Started process PID: 2324 with command: {} pyenv exec poetry update setuptools --lock --no-interaction {}
+2026-10-26T09:35:42.3268606Z   proxy | 2026/10/26 09:35:42 [025] GET https://pypi.org:443/pypi/setuptools/84.2.1/json
+2026-10-26T09:35:42.3326041Z   proxy | 2026/10/26 09:35:42 [025] 200 https://pypi.org:443/pypi/setuptools/84.2.1/json
+2026-10-26T09:35:42.3611910Z   proxy | 2026/10/26 09:35:42 [026] GET https://pypi.org:443/simple/pyinstaller/
+2026-10-26T09:35:42.3672439Z   proxy | 2026/10/26 09:35:42 [026] 200 https://pypi.org:443/simple/pyinstaller/
+2026-10-26T09:35:42.3857780Z   proxy | 2026/10/26 09:35:42 [027] GET https://pypi.org:443/pypi/pyinstaller/6.16.0/json
+2026-10-26T09:35:42.3914691Z   proxy | 2026/10/26 09:35:42 [027] 200 https://pypi.org:443/pypi/pyinstaller/6.16.0/json
+2026-10-26T09:35:42.4005307Z   proxy | 2026/10/26 09:35:42 [028] GET https://pypi.org:443/simple/pyinstaller-hooks-contrib/
+2026-10-26T09:35:42.4071204Z   proxy | 2026/10/26 09:35:42 [028] 200 https://pypi.org:443/simple/pyinstaller-hooks-contrib/
+2026-10-26T09:35:42.4156432Z   proxy | 2026/10/26 09:35:42 [029] GET https://pypi.org:443/pypi/pyinstaller-hooks-contrib/2026.9/json
+2026-10-26T09:35:42.4372743Z   proxy | 2026/10/26 09:35:42 [029] 200 https://pypi.org:443/pypi/pyinstaller-hooks-contrib/2026.9/json
+2026-10-26T09:35:42.4411615Z   proxy | 2026/10/26 09:35:42 [030] GET https://pypi.org:443/simple/pefile/
+2026-10-26T09:35:42.4472460Z   proxy | 2026/10/26 09:35:42 [030] 200 https://pypi.org:443/simple/pefile/
+2026-10-26T09:35:42.4527286Z   proxy | 2026/10/26 09:35:42 [031] GET https://pypi.org:443/pypi/pefile/2023.2.7/json
+2026-10-26T09:35:42.4730546Z   proxy | 2026/10/26 09:35:42 [031] 200 https://pypi.org:443/pypi/pefile/2023.2.7/json
+2026-10-26T09:35:42.5671976Z   proxy | 2026/10/26 09:35:42 [033] GET https://files.pythonhosted.org:443/packages/55/26/d0ad8b448476d0a1e8d3ea5622dc77b916db84c6aa3cb1e1c0965af948fc/pefile-2023.2.7-py3-none-any.whl.metadata
+2026-10-26T09:35:42.5942192Z   proxy | 2026/10/26 09:35:42 [033] 200 https://files.pythonhosted.org:443/packages/55/26/d0ad8b448476d0a1e8d3ea5622dc77b916db84c6aa3cb1e1c0965af948fc/pefile-2023.2.7-py3-none-any.whl.metadata
+2026-10-26T09:35:42.6000237Z   proxy | 2026/10/26 09:35:42 [034] GET https://pypi.org:443/pypi/setuptools/84.2.0/json
+2026-10-26T09:35:42.6200469Z   proxy | 2026/10/26 09:35:42 [034] 200 https://pypi.org:443/pypi/setuptools/84.2.0/json
+2026-10-26T09:35:42.6365311Z   proxy | 2026/10/26 09:35:42 [035] GET https://pypi.org:443/pypi/setuptools/84.0.0/json
+2026-10-26T09:35:42.6433044Z   proxy | 2026/10/26 09:35:42 [035] 200 https://pypi.org:443/pypi/setuptools/84.0.0/json
+2026-10-26T09:35:42.6533175Z   proxy | 2026/10/26 09:35:42 [036] GET https://pypi.org:443/pypi/setuptools/83.0.0/json
+2026-10-26T09:35:42.6594020Z   proxy | 2026/10/26 09:35:42 [036] 200 https://pypi.org:443/pypi/setuptools/83.0.0/json
+2026-10-26T09:35:42.6739872Z   proxy | 2026/10/26 09:35:42 [037] GET https://pypi.org:443/pypi/setuptools/82.0.1/json
+2026-10-26T09:35:42.6787491Z   proxy | 2026/10/26 09:35:42 [037] 200 https://pypi.org:443/pypi/setuptools/82.0.1/json
+2026-10-26T09:35:42.6932838Z   proxy | 2026/10/26 09:35:42 [038] GET https://pypi.org:443/pypi/flake8/4.0.1/json
+2026-10-26T09:35:42.7142997Z   proxy | 2026/10/26 09:35:42 [038] 200 https://pypi.org:443/pypi/flake8/4.0.1/json
+2026-10-26T09:35:42.7213131Z   proxy | 2026/10/26 09:35:42 [039] GET https://pypi.org:443/pypi/macholib/1.16.3/json
+2026-10-26T09:35:42.7419167Z   proxy | 2026/10/26 09:35:42 [039] 200 https://pypi.org:443/pypi/macholib/1.16.3/json
+2026-10-26T09:35:42.7474625Z   proxy | 2026/10/26 09:35:42 [040] GET https://pypi.org:443/pypi/importlib-metadata/8.5.0/json
+2026-10-26T09:35:42.7532389Z   proxy | 2026/10/26 09:35:42 [040] 200 https://pypi.org:443/pypi/importlib-metadata/8.5.0/json
+2026-10-26T09:35:42.7615956Z   proxy | 2026/10/26 09:35:42 [041] GET https://pypi.org:443/pypi/packaging/24.2/json
+2026-10-26T09:35:42.7666172Z   proxy | 2026/10/26 09:35:42 [041] 200 https://pypi.org:443/pypi/packaging/24.2/json
+2026-10-26T09:35:42.7700398Z   proxy | 2026/10/26 09:35:42 [042] GET https://pypi.org:443/simple/packaging/
+2026-10-26T09:35:42.7751561Z   proxy | 2026/10/26 09:35:42 [042] 200 https://pypi.org:443/simple/packaging/
+2026-10-26T09:35:42.7812615Z   proxy | 2026/10/26 09:35:42 [043] GET https://files.pythonhosted.org:443/packages/88/ef/eb23f262cca3c0c4eb7ab1933c3b1f03d021f2c48f54763065b6f0e321be/packaging-24.2-py3-none-any.whl.metadata
+2026-10-26T09:35:42.7864406Z   proxy | 2026/10/26 09:35:42 [043] 200 https://files.pythonhosted.org:443/packages/88/ef/eb23f262cca3c0c4eb7ab1933c3b1f03d021f2c48f54763065b6f0e321be/packaging-24.2-py3-none-any.whl.metadata
+2026-10-26T09:35:42.7929583Z   proxy | 2026/10/26 09:35:42 [044] GET https://pypi.org:443/pypi/pywin32-ctypes/0.2.3/json
+2026-10-26T09:35:42.7982705Z   proxy | 2026/10/26 09:35:42 [044] 200 https://pypi.org:443/pypi/pywin32-ctypes/0.2.3/json
+2026-10-26T09:35:42.8019652Z   proxy | 2026/10/26 09:35:42 [045] GET https://pypi.org:443/simple/pywin32-ctypes/
+2026-10-26T09:35:42.8068078Z   proxy | 2026/10/26 09:35:42 [045] 200 https://pypi.org:443/simple/pywin32-ctypes/
+2026-10-26T09:35:42.8106518Z   proxy | 2026/10/26 09:35:42 [046] GET https://files.pythonhosted.org:443/packages/de/3d/8161f7711c017e01ac9f008dfddd9410dff3674334c233bde66e7ba65bbf/pywin32_ctypes-0.2.3-py3-none-any.whl.metadata
+2026-10-26T09:35:42.8167187Z   proxy | 2026/10/26 09:35:42 [046] 200 https://files.pythonhosted.org:443/packages/de/3d/8161f7711c017e01ac9f008dfddd9410dff3674334c233bde66e7ba65bbf/pywin32_ctypes-0.2.3-py3-none-any.whl.metadata
+2026-10-26T09:35:42.8213455Z   proxy | 2026/10/26 09:35:42 [047] GET https://pypi.org:443/pypi/altgraph/0.17.4/json
+2026-10-26T09:35:42.8420682Z   proxy | 2026/10/26 09:35:42 [047] 200 https://pypi.org:443/pypi/altgraph/0.17.4/json
+2026-10-26T09:35:42.8468990Z   proxy | 2026/10/26 09:35:42 [048] GET https://pypi.org:443/simple/altgraph/
+2026-10-26T09:35:42.8528336Z   proxy | 2026/10/26 09:35:42 [048] 200 https://pypi.org:443/simple/altgraph/
+2026-10-26T09:35:42.8586461Z   proxy | 2026/10/26 09:35:42 [049] GET https://files.pythonhosted.org:443/packages/4d/3f/3bc3f1d83f6e4a7fcb834d3720544ca597590425be5ba9db032b2bf322a2/altgraph-0.17.4-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.8674713Z   proxy | 2026/10/26 09:35:42 [049] 200 https://files.pythonhosted.org:443/packages/4d/3f/3bc3f1d83f6e4a7fcb834d3720544ca597590425be5ba9db032b2bf322a2/altgraph-0.17.4-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.8762213Z   proxy | 2026/10/26 09:35:42 [050] GET https://pypi.org:443/pypi/pyflakes/2.4.0/json
+2026-10-26T09:35:42.8832889Z   proxy | 2026/10/26 09:35:42 [050] 200 https://pypi.org:443/pypi/pyflakes/2.4.0/json
+2026-10-26T09:35:42.8859863Z   proxy | 2026/10/26 09:35:42 [051] GET https://pypi.org:443/simple/pyflakes/
+2026-10-26T09:35:42.8920920Z   proxy | 2026/10/26 09:35:42 [051] 200 https://pypi.org:443/simple/pyflakes/
+2026-10-26T09:35:42.8970660Z   proxy | 2026/10/26 09:35:42 [052] GET https://files.pythonhosted.org:443/packages/43/fb/38848eb494af7df9aeb2d7673ace8b213313eb7e391691a79dbaeb6a838f/pyflakes-2.4.0-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.9027103Z   proxy | 2026/10/26 09:35:42 [052] 200 https://files.pythonhosted.org:443/packages/43/fb/38848eb494af7df9aeb2d7673ace8b213313eb7e391691a79dbaeb6a838f/pyflakes-2.4.0-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.9074271Z   proxy | 2026/10/26 09:35:42 [053] GET https://pypi.org:443/pypi/pycodestyle/2.8.0/json
+2026-10-26T09:35:42.9291657Z   proxy | 2026/10/26 09:35:42 [053] 200 https://pypi.org:443/pypi/pycodestyle/2.8.0/json
+2026-10-26T09:35:42.9329068Z   proxy | 2026/10/26 09:35:42 [054] GET https://pypi.org:443/simple/pycodestyle/
+2026-10-26T09:35:42.9387419Z   proxy | 2026/10/26 09:35:42 [054] 200 https://pypi.org:443/simple/pycodestyle/
+2026-10-26T09:35:42.9437739Z   proxy | 2026/10/26 09:35:42 [055] GET https://files.pythonhosted.org:443/packages/15/94/bc43a2efb7b8615e38acde2b6624cae8c9ec86faf718ff5676c5179a7714/pycodestyle-2.8.0-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.9493943Z   proxy | 2026/10/26 09:35:42 [055] 200 https://files.pythonhosted.org:443/packages/15/94/bc43a2efb7b8615e38acde2b6624cae8c9ec86faf718ff5676c5179a7714/pycodestyle-2.8.0-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.9567310Z   proxy | 2026/10/26 09:35:42 [056] GET https://pypi.org:443/pypi/mccabe/0.6.1/json
+2026-10-26T09:35:42.9629564Z   proxy | 2026/10/26 09:35:42 [056] 200 https://pypi.org:443/pypi/mccabe/0.6.1/json
+2026-10-26T09:35:42.9677039Z   proxy | 2026/10/26 09:35:42 [057] GET https://pypi.org:443/simple/mccabe/
+2026-10-26T09:35:42.9733858Z   proxy | 2026/10/26 09:35:42 [057] 200 https://pypi.org:443/simple/mccabe/
+2026-10-26T09:35:42.9777304Z   proxy | 2026/10/26 09:35:42 [058] GET https://files.pythonhosted.org:443/packages/87/89/479dc97e18549e21354893e4ee4ef36db1d237534982482c3681ee6e7b57/mccabe-0.6.1-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.9832425Z   proxy | 2026/10/26 09:35:42 [058] 200 https://files.pythonhosted.org:443/packages/87/89/479dc97e18549e21354893e4ee4ef36db1d237534982482c3681ee6e7b57/mccabe-0.6.1-py2.py3-none-any.whl.metadata
+2026-10-26T09:35:42.9882775Z   proxy | 2026/10/26 09:35:42 [059] GET https://pypi.org:443/pypi/zipp/3.20.2/json
+2026-10-26T09:35:42.9939623Z   proxy | 2026/10/26 09:35:42 [059] 200 https://pypi.org:443/pypi/zipp/3.20.2/json
+2026-10-26T09:35:43.1395326Z updater | 2026/10/26 09:35:43 INFO <job_1654183608> Process PID: 2324 completed with status: pid 2324 exit 0
+2026-10-26T09:35:43.1397230Z 2026/10/26 09:35:43 INFO <job_1654183608> Total execution time: 1.97 seconds
+2026-10-26T09:35:43.1417313Z updater | 2026/10/26 09:35:43 INFO <job_1654183608> Requirements to unlock update_not_possible
+2026-10-26T09:35:43.1418465Z 2026/10/26 09:35:43 INFO <job_1654183608> Requirements update strategy widen_ranges
+2026-10-26T09:35:43.1433361Z updater | 2026/10/26 09:35:43 INFO <job_1654183608> The latest possible version of setuptools that can be installed is 80.9.0
+2026-10-26T09:35:43.1435340Z updater | 2026/10/26 09:35:43 INFO <job_1654183608> The earliest fixed version is 84.1.0.
+2026-10-26T09:35:43.2308589Z   proxy | 2026/10/26 09:35:43 [061] POST /update_jobs/1654183608/record_update_job_error
+2026-10-26T09:35:43.6106354Z   proxy | 2026/10/26 09:35:43 [061] 204 /update_jobs/1654183608/record_update_job_error
+2026-10-26T09:35:43.6938655Z   proxy | 2026/10/26 09:35:43 [063] POST /update_jobs/1654183608/record_ecosystem_meta
+2026-10-26T09:35:43.7346432Z   proxy | 2026/10/26 09:35:43 [063] 204 /update_jobs/1654183608/record_ecosystem_meta
+2026-10-26T09:35:43.8168523Z   proxy | 2026/10/26 09:35:43 [065] PATCH /update_jobs/1654183608/mark_as_processed
+2026-10-26T09:35:44.4408276Z   proxy | 2026/10/26 09:35:44 [065] 204 /update_jobs/1654183608/mark_as_processed
+2026-10-26T09:35:44.4411959Z updater | 2026/10/26 09:35:44 INFO <job_1654183608> Finished job processing
+2026-10-26T09:35:44.4425334Z updater | 2026/10/26 09:35:44 INFO Results:
+2026-10-26T09:35:44.4426114Z Dependabot encountered '1' error(s) during execution, please check the logs for more details.
+2026-10-26T09:35:44.4426970Z +-----------------------------------------------------------------------------+
+2026-10-26T09:35:44.4427398Z |                                   Errors                                    |
+2026-10-26T09:35:44.4428111Z +------------------------------+----------------------------------------------+
+2026-10-26T09:35:44.4429206Z | Type                         | Details                                      |
+2026-10-26T09:35:44.4429935Z +------------------------------+----------------------------------------------+
+2026-10-26T09:35:44.4430626Z | security_update_not_possible | {                                            |
+2026-10-26T09:35:44.4431625Z |                              |   "dependency-name": "setuptools",           |
+2026-10-26T09:35:44.4432267Z |                              |   "latest-resolvable-version": "80.9.0",     |
+2026-10-26T09:35:44.4432907Z |                              |   "lowest-non-vulnerable-version": "84.1.0", |
+2026-10-26T09:35:44.4433523Z |                              |   "conflicting-dependencies": []             |
+2026-10-26T09:35:44.4434179Z |                              | }                                            |
+2026-10-26T09:35:44.4434845Z +------------------------------+----------------------------------------------+
+2026-10-26T09:35:44.5738902Z Failure running container 345dfc44b281eeba59bc1f7625ac608529248bc9a6e30ea6f4f4245b3da3341a: Error: Command failed with exit code 1: /bin/sh -c $DEPENDABOT_HOME/dependabot-updater/bin/run update_files
+2026-10-26T09:35:45.5495650Z Cleaned up container 345dfc44b281eeba59bc1f7625ac608529248bc9a6e30ea6f4f4245b3da3341a
+2026-10-26T09:35:45.5617805Z   proxy | 2026/10/26 09:35:45 0/50 calls cached (0%)
+2026-10-26T09:35:45.5618938Z   proxy | 2026/10/26 09:35:45 Posting metrics to remote API endpoint
+2026-10-26T09:35:46.3377735Z ##[error]Dependabot encountered an error performing the update
+
+Error: The updater encountered one or more errors.
+
+For more information see: https://github.com/actions/setup-python/network/updates/1654183608 (write access to the repository is required to view the log)
+2026-10-26T09:35:46.3387787Z 🤖 ~ finished: error reported to Dependabot ~
+2026-10-26T09:35:46.3523938Z Post job cleanup.
+2026-10-26T09:35:46.5014287Z Cleaning up orphan processes

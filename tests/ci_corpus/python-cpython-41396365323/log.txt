@@ -1,10 +1,65 @@
-===== Unresolved review/system.txt =====
-2026-11-02T05:50:44.2990000Z Evaluating label-reviews.if
-2026-11-02T05:50:44.2990000Z Evaluating: (success() && ((github.repository_owner == 'python')))
-2026-11-02T05:50:44.2990000Z Expanded: (true && ('python' == 'python'))
-2026-11-02T05:50:44.2990000Z Result: true
-2026-11-02T05:50:44.3060000Z Requested labels: ubuntu-slim
-2026-11-02T05:50:44.3060000Z Job defined at: python/cpython/.github/workflows/require-pr-label.yml@refs/pull/161156/merge
-2026-11-02T05:50:44.3060000Z Waiting for a runner to pick up this job...
-2026-11-02T05:50:44.5020000Z Job is waiting for a hosted runner to come online.
-2026-11-02T05:50:44.5040000Z Job is about to start running on the hosted runner: GitHub Actions 1002967232
+===== 1_Unresolved review.txt =====
+﻿2026-11-02T05:50:48.6657207Z Current runner version: '2.338.2'
+2026-11-02T05:50:48.6685612Z ##[group]Runner Image Provisioner
+2026-11-02T05:50:48.6686606Z Hosted Compute Agent
+2026-11-02T05:50:48.6687286Z Version: 20261021.618
+2026-11-02T05:50:48.6687950Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T05:50:48.6689350Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T05:50:48.6690293Z Worker ID: {e94d17da-4a8d-40a9-8dd2-42b01a572e66}
+2026-11-02T05:50:48.6691091Z Region: northcentralus
+2026-11-02T05:50:48.6691685Z Cloud: Azure
+2026-11-02T05:50:48.6692243Z ##[endgroup]
+2026-11-02T05:50:48.6693777Z ##[group]VM Image
+2026-11-02T05:50:48.6694374Z - OS: Linux (x64)
+2026-11-02T05:50:48.6695032Z - Source: Docker
+2026-11-02T05:50:48.6695708Z - Name: ubuntu:24.04
+2026-11-02T05:50:48.6696479Z - Version: 20261026.36.1
+2026-11-02T05:50:48.6697089Z ##[endgroup]
+2026-11-02T05:50:48.6698188Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T05:50:48.6700856Z Metadata: read
+2026-11-02T05:50:48.6701479Z PullRequests: read
+2026-11-02T05:50:48.6702340Z ##[endgroup]
+2026-11-02T05:50:48.6704735Z Secret source: None
+2026-11-02T05:50:48.6705678Z Cache mode: write
+2026-11-02T05:50:48.6706376Z Prepare workflow directory
+2026-11-02T05:50:48.7148609Z Prepare all required actions
+2026-11-02T05:50:48.7196902Z Getting action download info
+2026-11-02T05:50:49.2390431Z Download action repository 'mheap/github-action-required-labels@23e10fde7e062233401931a0eece796cd9bf3177' (SHA:23e10fde7e062233401931a0eece796cd9bf3177)
+2026-11-02T05:50:49.8199559Z Complete job name: Unresolved review
+2026-11-02T05:50:49.9434331Z ##[group]Run mheap/github-action-required-labels@23e10fde7e062233401931a0eece796cd9bf3177
+2026-11-02T05:50:49.9435586Z with:
+2026-11-02T05:50:49.9436042Z   mode: exactly
+2026-11-02T05:50:49.9436492Z   count: 0
+2026-11-02T05:50:49.9437003Z   labels: awaiting changes
+awaiting change review
+
+2026-11-02T05:50:49.9441368Z   token: ***
+2026-11-02T05:50:49.9442154Z   message: Label error. Requires {{errorString}} {{count}} of: {{ provided }}. Found: {{ applied }}
+2026-11-02T05:50:49.9443056Z   add_comment: false
+2026-11-02T05:50:49.9443539Z   use_regex: false
+2026-11-02T05:50:49.9444269Z ##[endgroup]
+2026-11-02T05:50:51.3597441Z ##[group]Run mheap/github-action-required-labels@23e10fde7e062233401931a0eece796cd9bf3177
+2026-11-02T05:50:51.3599225Z with:
+2026-11-02T05:50:51.3600561Z   mode: exactly
+2026-11-02T05:50:51.3601022Z   count: 1
+2026-11-02T05:50:51.3601460Z   labels: type-feature
+
+2026-11-02T05:50:51.3601955Z   exit_type: success
+2026-11-02T05:50:51.3607744Z   token: ***
+2026-11-02T05:50:51.3608536Z   message: Label error. Requires {{errorString}} {{count}} of: {{ provided }}. Found: {{ applied }}
+2026-11-02T05:50:51.3613733Z   add_comment: false
+2026-11-02T05:50:51.3614367Z   use_regex: false
+2026-11-02T05:50:51.3614837Z ##[endgroup]
+2026-11-02T05:50:52.1545357Z ##[group]Run mheap/github-action-required-labels@23e10fde7e062233401931a0eece796cd9bf3177
+2026-11-02T05:50:52.1546279Z with:
+2026-11-02T05:50:52.1546700Z   mode: exactly
+2026-11-02T05:50:52.1547136Z   count: 1
+2026-11-02T05:50:52.1547613Z   labels: awaiting merge
+
+2026-11-02T05:50:52.1550800Z   message: This PR is labelled type-feature. All features require approval from a core team member before merge. Found: {{ applied }}
+2026-11-02T05:50:52.1555724Z   token: ***
+2026-11-02T05:50:52.1557067Z   add_comment: false
+2026-11-02T05:50:52.1558039Z   use_regex: false
+2026-11-02T05:50:52.1558491Z ##[endgroup]
+2026-11-02T05:50:52.7346982Z ##[error]This PR is labelled type-feature. All features require approval from a core team member before merge. Found: type-feature, awaiting review
+2026-11-02T05:50:52.7520107Z Cleaning up orphan processes

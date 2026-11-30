@@ -1,9 +1,197 @@
-===== Dependabot/system.txt =====
-2026-10-26T13:36:19.6270000Z Evaluating Dependabot.if
-2026-10-26T13:36:19.6270000Z Evaluating: success()
-2026-10-26T13:36:19.6270000Z Result: true
-2026-10-26T13:36:19.6280000Z Requested labels: ubuntu-latest
-2026-10-26T13:36:19.6280000Z Job defined at: /dynamic/dependabot/dependabot-updates@refs/heads/main
-2026-10-26T13:36:19.6280000Z Waiting for a runner to pick up this job...
-2026-10-26T13:36:20.0170000Z Job is about to start running on the hosted runner: GitHub Actions 1003297183
-2026-10-26T13:36:20.0150000Z Job is waiting for a hosted runner to come online.
+===== 0_Dependabot.txt =====
+﻿2026-10-26T13:36:23.8834234Z Current runner version: '2.338.0'
+2026-10-26T13:36:23.8873102Z ##[group]Runner Image Provisioner
+2026-10-26T13:36:23.8874865Z Hosted Compute Agent
+2026-10-26T13:36:23.8876080Z Version: 20261021.618
+2026-10-26T13:36:23.8877329Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T13:36:23.8879304Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T13:36:23.8880654Z Worker ID: {f25b8acf-aded-4b1b-8f57-f3c7350cddd8}
+2026-10-26T13:36:23.8882259Z Region: westus
+2026-10-26T13:36:23.8883290Z Cloud: Azure
+2026-10-26T13:36:23.8884245Z ##[endgroup]
+2026-10-26T13:36:23.8887327Z ##[group]Operating System
+2026-10-26T13:36:23.8888848Z Ubuntu
+2026-10-26T13:36:23.8890060Z 24.04.5
+2026-10-26T13:36:23.8891023Z LTS
+2026-10-26T13:36:23.8892137Z ##[endgroup]
+2026-10-26T13:36:23.8893253Z ##[group]Runner Image
+2026-10-26T13:36:23.8894403Z Image: ubuntu-24.04
+2026-10-26T13:36:23.8895701Z Version: 20261012.334.1
+2026-10-26T13:36:23.8898947Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T13:36:23.8902227Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T13:36:23.8904314Z ##[endgroup]
+2026-10-26T13:36:23.8906952Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T13:36:23.8910810Z Contents: read
+2026-10-26T13:36:23.8911880Z Metadata: read
+2026-10-26T13:36:23.8912951Z Packages: read
+2026-10-26T13:36:23.8914271Z ##[endgroup]
+2026-10-26T13:36:23.8918810Z Secret source: None
+2026-10-26T13:36:23.8920761Z Cache mode: read
+2026-10-26T13:36:23.8922644Z Prepare workflow directory
+2026-10-26T13:36:23.9325982Z Prepare all required actions
+2026-10-26T13:36:23.9375227Z Getting action download info
+2026-10-26T13:36:24.2643810Z Download action repository 'github/dependabot-action@main' (SHA:3dfaa53a2da572ae1c31f7a876e2e397271acd2e)
+2026-10-26T13:36:24.7802780Z Complete job name: Dependabot
+2026-10-26T13:36:24.8740277Z ##[group]Run mkdir -p  ./dependabot-job-1655015857-1793021776
+2026-10-26T13:36:24.8741251Z [36;1mmkdir -p  ./dependabot-job-1655015857-1793021776[0m
+2026-10-26T13:36:24.8993828Z shell: /usr/bin/bash -e {0}
+2026-10-26T13:36:24.8994819Z ##[endgroup]
+2026-10-26T13:36:24.9350799Z ##[group]Run github/dependabot-action@main
+2026-10-26T13:36:24.9351496Z env:
+2026-10-26T13:36:24.9351958Z   DEPENDABOT_DISABLE_CLEANUP: 1
+2026-10-26T13:36:24.9352555Z   DEPENDABOT_ENABLE_CONNECTIVITY_CHECK: 0
+2026-10-26T13:36:24.9356460Z   GITHUB_TOKEN: ***
+2026-10-26T13:36:24.9357448Z   GITHUB_DEPENDABOT_JOB_TOKEN: ***
+2026-10-26T13:36:24.9359021Z   GITHUB_DEPENDABOT_CRED_TOKEN: ***
+2026-10-26T13:36:24.9359662Z   GITHUB_REGISTRIES_PROXY: ***
+2026-10-26T13:36:24.9360201Z ##[endgroup]
+2026-10-26T13:36:25.1100104Z 🤖 ~ starting update ~
+2026-10-26T13:36:25.1129951Z Fetching job details
+2026-10-26T13:36:27.3619637Z ##[group]Pulling updater images
+2026-10-26T13:36:27.3688535Z Pulling image ghcr.io/dependabot/dependabot-updater-uv:6a3658a32b7469821154ecea310fe559bc628515 (attempt 1)...
+2026-10-26T13:36:27.6005399Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2026-10-26T13:36:54.7983195Z Pulled image ghcr.io/dependabot/dependabot-updater-uv:6a3658a32b7469821154ecea310fe559bc628515
+2026-10-26T13:36:54.7993692Z Pulling image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6 (attempt 1)...
+2026-10-26T13:36:55.0244535Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2026-10-26T13:36:55.7395247Z Pulled image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6
+2026-10-26T13:36:55.7397077Z ##[endgroup]
+2026-10-26T13:36:55.7397548Z Starting update process
+2026-10-26T13:36:55.9198476Z Created proxy container: fa55bd48c4d147f8ab751035b2c1b91f24f9ef04de5ce10f7d05de01d1025381
+2026-10-26T13:36:56.1801602Z   proxy | 2026/10/26 13:36:56 proxy starting, commit: 5f186c538117cf00c0efad3d07dc14ed32dfa42c
+2026-10-26T13:36:56.1813567Z   proxy | 2026/10/26 13:36:56 Listening (:1080)
+2026-10-26T13:36:56.3863978Z Created container: 5d1bc836b8cd56067a5fd1c892a848ff8612406d2178f0699a306dbc049ab575
+2026-10-26T13:36:56.4906607Z Started container 5d1bc836b8cd56067a5fd1c892a848ff8612406d2178f0699a306dbc049ab575
+2026-10-26T13:36:56.5287010Z updater | Updating certificates in /etc/ssl/certs...
+2026-10-26T13:36:57.1194995Z updater | rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-10-26T13:36:57.1249889Z updater | 1 added, 0 removed; done.
+2026-10-26T13:36:57.1251315Z Running hooks in /etc/ca-certificates/update.d...
+2026-10-26T13:36:57.1262563Z updater | done.
+2026-10-26T13:36:57.4066531Z updater | fetch_files command is no longer used directly
+2026-10-26T13:36:59.6579531Z updater | 2026/10/26 13:36:59 INFO <job_1655015857> Starting job processing
+2026-10-26T13:36:59.6591488Z updater | 2026/10/26 13:36:59 INFO <job_1655015857> Job definition: {"job":{"command":"security","allowed-updates":[{"dependency-type":"direct","update-type":"all"}],"commit-message-options":{"prefix":null,"prefix-development":null,"include-scope":null},"credentials-metadata":[{"type":"git_source","host":"github.com"}],"debug":null,"dependencies":["filelock"],"dependency-groups":[],"dependency-group-to-refresh":null,"existing-pull-requests":[],"existing-group-pull-requests":[],"experiments":{"record-ecosystem-versions":true,"record-update-job-unknown-error":true,"azure-registry-backup":true,"automatic-github-packages-auth":true,"blocked-versions":true,"workflow-job-summary":true,"async-retry":true,"enable-npmrc-credential-generation":true,"proxy-read-only-git-credentials":true,"proxy-egress-observe":true,"proxy-egress-enforce":true,"github-actions-lockfile":true,"maven-wrapper-updater":true,"prioritize-scm-source":true,"enable-yarn-berry-conflicting-dependencies":true},"ignore-conditions":[],"lockfile-only":false,"package-manager":"uv","requirements-update-strategy":null,"reject-external-code":false,"security-advisories":[{"dependency-name":"filelock","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 4.1.0, <= 4.2.0"]},{"dependency-name":"filelock","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 3.20.4, <= 4.2.0"]},{"dependency-name":"filelock","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 3.22.0, <= 4.2.0"]},{"dependency-name":"filelock","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 3.20.3"]},{"dependency-name":"filelock","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 3.20.1"]}],"security-updates-only":true,"source":{"provider":"github","repo":"pydantic/pydantic","branch":null,"api-endpoint":"https://api.github.com/","hostname":"github.com","directories":["/."]},"updating-a-pull-request":false,"update-subdependencies":false,"vendor-dependencies":false,"enable-beta-ecosystems":false,"repo-private":true,"multi-ecosystem-update":false,"exclude-paths":[]}}
+2026-10-26T13:36:59.7573828Z   proxy | 2026/10/26 13:36:59 [002] GET https://github.com:443/pydantic/pydantic.git/info/refs?service=git-upload-pack
+2026-10-26T13:36:59.7575637Z   proxy | 2026/10/26 13:36:59 [002] * authenticating git server request (host: github.com)
+2026-10-26T13:36:59.9837439Z   proxy | 2026/10/26 13:36:59 [002] 200 https://github.com:443/pydantic/pydantic.git/info/refs?service=git-upload-pack
+2026-10-26T13:37:00.2053835Z updater | 2026/10/26 13:37:00 INFO <job_1655015857> Started process PID: 996 with command: {} git clone --no-tags --depth 1 --recurse-submodules --shallow-submodules https://github.com/pydantic/pydantic /home/dependabot/dependabot-updater/repo {}
+2026-10-26T13:37:00.2514540Z   proxy | 2026/10/26 13:37:00 [004] GET https://github.com:443/pydantic/pydantic/info/refs?service=git-upload-pack
+2026-10-26T13:37:00.2516302Z 2026/10/26 13:37:00 [004] * authenticating git server request (host: github.com)
+2026-10-26T13:37:00.3912855Z   proxy | 2026/10/26 13:37:00 [004] 200 https://github.com:443/pydantic/pydantic/info/refs?service=git-upload-pack
+2026-10-26T13:37:00.3919475Z   proxy | 2026/10/26 13:37:00 [005] POST https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:37:00.3923801Z 2026/10/26 13:37:00 [005] * authenticating git server request (host: github.com)
+2026-10-26T13:37:00.5399035Z   proxy | 2026/10/26 13:37:00 [005] 200 https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:37:00.5438001Z   proxy | 2026/10/26 13:37:00 [006] POST https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:37:00.5440816Z   proxy | 2026/10/26 13:37:00 [006] * authenticating git server request (host: github.com)
+2026-10-26T13:37:00.9221363Z   proxy | 2026/10/26 13:37:00 [006] 200 https://github.com:443/pydantic/pydantic/git-upload-pack
+2026-10-26T13:37:01.1916240Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> Process PID: 996 completed with status: pid 996 exit 0
+2026-10-26T13:37:01.1916921Z 2026/10/26 13:37:01 INFO <job_1655015857> Total execution time: 0.99 seconds
+2026-10-26T13:37:01.1923788Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> Started process PID: 1040 with command: {} git -C /home/dependabot/dependabot-updater/repo ls-files --stage {}
+2026-10-26T13:37:01.1990129Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> Process PID: 1040 completed with status: pid 1040 exit 0
+2026-10-26T13:37:01.1991154Z 2026/10/26 13:37:01 INFO <job_1655015857> Total execution time: 0.01 seconds
+2026-10-26T13:37:01.2583683Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> Started process PID: 1132 with command: {} git rev-parse HEAD {}
+2026-10-26T13:37:01.2626888Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> Process PID: 1132 completed with status: pid 1132 exit 0
+2026-10-26T13:37:01.2627652Z 2026/10/26 13:37:01 INFO <job_1655015857> Total execution time: 0.0 seconds
+2026-10-26T13:37:01.6094182Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=25, exclude_paths=[]
+2026-10-26T13:37:01.6125349Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=1, exclude_paths=[]
+2026-10-26T13:37:01.6129172Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=11, exclude_paths=[]
+2026-10-26T13:37:01.6134009Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=10, exclude_paths=[]
+2026-10-26T13:37:01.6140254Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=3, exclude_paths=[]
+2026-10-26T13:37:01.6150201Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=23, exclude_paths=[]
+2026-10-26T13:37:01.6160954Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=41, exclude_paths=[]
+2026-10-26T13:37:01.6169606Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=19, exclude_paths=[]
+2026-10-26T13:37:01.6185610Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=4, exclude_paths=[]
+2026-10-26T13:37:01.6205143Z updater | 2026/10/26 13:37:01 INFO <job_1655015857> DEBUG filter_excluded: entries=83, exclude_paths=[]
+2026-10-26T13:37:02.1719652Z updater | 2026/10/26 13:37:02 INFO <job_1655015857> Dependabot is using Python version '3.10.20'.
+2026-10-26T13:37:02.3634727Z   proxy | 2026/10/26 13:37:02 [008] POST /update_jobs/1655015857/record_ecosystem_versions
+2026-10-26T13:37:02.8442568Z   proxy | 2026/10/26 13:37:02 [008] 204 /update_jobs/1655015857/record_ecosystem_versions
+2026-10-26T13:37:02.8452322Z updater | 2026/10/26 13:37:02 INFO <job_1655015857> Base commit SHA: 8459f597aac7f86bf44338b7a140010f9471368f
+2026-10-26T13:37:02.8453067Z 2026/10/26 13:37:02 INFO <job_1655015857> Finished job processing
+2026-10-26T13:37:02.8469921Z updater | 2026/10/26 13:37:02 INFO <job_1655015857> Starting job processing
+2026-10-26T13:37:02.9317103Z   proxy | 2026/10/26 13:37:02 [010] GET /update_jobs/1655015857/blocked_versions?package-manager=uv
+2026-10-26T13:37:03.0514507Z   proxy | 2026/10/26 13:37:03 [010] 200 /update_jobs/1655015857/blocked_versions?package-manager=uv
+2026-10-26T13:37:03.0547210Z updater | 2026/10/26 13:37:03 INFO <job_1655015857> Started process PID: 1139 with command: {} pyenv exec uv --version {}
+2026-10-26T13:37:03.1217598Z updater | 2026/10/26 13:37:03 INFO <job_1655015857> Process PID: 1139 completed with status: pid 1139 exit 0
+2026-10-26T13:37:03.1218959Z 2026/10/26 13:37:03 INFO <job_1655015857> Total execution time: 0.07 seconds
+2026-10-26T13:37:03.1220309Z updater | 2026/10/26 13:37:03 INFO <job_1655015857> Package manager uv, Info : uv 0.13.5 (x86_64-unknown-linux-gnu)
+2026-10-26T13:37:03.1221311Z 
+2026-10-26T13:37:03.4096145Z updater | 2026/10/26 13:37:03 INFO <job_1655015857> Started process PID: 1186 with command: {} pyenv exec python --version {}
+2026-10-26T13:37:03.4685441Z updater | 2026/10/26 13:37:03 INFO <job_1655015857> Process PID: 1186 completed with status: pid 1186 exit 0
+2026-10-26T13:37:03.4692471Z updater | 2026/10/26 13:37:03 INFO <job_1655015857> Total execution time: 0.06 seconds
+2026-10-26T13:37:03.6370919Z updater | 2026/10/26 13:37:03 INFO <job_1655015857> Started process PID: 1233 with command: pyenv exec python3 /opt/python/run.py
+2026-10-26T13:37:07.2982068Z updater | 2026/10/26 13:37:07 INFO <job_1655015857> Process PID: 1233 completed with status: pid 1233 exit 0
+2026-10-26T13:37:07.2982707Z 2026/10/26 13:37:07 INFO <job_1655015857> Total execution time: 3.66 seconds
+2026-10-26T13:37:07.3553605Z updater | 2026/10/26 13:37:07 INFO <job_1655015857> Started process PID: 1281 with command: pyenv exec python3 /opt/python/run.py
+2026-10-26T13:37:08.3321841Z updater | 2026/10/26 13:37:08 INFO <job_1655015857> Process PID: 1281 completed with status: pid 1281 exit 0
+2026-10-26T13:37:08.3322874Z 2026/10/26 13:37:08 INFO <job_1655015857> Total execution time: 0.98 seconds
+2026-10-26T13:37:12.2149008Z updater | 2026/10/26 13:37:12 INFO <job_1655015857> Started process PID: 1329 with command: pyenv exec python3 /opt/python/run.py
+2026-10-26T13:37:13.1725117Z updater | 2026/10/26 13:37:13 INFO <job_1655015857> Process PID: 1329 completed with status: pid 1329 exit 0
+2026-10-26T13:37:13.1726249Z 2026/10/26 13:37:13 INFO <job_1655015857> Total execution time: 0.96 seconds
+2026-10-26T13:37:13.2205857Z   proxy | 2026/10/26 13:37:13 [012] POST /update_jobs/1655015857/update_dependency_list
+2026-10-26T13:37:13.6433610Z   proxy | 2026/10/26 13:37:13 [012] 204 /update_jobs/1655015857/update_dependency_list
+2026-10-26T13:37:13.7287434Z   proxy | 2026/10/26 13:37:13 [014] POST /update_jobs/1655015857/increment_metric
+2026-10-26T13:37:13.8176016Z   proxy | 2026/10/26 13:37:13 [014] 204 /update_jobs/1655015857/increment_metric
+2026-10-26T13:37:13.8185707Z updater | 2026/10/26 13:37:13 INFO <job_1655015857> Starting security update job for pydantic/pydantic
+2026-10-26T13:37:13.8217470Z updater | 2026/10/26 13:37:13 INFO <job_1655015857> Checking if filelock 3.32.7 needs updating
+2026-10-26T13:37:13.9687797Z updater | 2026/10/26 13:37:13 INFO <job_1655015857> Fetching release information from json registry at https://pypi.org/pypi/ for filelock
+2026-10-26T13:37:14.1092849Z   proxy | 2026/10/26 13:37:14 [016] GET https://pypi.org:443/pypi/filelock/json
+2026-10-26T13:37:14.1213887Z   proxy | 2026/10/26 13:37:14 [016] 200 https://pypi.org:443/pypi/filelock/json
+2026-10-26T13:37:14.1707857Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out 2 yanked versions
+2026-10-26T13:37:14.1740134Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Latest version is 4.2.4
+2026-10-26T13:37:14.1801931Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out 2 yanked versions
+2026-10-26T13:37:14.5919699Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Fetching release information from json registry at https://pypi.org/pypi/ for filelock
+2026-10-26T13:37:14.7397182Z   proxy | 2026/10/26 13:37:14 [018] GET https://pypi.org:443/pypi/filelock/json
+2026-10-26T13:37:14.7398672Z   proxy | 2026/10/26 13:37:14 [018] 200 https://pypi.org:443/pypi/filelock/json (cached)
+2026-10-26T13:37:14.8057376Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out 2 yanked versions
+2026-10-26T13:37:14.8062069Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.4 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8064153Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.3 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8071899Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.2 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8073548Z 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.1 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8075202Z 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.0 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8076732Z 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.1.2 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8078599Z 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.1.1 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8180300Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out 7 unsupported Language 3.10.20 versions
+2026-10-26T13:37:14.8707867Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out 2 yanked versions
+2026-10-26T13:37:14.8710453Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.4 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8712201Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.3 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8713883Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.2 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8715382Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.1 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8717460Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.2.0 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8719307Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.1.2 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8721889Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out filelock 4.1.1 because python requirement >= 3.11 is not satisfied by python 3.10.20
+2026-10-26T13:37:14.8816862Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Filtered out 7 unsupported Language 3.10.20 versions
+2026-10-26T13:37:14.9199169Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> Requirements to unlock update_not_possible
+2026-10-26T13:37:14.9200232Z 2026/10/26 13:37:14 INFO <job_1655015857> Requirements update strategy bump_versions
+2026-10-26T13:37:14.9210616Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> The latest possible version of filelock that can be installed is 3.32.7
+2026-10-26T13:37:14.9211800Z updater | 2026/10/26 13:37:14 INFO <job_1655015857> The earliest fixed version is 4.2.1.
+2026-10-26T13:37:15.0066972Z   proxy | 2026/10/26 13:37:15 [020] POST /update_jobs/1655015857/record_update_job_error
+2026-10-26T13:37:15.3693968Z   proxy | 2026/10/26 13:37:15 [020] 204 /update_jobs/1655015857/record_update_job_error
+2026-10-26T13:37:15.4547789Z   proxy | 2026/10/26 13:37:15 [022] POST /update_jobs/1655015857/record_ecosystem_meta
+2026-10-26T13:37:15.5385268Z   proxy | 2026/10/26 13:37:15 [022] 204 /update_jobs/1655015857/record_ecosystem_meta
+2026-10-26T13:37:15.6236447Z   proxy | 2026/10/26 13:37:15 [024] PATCH /update_jobs/1655015857/mark_as_processed
+2026-10-26T13:37:16.1945818Z   proxy | 2026/10/26 13:37:16 [024] 204 /update_jobs/1655015857/mark_as_processed
+2026-10-26T13:37:16.1949564Z updater | 2026/10/26 13:37:16 INFO <job_1655015857> Finished job processing
+2026-10-26T13:37:16.1964311Z updater | 2026/10/26 13:37:16 INFO Results:
+2026-10-26T13:37:16.1965194Z Dependabot encountered '1' error(s) during execution, please check the logs for more details.
+2026-10-26T13:37:16.1966113Z +----------------------------------------------------------------------------+
+2026-10-26T13:37:16.1966657Z |                                   Errors                                   |
+2026-10-26T13:37:16.1967076Z +------------------------------+---------------------------------------------+
+2026-10-26T13:37:16.1967510Z | Type                         | Details                                     |
+2026-10-26T13:37:16.1967953Z +------------------------------+---------------------------------------------+
+2026-10-26T13:37:16.1968721Z | security_update_not_possible | {                                           |
+2026-10-26T13:37:16.1969201Z |                              |   "dependency-name": "filelock",            |
+2026-10-26T13:37:16.1969627Z |                              |   "latest-resolvable-version": "3.32.7",    |
+2026-10-26T13:37:16.1970047Z |                              |   "lowest-non-vulnerable-version": "4.2.1", |
+2026-10-26T13:37:16.1970451Z |                              |   "conflicting-dependencies": []            |
+2026-10-26T13:37:16.1970827Z |                              | }                                           |
+2026-10-26T13:37:16.1971234Z +------------------------------+---------------------------------------------+
+2026-10-26T13:37:16.4343765Z Failure running container 5d1bc836b8cd56067a5fd1c892a848ff8612406d2178f0699a306dbc049ab575: Error: Command failed with exit code 1: /bin/sh -c $DEPENDABOT_HOME/dependabot-updater/bin/run update_files
+2026-10-26T13:37:16.7342214Z Cleaned up container 5d1bc836b8cd56067a5fd1c892a848ff8612406d2178f0699a306dbc049ab575
+2026-10-26T13:37:16.7489725Z   proxy | 2026/10/26 13:37:16 1/13 calls cached (7%)
+2026-10-26T13:37:16.7494020Z   proxy | 2026/10/26 13:37:16 Posting metrics to remote API endpoint
+2026-10-26T13:37:17.7029590Z ##[error]Dependabot encountered an error performing the update
+
+Error: The updater encountered one or more errors.
+
+For more information see: https://github.com/pydantic/pydantic/network/updates/1655015857 (write access to the repository is required to view the log)
+2026-10-26T13:37:17.7039800Z 🤖 ~ finished: error reported to Dependabot ~
+2026-10-26T13:37:17.7187101Z Post job cleanup.
+2026-10-26T13:37:17.8712527Z Cleaning up orphan processes

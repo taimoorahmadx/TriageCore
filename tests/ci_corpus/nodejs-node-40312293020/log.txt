@@ -1,9 +1,128 @@
-===== lint-commit-message/system.txt =====
-2026-10-26T11:04:30.2060000Z Requested labels: ubuntu-slim
-2026-10-26T11:04:30.2060000Z Job defined at: nodejs/node/.github/workflows/commit-lint.yml@refs/heads/main
-2026-10-26T11:04:30.2060000Z Waiting for a runner to pick up this job...
-2026-10-26T11:04:30.2020000Z Evaluating lint-commit-message.if
-2026-10-26T11:04:30.2020000Z Evaluating: success()
-2026-10-26T11:04:30.2020000Z Result: true
-2026-10-26T11:04:30.4080000Z Job is waiting for a hosted runner to come online.
-2026-10-26T11:04:30.4080000Z Job is about to start running on the hosted runner: GitHub Actions 1001264409
+===== 0_lint-commit-message.txt =====
+﻿2026-10-26T11:04:34.3299787Z Current runner version: '2.338.0'
+2026-10-26T11:04:34.3352113Z ##[group]Runner Image Provisioner
+2026-10-26T11:04:34.3353014Z Hosted Compute Agent
+2026-10-26T11:04:34.3353692Z Version: 20261021.618
+2026-10-26T11:04:34.3354314Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T11:04:34.3355068Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T11:04:34.3356185Z Worker ID: {57f16b19-8e42-4379-ba48-21afdd8cd952}
+2026-10-26T11:04:34.3356918Z Region: westus3
+2026-10-26T11:04:34.3357520Z Cloud: Azure
+2026-10-26T11:04:34.3362755Z ##[endgroup]
+2026-10-26T11:04:34.3365308Z ##[group]VM Image
+2026-10-26T11:04:34.3366341Z - OS: Linux (x64)
+2026-10-26T11:04:34.3366907Z - Source: Docker
+2026-10-26T11:04:34.3368176Z - Name: ubuntu:24.04
+2026-10-26T11:04:34.3368769Z - Version: 20261021.31.1
+2026-10-26T11:04:34.3369333Z ##[endgroup]
+2026-10-26T11:04:34.3370555Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T11:04:34.3372666Z Metadata: read
+2026-10-26T11:04:34.3373392Z PullRequests: read
+2026-10-26T11:04:34.3374128Z ##[endgroup]
+2026-10-26T11:04:34.3377126Z Secret source: Actions
+2026-10-26T11:04:34.3378167Z Cache mode: read
+2026-10-26T11:04:34.3378877Z Prepare workflow directory
+2026-10-26T11:04:34.4029699Z Prepare all required actions
+2026-10-26T11:04:34.4190074Z Getting action download info
+2026-10-26T11:04:35.0274711Z Download action repository 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' (SHA:820762786026740c76f36085b0efc47a31fe5020)
+2026-10-26T11:04:35.5225177Z Download action repository 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-10-26T11:04:36.2726082Z Complete job name: lint-commit-message
+2026-10-26T11:04:36.3567152Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-10-26T11:04:36.3568371Z with:
+2026-10-26T11:04:36.3568882Z   node-version: lts/*
+2026-10-26T11:04:36.3569357Z   check-latest: false
+2026-10-26T11:04:36.3572939Z   token: ***
+2026-10-26T11:04:36.3573402Z   package-manager-cache: true
+2026-10-26T11:04:36.3574146Z env:
+2026-10-26T11:04:36.3574612Z   NODE_VERSION: lts/*
+2026-10-26T11:04:36.3575071Z ##[endgroup]
+2026-10-26T11:04:36.7176592Z Attempt to resolve LTS alias from manifest...
+2026-10-26T11:04:38.4849847Z Attempting to download 24...
+2026-10-26T11:04:38.5021742Z Acquiring 24.22.1 - x64 from https://github.com/actions/node-versions/releases/download/24.22.1-39619001896/node-24.22.1-linux-x64.tar.gz
+2026-10-26T11:04:39.4743333Z Extracting ...
+2026-10-26T11:04:39.4745427Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/0ef0efa9-1ee2-4dc3-98ec-80df5292e6c4 -f /home/runner/work/_temp/2e866840-77da-4fdf-aed7-3cd6d60eb18d
+2026-10-26T11:04:40.6201789Z Adding to the cache ...
+2026-10-26T11:04:44.5636079Z ##[group]Environment details
+2026-10-26T11:04:44.6943025Z node: v24.22.1
+2026-10-26T11:04:44.6956878Z npm: 11.19.1
+2026-10-26T11:04:44.6957661Z yarn: 
+2026-10-26T11:04:44.7011373Z ##[endgroup]
+2026-10-26T11:04:44.7457031Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-10-26T11:04:44.7457991Z with:
+2026-10-26T11:04:44.7463112Z   script: const { data: [commit] } = await github.rest.pulls.listCommits({
+  ...context.repo,
+  pull_number: context.issue.number,
+  per_page: 1,
+});
+if (!commit) {
+  throw new Error('No commits found in pull request');
+}
+const { exitCode, stdout, stderr } = await exec.getExecOutput('npx', [
+  '-q', '--yes', '--ignore-scripts', 'core-validate-commit@6.0.0',
+  '--no-validate-metadata', '--tap', '-',
+], {
+  cwd: process.env.RUNNER_TEMP,
+  input: Buffer.from(JSON.stringify([{
+    id: commit.sha,
+    message: commit.commit.message,
+    author: commit.commit.author,
+  }])),
+  silent: true,
+  ignoreReturnCode: true,
+});
+if (exitCode !== 0) {
+  core.setFailed(stdout + stderr || 'Commit message validation failed');
+} else {
+  core.info('First commit message passes validation');
+}
+
+2026-10-26T11:04:44.7471238Z   github-token: ***
+2026-10-26T11:04:44.7471821Z   debug: false
+2026-10-26T11:04:44.7472343Z   user-agent: actions/github-script
+2026-10-26T11:04:44.7473247Z   result-encoding: json
+2026-10-26T11:04:44.7473793Z   retries: 0
+2026-10-26T11:04:44.7474357Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-10-26T11:04:44.7475040Z env:
+2026-10-26T11:04:44.7475783Z   NODE_VERSION: lts/*
+2026-10-26T11:04:44.7476365Z ##[endgroup]
+2026-10-26T11:04:55.6038013Z ##[error]# 546a97978b40500bd0b721a88d2e41d064770da2
+ok 1 assisted-by-is-trailer: no Assisted-by metadata
+ok 2 co-authored-by-is-trailer: no Co-authored-by metadata
+ok 3 fixes-url: skipping fixes-url # SKIP
+ok 4 line-after-title: blank line after title
+ok 5 line-length: line-lengths are valid
+not ok 6 signed-off-by: Commit must have a "Signed-off-by" trailer ()
+  ---
+    {
+      found: '',
+      compare: '===',
+      wanted: '',
+      at: {
+        line: 0,
+        column: 0,
+        body: [
+          '',
+          'This reverts commit 1bc3cdae3750420b37109e1fc0156392dc1e9916.'
+        ]
+      }
+    }
+  ...
+ok 7 subsystem: valid subsystems [tools]
+ok 8 title-format: Title is formatted correctly.
+
+0..8
+# tests 8
+# pass  6
+# fail  1
+# Please review the commit message guidelines:
+# https://github.com/nodejs/node/blob/HEAD/doc/contributing/pull-requests.md#commit-message-guidelines
+npm warn deprecated tap@16.3.10: Versions of tap before v18 are no longer maintained. Please upgrade.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+npm warn deprecated libtap@1.4.1: This library is no longer used by node-tap, and is unmaintained.
+npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+2026-10-26T11:04:55.6276303Z Cleaning up orphan processes

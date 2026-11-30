@@ -1,18 +1,428 @@
-===== Test ubuntu-latest _ pypy3.11/system.txt =====
-2026-10-26T12:02:57.2750000Z Evaluating test.if
-2026-10-26T12:02:57.2750000Z Evaluating: success()
-2026-10-26T12:02:57.2750000Z Result: true
-2026-10-26T12:02:57.5070000Z Requested labels: ubuntu-latest
-2026-10-26T12:02:57.5070000Z Job defined at: pydantic/pydantic/.github/workflows/ci.yml@refs/pull/14067/merge
-2026-10-26T12:02:57.5070000Z Waiting for a runner to pick up this job...
-2026-10-26T12:02:58.4620000Z Job is about to start running on the hosted runner: GitHub Actions 1003295663
-2026-10-26T12:02:58.4610000Z Job is waiting for a hosted runner to come online.
-===== check/system.txt =====
-2026-10-26T12:07:59.9820000Z Evaluating check.if
-2026-10-26T12:07:59.9820000Z Evaluating: always()
-2026-10-26T12:07:59.9820000Z Result: true
-2026-10-26T12:07:59.9840000Z Requested labels: ubuntu-latest
-2026-10-26T12:07:59.9840000Z Job defined at: pydantic/pydantic/.github/workflows/ci.yml@refs/pull/14067/merge
-2026-10-26T12:07:59.9840000Z Waiting for a runner to pick up this job...
-2026-10-26T12:08:00.3970000Z Job is waiting for a hosted runner to come online.
-2026-10-26T12:08:00.3980000Z Job is about to start running on the hosted runner: GitHub Actions 1003295747
+===== 5_check.txt =====
+﻿2026-10-26T20:44:56.0890343Z Current runner version: '2.338.0'
+2026-10-26T20:44:56.0908277Z ##[group]Runner Image Provisioner
+2026-10-26T20:44:56.0908921Z Hosted Compute Agent
+2026-10-26T20:44:56.0909284Z Version: 20261021.618
+2026-10-26T20:44:56.0909654Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T20:44:56.0910117Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T20:44:56.0910562Z Worker ID: {9394b357-e58e-49b8-a0ca-10b7319b1436}
+2026-10-26T20:44:56.0910962Z Region: centralus
+2026-10-26T20:44:56.0911339Z Cloud: Azure
+2026-10-26T20:44:56.0911664Z ##[endgroup]
+2026-10-26T20:44:56.0912440Z ##[group]Operating System
+2026-10-26T20:44:56.0912869Z Ubuntu
+2026-10-26T20:44:56.0913173Z 24.04.5
+2026-10-26T20:44:56.0913694Z LTS
+2026-10-26T20:44:56.0914007Z ##[endgroup]
+2026-10-26T20:44:56.0914366Z ##[group]Runner Image
+2026-10-26T20:44:56.0914755Z Image: ubuntu-24.04
+2026-10-26T20:44:56.0915100Z Version: 20261012.334.1
+2026-10-26T20:44:56.0915882Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T20:44:56.0916766Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T20:44:56.0917364Z ##[endgroup]
+2026-10-26T20:44:56.0918048Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T20:44:56.0919205Z Contents: read
+2026-10-26T20:44:56.0919548Z Metadata: read
+2026-10-26T20:44:56.0919932Z ##[endgroup]
+2026-10-26T20:44:56.0921248Z Secret source: Actions
+2026-10-26T20:44:56.0921836Z Cache mode: write
+2026-10-26T20:44:56.0922245Z Prepare workflow directory
+2026-10-26T20:44:56.1160833Z Prepare all required actions
+2026-10-26T20:44:56.1193142Z Getting action download info
+2026-10-26T20:44:56.3486214Z Download action repository 're-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35' (SHA:b5b5b37504aa4183270bd3d855c52a67f212be35)
+2026-10-26T20:44:56.6566525Z Complete job name: check
+2026-10-26T20:44:56.7056812Z ##[group]Run re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35
+2026-10-26T20:44:56.7057334Z with:
+2026-10-26T20:44:56.7058780Z   jobs: {
+  "lint": {
+    "result": "success",
+    "outputs": {}
+  },
+  "docs-build": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test-memray": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test-mypy": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test-plugin": {
+    "result": "success",
+    "outputs": {}
+  },
+  "core-test-os": {
+    "result": "success",
+    "outputs": {}
+  },
+  "core-test-debug": {
+    "result": "success",
+    "outputs": {}
+  },
+  "core-build-pyemscripten": {
+    "result": "success",
+    "outputs": {}
+  }
+}
+2026-10-26T20:44:56.7060280Z   allowed-failures: []
+2026-10-26T20:44:56.7060539Z   allowed-skips: []
+2026-10-26T20:44:56.7060835Z env:
+2026-10-26T20:44:56.7061058Z   COLUMNS: 150
+2026-10-26T20:44:56.7061289Z   UV_FROZEN: true
+2026-10-26T20:44:56.7061545Z   FORCE_COLOR: 1
+2026-10-26T20:44:56.7061783Z ##[endgroup]
+2026-10-26T20:44:56.7121332Z ##[start-action display=Decide whether the input jobs succeeded or failed;id=all-green.outcome]
+2026-10-26T20:44:56.7154775Z ##[group]Run python -m normalize_needed_jobs_status \
+2026-10-26T20:44:56.7155213Z [36;1mpython -m normalize_needed_jobs_status \[0m
+2026-10-26T20:44:56.7155563Z [36;1m  "$INPUT_ALLOWED_FAILURES" \[0m
+2026-10-26T20:44:56.7155873Z [36;1m  "$INPUT_ALLOWED_SKIPS" \[0m
+2026-10-26T20:44:56.7156165Z [36;1m  "$INPUT_JOBS"[0m
+2026-10-26T20:44:56.7354608Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-26T20:44:56.7354986Z env:
+2026-10-26T20:44:56.7355215Z   COLUMNS: 150
+2026-10-26T20:44:56.7355454Z   UV_FROZEN: true
+2026-10-26T20:44:56.7355693Z   FORCE_COLOR: 1
+2026-10-26T20:44:56.7355944Z   INPUT_ALLOWED_FAILURES: []
+2026-10-26T20:44:56.7356227Z   INPUT_ALLOWED_SKIPS: []
+2026-10-26T20:44:56.7357727Z   INPUT_JOBS: {
+  "lint": {
+    "result": "success",
+    "outputs": {}
+  },
+  "docs-build": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test-memray": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test-mypy": {
+    "result": "success",
+    "outputs": {}
+  },
+  "test-plugin": {
+    "result": "success",
+    "outputs": {}
+  },
+  "core-test-os": {
+    "result": "success",
+    "outputs": {}
+  },
+  "core-test-debug": {
+    "result": "success",
+    "outputs": {}
+  },
+  "core-build-pyemscripten": {
+    "result": "success",
+    "outputs": {}
+  }
+}
+2026-10-26T20:44:56.7359664Z   PYTHONPATH: /home/runner/work/_actions/re-actors/alls-green/b5b5b37504aa4183270bd3d855c52a67f212be35/src
+2026-10-26T20:44:56.7360155Z ##[endgroup]
+2026-10-26T20:44:56.8557971Z # ✓ All of the required dependency jobs succeeded 🎉🎉🎉
+2026-10-26T20:44:56.8558337Z 
+2026-10-26T20:44:56.8558485Z 🔮 Job statuses:
+2026-10-26T20:44:56.8559058Z [32m✓ lint → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8559510Z [32m✓ docs-build → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8559897Z [32m✓ test → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8560335Z [32m✓ test-memray → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8560767Z [32m✓ test-mypy → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8561176Z [32m✓ test-plugin → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8561587Z [32m✓ core-test-os → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8562011Z [32m✓ core-test-debug → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8562497Z [32m✓ core-build-pyemscripten → 🟢 success [required to succeed][0m
+2026-10-26T20:44:56.8828427Z ##[end-action id=all-green.outcome;outcome=success;conclusion=success;duration_ms=170]
+2026-10-26T20:44:56.8905058Z Evaluate and set job outputs
+2026-10-26T20:44:56.8908827Z Set output 'result'
+2026-10-26T20:44:56.8909980Z Cleaning up orphan processes
+
+===== 7_Test ubuntu-latest _ pypy3.11.txt =====
+﻿2026-10-26T20:42:54.8639021Z Current runner version: '2.338.0'
+2026-10-26T20:42:54.8657494Z ##[group]Runner Image Provisioner
+2026-10-26T20:42:54.8658227Z Hosted Compute Agent
+2026-10-26T20:42:54.8658781Z Version: 20261021.618
+2026-10-26T20:42:54.8659305Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-26T20:42:54.8659917Z Build Date: 2026-10-21T00:45:21Z
+2026-10-26T20:42:54.8660480Z Worker ID: {841a0a9b-bf71-4409-9ffc-02b0a9a4fe95}
+2026-10-26T20:42:54.8661047Z Region: centralus
+2026-10-26T20:42:54.8661497Z Cloud: Azure
+2026-10-26T20:42:54.8661957Z ##[endgroup]
+2026-10-26T20:42:54.8663159Z ##[group]Operating System
+2026-10-26T20:42:54.8663739Z Ubuntu
+2026-10-26T20:42:54.8664165Z 24.04.5
+2026-10-26T20:42:54.8664736Z LTS
+2026-10-26T20:42:54.8665198Z ##[endgroup]
+2026-10-26T20:42:54.8665629Z ##[group]Runner Image
+2026-10-26T20:42:54.8666132Z Image: ubuntu-24.04
+2026-10-26T20:42:54.8666586Z Version: 20261012.334.1
+2026-10-26T20:42:54.8667667Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-26T20:42:54.8668908Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+2026-10-26T20:42:54.8669701Z ##[endgroup]
+2026-10-26T20:42:54.8670591Z ##[group]GITHUB_TOKEN Permissions
+2026-10-26T20:42:54.8672257Z Contents: read
+2026-10-26T20:42:54.8672717Z Metadata: read
+2026-10-26T20:42:54.8673576Z ##[endgroup]
+2026-10-26T20:42:54.8675277Z Secret source: Actions
+2026-10-26T20:42:54.8676014Z Cache mode: write
+2026-10-26T20:42:54.8676591Z Prepare workflow directory
+2026-10-26T20:42:54.9990774Z Prepare all required actions
+2026-10-26T20:42:55.0052502Z Getting action download info
+2026-10-26T20:42:55.2724795Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-26T20:42:55.3564303Z Download action repository 'astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7' (SHA:c18668ad3cf93ea998bef934396af7bb5c839dc7)
+2026-10-26T20:42:55.9220472Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-10-26T20:42:56.0985006Z Complete job name: Test ubuntu-latest / pypy3.11
+2026-10-26T20:42:56.1646737Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-26T20:42:56.1647655Z with:
+2026-10-26T20:42:56.1648260Z   persist-credentials: false
+2026-10-26T20:42:56.1648852Z   repository: pydantic/pydantic
+2026-10-26T20:42:56.1652449Z   token: ***
+2026-10-26T20:42:56.1653161Z   ssh-strict: true
+2026-10-26T20:42:56.1653680Z   ssh-user: git
+2026-10-26T20:42:56.1654174Z   clean: true
+2026-10-26T20:42:56.1654655Z   sparse-checkout-cone-mode: true
+2026-10-26T20:42:56.1655270Z   fetch-depth: 1
+2026-10-26T20:42:56.1655732Z   fetch-tags: false
+2026-10-26T20:42:56.1656964Z   show-progress: true
+2026-10-26T20:42:56.1657635Z   lfs: false
+2026-10-26T20:42:56.1658184Z   submodules: false
+2026-10-26T20:42:56.1658774Z   set-safe-directory: true
+2026-10-26T20:42:56.1659523Z   allow-unsafe-pr-checkout: false
+2026-10-26T20:42:56.1660764Z env:
+2026-10-26T20:42:56.1661355Z   COLUMNS: 150
+2026-10-26T20:42:56.1661940Z   UV_FROZEN: true
+2026-10-26T20:42:56.1662592Z   FORCE_COLOR: 1
+2026-10-26T20:42:56.1663425Z   OS: ubuntu-latest
+2026-10-26T20:42:56.1663967Z   DEPS: yes
+2026-10-26T20:42:56.1664450Z   UV_PYTHON_PREFERENCE: only-managed
+2026-10-26T20:42:56.1665004Z ##[endgroup]
+2026-10-26T20:42:56.2496014Z Syncing repository: pydantic/pydantic
+2026-10-26T20:42:56.2497986Z ##[group]Getting Git version info
+2026-10-26T20:42:56.2498712Z Working directory is '/home/runner/work/pydantic/pydantic'
+2026-10-26T20:42:56.2499841Z [command]/usr/bin/git version
+2026-10-26T20:42:56.2531500Z git version 2.55.0
+2026-10-26T20:42:56.2545712Z ##[endgroup]
+2026-10-26T20:42:56.2553265Z Temporarily overriding HOME='/home/runner/work/_temp/58da5192-b0ce-4cfa-8e61-1ae397ab177e' before making global git config changes
+2026-10-26T20:42:56.2554917Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T20:42:56.2557446Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pydantic/pydantic
+2026-10-26T20:42:56.2593091Z Deleting the contents of '/home/runner/work/pydantic/pydantic'
+2026-10-26T20:42:56.2595730Z ##[group]Determining repository object format
+2026-10-26T20:42:56.2597085Z ##[endgroup]
+2026-10-26T20:42:56.2597875Z ##[group]Initializing the repository
+2026-10-26T20:42:56.2599860Z [command]/usr/bin/git init /home/runner/work/pydantic/pydantic
+2026-10-26T20:42:56.2689391Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-26T20:42:56.2690994Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-26T20:42:56.2692436Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-26T20:42:56.2693757Z hint: call:
+2026-10-26T20:42:56.2694447Z hint:
+2026-10-26T20:42:56.2695201Z hint: 	git config --global init.defaultBranch <name>
+2026-10-26T20:42:56.2696217Z hint:
+2026-10-26T20:42:56.2697134Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-26T20:42:56.2698447Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-26T20:42:56.2699576Z hint:
+2026-10-26T20:42:56.2700269Z hint: 	git branch -m <name>
+2026-10-26T20:42:56.2701065Z hint:
+2026-10-26T20:42:56.2701955Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-26T20:42:56.2703790Z Initialized empty Git repository in /home/runner/work/pydantic/pydantic/.git/
+2026-10-26T20:42:56.2706260Z [command]/usr/bin/git remote add origin https://github.com/pydantic/pydantic
+2026-10-26T20:42:56.2738364Z ##[endgroup]
+2026-10-26T20:42:56.2739691Z ##[group]Disabling automatic garbage collection
+2026-10-26T20:42:56.2741022Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-26T20:42:56.2763571Z ##[endgroup]
+2026-10-26T20:42:56.2764383Z ##[group]Setting up auth
+2026-10-26T20:42:56.2767648Z Removing SSH command configuration
+2026-10-26T20:42:56.2773383Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T20:42:56.2791227Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T20:42:56.3042461Z Removing HTTP extra header
+2026-10-26T20:42:56.3046949Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T20:42:56.3068415Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T20:42:56.3217637Z Removing includeIf entries pointing to credentials config files
+2026-10-26T20:42:56.3222176Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T20:42:56.3245349Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T20:42:56.3397796Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-74ccbaaf-4964-4397-b3ae-8f0d7a036f6c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-26T20:42:56.3426289Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pydantic/pydantic/.git.path /home/runner/work/_temp/git-credentials-74ccbaaf-4964-4397-b3ae-8f0d7a036f6c.config
+2026-10-26T20:42:56.3480306Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-74ccbaaf-4964-4397-b3ae-8f0d7a036f6c.config
+2026-10-26T20:42:56.3514702Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-74ccbaaf-4964-4397-b3ae-8f0d7a036f6c.config
+2026-10-26T20:42:56.3537127Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-74ccbaaf-4964-4397-b3ae-8f0d7a036f6c.config
+2026-10-26T20:42:56.3557572Z ##[endgroup]
+2026-10-26T20:42:56.3558693Z ##[group]Fetching the repository
+2026-10-26T20:42:56.3562867Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +148bc69132a0aa5922ad4132ef3e69fd5df5fac4:refs/remotes/pull/14067/merge
+2026-10-26T20:42:57.2815357Z From https://github.com/pydantic/pydantic
+2026-10-26T20:42:57.2817056Z  * [new ref]         148bc69132a0aa5922ad4132ef3e69fd5df5fac4 -> pull/14067/merge
+2026-10-26T20:42:57.2820852Z ##[endgroup]
+2026-10-26T20:42:57.2822291Z ##[group]Determining the checkout info
+2026-10-26T20:42:57.2823888Z ##[endgroup]
+2026-10-26T20:42:57.2826629Z [command]/usr/bin/git sparse-checkout disable
+2026-10-26T20:42:57.2864786Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-26T20:42:57.2887405Z ##[group]Checking out the ref
+2026-10-26T20:42:57.2889225Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/14067/merge
+2026-10-26T20:42:57.3429406Z Note: switching to 'refs/remotes/pull/14067/merge'.
+2026-10-26T20:42:57.3430500Z 
+2026-10-26T20:42:57.3431459Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-26T20:42:57.3434369Z changes and commit them, and you can discard any commits you make in this
+2026-10-26T20:42:57.3437201Z state without impacting any branches by switching back to a branch.
+2026-10-26T20:42:57.3438474Z 
+2026-10-26T20:42:57.3439366Z If you want to create a new branch to retain commits you create, you may
+2026-10-26T20:42:57.3441449Z do so (now or later) by using -c with the switch command. Example:
+2026-10-26T20:42:57.3442757Z 
+2026-10-26T20:42:57.3443657Z   git switch -c <new-branch-name>
+2026-10-26T20:42:57.3444528Z 
+2026-10-26T20:42:57.3445040Z Or undo this operation with:
+2026-10-26T20:42:57.3445809Z 
+2026-10-26T20:42:57.3446286Z   git switch -
+2026-10-26T20:42:57.3446880Z 
+2026-10-26T20:42:57.3447937Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-26T20:42:57.3449756Z 
+2026-10-26T20:42:57.3451576Z HEAD is now at 148bc69 Merge e4c0aedcb493ca9fc9b287cbe92628210cc21792 into 07de1e6201dfff5f0c5e78e57ef2bcc9d8abea1c
+2026-10-26T20:42:57.3456112Z ##[endgroup]
+2026-10-26T20:42:57.3466079Z [command]/usr/bin/git log -1 --format=%H
+2026-10-26T20:42:57.3483473Z 148bc69132a0aa5922ad4132ef3e69fd5df5fac4
+2026-10-26T20:42:57.3490772Z ##[group]Removing auth
+2026-10-26T20:42:57.3491951Z Removing SSH command configuration
+2026-10-26T20:42:57.3494800Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T20:42:57.3516770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T20:42:57.3673892Z Removing HTTP extra header
+2026-10-26T20:42:57.3676859Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T20:42:57.3698354Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T20:42:57.3847846Z Removing includeIf entries pointing to credentials config files
+2026-10-26T20:42:57.3850179Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T20:42:57.3867986Z includeif.gitdir:/home/runner/work/pydantic/pydantic/.git.path
+2026-10-26T20:42:57.3870145Z includeif.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path
+2026-10-26T20:42:57.3872005Z includeif.gitdir:/github/workspace/.git.path
+2026-10-26T20:42:57.3873751Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-26T20:42:57.3877900Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pydantic/pydantic/.git.path
+2026-10-26T20:42:57.3889437Z /home/runner/work/_temp/git-credentials-74ccbaaf-4964-4397-b3ae-8f0d7a036f6c.config
+2026-10-26T20:42:57.3899053Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pydantic/pydantic/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-74ccbaaf\-4964\-4397\-b3ae\-8f0d7a036f6c\.config
+2026-10-26T20:42:57.3928851Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path
+2026-10-26T20:42:57.3945342Z /home/runner/work/_temp/git-credentials-74ccbaaf-4964-4397-b3ae-8f0d7a036f6c.config
+2026-10-26T20:42:57.3952006Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pydantic/pydantic/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-74ccbaaf\-4964\-4397\-b3ae\-8f0d7a036f6c\.config
+[... 435 lines removed by TriageCore ...]
+2026-10-26T20:44:36.1958725Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                               [ 78%][0m
+2026-10-26T20:44:36.2240203Z tests/test_parse.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                [ 78%][0m
+2026-10-26T20:44:36.2409244Z tests/test_pickle.py [33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m                                                                                                    [ 78%][0m
+2026-10-26T20:44:36.4626711Z tests/test_pipeline.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m          [ 79%][0m
+2026-10-26T20:44:36.4900370Z tests/test_plugin_loader.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                          [ 79%][0m
+2026-10-26T20:44:36.5297829Z tests/test_plugins.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                           [ 79%][0m
+2026-10-26T20:44:36.6328280Z tests/test_private_attributes.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                         [ 80%][0m
+2026-10-26T20:44:36.6368039Z tests/test_rich_repr.py [32m.[0m[32m.[0m[32m                                                                                                                     [ 80%][0m
+2026-10-26T20:44:36.8947538Z tests/test_root_model.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                      [ 80%][0m
+2026-10-26T20:44:36.9746349Z tests/test_schema_gather.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                   [ 80%][0m
+2026-10-26T20:44:37.3667491Z tests/test_serialize.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                         [ 81%][0m
+2026-10-26T20:44:37.4291859Z tests/test_serialize_as_any.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                [ 81%][0m
+2026-10-26T20:44:37.4442044Z tests/test_strict.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                    [ 81%][0m
+2026-10-26T20:44:37.4494407Z tests/test_structural_pattern_matching.py [32m.[0m[32m                                                                                                    [ 81%][0m
+2026-10-26T20:44:37.9708905Z tests/test_titles.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m      [ 82%][0m
+2026-10-26T20:44:37.9960780Z tests/test_tools.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                  [ 82%][0m
+2026-10-26T20:44:38.4175652Z tests/test_type_adapter.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 83%]
+2026-10-26T20:44:38.7881787Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                    [ 84%][0m
+2026-10-26T20:44:38.8894606Z tests/test_type_alias_type.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                              [ 84%][0m
+2026-10-26T20:44:38.9460374Z tests/test_type_hints.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                [ 84%][0m
+2026-10-26T20:44:39.4335004Z tests/test_types.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 85%]
+2026-10-26T20:44:39.9077350Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 86%]
+2026-10-26T20:44:39.9970323Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                     [ 86%][0m
+2026-10-26T20:44:40.0959323Z tests/test_types_payment_card_number.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                         [ 87%][0m
+2026-10-26T20:44:40.1661188Z tests/test_types_self.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                    [ 87%][0m
+2026-10-26T20:44:40.4557364Z tests/test_types_typeddict.py [32m.[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                           [ 88%][0m
+2026-10-26T20:44:40.4767934Z tests/test_typing.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                          [ 88%][0m
+2026-10-26T20:44:40.7190804Z tests/test_utils.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 89%]
+2026-10-26T20:44:40.7788451Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                         [ 89%][0m
+2026-10-26T20:44:40.7875307Z tests/test_v1.py [32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                           [ 89%][0m
+2026-10-26T20:44:41.0058392Z tests/test_validate_call.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                 [ 89%][0m
+2026-10-26T20:44:41.0148101Z tests/test_validation_context.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                          [ 90%][0m
+2026-10-26T20:44:41.3592375Z tests/test_validators.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 90%]
+2026-10-26T20:44:41.7286443Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                               [ 91%][0m
+2026-10-26T20:44:41.7608799Z tests/test_validators_dataclass.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                    [ 91%][0m
+2026-10-26T20:44:41.8542236Z tests/test_version.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                  [ 91%][0m
+2026-10-26T20:44:41.8802148Z tests/test_warnings.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                   [ 91%][0m
+2026-10-26T20:44:42.0573546Z tests/types/test_bool.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                           [ 92%][0m
+2026-10-26T20:44:42.1101717Z tests/types/test_bytes.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                               [ 92%][0m
+2026-10-26T20:44:42.1134740Z tests/types/test_complex.py [33ms[0m[32m.[0m[32m                                                                                                                 [ 92%][0m
+2026-10-26T20:44:42.1468180Z tests/types/test_counter.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                    [ 92%][0m
+2026-10-26T20:44:42.1858296Z tests/types/test_date.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                      [ 92%][0m
+2026-10-26T20:44:42.2277606Z tests/types/test_datetime.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                    [ 92%][0m
+2026-10-26T20:44:42.5396138Z tests/types/test_decimal.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 93%]
+2026-10-26T20:44:42.7174089Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                           [ 93%][0m
+2026-10-26T20:44:42.7496932Z tests/types/test_defaultdict.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                              [ 94%][0m
+2026-10-26T20:44:42.8044245Z tests/types/test_deque.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                        [ 94%][0m
+2026-10-26T20:44:42.8097119Z tests/types/test_dict.py [32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                   [ 94%][0m
+2026-10-26T20:44:42.8116212Z tests/types/test_ellipsis.py [32m.[0m[32m                                                                                                                 [ 94%][0m
+2026-10-26T20:44:42.8787220Z tests/types/test_enum.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                 [ 94%][0m
+2026-10-26T20:44:42.9437578Z tests/types/test_float.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                       [ 94%][0m
+2026-10-26T20:44:43.0944286Z tests/types/test_fraction.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 95%]
+2026-10-26T20:44:43.1474533Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                           [ 96%][0m
+2026-10-26T20:44:43.1951278Z tests/types/test_frozenset.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                [ 96%][0m
+2026-10-26T20:44:43.2790689Z tests/types/test_int.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                              [ 96%][0m
+2026-10-26T20:44:43.2939699Z tests/types/test_iterable.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                         [ 96%][0m
+2026-10-26T20:44:43.3359894Z tests/types/test_list.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                            [ 96%][0m
+2026-10-26T20:44:43.3411413Z tests/types/test_literal.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                               [ 96%][0m
+2026-10-26T20:44:43.3456052Z tests/types/test_mapping.py [32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                [ 96%][0m
+2026-10-26T20:44:43.3993358Z tests/types/test_model.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                   [ 97%][0m
+2026-10-26T20:44:43.4859324Z tests/types/test_namedtuple.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                     [ 97%][0m
+2026-10-26T20:44:43.5220896Z tests/types/test_none.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                 [ 97%][0m
+2026-10-26T20:44:43.5559167Z tests/types/test_ordered_dict.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                             [ 97%][0m
+2026-10-26T20:44:43.6339512Z tests/types/test_path.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                       [ 97%][0m
+2026-10-26T20:44:43.6767126Z tests/types/test_pattern.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                    [ 97%][0m
+2026-10-26T20:44:43.7344928Z tests/types/test_sequence.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                           [ 98%][0m
+2026-10-26T20:44:43.8022675Z tests/types/test_set.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                             [ 98%][0m
+2026-10-26T20:44:43.8855117Z tests/types/test_str.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                       [ 98%][0m
+2026-10-26T20:44:43.9132534Z tests/types/test_time.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                        [ 98%][0m
+2026-10-26T20:44:43.9454553Z tests/types/test_timedelta.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                             [ 98%][0m
+2026-10-26T20:44:43.9772668Z tests/types/test_tuple.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                [ 99%][0m
+2026-10-26T20:44:44.0278250Z tests/types/test_uuid.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                            [ 99%][0m
+2026-10-26T20:44:44.0435751Z tests/types/test_zoneinfo.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                          [ 99%][0m
+2026-10-26T20:44:44.8534506Z tests/types/unions/test_discriminated_union.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m             [ 99%][0m
+2026-10-26T20:44:45.0029190Z tests/types/unions/test_union.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                      [100%][0m
+2026-10-26T20:44:45.0030321Z 
+2026-10-26T20:44:45.0058701Z [92m══════════════════════════════════════════════════════════════════ [0m[34minline-snapshot[0m[92m ═══════════════════════════════════════════════════════════════════[0m
+2026-10-26T20:44:45.0078317Z INFO: CI run was detected because environment variable "CI" was defined. inline-snapshot runs with --inline-snapshot=disable by default in CI. This 
+2026-10-26T20:44:45.0079793Z means that tests with snapshots will continue to run, but snapshot(x) will only return x and inline-snapshot will not be able to fix snapshots or 
+2026-10-26T20:44:45.0080829Z generate reports. You can change this by using --inline-snapshot=report for example.
+2026-10-26T20:44:45.0081329Z 
+2026-10-26T20:44:45.0281193Z 
+2026-10-26T20:44:45.0281209Z 
+2026-10-26T20:44:45.0284037Z ================================================================ slowest 10 durations ================================================================
+2026-10-26T20:44:45.0285155Z 2.18s call     tests/pydantic_core/validators/test_url.py::test_multi_host_url_linear_time[slashes]
+2026-10-26T20:44:45.0285988Z 1.50s call     tests/benchmarks/test_model_schema_generation.py::test_lots_of_models_with_lots_of_fields
+2026-10-26T20:44:45.0286782Z 1.41s call     tests/pydantic_core/validators/test_url.py::test_multi_host_url_linear_time[leading_whitespace]
+2026-10-26T20:44:45.0287422Z 1.29s call     tests/test_generics.py::test_generics_work_with_many_parametrized_base_models
+2026-10-26T20:44:45.0287940Z 1.02s call     tests/pydantic_core/test_hypothesis.py::test_datetime_datetime
+2026-10-26T20:44:45.0288461Z 0.99s call     tests/pydantic_core/test_hypothesis.py::test_urls_text
+2026-10-26T20:44:45.0288928Z 0.82s setup    tests/benchmarks/test_north_star.py::test_north_star_validate_json
+2026-10-26T20:44:45.0289423Z 0.57s call     tests/test_json_schema.py::test_multiple_parametrization_of_generic_model
+2026-10-26T20:44:45.0289967Z 0.32s call     tests/benchmarks/test_north_star.py::test_north_star_validate_json_strict
+2026-10-26T20:44:45.0290493Z 0.27s call     tests/benchmarks/test_fastapi_startup_generics.py::test_fastapi_startup_perf
+2026-10-26T20:44:45.0291003Z [1mResults (65.60s):[0m
+2026-10-26T20:44:45.0319689Z [32m     [0m[1;36m12267[0m[32m passed[0m
+2026-10-26T20:44:45.0325880Z [33m       [0m[1;36m541[0m[33m skipped[0m
+2026-10-26T20:44:45.0331025Z [33m        [0m[1;36m40[0m[33m xfailed[0m
+2026-10-26T20:44:48.5540230Z Post job cleanup.
+2026-10-26T20:44:48.6473457Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+2026-10-26T20:44:48.6478168Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-10-26T20:44:48.6479343Z Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-pypy3.11-62bbb0e99f8b009ce3b4a26c6c148eaccca9e6a78e8f3b0b9ccffaec9dac699b, not saving cache.
+2026-10-26T20:44:48.7612306Z Post job cleanup.
+2026-10-26T20:44:48.8294973Z [command]/usr/bin/git version
+2026-10-26T20:44:48.8324752Z git version 2.55.0
+2026-10-26T20:44:48.8348831Z Temporarily overriding HOME='/home/runner/work/_temp/d46b5f16-7b99-4a46-9e22-e781cc20408d' before making global git config changes
+2026-10-26T20:44:48.8349488Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-26T20:44:48.8353038Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pydantic/pydantic
+2026-10-26T20:44:48.8376389Z Removing SSH command configuration
+2026-10-26T20:44:48.8381392Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-26T20:44:48.8406429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-26T20:44:48.8562210Z Removing HTTP extra header
+2026-10-26T20:44:48.8566729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-26T20:44:48.8591802Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-26T20:44:48.8742497Z Removing includeIf entries pointing to credentials config files
+2026-10-26T20:44:48.8746472Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-26T20:44:48.8769384Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-26T20:44:48.9038122Z Cleaning up orphan processes
