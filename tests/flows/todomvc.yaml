@@ -1,0 +1,96 @@
+# TodoMVC core journey, run unchanged against eight implementations of the same app spec.
+# Upstream apps: tests/apps/ (MIT, see tests/apps/TODOMVC-LICENSE.md).
+#
+# `mutation` names the CSS class each step's selector depends on and the name a refactor gives
+# it. Only the benchmark uses it (src/eval/qa_benchmark.py). Steps without `mutation` are setup.
+
+id: todomvc
+title: TodoMVC core journey
+description: Add three todos, complete one, delete one, clear completed, complete all.
+
+apps:
+  - {id: vanilla, framework: vanilla JS (modules), page: modern-todomvc/pristine.html}
+  - {id: react, framework: React, page: todomvc-react/index.html}
+  - {id: vue, framework: Vue, page: todomvc-vue/index.html}
+  - {id: preact, framework: Preact, page: todomvc-preact/index.html}
+  - {id: svelte, framework: Svelte, page: todomvc-svelte/index.html}
+  - {id: angular, framework: Angular, page: todomvc-angular/index.html}
+  - {id: jquery, framework: jQuery, page: todomvc-jquery/index.html}
+  - {id: backbone, framework: Backbone, page: todomvc-backbone/index.html}
+  # Held out: added after the model was frozen on 2026-11-17, used only for the final test.
+  - {id: es6, framework: vanilla JS (ES6 classes), page: todomvc-javascript-es6/index.html, split: test}
+  - {id: es5, framework: vanilla JS (ES5 MVC), page: todomvc-javascript-es5/index.html, split: test}
+  - {id: knockout, framework: Knockout, page: todomvc-knockoutjs/index.html, split: test}
+  - {id: mithril, framework: Mithril, page: todomvc-mithril/index.html, split: test}
+
+steps:
+  - id: add_first
+    name: Add "Buy milk"
+    intent: Text input for typing a new todo, in the page header
+    action: fill
+    selector: .new-todo
+    value: Buy milk
+    press: Enter
+    container: .header
+    expect: {selector: '.todo-list li:has-text("Buy milk")', state: visible}
+    risk_tier: low
+    mutation: {class: new-todo, renamed: todo-input}
+
+  - id: add_second
+    name: Add "Walk dog"
+    intent: Text input for typing a new todo, in the page header
+    action: fill
+    selector: .new-todo
+    value: Walk dog
+    press: Enter
+    container: .header
+    expect: {selector: '.todo-list li:has-text("Walk dog")', state: visible}
+    risk_tier: low
+
+  - id: add_third
+    name: Add "Pay rent"
+    intent: Text input for typing a new todo, in the page header
+    action: fill
+    selector: .new-todo
+    value: Pay rent
+    press: Enter
+    container: .header
+    expect: {selector: '.todo-list li:has-text("Pay rent")', state: visible}
+    risk_tier: low
+
+  - id: complete_first
+    name: Mark "Buy milk" as done
+    intent: Checkbox that marks this todo as completed
+    selector: '.todo-list li:has-text("Buy milk") .toggle'
+    container: '.todo-list li:has-text("Buy milk")'
+    expect: {selector: '.todo-list li.completed:has-text("Buy milk")', state: visible}
+    risk_tier: medium
+    mutation: {class: toggle, renamed: todo-check}
+
+  - id: delete_second
+    name: Delete "Walk dog"
+    intent: Button that deletes this todo (shown on hover)
+    selector: '.todo-list li:has-text("Walk dog") .destroy'
+    hover: '.todo-list li:has-text("Walk dog")'
+    container: '.todo-list li:has-text("Walk dog")'
+    expect: {selector: '.todo-list li:has-text("Walk dog")', state: hidden}
+    risk_tier: high
+    mutation: {class: destroy, renamed: btn-remove}
+
+  - id: clear_completed
+    name: Clear completed todos
+    intent: Button in the footer that removes all completed todos
+    selector: .clear-completed
+    container: .footer
+    expect: {selector: '.todo-list li:has-text("Buy milk")', state: hidden}
+    risk_tier: high
+    mutation: {class: clear-completed, renamed: btn-clear-done}
+
+  - id: complete_all
+    name: Mark all todos as done
+    intent: Checkbox above the list that marks every todo as completed
+    selector: .toggle-all
+    container: .main
+    expect: {selector: '.todo-list li.completed:has-text("Pay rent")', state: visible}
+    risk_tier: medium
+    mutation: {class: toggle-all, renamed: toggle-all-input}
