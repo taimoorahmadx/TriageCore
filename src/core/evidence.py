@@ -55,7 +55,7 @@ class QAAdapter:
     group_states_spec: dict[str, tuple[str, ...]] | None = {
         "runtime_failure": ("0", "1", "2+"),
         "state_progression": ("reached", "not_reached"),
-        "console_noise": ("present", "absent"),
+        "background_noise": ("present", "absent"),
         "action_outcome": ("succeeded", "failed"),
         "timing": ("resolved_after_wait", "not_resolved"),
     }
@@ -65,6 +65,7 @@ class QAAdapter:
         failed_requests = _optional_count(raw_signals, "failed_requests")
         error_banner = _optional_bool(raw_signals, "error_state_shown")
         console_errors = _optional_count(raw_signals, "console_errors")
+        third_party = _optional_count(raw_signals, "third_party_failed_requests")
         state_reached = _optional_bool(raw_signals, "expected_state_reached")
         action_ok = _optional_bool(raw_signals, "action_succeeded")
         resolved = _optional_bool(raw_signals, "original_resolved_after_wait")
@@ -83,7 +84,9 @@ class QAAdapter:
         return {
             "runtime_failure": runtime,
             "state_progression": pick(state_reached, "reached", "not_reached"),
-            "console_noise": None if console_errors is None else ("present" if console_errors > 0 else "absent"),
+            # Console errors and failed third-party requests (analytics, ads, CDNs) are common on
+            # healthy pages, so they form one separate group instead of counting as runtime failures.
+            "background_noise": _noise_state(console_errors, third_party),
             "action_outcome": pick(action_ok, "succeeded", "failed"),
             "timing": pick(resolved, "resolved_after_wait", "not_resolved"),
         }
@@ -111,6 +114,13 @@ class QAAdapter:
         if matches > 1:
             return {"heal": f"relocated selector is ambiguous ({matches} elements match)"}
         return {}
+
+
+def _noise_state(console_errors: int | None, third_party: int | None) -> str | None:
+    observed = [n for n in (console_errors, third_party) if n is not None]
+    if not observed:
+        return None
+    return "present" if any(observed) else "absent"
 
 
 class DirectStateAdapter:

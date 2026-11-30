@@ -72,16 +72,20 @@ def reference_cases() -> dict[str, ConfidenceEngineInput]:
         raw = {"selector_healed": True, "relocated_match_count": 1, **signals}
         return ConfidenceEngineInput(evidence_type="playwright_step", source="qa", raw_signals=raw, context={"risk_tier": risk})
 
-    clean = dict(uncaught_page_errors=0, failed_requests=0, error_state_shown=False, expected_state_reached=True,
-                 console_errors=0, action_succeeded=True, original_resolved_after_wait=False)
+    clean = dict(uncaught_page_errors=0, failed_requests=0, third_party_failed_requests=0, error_state_shown=False,
+                 expected_state_reached=True, console_errors=0, action_succeeded=True,
+                 original_resolved_after_wait=False)
     cases = {}
     for risk in ("low", "high"):
         cases[f"clean_heal/{risk}"] = qa(risk, **clean)
-        cases[f"console_noise/{risk}"] = qa(risk, **{**clean, "console_errors": 2})
+        cases[f"background_noise/{risk}"] = qa(risk, **{**clean, "console_errors": 2})
         cases[f"trap/{risk}"] = qa(risk, **{**clean, "uncaught_page_errors": 1, "error_state_shown": True,
                                             "expected_state_reached": False})
         cases[f"silent_noop/{risk}"] = qa(risk, **{**clean, "expected_state_reached": False})
-        cases[f"tracking_404/{risk}"] = qa(risk, **{**clean, "failed_requests": 1})
+        # A third-party tracker failing (counted as background noise, not as a runtime failure).
+        cases[f"tracking_404/{risk}"] = qa(risk, **{**clean, "third_party_failed_requests": 1})
+        # The app's own API failing after the UI updated: the failed-save regression pattern.
+        cases[f"api_500/{risk}"] = qa(risk, **{**clean, "failed_requests": 1})
         cases[f"slow_render/{risk}"] = qa(risk, **{**clean, "selector_healed": False, "relocated_match_count": None,
                                                    "original_resolved_after_wait": True})
     return cases

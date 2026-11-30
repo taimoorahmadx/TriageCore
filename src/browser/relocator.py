@@ -39,7 +39,8 @@ def build_prompt(request: RelocationRequest) -> str:
         f"The element's purpose: {request.intent}.\n"
         f"Here is the current HTML around where it should be:\n\n{html}\n\n"
         "Reply with ONLY one CSS selector for the element that serves this purpose, wrapped in single backticks, "
-        "e.g. `#new-id`. Prefer an id; otherwise a specific class or attribute selector."
+        "e.g. `#new-id`. The selector is evaluated inside the HTML shown above, so do not include the "
+        "elements that wrap it. Prefer an id; otherwise a specific class or attribute selector."
     )
 
 

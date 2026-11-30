@@ -28,7 +28,7 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import Page
+from playwright.sync_api import Locator, Page
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 from src.browser.relocator import RelocationError, RelocationRequest, Relocator
@@ -43,9 +43,16 @@ class StepSpec:
     intent: str  # what the element is for, given to the relocator
     original_selector: str
     risk_tier: str  # low / medium / high, see weights.yaml
-    expected_state_selector: str | None = None  # visible when the step worked
+    expected_state_selector: str | None = None  # matches the page state that shows the step worked
     error_state_selector: str | None = None  # visible when the app reports a failure
-    container_selector: str | None = None  # HTML region sent to the relocator
+    # HTML region sent to the relocator. When it matches exactly one element, the relocated
+    # selector is also counted and clicked inside it, so a per-row control stays per-row.
+    container_selector: str | None = None
+    action: str = "click"  # click | fill
+    value: str | None = None  # text typed by a fill step
+    press: str | None = None  # key pressed after filling, e.g. "Enter"
+    hover_selector: str | None = None  # hovered first, for controls that only show on hover
+    expected_state: str = "visible"  # "visible" or "hidden": what the expected selector must become
 
 
 @dataclass(frozen=True)
@@ -93,14 +100,64 @@ def _visible_unique(page: Page, selector: str) -> bool:
         return False
 
 
-def _count(page: Page, selector: str) -> tuple[int, str | None]:
+def _count(page: Page | Locator, selector: str) -> tuple[int, str | None]:
     try:
         return page.locator(selector).count(), None
     except PlaywrightError as exc:  # syntactically invalid selector from the LLM
         return 0, f"invalid selector: {exc.message.splitlines()[0]}"
 
 
+ACTIONS = ("click", "fill")
+EXPECTED_STATES = ("visible", "hidden")
+
+
+def perform(page: Page, locator: Locator, step: StepSpec, timeout_ms: int) -> None:
+    """Do the step's action on one element. Raises Playwright errors on failure."""
+    if step.hover_selector:
+        page.locator(step.hover_selector).first.hover(timeout=timeout_ms)
+    if step.action == "fill":
+        locator.fill(step.value or "", timeout=timeout_ms)
+        if step.press:
+            locator.press(step.press, timeout=timeout_ms)
+    elif step.action == "click":
+        locator.click(timeout=timeout_ms)
+    else:
+        raise ValueError(f"unknown step action {step.action!r}; expected one of {ACTIONS}")
+
+
+def _scope(page: Page, step: StepSpec) -> Page | Locator:
+    """Where a relocated selector is resolved: the step's container if it is unique, else the page."""
+    if step.container_selector:
+        try:
+            container = page.locator(step.container_selector)
+            if container.count() == 1:
+                return container
+        except PlaywrightError:
+            pass
+    return page
+
+
+def _region_html(page: Page, step: StepSpec) -> str:
+    if step.container_selector:
+        try:
+            container = page.locator(step.container_selector)
+            if container.count() >= 1:
+                return container.first.inner_html()
+        except PlaywrightError:
+            pass
+    return page.inner_html("body")
+
+
+def _same_origin(url: str, page_url: str) -> bool:
+    a, b = urlsplit(url), urlsplit(page_url)
+    return (a.scheme, a.netloc) == (b.scheme, b.netloc)
+
+
 def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timing: Timing = DEFAULT_TIMING) -> StepEvidence:
+    if step.action not in ACTIONS:
+        raise ValueError(f"step {step.id}: unknown action {step.action!r}; expected one of {ACTIONS}")
+    if step.expected_state not in EXPECTED_STATES:
+        raise ValueError(f"step {step.id}: expected_state must be one of {EXPECTED_STATES}")
     started = time.perf_counter()
     ms = lambda t0: int((time.perf_counter() - t0) * 1000)  # noqa: E731
     ev = StepEvidence(step_id=step.id, name=step.name, status="triage")
@@ -108,7 +165,7 @@ def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timi
     # 1. The original selector, as the test was written.
     t0 = time.perf_counter()
     try:
-        page.locator(step.original_selector).click(timeout=timing.first_try_ms)
+        perform(page, page.locator(step.original_selector), step, timing.first_try_ms)
         ev.status = "passed"
         ev.timings_ms = {"first_try": ms(t0), "total": ms(started)}
         return ev
@@ -121,25 +178,33 @@ def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timi
     resolved_after_wait = False
     for pause in timing.rewait_pauses_ms:
         page.wait_for_timeout(pause)
+        if step.hover_selector:  # controls that only show on hover need the hover to become visible
+            try:
+                page.locator(step.hover_selector).first.hover(timeout=pause)
+            except PlaywrightError:
+                pass
         if _visible_unique(page, step.original_selector):
             resolved_after_wait = True
             break
     ev.timings_ms["rewait"] = ms(t0)
 
     # 3. Relocate only if the original never appeared.
-    target: str | None = None
+    target: Locator | None = None
     proposed: str | None = None
     match_count: int | None = None
+    scoped = False
     if resolved_after_wait:
-        target = step.original_selector
+        target = page.locator(step.original_selector)
     else:
         t0 = time.perf_counter()
         dom_extract_started = time.perf_counter()
-        html = page.inner_html(step.container_selector) if step.container_selector else page.inner_html("body")
+        html = _region_html(page, step)
         ev.timings_ms["dom_extract"] = ms(dom_extract_started)
+        scope = _scope(page, step)
+        scoped = scope is not page
         try:
             proposed = relocator.relocate(RelocationRequest(step.original_selector, step.intent, html))
-            match_count, invalid = _count(page, proposed)
+            match_count, invalid = _count(scope, proposed)
             if invalid:
                 ev.relocation_error = invalid
         except RelocationError as exc:
@@ -147,7 +212,7 @@ def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timi
             match_count = 0
         ev.timings_ms["relocation"] = ms(t0)
         if match_count == 1:
-            target = proposed
+            target = scope.locator(proposed)
 
     signals: dict[str, Any] = {
         "selector_healed": not resolved_after_wait,
@@ -157,31 +222,42 @@ def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timi
         "uncaught_page_errors": None,
         "console_errors": None,
         "failed_requests": None,
+        "third_party_failed_requests": None,
         "expected_state_reached": None,
         "error_state_shown": None,
     }
 
     # 4. Click and observe, but only if there is exactly one element to act on.
-    obs: dict[str, list[str]] = {"page_errors": [], "console_errors": [], "failed_requests": []}
+    obs: dict[str, list[str]] = {
+        "page_errors": [], "console_errors": [], "failed_requests": [], "third_party_failed_requests": []
+    }
+    page_url = page.url
+
+    def record_failure(url: str, why: str) -> None:
+        key = "failed_requests" if _same_origin(url, page_url) else "third_party_failed_requests"
+        obs[key].append(f"{url} ({why})")
+
     if target is not None:
         on_page_error = lambda err: obs["page_errors"].append(str(err))  # noqa: E731
         on_console = lambda msg: _is_app_console_error(msg.type, msg.text) and obs["console_errors"].append(msg.text)  # noqa: E731
-        on_failed = lambda req: obs["failed_requests"].append(f"{req.url} ({req.failure})")  # noqa: E731
-        on_response = lambda res: res.status >= 400 and obs["failed_requests"].append(f"{res.url} (HTTP {res.status})")  # noqa: E731
+        on_failed = lambda req: record_failure(req.url, str(req.failure))  # noqa: E731
+        on_response = lambda res: res.status >= 400 and record_failure(res.url, f"HTTP {res.status}")  # noqa: E731
         page.on("pageerror", on_page_error)
         page.on("console", on_console)
         page.on("requestfailed", on_failed)
         page.on("response", on_response)
         t0 = time.perf_counter()
         try:
-            page.locator(target).click(timeout=timing.click_timeout_ms)
+            perform(page, target, step, timing.click_timeout_ms)
             signals["action_succeeded"] = True
         except (PlaywrightTimeoutError, PlaywrightError):
             signals["action_succeeded"] = False
 
         if step.expected_state_selector:
             try:
-                page.locator(step.expected_state_selector).wait_for(state="visible", timeout=timing.observation_window_ms)
+                page.locator(step.expected_state_selector).first.wait_for(
+                    state=step.expected_state, timeout=timing.observation_window_ms
+                )
                 signals["expected_state_reached"] = True
             except PlaywrightTimeoutError:
                 signals["expected_state_reached"] = False
@@ -196,6 +272,7 @@ def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timi
         signals["uncaught_page_errors"] = len(obs["page_errors"])
         signals["console_errors"] = len(obs["console_errors"])
         signals["failed_requests"] = len(obs["failed_requests"])
+        signals["third_party_failed_requests"] = len(obs["third_party_failed_requests"])
 
     ev.raw_signals = signals
     ev.observations = obs
@@ -204,6 +281,7 @@ def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timi
         "page_url": page.url,
         "original_selector": step.original_selector,
         "proposed_selector": proposed,
+        "relocation_scope": step.container_selector if scoped else None,
         "expected_state_selector": step.expected_state_selector,
         "error_state_selector": step.error_state_selector,
         "observation_window_ms": timing.observation_window_ms,

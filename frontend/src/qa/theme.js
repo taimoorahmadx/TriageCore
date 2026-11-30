@@ -31,7 +31,7 @@ export const ACTION = {
 export const GROUP = {
   runtime_failure: { label: 'Failure signs after click', help: 'Count of: page crash, error banner, failed request' },
   state_progression: { label: 'Expected result appeared?', help: 'Did the step’s success marker show up' },
-  console_noise: { label: 'Console errors', help: 'console.error messages written by the page' },
+  background_noise: { label: 'Background noise', help: 'console.error messages or failed third-party requests' },
   action_outcome: { label: 'Click executed', help: 'Did the click itself go through' },
   timing: { label: 'Original button reappeared', help: 'Re-tried the original selector with growing pauses' },
 };

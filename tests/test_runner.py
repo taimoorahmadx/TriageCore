@@ -4,6 +4,8 @@ The relocator is replaced by FixedRelocator (a stand-in for Groq) so these tests
 what the COLLECTOR observes, deterministically and without network access.
 """
 
+from dataclasses import replace
+
 import pytest
 from playwright.sync_api import sync_playwright
 
@@ -102,9 +104,19 @@ def test_tracking_404_is_counted(browser_and_url):
 
 
 def test_ambiguous_selector_is_not_clicked(browser_and_url):
-    s = collect(browser_and_url, "scenario_lab.html?case=ambiguous", relocated=".add-btn").raw_signals
+    # Without a container the whole page is searched: two products have the same button.
+    page_wide = replace(LAB_STEP, container_selector=None)
+    s = collect(browser_and_url, "scenario_lab.html?case=ambiguous", relocated=".add-btn", step=page_wide).raw_signals
     assert s["relocated_match_count"] == 2
     assert s["action_succeeded"] is None  # never clicked: ambiguity is not resolved silently
+
+
+def test_container_scope_resolves_ambiguity_with_the_authors_own_scope(browser_and_url):
+    # The step says its element is inside #product-card; the other product's button is outside it.
+    ev = collect(browser_and_url, "scenario_lab.html?case=ambiguous", relocated=".add-btn")
+    assert ev.raw_signals["relocated_match_count"] == 1
+    assert ev.context["relocation_scope"] == "#product-card"
+    assert ev.raw_signals["expected_state_reached"] is True  # the right product was clicked
 
 
 def test_relocation_failure_is_recorded(browser_and_url):
