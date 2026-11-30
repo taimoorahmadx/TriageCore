@@ -161,7 +161,7 @@ def test_shared_engine_handles_four_cause_ci_domain(engine):
     assert bug.recommended_action == "escalate"
 
 
-def test_ci_bug_diagnosis_escalates_with_traceable_policy_reason(engine):
+def test_ci_bug_diagnosis_escalates_because_acting_costs_more(engine):
     evidence = ConfidenceEngineInput(
         evidence_type="ci_log",
         source="ci",
@@ -178,8 +178,10 @@ def test_ci_bug_diagnosis_escalates_with_traceable_policy_reason(engine):
 
     assert output.classification == "bug"
     assert output.recommended_action == "escalate"
-    assert "CI policy requires a bug diagnosis to escalate" in details["blocked"]["auto-fix"]
-    assert "CI policy requires a bug diagnosis to escalate" in details["blocked"]["rerun"]
+    # No hard-coded rule: escalation wins on expected loss, and the trace shows the numbers.
+    assert not details["blocked"]
+    losses = details["expected_loss"]
+    assert losses["escalate"] < losses["rerun"] and losses["escalate"] < losses["auto-fix"]
 
 
 def test_diagnosis_reliable_is_false_when_no_evidence_is_observed(engine):

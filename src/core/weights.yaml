@@ -112,7 +112,7 @@ ci:
         bug:        {truncated: 0.10, complete: 0.90}
         infra:      {truncated: 0.10, complete: 0.90}
   actions:
-    rerun: [flaky]
+    rerun: [flaky, infra]   # a transient infra failure is fixed by a rerun
     auto-fix: [dependency]
 
 thresholds:
@@ -143,6 +143,7 @@ thresholds:
     unknown_pattern_floor: 0.05
     loss:
       default:
-        rerun:    {flaky: 0, dependency: 10, bug: 10, infra: 10}
-        auto-fix: {flaky: 10, dependency: 0, bug: 0, infra: 10}
-        escalate: {flaky: 2, dependency: 2, bug: 2, infra: 0}
+        # A code bug needs a person: rerunning or auto-fixing it wastes a run and delays the fix.
+        rerun:    {flaky: 0, dependency: 10, bug: 10, infra: 0}
+        auto-fix: {flaky: 10, dependency: 0, bug: 10, infra: 10}
+        escalate: {flaky: 2, dependency: 2, bug: 0, infra: 2}

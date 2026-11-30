@@ -76,7 +76,7 @@ def test_bug_ground_truth_does_not_accept_auto_fix():
     score = score_case("auto-fix", "bug", "bug")
 
     assert score["action_acceptable"] is False
-    assert score["masked"] is False
+    assert score["masked"] is True  # auto-fixing a code bug cannot fix it
 
 
 def test_evaluation_excludes_extraction_failures_from_metrics():

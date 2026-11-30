@@ -97,12 +97,6 @@ class ConfidenceEngine:
             blocked.update({a: reason for a in spec.autonomous_actions if a not in blocked})
 
         classification = posterior.most_probable
-        if spec.name == "ci" and classification == "bug":
-            policy_reason = "CI policy requires a bug diagnosis to escalate in FYP-1"
-            for action in spec.autonomous_actions:
-                prior_reason = blocked.get(action)
-                blocked[action] = f"{prior_reason}; {policy_reason}" if prior_reason else policy_reason
-
         decision = self.policy.decide(spec, posterior, risk_tier, blocked)
         reliability_reason = diagnosis_reliability_reason(posterior, spec.unknown_pattern_floor)
         output = ConfidenceEngineOutput(

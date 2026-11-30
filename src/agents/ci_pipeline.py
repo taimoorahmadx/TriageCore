@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,7 +12,7 @@ import yaml
 
 from src.ci.facts import FactExtractor, GroqFactExtractor, mask_secrets
 from src.ci.tracing import Commit, attribute
-from src.ci.truncate import truncate_log
+from src.ci.truncate import focus_log
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
 from src.db.store import DecisionStore
@@ -20,7 +21,16 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CASES_DIR = REPO_ROOT / "tests" / "fixtures" / "ci_cases"
 CI_CORPUS_DIR = REPO_ROOT / "tests" / "ci_corpus"
 UI_LOG_EXCERPT_CHARS = 6000
-_CORRECT_ACTION = {"flaky": "rerun", "dependency": "auto-fix", "bug": "escalate", "infra": "escalate"}
+# Log size sent for fact extraction, in focus_log's estimate (4 characters per token). CI logs are
+# denser than prose (hashes, paths), about 2.5 characters per token, so 2,600 estimated tokens is
+# about 4,200 real ones: under the Groq free tier's 8,000 tokens per minute with the prompt and
+# reply. focus_log keeps the lines around errors and the end of the log.
+CI_LOG_TOKEN_BUDGET = 2600
+# GitHub prefixes every log line with an ISO timestamp; it costs tokens and says nothing about cause.
+_TIMESTAMP = re.compile(r"(?m)^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ")
+# The action that resolves each true cause. Owner decision (2026-11-02): a transient infra failure
+# (runner unavailable, network) is resolved by a rerun, like a flaky test.
+_CORRECT_ACTION = {"flaky": "rerun", "dependency": "auto-fix", "bug": "escalate", "infra": "rerun"}
 
 
 def load_cases(dir: Path = DEFAULT_CASES_DIR) -> list[dict[str, Any]]:
@@ -54,10 +64,53 @@ def score_case(action: str, classification: str, label: str) -> dict[str, Any]:
     return {
         "cause_correct": classification == label,
         "action_acceptable": action == correct_action,
+        # Harmful: an automatic action that cannot fix the real cause and delays a human.
         "masked": (label in {"bug", "dependency"} and action == "rerun")
-        or (label in {"flaky", "infra"} and action == "auto-fix"),
+        or (label != "dependency" and action == "auto-fix"),
         "needless_escalation": action == "escalate" and correct_action is not None and correct_action != "escalate",
     }
+
+
+def collect_ci_evidence(case: dict[str, Any], extractor: FactExtractor) -> dict[str, Any]:
+    """Log -> masked, truncated text -> LLM facts -> commit tracing -> engine input. No decision."""
+    truncated = focus_log(_TIMESTAMP.sub("", str(case["log"])), max_tokens=CI_LOG_TOKEN_BUDGET)
+    safe_log = mask_secrets(truncated.text)
+    log_excerpt = safe_log[-UI_LOG_EXCERPT_CHARS:]
+    if len(safe_log) > UI_LOG_EXCERPT_CHARS:
+        log_excerpt = "[Earlier log content omitted from the UI excerpt.]\n" + log_excerpt
+    facts = extractor.extract(safe_log)
+    extraction_error = getattr(extractor, "last_error", None)
+    evidence: dict[str, Any] = {"log_excerpt": log_excerpt, "facts": facts.model_dump(),
+                                "extraction_error": mask_secrets(str(extraction_error)) if extraction_error else None}
+    if extraction_error:
+        return evidence
+    commits = [Commit(str(c["sha"]), str(c.get("author", "")), tuple(c.get("files") or []))
+               for c in case.get("commits") or []]
+    trace = attribute(facts.failing_files, commits)
+    code_link = "failing_file_touched" if trace.attributed_commit else (
+        "not_touched" if facts.failing_files and commits and not trace.candidates else None
+    )
+    evidence["raw_signals"] = {
+        "failure_kind": facts.failure_kind,
+        "dependency_change": "changed" if trace.dependency_change else ("unchanged" if commits else None),
+        "code_link": code_link,
+        "truncated": truncated.truncated,
+    }
+    evidence["context"] = {
+        "risk_tier": "default",  # the CI policy has one tier
+        "repo": case.get("repo", "fixture"),
+        "run_id": str(case.get("run_id", case.get("id", "unknown"))),
+        "case_id": case.get("id", "unknown"),
+        "ambiguous_commit": trace.ambiguous_commit,
+        "attributed_commit": trace.attributed_commit,
+    }
+    evidence["trace"] = {
+        "status": "ambiguous" if trace.ambiguous_commit else ("attributed" if trace.attributed_commit else "no_match"),
+        "attributed_commit": trace.attributed_commit,
+        "candidates": list(trace.candidates),
+        "failing_files": facts.failing_files,
+    }
+    return evidence
 
 
 def run_case(
@@ -75,20 +128,15 @@ def run_case(
         "repo": case.get("repo"), "run_id": case.get("run_id"),
     }
     try:
-        truncated = truncate_log(str(case["log"]))
-        safe_log = mask_secrets(truncated.text)
-        log_excerpt = safe_log[-UI_LOG_EXCERPT_CHARS:]
-        if len(safe_log) > UI_LOG_EXCERPT_CHARS:
-            log_excerpt = "[Earlier log content omitted from the UI excerpt.]\n" + log_excerpt
-        facts = extractor.extract(safe_log)
-        extraction_error = getattr(extractor, "last_error", None)
-        if extraction_error:
+        evidence = collect_ci_evidence(case, extractor)
+        if evidence["extraction_error"]:
             result = {
                 **base, "status": "extraction_failed",
-                "extraction_error": mask_secrets(str(extraction_error)),
+                "extraction_error": evidence["extraction_error"],
                 "classification": None, "recommended_action": "escalate",
                 "diagnosis_reliable": None,
                 "confidence_score": None, "score": None,
+                "log_excerpt": evidence["log_excerpt"],
                 "duration_ms": round((time.perf_counter() - started) * 1000, 3),
             }
             if store is not None:
@@ -100,23 +148,7 @@ def run_case(
                     "error": result["extraction_error"],
                 })
             return result
-        commits = [Commit(str(c["sha"]), str(c.get("author", "")), tuple(c.get("files", []))) for c in case.get("commits", [])]
-        trace = attribute(facts.failing_files, commits)
-        code_link = "failing_file_touched" if trace.attributed_commit else ("not_touched" if facts.failing_files and commits and not trace.candidates else None)
-        raw_signals = {
-            "failure_kind": facts.failure_kind,
-            "dependency_change": "changed" if trace.dependency_change else ("unchanged" if commits else None),
-            "code_link": code_link,
-            "truncated": truncated.truncated,
-        }
-        # The reviewed historical corpus currently marks runs medium, while the approved
-        # FYP-1 policy has only the default tier. The offline demo uses that configured policy.
-        risk_tier = "default" if case.get("source_type") == "historical_github_actions" else case.get("risk_tier", "default")
-        context = {
-            "risk_tier": risk_tier, "repo": case.get("repo", "fixture"),
-            "run_id": str(case.get("run_id", case.get("id", "unknown"))), "case_id": base["case_id"],
-            "ambiguous_commit": trace.ambiguous_commit, "attributed_commit": trace.attributed_commit,
-        }
+        raw_signals, context = evidence["raw_signals"], evidence["context"]
         output, details = engine.evaluate_detailed(ConfidenceEngineInput(
             evidence_type="ci_log", source="ci", raw_signals=raw_signals, context=context
         ))
@@ -125,16 +157,8 @@ def run_case(
             **base, "classification": output.classification, "recommended_action": output.recommended_action,
             "diagnosis_reliable": output.diagnosis_reliable,
             "confidence_score": output.confidence_score, "reasoning_trace": output.reasoning_trace,
-            "raw_signals": raw_signals, "context": context, "facts": facts.model_dump(),
-            "log_excerpt": log_excerpt,
-            "trace": {
-                "status": "ambiguous" if trace.ambiguous_commit else (
-                    "attributed" if trace.attributed_commit else "no_match"
-                ),
-                "attributed_commit": trace.attributed_commit,
-                "candidates": list(trace.candidates),
-                "failing_files": facts.failing_files,
-            },
+            "raw_signals": raw_signals, "context": context, "facts": evidence["facts"],
+            "log_excerpt": evidence["log_excerpt"], "trace": evidence["trace"],
             "details": details, "score": score_case(output.recommended_action, output.classification, label),
             "duration_ms": round((time.perf_counter() - started) * 1000, 3),
         }

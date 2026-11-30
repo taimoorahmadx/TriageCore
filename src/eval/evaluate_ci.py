@@ -37,8 +37,8 @@ def _percentiles(values: list[float]) -> dict[str, float | None]:
 
 def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     n = len(rows)
-    masked_total = sum(r["label"] in {"bug", "dependency"} for r in rows)
-    non_escalatable = sum(r["label"] in {"flaky", "dependency", "bug"} for r in rows)
+    masked_total = n  # any case can receive a harmful automatic action (see score_case)
+    non_escalatable = sum(r["label"] in {"flaky", "dependency", "infra"} for r in rows)  # escalation is wrong here
     summary: dict[str, Any] = {}
     for policy in POLICIES:
         correct = sum(r[f"{policy}_action_acceptable"] for r in rows)
