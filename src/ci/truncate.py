@@ -1,6 +1,7 @@
 """Token-budgeted truncation for CI logs."""
 
 import math
+import re
 from dataclasses import dataclass
 
 
@@ -88,4 +89,61 @@ def truncate_log(text: str, max_tokens: int = 16000, head_share: float = 0.3) ->
         marker = f"[... {removed_lines} lines removed by TriageCore ...]\n"
         kept = "".join(head) + marker + "".join(tail)
 
+    return TruncatedLog(kept, True, original_tokens, estimate_tokens(kept))
+
+
+# Lines that usually carry the failure in GitHub Actions logs (Maven, Gradle, pytest, npm, cargo,
+# go, generic runner errors). Chosen from the log formats, not tuned on corpus results.
+ERROR_MARKERS = re.compile(
+    r"##\[error\]|\[ERROR\]|BUILD FAILURE|FAILURE:|Traceback \(most recent call last\)|"
+    r"\bFAILED\b|AssertionError|npm ERR!|error\[E\d+\]|: error:|^\s*E\s{2,}|Error: |"
+    r"Exception\b|exit code [1-9]|panic:|--- FAIL|Could not resolve|ModuleNotFoundError|"
+    r"No matching distribution|has exceeded the maximum execution time|lost communication",
+    re.MULTILINE,
+)
+WINDOW_BEFORE, WINDOW_AFTER, TAIL_LINES = 6, 4, 25
+
+
+def focus_log(text: str, max_tokens: int) -> TruncatedLog:
+    """Keep the parts of a log that explain the failure, within a token budget.
+
+    Logs that fit are returned unchanged. Otherwise the last TAIL_LINES lines are kept, plus
+    windows around error-marker lines, newest first, until the budget is used. A log with no
+    marker falls back to mostly-tail truncation. Omitted stretches are marked in the text.
+    """
+    original_tokens = estimate_tokens(text)
+    if original_tokens <= max_tokens:
+        return TruncatedLog(text, False, original_tokens, original_tokens)
+    lines = text.splitlines(keepends=True)
+    hits = [i for i, line in enumerate(lines) if ERROR_MARKERS.search(line)]
+    if not hits or len(lines) < 2:
+        return truncate_log(text, max_tokens=max_tokens, head_share=0.1)
+
+    keep: set[int] = set(range(max(0, len(lines) - TAIL_LINES), len(lines)))
+    budget_chars = max_tokens * 4 * 0.9  # room for the omission markers
+
+    def size(indices: set[int]) -> int:
+        return sum(len(lines[i]) for i in indices)
+
+    for hit in reversed(hits):
+        window = set(range(max(0, hit - WINDOW_BEFORE), min(len(lines), hit + WINDOW_AFTER + 1)))
+        if size(keep | window) > budget_chars:
+            # Over budget: try the marker line alone before giving up on this hit.
+            if size(keep | {hit}) <= budget_chars:
+                keep.add(hit)
+            continue
+        keep |= window
+
+    parts: list[str] = []
+    previous = -1
+    for i in sorted(keep):
+        if i != previous + 1:
+            parts.append(f"[... {i - previous - 1} lines omitted by TriageCore ...]\n")
+        parts.append(lines[i][:2000])
+        previous = i
+    if previous < len(lines) - 1:
+        parts.append(f"[... {len(lines) - 1 - previous} lines omitted by TriageCore ...]\n")
+    kept = "".join(parts)
+    if estimate_tokens(kept) > max_tokens:  # very long lines: fall back to a hard cut
+        return truncate_log(kept, max_tokens=max_tokens, head_share=0.1)
     return TruncatedLog(kept, True, original_tokens, estimate_tokens(kept))
