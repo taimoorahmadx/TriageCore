@@ -439,3 +439,100 @@ def test_decision_latency_under_200ms(engine):
         engine.evaluate(ev)
     per_call_ms = (time.perf_counter() - start) * 1000 / 200
     assert per_call_ms < 200
+
+
+MECHANISM_WEIGHTS = """
+qa:
+  hypotheses: [stale_selector, likely_regression, flaky]
+  mechanisms:
+    likely_regression: [regression_crash, regression_silent]
+  priors: {stale_selector: 0.5, likely_regression: 0.25, flaky: 0.25}
+  groups:
+    runtime_failure:
+      states: ["0", "1", "2+"]
+      likelihoods:
+        stale_selector:    {"0": 0.9, "1": 0.05, "2+": 0.05}
+        regression_crash:  {"0": 0.05, "1": 0.9, "2+": 0.05}
+        regression_silent: {"0": 0.9, "1": 0.05, "2+": 0.05}
+        flaky:             {"0": 0.9, "1": 0.05, "2+": 0.05}
+    state_progression:
+      states: [reached, not_reached]
+      likelihoods:
+        stale_selector:    {reached: 0.9, not_reached: 0.1}
+        regression_crash:  {reached: 0.1, not_reached: 0.9}
+        regression_silent: {reached: 0.1, not_reached: 0.9}
+        flaky:             {reached: 0.9, not_reached: 0.1}
+    background_noise:
+      states: [present, absent]
+      likelihoods:
+        stale_selector:    uninformative
+        regression_crash:  uninformative
+        regression_silent: uninformative
+        flaky:             uninformative
+    action_outcome:
+      states: [succeeded, failed]
+      likelihoods:
+        stale_selector:    uninformative
+        regression_crash:  uninformative
+        regression_silent: uninformative
+        flaky:             uninformative
+    timing:
+      states: [resolved_after_wait, not_resolved]
+      likelihoods:
+        stale_selector:    {resolved_after_wait: 0.1, not_resolved: 0.9}
+        regression_crash:  {resolved_after_wait: 0.1, not_resolved: 0.9}
+        regression_silent: {resolved_after_wait: 0.1, not_resolved: 0.9}
+        flaky:             {resolved_after_wait: 0.9, not_resolved: 0.1}
+  actions:
+    heal: [stale_selector]
+    flag: [flaky]
+thresholds:
+  qa:
+    unknown_pattern_floor: 0.01
+    loss:
+      low:
+        heal:     {stale_selector: 0, likely_regression: 10, flaky: 3}
+        flag:     {stale_selector: 1, likely_regression: 10, flaky: 0}
+        escalate: {stale_selector: 1, likely_regression: 0, flaky: 1}
+"""
+
+
+def _mechanism_weights(tmp_path, text: str = MECHANISM_WEIGHTS) -> Path:
+    """The synthetic weights with the qa section replaced (the loader requires every section)."""
+    data = yaml.safe_load(Path(SYNTHETIC_WEIGHTS).read_text())
+    qa = yaml.safe_load(text)
+    data["qa"], data["thresholds"]["qa"] = qa["qa"], qa["thresholds"]["qa"]
+    path = tmp_path / "weights.yaml"
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    return path
+
+
+def test_mechanisms_are_reported_as_their_cause(tmp_path):
+    path = _mechanism_weights(tmp_path)
+    engine = ConfidenceEngine(path)
+    spec = engine.weights.domain("qa")
+    assert spec.hypotheses == ("stale_selector", "regression_crash", "regression_silent", "flaky")
+    assert spec.priors["regression_crash"] == pytest.approx(0.125)  # cause prior shared evenly
+    assert spec.loss["low"]["heal"]["regression_silent"] == 10  # cost written per cause
+    assert spec.correct_under["heal"] == frozenset({"stale_selector"})
+
+    crash = {"selector_healed": True, "relocated_match_count": 1, "action_succeeded": True,
+             "uncaught_page_errors": 1, "failed_requests": 0, "error_state_shown": False,
+             "expected_state_reached": False, "original_resolved_after_wait": False}
+    out, details = engine.evaluate_detailed(ConfidenceEngineInput(
+        evidence_type="playwright_step", source="qa", raw_signals=crash, context={"risk_tier": "low"}))
+    assert out.classification == "likely_regression"  # never a mechanism name
+    assert out.recommended_action == "escalate"
+    assert set(details["posterior"]) == {"stale_selector", "likely_regression", "flaky"}
+    assert details["mechanisms"]["regression_crash"] > details["mechanisms"]["regression_silent"]
+    assert details["posterior"]["likely_regression"] == pytest.approx(
+        details["mechanisms"]["regression_crash"] + details["mechanisms"]["regression_silent"])
+    assert "Mechanisms:" in out.reasoning_trace
+
+
+def test_mechanisms_of_an_unknown_cause_are_rejected(tmp_path):
+    path = _mechanism_weights(tmp_path, MECHANISM_WEIGHTS.replace(
+        "    likely_regression: [regression_crash, regression_silent]",
+        "    infra: [regression_crash, regression_silent]"))
+    with pytest.raises(RuntimeError, match="mechanisms"):
+        ConfidenceEngine(path)

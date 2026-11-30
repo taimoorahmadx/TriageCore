@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import math
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, get_args
 
@@ -43,19 +43,42 @@ class GroupSpec:
 
 @dataclass(frozen=True)
 class DomainSpec:
-    """Everything the engine needs to reason about one source (``qa`` or ``ci``)."""
+    """Everything the engine needs to reason about one source (``qa`` or ``ci``).
+
+    ``hypotheses`` are the hidden states the evidence model reasons over. Usually they are the
+    reported causes themselves; a cause may instead be split into mechanisms (e.g. a regression
+    that crashes vs one that silently does nothing), whose symptoms differ. ``cause_of`` maps each
+    hypothesis to its reported cause. Priors and likelihoods are per hypothesis; losses and
+    actions are written per cause and expanded to every hypothesis of that cause.
+    """
 
     name: str
     hypotheses: tuple[str, ...]
     priors: dict[str, float]
     groups: dict[str, GroupSpec]
-    correct_under: dict[str, frozenset[str]]  # autonomous action -> causes where it is right
-    loss: dict[str, dict[str, dict[str, float]]]  # risk tier -> action -> cause -> cost
+    correct_under: dict[str, frozenset[str]]  # autonomous action -> hypotheses where it is right
+    loss: dict[str, dict[str, dict[str, float]]]  # risk tier -> action -> hypothesis -> cost
     unknown_pattern_floor: float
+    cause_of: dict[str, str] = field(default_factory=dict)  # hypothesis -> reported cause
 
     @property
     def autonomous_actions(self) -> tuple[str, ...]:
         return tuple(self.correct_under)
+
+    @property
+    def causes(self) -> tuple[str, ...]:
+        """Reported causes, in first-appearance order of their hypotheses."""
+        return tuple(dict.fromkeys(self.cause(h) for h in self.hypotheses))
+
+    def cause(self, hypothesis: str) -> str:
+        return self.cause_of.get(hypothesis, hypothesis)
+
+    def by_cause(self, probs: dict[str, float]) -> dict[str, float]:
+        """Sum per-hypothesis probabilities into per-cause probabilities."""
+        out = dict.fromkeys(self.causes, 0.0)
+        for h, p in probs.items():
+            out[self.cause(h)] += p
+        return out
 
 
 @dataclass(frozen=True)
@@ -162,13 +185,41 @@ def _parse_domain(name: str, raw: dict, thresholds: Any, problems: _Problems) ->
     if not isinstance(hypotheses, list) or len(hypotheses) < 2:
         problems.add(f"{path}.hypotheses", "must list at least two causes")
         return None
-    hypotheses = tuple(hypotheses)
-    unknown = set(hypotheses) - CLASSIFICATIONS
+    causes = tuple(hypotheses)
+    unknown = set(causes) - CLASSIFICATIONS
     if unknown:
         problems.add(f"{path}.hypotheses", f"{sorted(unknown)} are not in the contract's classification enum")
 
+    # Optional: split a cause into mechanisms with different symptoms.
+    raw_mechanisms = raw.get("mechanisms") or {}
+    cause_of: dict[str, str] = {}
+    expanded: list[str] = []
+    if not isinstance(raw_mechanisms, dict):
+        problems.add(f"{path}.mechanisms", "must map a cause to a list of mechanism names")
+        raw_mechanisms = {}
+    for cause_name, names in raw_mechanisms.items():
+        if cause_name not in causes:
+            problems.add(f"{path}.mechanisms.{cause_name}", "is not one of this domain's hypotheses")
+        if not isinstance(names, list) or len(names) < 2 or len(set(names)) != len(names):
+            problems.add(f"{path}.mechanisms.{cause_name}", "must list at least two distinct mechanism names")
+    for cause_name in causes:
+        names = raw_mechanisms.get(cause_name) if isinstance(raw_mechanisms.get(cause_name), list) else None
+        for h in names or [cause_name]:
+            if h in cause_of or (h in causes and h != cause_name):
+                problems.add(f"{path}.mechanisms", f"name '{h}' is used twice")
+            cause_of[h] = cause_name
+            expanded.append(h)
+    hypotheses = tuple(expanded)
+
     raw_priors = problems.require(raw, "priors", path) or {}
-    priors = {h: _probability(raw_priors.get(h), f"{path}.priors.{h}", problems) for h in hypotheses}
+    priors = {}
+    for h in hypotheses:
+        if h in raw_priors:
+            priors[h] = _probability(raw_priors.get(h), f"{path}.priors.{h}", problems)
+        else:  # a cause-level prior is shared evenly by its mechanisms
+            cause_prior = _probability(raw_priors.get(cause_of[h]), f"{path}.priors.{cause_of[h]}", problems)
+            share = sum(1 for m in hypotheses if cause_of[m] == cause_of[h])
+            priors[h] = None if cause_prior is None else cause_prior / share
     if all(v is not None for v in priors.values()):
         total = sum(priors.values())  # type: ignore[arg-type]
         if abs(total - 1.0) > SUM_TOLERANCE:
@@ -183,17 +234,17 @@ def _parse_domain(name: str, raw: dict, thresholds: Any, problems: _Problems) ->
 
     raw_actions = problems.require(raw, "actions", path) or {}
     correct_under: dict[str, frozenset[str]] = {}
-    for action, causes in raw_actions.items():
+    for action, action_causes in raw_actions.items():
         apath = f"{path}.actions.{action}"
         if action not in ACTIONS:
             problems.add(apath, "not in the contract's recommended_action enum")
         if action == REJECT_ACTION:
             problems.add(apath, f"'{REJECT_ACTION}' is the built-in reject option; do not list it here")
             continue
-        if not isinstance(causes, list) or not causes or set(causes) - set(hypotheses):
+        if not isinstance(action_causes, list) or not action_causes or set(action_causes) - set(causes):
             problems.add(apath, "must list the causes under which this action is correct")
             continue
-        correct_under[action] = frozenset(causes)
+        correct_under[action] = frozenset(h for h in hypotheses if cause_of[h] in action_causes)
 
     tpath = f"thresholds.{name}"
     if not isinstance(thresholds, dict):
@@ -212,7 +263,8 @@ def _parse_domain(name: str, raw: dict, thresholds: Any, problems: _Problems) ->
             if not isinstance(row, dict):
                 problems.add(rpath, "missing (give the cost of this action under each cause)")
                 continue
-            loss[tier][action] = {h: _cost(row.get(h), f"{rpath}.{h}", problems) for h in hypotheses}  # type: ignore[misc]
+            per_cause = {c: _cost(row.get(c), f"{rpath}.{c}", problems) for c in causes}
+            loss[tier][action] = {h: per_cause[cause_of[h]] for h in hypotheses}  # type: ignore[misc]
 
     return DomainSpec(
         name=name,
@@ -222,6 +274,7 @@ def _parse_domain(name: str, raw: dict, thresholds: Any, problems: _Problems) ->
         correct_under=correct_under,
         loss=loss,
         unknown_pattern_floor=floor if floor is not None else 0.0,
+        cause_of=cause_of,
     )
 
 

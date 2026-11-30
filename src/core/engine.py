@@ -96,13 +96,15 @@ class ConfidenceEngine:
         if reason:
             blocked.update({a: reason for a in spec.autonomous_actions if a not in blocked})
 
-        classification = posterior.most_probable
+        cause_probs = spec.by_cause(posterior.probs)
+        classification = max(cause_probs, key=cause_probs.__getitem__)
         decision = self.policy.decide(spec, posterior, risk_tier, blocked)
-        reliability_reason = diagnosis_reliability_reason(posterior, spec.unknown_pattern_floor)
+        reliability_reason = diagnosis_reliability_reason(posterior, spec.unknown_pattern_floor, cause_probs)
         output = ConfidenceEngineOutput(
             classification=classification,  # diagnosis only, never an action
             diagnosis_reliable=reliability_reason is None,
-            confidence_score=round(100 * decision.confidence),
+            confidence_score=round(100 * cause_probs[classification]),
+            action_confidence=round(100 * decision.confidence),
             reasoning_trace=build_trace(spec, states, posterior, decision),
             recommended_action=decision.action,  # type: ignore[arg-type]
         )
@@ -110,7 +112,8 @@ class ConfidenceEngine:
             "group_states": states,
             "contributions": posterior.log_likelihoods,
             "missing_groups": list(posterior.missing),
-            "posterior": posterior.probs,
+            "posterior": cause_probs,
+            "mechanisms": posterior.probs if spec.cause_of and any(h != c for h, c in spec.cause_of.items()) else None,
             "fit": posterior.fit,
             "diagnosis_reliability_reason": reliability_reason,
             "risk_tier": risk_tier,
@@ -123,13 +126,16 @@ class ConfidenceEngine:
         return output, details
 
 
-def diagnosis_reliability_reason(posterior: Posterior, unknown_pattern_floor: float) -> str | None:
+def diagnosis_reliability_reason(
+    posterior: Posterior, unknown_pattern_floor: float, cause_probs: dict[str, float] | None = None
+) -> str | None:
     """Return why the most-probable cause should not be presented as reliable, if applicable."""
     if not posterior.observed:
         return "No evidence was observed"
-    expected = 1 / len(posterior.probs)
-    if all(math.isclose(probability, expected, rel_tol=0.0, abs_tol=1e-9) for probability in posterior.probs.values()):
-        return "The posterior is uniform across causes"
+    probs = cause_probs or posterior.probs
+    top = sorted(probs.values(), reverse=True)
+    if len(top) > 1 and math.isclose(top[0], top[1], rel_tol=0.0, abs_tol=1e-9):
+        return "The evidence does not separate the most likely causes"
     if posterior.fit < unknown_pattern_floor:
         return f"Evidence fit {posterior.fit:.3f} is below the configured floor {unknown_pattern_floor:.3f}"
     return None
@@ -145,11 +151,17 @@ def build_trace(spec: DomainSpec, states: dict[str, str | None], posterior: Post
     parts.append("Evidence: " + ("; ".join(evidence) if evidence else "none observed"))
     if posterior.missing:
         parts.append("Not observed (ignored, not assumed fine): " + ", ".join(posterior.missing))
+    cause_probs = spec.by_cause(posterior.probs)
+    best = max(cause_probs, key=cause_probs.__getitem__)
     parts.append(
-        "Posterior: " + ", ".join(f"{h} {posterior.probs[h]:.3f}" for h in spec.hypotheses)
-        + f" -> most probable cause: {posterior.most_probable}"
+        "Posterior: " + ", ".join(f"{c} {p:.3f}" for c, p in cause_probs.items())
+        + f" -> most probable cause: {best}"
     )
-    reliability_reason = diagnosis_reliability_reason(posterior, spec.unknown_pattern_floor)
+    if any(h != spec.cause(h) for h in spec.hypotheses):
+        parts.append("Mechanisms: " + ", ".join(
+            f"{h} {posterior.probs[h]:.3f}" for h in spec.hypotheses if h != spec.cause(h)
+        ))
+    reliability_reason = diagnosis_reliability_reason(posterior, spec.unknown_pattern_floor, cause_probs)
     parts.append("Diagnosis reliability: " + (f"unreliable ({reliability_reason})" if reliability_reason else "reliable"))
     if decision.blocked:
         parts.append("Blocked: " + "; ".join(f"{a} ({why})" for a, why in decision.blocked.items()))

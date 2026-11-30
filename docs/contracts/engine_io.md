@@ -27,6 +27,7 @@ Design: `docs/adr/004-bayesian-confidence-engine.md`. QA signal keys: `docs/cont
   "classification": "flaky | dependency | bug | infra | stale_selector | likely_regression",
   "diagnosis_reliable": "boolean",
   "confidence_score": "integer 0-100",
+  "action_confidence": "integer 0-100",
   "reasoning_trace": "string",
   "recommended_action": "heal | escalate | auto-fix | flag | rerun"
 }
@@ -37,7 +38,8 @@ Design: `docs/adr/004-bayesian-confidence-engine.md`. QA signal keys: `docs/cont
 | `classification` | The most probable cause under Bayes' rule. A diagnosis only, never an action. |
 | `diagnosis_reliable` | Whether evidence supports reporting the most-probable cause as reliable. False when no evidence is observed, the posterior is uniform, or the evidence fit is below `unknown_pattern_floor`; true otherwise. A false value does not replace the diagnosis label and must be presented as unreliable. |
 | `recommended_action` | The action with the lowest expected loss for the step's risk tier. `escalate` is always available. Hard blocks remove actions first: QA `heal` requires exactly one relocated element and `expected_state_reached` must not be `false`; in FYP-1, CI diagnoses whose most-probable cause is `bug` block autonomous actions and escalate. CI `auto-fix` also requires exactly one attributed commit with no ambiguity. |
-| `confidence_score` | `round(100 × P(the best available autonomous action is correct))`. If the decision is to act, it is the probability that the chosen action is right. If the decision is `escalate`, it is how sure the engine would have been had it acted. **It is not compared against a fixed threshold**, so an escalated step can still show a high score (e.g. a high-risk step that needs P ≥ 0.99). |
+| `confidence_score` | `round(100 × P(classification | evidence))`: how sure the engine is of the diagnosis. It does not decide the action; the action comes from expected loss, so a high-risk step can escalate even at a high score. |
+| `action_confidence` | `round(100 × P(the best available autonomous action is right))`; 0 when every autonomous action was blocked. |
 | `reasoning_trace` | Exact account: evidence and log-likelihoods, missing groups, posterior, blocked actions, expected losses, and decision. It omits break-even probabilities because the two-outcome formula can mislead when multiple causes and actions are present. |
 
 The old rule "`recommended_action` comes from comparing `confidence_score` with a threshold
