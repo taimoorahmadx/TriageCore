@@ -1,77 +1,82 @@
 # TriageCore ConfidenceEngine weights
 # ===================================
-# Existing QA values were elicited by a human. New CI probability values may be agent-proposed
-# only under an explicit task and must include provenance and provisional status (AGENTS.md rule 1).
-# `null` = not yet filled in. The engine refuses to start until every value is filled.
-# Check progress with:   .venv/bin/python -m src.core.weights
+# Probabilities (priors, likelihoods) say what the evidence means. Costs (thresholds.*.loss) are
+# project policy: how bad each wrong action is. The engine refuses to start if anything is missing.
+# Check:   .venv/bin/python -m src.core.weights
+#
+# QA probabilities: FITTED from the mutation benchmark by src/eval/qa_fit.py (see the qa section).
+#   The hand-set values used before 2026-11-17 are kept in src/eval/baselines/ for comparison.
+# CI probabilities: provisional proposal (C9), see docs/contracts/ci_weights_elicitation.md.
 #
 # Rules the loader enforces:
 #   - probabilities lie strictly between 0 and 1 (never exactly 0 or 1: no evidence is ever certain)
-#   - priors sum to 1; each likelihood row (one cause, across that group's states) sums to 1
+#   - priors sum to 1; each likelihood row (one hypothesis, across that group's states) sums to 1
 #   - a row may be the word `uninformative` if that evidence says nothing about that cause
-#   - costs are non-negative numbers on any consistent scale (e.g. engineer-minutes)
-# Record the reason behind each number in docs/contracts/weights_elicitation.md.
-#
-# QA values authored by Abdul Mohaimin on 2026-10-11 (elicitation session); QA cost unit:
-# 1 = one needless escalation. CI values and their provenance are documented separately.
+#   - costs are non-negative numbers on any consistent scale; QA unit: 1 = one needless escalation
+#   - `mechanisms` (optional) splits a cause into hidden states with their own likelihoods; priors
+#     may be given per cause (shared evenly) and costs and actions are always given per cause
 
 qa:
-  # Possible causes of a broken test step (must be values of the contract's classification enum).
+  # FITTED by src/eval/qa_fit.py on 358 mutation-benchmark rows from 8 apps
+  # (angular, backbone, jquery, preact, react, svelte, vanilla, vue); see results/qa_benchmark/. Add-one smoothing, no hand-set values.
+  # Regenerate:  python -m src.eval.qa_fit --write-weights   (never edit these numbers by hand)
+  # Rows per hidden state: {flaky: 78, regression_crash: 78, regression_request: 39, regression_save: 31, regression_silent: 39, stale_selector: 93}
   hypotheses: [stale_selector, likely_regression, flaky]
-
-  # P(cause) BEFORE looking at any evidence: out of 100 broken steps, how many are each cause?
-  priors:
-    stale_selector: 0.70      # harmless UI change: element renamed/moved, app still works
-    likely_regression: 0.15   # real bug: the app itself is broken
-    flaky: 0.15               # timing: element was just slow to appear
-
-  # Evidence groups. For each cause: "if this cause were true, how often would we see each state?"
+  # A regression shows itself in different ways; each mechanism has its own tables and the
+  # decision uses their summed probability (src/eval/qa_fit.py, QA_MECHANISMS).
+  mechanisms:
+    likely_regression: [regression_crash, regression_silent, regression_request, regression_save]
+  # Uniform over causes: the benchmark's mix of mutants is a design choice, not a base rate.
+  priors: {stale_selector: 0.3333, likely_regression: 0.3333, flaky: 0.3334}
   groups:
     runtime_failure:
-      # How many of {uncaught page error, error banner shown, failed network request} fired after the click.
       states: ["0", "1", "2+"]
       likelihoods:
-        stale_selector:    {"0": 0.90, "1": 0.08, "2+": 0.02}
-        likely_regression: {"0": 0.30, "1": 0.35, "2+": 0.35}
-        flaky:             {"0": 0.90, "1": 0.08, "2+": 0.02}
-
+        stale_selector:     {"0": 0.9787, "1": 0.0106, "2+": 0.0107}
+        regression_crash:   {"0": 0.0123, "1": 0.9753, "2+": 0.0124}
+        regression_silent:  {"0": 0.9524, "1": 0.0238, "2+": 0.0238}
+        regression_request: {"0": 0.0238, "1": 0.9524, "2+": 0.0238}
+        regression_save:    {"0": 0.0294, "1": 0.9412, "2+": 0.0294}
+        flaky:              {"0": 0.9753, "1": 0.0123, "2+": 0.0124}
     state_progression:
-      # Did the step's expected result (e.g. "cart shows 1 item") appear after the click?
       states: [reached, not_reached]
       likelihoods:
-        stale_selector:    {reached: 0.90, not_reached: 0.10}
-        likely_regression: {reached: 0.10, not_reached: 0.90}
-        flaky:             {reached: 0.85, not_reached: 0.15}
-
+        stale_selector:     {reached: 0.9892, not_reached: 0.0108}
+        regression_crash:   {reached: 0.0125, not_reached: 0.9875}
+        regression_silent:  {reached: 0.0244, not_reached: 0.9756}
+        regression_request: {reached: 0.0244, not_reached: 0.9756}
+        regression_save:    {reached: 0.9697, not_reached: 0.0303}
+        flaky:              {reached: 0.9875, not_reached: 0.0125}
     background_noise:
-      # Any console.error messages after the click? Third-party scripts often log harmless errors,
-      # so this should usually differ only weakly between causes.
+      # Uninformative by design: background noise was only added to harmless mutants.
       states: [present, absent]
       likelihoods:
-        stale_selector:    {present: 0.15, absent: 0.85}
-        likely_regression: {present: 0.60, absent: 0.40}
-        flaky:             {present: 0.20, absent: 0.80}
-
+        stale_selector:     {present: 0.5, absent: 0.5}
+        regression_crash:   {present: 0.5, absent: 0.5}
+        regression_silent:  {present: 0.5, absent: 0.5}
+        regression_request: {present: 0.5, absent: 0.5}
+        regression_save:    {present: 0.5, absent: 0.5}
+        flaky:              {present: 0.5, absent: 0.5}
     action_outcome:
-      # Did the click itself execute without a Playwright error?
       states: [succeeded, failed]
       likelihoods:
-        stale_selector:    {succeeded: 0.95, failed: 0.05}
-        likely_regression: {succeeded: 0.75, failed: 0.25}
-        flaky:             {succeeded: 0.90, failed: 0.10}
-
+        stale_selector:     {succeeded: 0.9892, failed: 0.0108}
+        regression_crash:   {succeeded: 0.9875, failed: 0.0125}
+        regression_silent:  {succeeded: 0.9756, failed: 0.0244}
+        regression_request: {succeeded: 0.9756, failed: 0.0244}
+        regression_save:    {succeeded: 0.9697, failed: 0.0303}
+        flaky:              {succeeded: 0.9875, failed: 0.0125}
     timing:
-      # Before relocating, the ORIGINAL selector is re-tried with backoff. Did it appear after all?
       states: [resolved_after_wait, not_resolved]
       likelihoods:
-        stale_selector:    {resolved_after_wait: 0.02, not_resolved: 0.98}
-        likely_regression: {resolved_after_wait: 0.05, not_resolved: 0.95}
-        flaky:             {resolved_after_wait: 0.90, not_resolved: 0.10}
-
-  # Autonomous actions and the causes under which each is the RIGHT thing to do.
-  # (`escalate` = hand to a human; always available, so it is not listed here.)
+        stale_selector:     {resolved_after_wait: 0.0105, not_resolved: 0.9895}
+        regression_crash:   {resolved_after_wait: 0.5, not_resolved: 0.5}
+        regression_silent:  {resolved_after_wait: 0.0244, not_resolved: 0.9756}
+        regression_request: {resolved_after_wait: 0.0244, not_resolved: 0.9756}
+        regression_save:    {resolved_after_wait: 0.0303, not_resolved: 0.9697}
+        flaky:              {resolved_after_wait: 0.9875, not_resolved: 0.0125}
   actions:
-    heal: [stale_selector]    # apply the relocated selector and continue
+    heal: [stale_selector]    # suggest the relocated selector (never applied automatically)
     flag: [flaky]             # keep the original selector, report the step as flaky
 
 ci:
