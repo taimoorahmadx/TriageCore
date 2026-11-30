@@ -19,12 +19,18 @@ class Attribution:
     dependency_change: bool
 
 
+# Manifests and lockfiles of common ecosystems: a change to one of these is a dependency change.
 _DEPENDENCY_FILES = {
-    "package.json",
-    "package-lock.json",
-    "pyproject.toml",
-    "poetry.lock",
-    "go.sum",
+    # JavaScript / TypeScript
+    "package.json", "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb",
+    # Python
+    "pyproject.toml", "poetry.lock", "setup.py", "setup.cfg", "Pipfile", "Pipfile.lock", "uv.lock",
+    # JVM
+    "pom.xml", "build.gradle", "build.gradle.kts", "gradle.properties", "libs.versions.toml",
+    "settings.gradle", "settings.gradle.kts",
+    # Go, Rust, Ruby, PHP, .NET
+    "go.mod", "go.sum", "Cargo.toml", "Cargo.lock", "Gemfile", "Gemfile.lock", "composer.json",
+    "composer.lock", "packages.lock.json", "Directory.Packages.props",
 }
 
 
@@ -44,7 +50,16 @@ def _paths_match(failing_path: str, commit_path: str) -> bool:
 
 def _is_dependency_file(path: str) -> bool:
     filename = PurePosixPath(_normalise_path(path)).name
-    return filename in _DEPENDENCY_FILES or (filename.startswith("requirements") and filename.endswith(".txt"))
+    return (
+        filename in _DEPENDENCY_FILES
+        or (filename.startswith("requirements") and filename.endswith((".txt", ".in")))
+        or filename.endswith(".csproj")
+    )
+
+
+def is_dependency_file(path: str) -> bool:
+    """Public form, shared with scripts/collect_ci_corpus.py so both use one list."""
+    return _is_dependency_file(path)
 
 
 def attribute(

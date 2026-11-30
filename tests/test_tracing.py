@@ -50,3 +50,11 @@ def test_dependency_manifest_and_lockfile_changes():
         [Commit("abc123", "Ada", ("requirements-dev.txt", "frontend/package-lock.json"))],
     )
     assert result.dependency_change is True
+
+
+def test_jvm_and_other_manifests_count_as_dependency_changes():
+    for path in ("pom.xml", "module/build.gradle.kts", "Cargo.lock", "Gemfile.lock", "go.mod",
+                 "web/yarn.lock", "requirements-dev.in", "src/App.csproj"):
+        commits = [Commit("a1", "dev", (path,))]
+        assert attribute([], commits).dependency_change, path
+    assert not attribute([], [Commit("a1", "dev", ("src/pom_helper.py", "README.md"))]).dependency_change
