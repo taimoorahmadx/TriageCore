@@ -3,18 +3,13 @@
 from __future__ import annotations
 
 import json
-import os
 import re
-import time
-import urllib.error
-import urllib.request
 from typing import Literal, Protocol
 
-from dotenv import load_dotenv
 from pydantic import BaseModel, ConfigDict, Field
 
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "openai/gpt-oss-20b"
+from src.llm import LLMError, chat, groq_api_key
+
 FailureKind = Literal[
     "test_assertion",
     "compile_or_syntax",
@@ -89,54 +84,27 @@ class GroqFactExtractor:
     """Extract schema-validated facts using Groq; failures produce empty evidence."""
 
     def __init__(self, api_key: str | None = None, timeout_s: float | None = None) -> None:
-        load_dotenv()
-        self.api_key = api_key or os.environ.get("GROQ_API_KEY")
-        self.timeout_s = timeout_s or float(os.environ.get("GROQ_CURL_TIMEOUT_SECONDS", "10"))
+        self.api_key = api_key or groq_api_key()
+        self.timeout_s = timeout_s
         self.last_error: str | None = None
 
     def extract(self, log: str) -> CILogFacts:
         if not self.api_key:
             self.last_error = "GROQ_API_KEY is not set"
             return CILogFacts()
-
-        body = json.dumps(
-            {
-                "model": GROQ_MODEL,
-                "temperature": 0,
-                "messages": [{"role": "user", "content": build_prompt(log)}],
-            }
-        ).encode()
         last_error: Exception | None = None
-        for attempt in range(2):
-            req = urllib.request.Request(
-                GROQ_URL,
-                data=body,
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {self.api_key}",
-                    "User-Agent": "Mozilla/5.0 (compatible; TriageCore/1.0)",
-                },
-            )
+        for _ in range(2):  # a malformed reply gets one more try
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout_s) as response:
-                    data = json.loads(response.read())
-                reply = data["choices"][0]["message"]["content"]
+                reply = chat(build_prompt(log), api_key=self.api_key, timeout_s=self.timeout_s, retries=1)
                 facts = CILogFacts.model_validate(_last_json_object(reply))
                 self.last_error = None
                 return facts
-            except (
-                urllib.error.URLError,
-                TimeoutError,
-                KeyError,
-                TypeError,
-                ValueError,
-                json.JSONDecodeError,
-            ) as exc:
+            except LLMError as exc:
                 last_error = exc
-                if attempt == 0:
-                    time.sleep(1.5)
-
-        self.last_error = f"Groq fact extraction failed after 2 attempts: {last_error}"
+                break
+            except (TypeError, ValueError) as exc:
+                last_error = exc
+        self.last_error = f"Groq fact extraction failed: {last_error}"
         return CILogFacts()
 
 

@@ -47,8 +47,8 @@ def test_groq_extractor_returns_empty_facts_after_two_invalid_replies(
         calls += 1
         return FakeResponse(reply)
 
-    monkeypatch.setattr("src.ci.facts.urllib.request.urlopen", fake_urlopen)
-    monkeypatch.setattr("src.ci.facts.time.sleep", lambda _: None)
+    monkeypatch.setattr("src.llm.urllib.request.urlopen", fake_urlopen)
+    monkeypatch.setattr("src.llm.time.sleep", lambda _: None)
     extractor = GroqFactExtractor(api_key="test-key")
 
     facts = extractor.extract("a failing test log")
