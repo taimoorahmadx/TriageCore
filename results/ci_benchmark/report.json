@@ -1,0 +1,6258 @@
+{
+ "method": "5 folds grouped by repository; add-one smoothing; uniform priors; log_coverage uninformative",
+ "limitation": "each cause comes mostly from one source dataset; accuracy may be optimistic",
+ "cases": 206,
+ "scored": 143,
+ "extraction_failed": 0,
+ "not_extracted": [
+  "lca-googleapis-google-cloud-python-126",
+  "lca-skypilot-org-skypilot-37",
+  "nodejs-node-40347066441",
+  "numpy-numpy-40340589471",
+  "pallets-flask-37633292268",
+  "pytest-dev-pytest-40274394734",
+  "pytest-dev-pytest-40300247079",
+  "vercel-next.js-40337346383"
+ ],
+ "awaiting_relabel": 59,
+ "labels": {
+  "dependency": 66,
+  "infra": 9,
+  "bug": 67,
+  "flaky": 1
+ },
+ "summary": {
+  "rerun_all": {
+   "n": 143,
+   "action_correct": 10,
+   "action_accuracy": 0.06993006993006994,
+   "action_accuracy_ci": [
+    0.038424681182066336,
+    0.12393802802295459
+   ],
+   "harmful": 133,
+   "harmful_rate": 0.9300699300699301,
+   "harmful_rate_ci": [
+    0.8760619719770455,
+    0.9615753188179337
+   ],
+   "escalations": 0,
+   "cause_correct": null,
+   "cause_accuracy": null,
+   "actions": {
+    "rerun": 143
+   }
+  },
+  "keyword_rule": {
+   "n": 143,
+   "action_correct": 64,
+   "action_accuracy": 0.44755244755244755,
+   "action_accuracy_ci": [
+    0.36848638099977826,
+    0.5293627298788828
+   ],
+   "harmful": 8,
+   "harmful_rate": 0.055944055944055944,
+   "harmful_rate_ci": [
+    0.02861689216823484,
+    0.10650557993776238
+   ],
+   "escalations": 135,
+   "cause_correct": null,
+   "cause_accuracy": null,
+   "actions": {
+    "escalate": 135,
+    "rerun": 5,
+    "auto-fix": 3
+   }
+  },
+  "llm_kind_only": {
+   "n": 143,
+   "action_correct": 75,
+   "action_accuracy": 0.5244755244755245,
+   "action_accuracy_ci": [
+    0.4430569997654572,
+    0.6046134151578343
+   ],
+   "harmful": 7,
+   "harmful_rate": 0.04895104895104895,
+   "harmful_rate_ci": [
+    0.023911135172478493,
+    0.09759121838400686
+   ],
+   "escalations": 125,
+   "cause_correct": 30,
+   "cause_accuracy": 0.39473684210526316,
+   "actions": {
+    "escalate": 125,
+    "auto-fix": 15,
+    "rerun": 3
+   }
+  },
+  "hand_tables": {
+   "n": 143,
+   "action_correct": 67,
+   "action_accuracy": 0.46853146853146854,
+   "action_accuracy_ci": [
+    0.3886382432496935,
+    0.5500712232775032
+   ],
+   "harmful": 4,
+   "harmful_rate": 0.027972027972027972,
+   "harmful_rate_ci": [
+    0.010930213279755857,
+    0.06971178462819394
+   ],
+   "escalations": 137,
+   "cause_correct": 65,
+   "cause_accuracy": 0.45454545454545453,
+   "actions": {
+    "escalate": 137,
+    "rerun": 6
+   }
+  },
+  "fitted": {
+   "n": 143,
+   "action_correct": 69,
+   "action_accuracy": 0.4825174825174825,
+   "action_accuracy_ci": [
+    0.40215038678276555,
+    0.5637993168434547
+   ],
+   "harmful": 1,
+   "harmful_rate": 0.006993006993006993,
+   "harmful_rate_ci": [
+    0.0012354740923871533,
+    0.03854616816702708
+   ],
+   "escalations": 139,
+   "cause_correct": 101,
+   "cause_accuracy": 0.7062937062937062,
+   "actions": {
+    "escalate": 139,
+    "rerun": 4
+   }
+  }
+ },
+ "per_source": {
+  "bump": {
+   "llm_kind_only": {
+    "n": 66,
+    "action_correct": 10,
+    "action_accuracy": 0.15151515151515152,
+    "action_accuracy_ci": [
+     0.08443546388835518,
+     0.25693128601428167
+    ],
+    "harmful": 2,
+    "harmful_rate": 0.030303030303030304,
+    "harmful_rate_ci": [
+     0.008349735075946508,
+     0.10392718870586834
+    ],
+    "escalations": 54,
+    "cause_correct": 10,
+    "cause_accuracy": 0.21739130434782608,
+    "actions": {
+     "escalate": 54,
+     "auto-fix": 10,
+     "rerun": 2
+    }
+   },
+   "hand_tables": {
+    "n": 66,
+    "action_correct": 0,
+    "action_accuracy": 0.0,
+    "action_accuracy_ci": [
+     0.0,
+     0.05500446725160935
+    ],
+    "harmful": 2,
+    "harmful_rate": 0.030303030303030304,
+    "harmful_rate_ci": [
+     0.008349735075946508,
+     0.10392718870586834
+    ],
+    "escalations": 64,
+    "cause_correct": 30,
+    "cause_accuracy": 0.45454545454545453,
+    "actions": {
+     "escalate": 64,
+     "rerun": 2
+    }
+   },
+   "fitted": {
+    "n": 66,
+    "action_correct": 0,
+    "action_accuracy": 0.0,
+    "action_accuracy_ci": [
+     0.0,
+     0.05500446725160935
+    ],
+    "harmful": 0,
+    "harmful_rate": 0.0,
+    "harmful_rate_ci": [
+     0.0,
+     0.05500446725160935
+    ],
+    "escalations": 66,
+    "cause_correct": 50,
+    "cause_accuracy": 0.7575757575757576,
+    "actions": {
+     "escalate": 66
+    }
+   }
+  },
+  "lca": {
+   "llm_kind_only": {
+    "n": 66,
+    "action_correct": 63,
+    "action_accuracy": 0.9545454545454546,
+    "action_accuracy_ci": [
+     0.8746648398478928,
+     0.9844220081051898
+    ],
+    "harmful": 3,
+    "harmful_rate": 0.045454545454545456,
+    "harmful_rate_ci": [
+     0.015577991894810295,
+     0.12533516015210727
+    ],
+    "escalations": 63,
+    "cause_correct": 19,
+    "cause_accuracy": 0.8636363636363636,
+    "actions": {
+     "escalate": 63,
+     "auto-fix": 3
+    }
+   },
+   "hand_tables": {
+    "n": 66,
+    "action_correct": 65,
+    "action_accuracy": 0.9848484848484849,
+    "action_accuracy_ci": [
+     0.9190388760177447,
+     0.9973204284655433
+    ],
+    "harmful": 1,
+    "harmful_rate": 0.015151515151515152,
+    "harmful_rate_ci": [
+     0.00267957153445675,
+     0.08096112398225536
+    ],
+    "escalations": 65,
+    "cause_correct": 33,
+    "cause_accuracy": 0.5,
+    "actions": {
+     "escalate": 65,
+     "rerun": 1
+    }
+   },
+   "fitted": {
+    "n": 66,
+    "action_correct": 65,
+    "action_accuracy": 0.9848484848484849,
+    "action_accuracy_ci": [
+     0.9190388760177447,
+     0.9973204284655433
+    ],
+    "harmful": 1,
+    "harmful_rate": 0.015151515151515152,
+    "harmful_rate_ci": [
+     0.00267957153445675,
+     0.08096112398225536
+    ],
+    "escalations": 65,
+    "cause_correct": 46,
+    "cause_accuracy": 0.696969696969697,
+    "actions": {
+     "escalate": 65,
+     "rerun": 1
+    }
+   }
+  },
+  "mined": {
+   "llm_kind_only": {
+    "n": 11,
+    "action_correct": 2,
+    "action_accuracy": 0.18181818181818182,
+    "action_accuracy_ci": [
+     0.05136660067100062,
+     0.4769861375782449
+    ],
+    "harmful": 2,
+    "harmful_rate": 0.18181818181818182,
+    "harmful_rate_ci": [
+     0.05136660067100062,
+     0.4769861375782449
+    ],
+    "escalations": 8,
+    "cause_correct": 1,
+    "cause_accuracy": 0.125,
+    "actions": {
+     "escalate": 8,
+     "auto-fix": 2,
+     "rerun": 1
+    }
+   },
+   "hand_tables": {
+    "n": 11,
+    "action_correct": 2,
+    "action_accuracy": 0.18181818181818182,
+    "action_accuracy_ci": [
+     0.05136660067100062,
+     0.4769861375782449
+    ],
+    "harmful": 1,
+    "harmful_rate": 0.09090909090909091,
+    "harmful_rate_ci": [
+     0.016231752262825985,
+     0.37736462548620375
+    ],
+    "escalations": 8,
+    "cause_correct": 2,
+    "cause_accuracy": 0.18181818181818182,
+    "actions": {
+     "escalate": 8,
+     "rerun": 3
+    }
+   },
+   "fitted": {
+    "n": 11,
+    "action_correct": 4,
+    "action_accuracy": 0.36363636363636365,
+    "action_accuracy_ci": [
+     0.15166223614131386,
+     0.6462032231083628
+    ],
+    "harmful": 0,
+    "harmful_rate": 0.0,
+    "harmful_rate_ci": [
+     2.057132194452876e-17,
+     0.2588400172488141
+    ],
+    "escalations": 8,
+    "cause_correct": 5,
+    "cause_accuracy": 0.45454545454545453,
+    "actions": {
+     "escalate": 8,
+     "rerun": 3
+    }
+   }
+  }
+ },
+ "confusion": {
+  "llm_kind_only": {
+   "dependency": {
+    "None": 20,
+    "bug": 34,
+    "dependency": 10,
+    "infra": 2
+   },
+   "infra": {
+    "bug": 4,
+    "None": 2,
+    "dependency": 2,
+    "infra": 1
+   },
+   "bug": {
+    "None": 45,
+    "bug": 19,
+    "dependency": 3
+   },
+   "flaky": {
+    "bug": 1
+   }
+  },
+  "hand_tables": {
+   "dependency": {
+    "dependency": 30,
+    "bug": 34,
+    "infra": 2
+   },
+   "infra": {
+    "bug": 4,
+    "dependency": 3,
+    "infra": 2
+   },
+   "bug": {
+    "infra": 17,
+    "dependency": 17,
+    "bug": 33
+   },
+   "flaky": {
+    "bug": 1
+   }
+  },
+  "fitted": {
+   "dependency": {
+    "dependency": 50,
+    "bug": 5,
+    "infra": 11
+   },
+   "infra": {
+    "infra": 5,
+    "dependency": 2,
+    "bug": 2
+   },
+   "bug": {
+    "bug": 46,
+    "dependency": 6,
+    "flaky": 4,
+    "infra": 11
+   },
+   "flaky": {
+    "infra": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "actions-setup-python-40267959000",
+   "repo": "actions/setup-python",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "actions-setup-python-40275078541",
+   "repo": "actions/setup-python",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "actions-setup-python-40300649159",
+   "repo": "actions/setup-python",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "bump-01737a7815069eef6fd035f077f5cc6f0a79b635",
+   "repo": "googleapis/java-storage-nio",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-04f776fa9bed9155776378daee788c7c166d3d35",
+   "repo": "snowflakedb/snowflake-jdbc",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "bump-07e4b2894bc68cd3bb1892beaa13ec353564dcf1",
+   "repo": "jenkinsci/code-coverage-api-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-0c088ff435224b168f93d2a20b829af940bb67dd",
+   "repo": "fmtn/a",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-0c9a9c80287e739424508b4afd3e7b73697733ae",
+   "repo": "googleapis/java-pubsub-group-kafka-connector",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-11c09e31119c28ea91a9777b2ce8893bca483493",
+   "repo": "camunda-community-hub/camunda-platform-7-mockito",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-125f1253d8331f14752a4a8d49559445301ab02d",
+   "repo": "leonardehrenfried/jspc-maven-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "import_or_missing_module",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-14fc5fa696f499cac48401b3a86882b3bf7d9b82",
+   "repo": "NemProject/nem",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-17cc92fc964c1aaf486ed815c60725b6f65714d2",
+   "repo": "jenkinsci/amazon-ecr-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "rerun",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-17f2bcaaba4805b218743f575919360c5aec5da4",
+   "repo": "micycle1/PGS",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-19249139eb66616953c389242c22edde60c4ac2f",
+   "repo": "s4u/pgpverify-maven-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "bump-1a2fb9f65e12d6c43a8472b9b035299b29a75ce8",
+   "repo": "premium-minds/wicket-crudifier",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-250cafc7d6ae47d5d4803b5a5e58186eb81fa3b5",
+   "repo": "NemProject/nem",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-27ea953051c0508f589cd9cec620b38572adb5f0",
+   "repo": "googleapis/google-cloud-java",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-2f01c46b96a8edf437edf20e6dbd848edcb27085",
+   "repo": "ASSERT-KTH/depclean",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "rerun",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-38c9915f0cfdf0c1a2b17c3c6f283c23a0aac0cf",
+   "repo": "zold-io/java-api",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-3b47c247b867ea50405402d650c08c8b5bbc2b8a",
+   "repo": "fmtn/a",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-3b4a91979f0d93ca4cbb79e6cfa5029a6b8eaf01",
+   "repo": "volodya-lombrozo/jtcop",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "runner_or_resources",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "rerun",
+     "infra"
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-3d29f9a6823fa68763d3148bc0353ac557f2a815",
+   "repo": "ASSERT-KTH/sorald",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-402649cb3ebf1052724ea9dd7df04c8501e1c9ed",
+   "repo": "googleapis/google-cloud-java",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-41ec14e7e0ccf28476905eb28b2155b11d8a55f5",
+   "repo": "premium-minds/wicket-crudifier",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-433fbc0ee1192ca4aa69f337fd3b530ec94906e9",
+   "repo": "Samsung/LPVS",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-4631885da3cfd6601de5d24133fa3828a590ca9e",
+   "repo": "pholser/junit-quickcheck",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "runner_or_resources",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "rerun",
+     "infra"
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-5adde4f1309a1078b39d013a30dc392c97ca7543",
+   "repo": "ASSERT-KTH/sorald",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7",
+   "repo": "Samsung/LPVS",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-5d2262cc6f0c2e204919fd91338f2004891cb1be",
+   "repo": "vandmo/dependency-lock-maven-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-65200df71d5f6ab1c5502f74a5dc7bcbda459563",
+   "repo": "ASSERT-KTH/sorald",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-6661429a5a0e998cf17daa45d8c026bdfaf9bc3f",
+   "repo": "jenkinsci/code-coverage-api-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-770174eb3091f7a6cf44cc533db18246d7d8e241",
+   "repo": "alphagov/pay-cardid",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-78252d13ff355a0205fff6fb7c19791412bc6478",
+   "repo": "googleapis/java-pubsub-group-kafka-connector",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-78445745997d3ebe5d1e35d9762d95af875c85ec",
+   "repo": "spotify/missinglink",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-7f7de81d28b68b091bef2e6f6ffd1836167be6ea",
+   "repo": "1and1/snmpman",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-83a25390887d8afa7d43b70070d710da3c90a7a6",
+   "repo": "facebook/facebook-java-business-sdk",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-8436e73fa0c913774d9792fc986c74309765ab61",
+   "repo": "premium-minds/billy",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-8502e85f9ee2ff90ce96b47b5904f011e81e8bb8",
+   "repo": "NemProject/nem",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-8ab7a7214f9ac1d130b416fae7280cfda533a54f",
+   "repo": "jenkinsci/code-coverage-api-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-8b1bc48bc378cd22999b9f7d495aa5b00b080770",
+   "repo": "jenkinsci/forensics-api-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "rerun",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-8d55e2e454692c14deeffa58518698ad112602a0",
+   "repo": "jenkinsci/file-operations-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "rerun",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-9218cc9c8e0018d01e2d7cfe0e77aae7b65b378f",
+   "repo": "premium-minds/wicket-crudifier",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-94380c9eb5be989b7e60e0353a03b03ff4687674",
+   "repo": "pmckeown/dependency-track-maven-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "import_or_missing_module",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-9461431622cf39efe60cf1eb03a94083780c5720",
+   "repo": "1and1/snmpman",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-94cea45b797ef15ab6dcfd20157d7b2f8d0f3cde",
+   "repo": "googleapis/java-pubsub-group-kafka-connector",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-a047d2d3f9385a25ced0d2ad3c49f9401ea9c624",
+   "repo": "jenkinsci/incrementals-tools",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-a0855ad505640bff0825e1cde2ab7cacdfb5c2af",
+   "repo": "alphagov/pay-cardid",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-a26797cdeeecaa3b900ea1e0d5ec0cec66bf03ff",
+   "repo": "alphagov/pay-adminusers",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-a2b0fc53611f8705640773f18c8dd6a47eed3b7f",
+   "repo": "NemProject/nem",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-ae0c985ae9bd343310b66c5d9895aa068b5ef505",
+   "repo": "alphagov/pay-cardid",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-bbd31a8cfb555ca45c1eaf43ac659e83539df201",
+   "repo": "googleapis/java-storage-nio",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-bd46a7fe95a386f4def45dcc8c6c18ba2d9a5920",
+   "repo": "jcabi/jcabi-http",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "bump-bf192132622ef035d43b717570a4d6746540364c",
+   "repo": "kiegroup/optaplanner-wb",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-c0f6ab75784dbc13ae8ff47298704c0756cf3a2c",
+   "repo": "ASSERT-KTH/sorald",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-c3132b266fa9bb6a8dbfbc548cd2ca2b99d8d8af",
+   "repo": "googleapis/java-pubsub-group-kafka-connector",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-c3818c076f0c088d1d11b7812b880be579c19ec2",
+   "repo": "NemProject/nem",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "bump-c5905f7220e1129a0448715ee5d0e61ee5ac31e1",
+   "repo": "camunda-community-hub/camunda-platform-7-mockito",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-c7c9590a206d4fb77dd05b9df391d888e6181667",
+   "repo": "scoverage/scoverage-maven-plugin",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-d8031ba94b60982bec9dc8bfedaeee700731be7a",
+   "repo": "getgauge/gauge-java",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "bump-dbb2ae9a870a786e725eb095d86196a2d9081ec9",
+   "repo": "jcabi/jcabi-simpledb",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "import_or_missing_module",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-dc9a40fde9a9fee5aaec3f60695385ba539406d4",
+   "repo": "arextest/arex-agent-java",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-e47fd8edc5227b6852ebd2466dd89049c9907b80",
+   "repo": "Samsung/LPVS",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-e70bd198fa1e1d65f86e071b8ebdd021141cfa95",
+   "repo": "micycle1/PGS",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-ef3f7be3e2755d4a0f9c23bdcbfe3b97198fb31b",
+   "repo": "micycle1/PGS",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-f5fe6b784898301536f8733eba0ce43109488f5c",
+   "repo": "googleapis/java-pubsub-group-kafka-connector",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-f6659d758a437f8b676481fe70671a68a6ee1cde",
+   "repo": "premium-minds/billy",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "bump-f890f275db902558236cef2feb3d1d2f1aab11fd",
+   "repo": "jcabi/jcabi-ssh",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-fb40f5e5fc20ca31cf9fdadd5ace53f7de5ea093",
+   "repo": "quarkiverse/quarkus-micrometer-registry",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "rerun",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "bump-fe15d2a6e52b049f6c9e7cc123a5402047a1f01a",
+   "repo": "premium-minds/billy",
+   "source": "bump",
+   "label": "dependency",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "django-django-40312859026",
+   "repo": "django/django",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "django-django-40326305433",
+   "repo": "django/django",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "django-django-40326305469",
+   "repo": "django/django",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "django-django-40330349774",
+   "repo": "django/django",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "encode-httpx-35071320524",
+   "repo": "encode/httpx",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "encode-httpx-36888745184",
+   "repo": "encode/httpx",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "encode-httpx-36918360067",
+   "repo": "encode/httpx",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "encode-httpx-37009481166",
+   "repo": "encode/httpx",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "runner_or_resources",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "fastapi-fastapi-40052913745",
+   "repo": "fastapi/fastapi",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "fastapi-fastapi-40060538270",
+   "repo": "fastapi/fastapi",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "fastapi-fastapi-40113062409",
+   "repo": "fastapi/fastapi",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "fastapi-fastapi-40164627048",
+   "repo": "fastapi/fastapi",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "fastapi-fastapi-40173829813",
+   "repo": "fastapi/fastapi",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "home-assistant-core-40355367790",
+   "repo": "home-assistant/core",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-beetbox-beets-38",
+   "repo": "beetbox/beets",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-beetbox-beets-39",
+   "repo": "beetbox/beets",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-beetbox-beets-40",
+   "repo": "beetbox/beets",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-beetbox-beets-41",
+   "repo": "beetbox/beets",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-beetbox-beets-43",
+   "repo": "beetbox/beets",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-canonical-cloud-init-24",
+   "repo": "canonical/cloud-init",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-canonical-cloud-init-25",
+   "repo": "canonical/cloud-init",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-canonical-cloud-init-26",
+   "repo": "canonical/cloud-init",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-canonical-cloud-init-27",
+   "repo": "canonical/cloud-init",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-canonical-cloud-init-29",
+   "repo": "canonical/cloud-init",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "lca-cowrie-cowrie-195",
+   "repo": "cowrie/cowrie",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-danielegrattarola-spektral-196",
+   "repo": "danielegrattarola/spektral",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "lca-dask-dask-140",
+   "repo": "dask/dask",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "compile_or_syntax",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
+  },
+  {
+   "id": "lca-django-import-export-django-import-export-82",
+   "repo": "django-import-export/django-import-export",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-django-import-export-django-import-export-83",
+   "repo": "django-import-export/django-import-export",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-django-import-export-django-import-export-84",
+   "repo": "django-import-export/django-import-export",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-django-import-export-django-import-export-85",
+   "repo": "django-import-export/django-import-export",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-django-import-export-django-import-export-86",
+   "repo": "django-import-export/django-import-export",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-django-import-export-django-import-export-87",
+   "repo": "django-import-export/django-import-export",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-httpx-105",
+   "repo": "encode/httpx",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-httpx-106",
+   "repo": "encode/httpx",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-httpx-107",
+   "repo": "encode/httpx",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-httpx-108",
+   "repo": "encode/httpx",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-httpx-109",
+   "repo": "encode/httpx",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-starlette-142",
+   "repo": "encode/starlette",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-starlette-143",
+   "repo": "encode/starlette",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-starlette-144",
+   "repo": "encode/starlette",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-encode-uvicorn-145",
+   "repo": "encode/uvicorn",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-errbotio-errbot-180",
+   "repo": "errbotio/errbot",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-errbotio-errbot-181",
+   "repo": "errbotio/errbot",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-googleapis-google-cloud-python-126",
+   "repo": "googleapis/google-cloud-python",
+   "source": "lca",
+   "label": "bug",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  },
+  {
+   "id": "lca-hacs-integration-55",
+   "repo": "hacs/integration",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-hacs-integration-57",
+   "repo": "hacs/integration",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-hacs-integration-60",
+   "repo": "hacs/integration",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-accelerate-127",
+   "repo": "huggingface/accelerate",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-accelerate-128",
+   "repo": "huggingface/accelerate",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-accelerate-129",
+   "repo": "huggingface/accelerate",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-accelerate-130",
+   "repo": "huggingface/accelerate",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-diffusers-4",
+   "repo": "huggingface/diffusers",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-diffusers-44",
+   "repo": "huggingface/diffusers",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-diffusers-45",
+   "repo": "huggingface/diffusers",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "import_or_missing_module",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
+  },
+  {
+   "id": "lca-huggingface-diffusers-5",
+   "repo": "huggingface/diffusers",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-hugsy-gef-89",
+   "repo": "hugsy/gef",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-mindsdb-mindsdb-155",
+   "repo": "mindsdb/mindsdb",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-mindsdb-mindsdb-21",
+   "repo": "mindsdb/mindsdb",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-mosaicml-composer-96",
+   "repo": "mosaicml/composer",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "import_or_missing_module",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "auto-fix",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "rerun",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-mwaskom-seaborn-158",
+   "repo": "mwaskom/seaborn",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-mwaskom-seaborn-159",
+   "repo": "mwaskom/seaborn",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-mwaskom-seaborn-160",
+   "repo": "mwaskom/seaborn",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-octodns-octodns-161",
+   "repo": "octodns/octodns",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-octodns-octodns-162",
+   "repo": "octodns/octodns",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-online-ml-river-98",
+   "repo": "online-ml/river",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "compile_or_syntax",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
+  },
+  {
+   "id": "lca-openvinotoolkit-open_model_zoo-188",
+   "repo": "openvinotoolkit/open_model_zoo",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-openvinotoolkit-open_model_zoo-189",
+   "repo": "openvinotoolkit/open_model_zoo",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-optuna-optuna-68",
+   "repo": "optuna/optuna",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "lca-optuna-optuna-69",
+   "repo": "optuna/optuna",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-pwndbg-pwndbg-168",
+   "repo": "pwndbg/pwndbg",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "lca-pylint-dev-pylint-169",
+   "repo": "pylint-dev/pylint",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-sanic-org-sanic-22",
+   "repo": "sanic-org/sanic",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-skypilot-org-skypilot-33",
+   "repo": "skypilot-org/skypilot",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
+  },
+  {
+   "id": "lca-skypilot-org-skypilot-34",
+   "repo": "skypilot-org/skypilot",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-skypilot-org-skypilot-35",
+   "repo": "skypilot-org/skypilot",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-skypilot-org-skypilot-36",
+   "repo": "skypilot-org/skypilot",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-skypilot-org-skypilot-37",
+   "repo": "skypilot-org/skypilot",
+   "source": "lca",
+   "label": "bug",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  },
+  {
+   "id": "lca-tornadoweb-tornado-23",
+   "repo": "tornadoweb/tornado",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "lca-wandb-wandb-116",
+   "repo": "wandb/wandb",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "auto-fix",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-wandb-wandb-119",
+   "repo": "wandb/wandb",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "lca-yt-dlp-yt-dlp-53",
+   "repo": "yt-dlp/yt-dlp",
+   "source": "lca",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "import_or_missing_module",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "auto-fix",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-node-40188469572",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40236319893",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40274782291",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40312293020",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40329076380",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40329076666",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40334891823",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40346591913",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-node-40346786992",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-node-40346787246",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-node-40347066401",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "flaky",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-node-40347066441",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "flaky",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  },
+  {
+   "id": "nodejs-node-40347076867",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "import_or_missing_module",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "rerun",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-node-40347077152",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "import_or_missing_module",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "auto-fix",
+     "dependency"
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "rerun",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-node-40347136795",
+   "repo": "nodejs/node",
+   "source": "mined",
+   "label": "bug",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "numpy-numpy-40324460929",
+   "repo": "numpy/numpy",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "numpy-numpy-40340589471",
+   "repo": "numpy/numpy",
+   "source": "mined",
+   "label": "infra",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  },
+  {
+   "id": "pallets-click-35104209368",
+   "repo": "pallets/click",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-click-35890416013",
+   "repo": "pallets/click",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-click-35890853816",
+   "repo": "pallets/click",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-click-35890878719",
+   "repo": "pallets/click",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-flask-34727211010",
+   "repo": "pallets/flask",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-flask-34727211038",
+   "repo": "pallets/flask",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-flask-37631414474",
+   "repo": "pallets/flask",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-flask-37632508911",
+   "repo": "pallets/flask",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-flask-37632626982",
+   "repo": "pallets/flask",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pallets-flask-37633292268",
+   "repo": "pallets/flask",
+   "source": "mined",
+   "label": "infra",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  },
+  {
+   "id": "pandas-dev-pandas-41383354112",
+   "repo": "pandas-dev/pandas",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pandas-dev-pandas-41391453468",
+   "repo": "pandas-dev/pandas",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pandas-dev-pandas-41401083233",
+   "repo": "pandas-dev/pandas",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "rerun",
+     "infra"
+    ]
+   }
+  },
+  {
+   "id": "psf-requests-36454548018",
+   "repo": "psf/requests",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "psf-requests-36454554828",
+   "repo": "psf/requests",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pydantic-pydantic-40308107405",
+   "repo": "pydantic/pydantic",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "pydantic-pydantic-40319557146",
+   "repo": "pydantic/pydantic",
+   "source": "mined",
+   "label": "flaky",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": null,
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pydantic-pydantic-40328052964",
+   "repo": "pydantic/pydantic",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "pydantic-pydantic-40332035476",
+   "repo": "pydantic/pydantic",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pydantic-pydantic-40332035704",
+   "repo": "pydantic/pydantic",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pypa-pip-41386948916",
+   "repo": "pypa/pip",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pypa-pip-41386958026",
+   "repo": "pypa/pip",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pypa-pip-41390815205",
+   "repo": "pypa/pip",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "failing_file_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pypa-pip-41392022684",
+   "repo": "pypa/pip",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pytest-dev-pytest-40267127612",
+   "repo": "pytest-dev/pytest",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pytest-dev-pytest-40274392499",
+   "repo": "pytest-dev/pytest",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "pytest-dev-pytest-40274394734",
+   "repo": "pytest-dev/pytest",
+   "source": "mined",
+   "label": "infra",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  },
+  {
+   "id": "pytest-dev-pytest-40300247079",
+   "repo": "pytest-dev/pytest",
+   "source": "mined",
+   "label": "infra",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  },
+  {
+   "id": "pytest-dev-pytest-40300247517",
+   "repo": "pytest-dev/pytest",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "python-cpython-41395818880",
+   "repo": "python/cpython",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "python-cpython-41395824301",
+   "repo": "python/cpython",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "python-cpython-41395828242",
+   "repo": "python/cpython",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "python-cpython-41396365323",
+   "repo": "python/cpython",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": null
+  },
+  {
+   "id": "python-cpython-41411112686",
+   "repo": "python/cpython",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
+  },
+  {
+   "id": "rust-lang-rust-40340921137",
+   "repo": "rust-lang/rust",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "runner_or_resources",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "rust-lang-rust-40350517930",
+   "repo": "rust-lang/rust",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "runner_or_resources",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "rerun",
+     "infra"
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
+  },
+  {
+   "id": "vercel-next.js-40337346242",
+   "repo": "vercel/next.js",
+   "source": "mined",
+   "label": "infra",
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "test_assertion",
+    "truncated": true
+   },
+   "decisions": null
+  },
+  {
+   "id": "vercel-next.js-40337346383",
+   "repo": "vercel/next.js",
+   "source": "mined",
+   "label": "infra",
+   "status": "not_extracted",
+   "raw_signals": null,
+   "decisions": null
+  }
+ ]
+}
