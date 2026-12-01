@@ -24,11 +24,11 @@ class _Reply:
         return False
 
 
-def _http_error(code: int, **headers: str) -> urllib.error.HTTPError:
+def _http_error(code: int, body: str = "", **headers: str) -> urllib.error.HTTPError:
     msg = Message()
     for k, v in headers.items():
         msg[k] = v
-    return urllib.error.HTTPError(llm.GROQ_URL, code, "error", msg, io.BytesIO(b""))
+    return urllib.error.HTTPError(llm.GROQ_URL, code, "error", msg, io.BytesIO(body.encode()))
 
 
 def test_rate_limit_is_waited_out_and_not_counted_as_an_attempt(monkeypatch):
@@ -66,3 +66,17 @@ def test_missing_key_is_an_error(monkeypatch):
     monkeypatch.setattr(llm, "groq_api_key", lambda: None)
     with pytest.raises(llm.LLMError, match="GROQ_API_KEY"):
         llm.chat("hi")
+
+
+def test_daily_limit_stops_at_once_instead_of_waiting(monkeypatch):
+    body = json.dumps({"error": {"message": "Rate limit reached ... on tokens per day (TPD): Limit 200000"}})
+    sleeps: list[float] = []
+
+    def fake_urlopen(request, timeout):
+        raise _http_error(429, body, **{"retry-after": "384"})
+
+    monkeypatch.setattr("src.llm.urllib.request.urlopen", fake_urlopen)
+    monkeypatch.setattr("src.llm.time.sleep", sleeps.append)
+    with pytest.raises(llm.DailyLimitError, match="daily limit"):
+        llm.chat("hi", api_key="k")
+    assert sleeps == []

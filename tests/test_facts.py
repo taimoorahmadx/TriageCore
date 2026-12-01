@@ -64,3 +64,18 @@ def test_mask_secrets_masks_github_and_groq_tokens() -> None:
     assert "ghp_abcdefgh123" not in masked
     assert "gsk_zyxwvu987" not in masked
     assert masked.count("[REDACTED]") == 2
+
+
+def test_overlong_excerpt_is_trimmed_not_discarded(monkeypatch: pytest.MonkeyPatch) -> None:
+    reply = json.dumps({"failure_kind": "test_assertion", "failing_files": [f"f{i}.py" for i in range(30)],
+                        "error_excerpt": "x" * 900})
+    monkeypatch.setattr("src.ci.facts.chat", lambda *a, **k: reply)
+    facts = GroqFactExtractor(api_key="test-key").extract("log")
+    assert facts.failure_kind == "test_assertion"
+    assert len(facts.error_excerpt or "") == 300 and len(facts.failing_files) == 20
+
+
+def test_invalid_failure_kind_is_still_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("src.ci.facts.chat", lambda *a, **k: '{"failure_kind": "made_up"}')
+    extractor = GroqFactExtractor(api_key="test-key")
+    assert extractor.extract("log") == CILogFacts() and extractor.last_error

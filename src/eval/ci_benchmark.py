@@ -56,8 +56,8 @@ CAUSE_TO_ACTION = {"flaky": "rerun", "infra": "rerun", "dependency": "auto-fix",
 class CachingFactExtractor:
     """Identical prompts reuse the stored facts. Failed extractions are not cached."""
 
-    def __init__(self, inner: GroqFactExtractor, path: Path) -> None:
-        self.inner, self.path = inner, path
+    def __init__(self, inner: GroqFactExtractor, path: Path, cached_only: bool = False) -> None:
+        self.inner, self.path, self.cached_only = inner, path, cached_only
         self.cache: dict[str, dict] = json.loads(path.read_text()) if path.exists() else {}
         self.last_error: str | None = None
         self.hits = self.misses = 0
@@ -69,6 +69,9 @@ class CachingFactExtractor:
             self.last_error = None
             return CILogFacts.model_validate(self.cache[key])
         self.misses += 1
+        if self.cached_only:  # never call the LLM; the case is reported as not extracted
+            self.last_error = NOT_EXTRACTED
+            return CILogFacts()
         facts = self.inner.extract(log)
         self.last_error = self.inner.last_error
         if not self.last_error:
@@ -92,8 +95,11 @@ def awaiting_relabel(case: dict[str, Any]) -> bool:
     return bool(case.get("log_refetched")) and not case.get("label_reviewed_after_refetch")
 
 
-def extract(out: Path) -> list[dict[str, Any]]:
-    extractor = CachingFactExtractor(GroqFactExtractor(), out / "facts_cache.json")
+NOT_EXTRACTED = "not extracted yet (run without --cached-only to call the LLM)"
+
+
+def extract(out: Path, cached_only: bool = False) -> list[dict[str, Any]]:
+    extractor = CachingFactExtractor(GroqFactExtractor(), out / "facts_cache.json", cached_only)
     rows = []
     cases = reviewed_cases()
     for i, case in enumerate(cases, 1):
@@ -101,9 +107,16 @@ def extract(out: Path) -> list[dict[str, Any]]:
         row = {
             "id": case["id"], "repo": case.get("repo"), "source": case.get("source"), "label": case["label"],
             "awaiting_relabel": awaiting_relabel(case),
-            "status": "extraction_failed" if evidence["extraction_error"] else "ok",
+            "status": ("not_extracted" if evidence["extraction_error"] == NOT_EXTRACTED else
+                       "extraction_failed" if evidence["extraction_error"] else "ok"),
             **{k: evidence.get(k) for k in ("facts", "raw_signals", "context", "trace", "extraction_error", "log_excerpt")},
         }
+        if "daily limit" in (row["extraction_error"] or ""):
+            print(f"\nStopped at {i}/{len(cases)}: {row['extraction_error']}\n"
+                  "Cases done so far are cached; run `make ci-extract` again when the quota resets.", flush=True)
+            print(f"cache hits {extractor.hits}, misses {extractor.misses}")
+            # Exit without writing evidence.jsonl: a partial file must never be scored.
+            raise SystemExit(1)
         rows.append(row)
         print(f"{i:>3}/{len(cases)} {row['status']:<17} {row['label']:<10} "
               f"{(row['facts'] or {}).get('failure_kind')!s:<26} {case['id']}", flush=True)
@@ -189,6 +202,7 @@ def evaluate(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "cases": len(rows),
         "scored": len(scored),
         "extraction_failed": sum(r["status"] == "extraction_failed" for r in rows),
+        "not_extracted": sorted(r["id"] for r in rows if r["status"] == "not_extracted"),
         "awaiting_relabel": sum(bool(r.get("awaiting_relabel")) for r in rows),
         "labels": dict(Counter(r["label"] for r in scored)),
         "summary": summary,
@@ -229,6 +243,9 @@ def _confusion(rows: list[dict[str, Any]], policy: str) -> dict[str, dict[str, i
 def print_report(report: dict[str, Any]) -> None:
     print(f"{report['scored']} scored of {report['cases']} cases; {report['extraction_failed']} extraction failures; "
           f"{report['awaiting_relabel']} held out awaiting human relabel")
+    if report.get("not_extracted"):
+        print(f"PRELIMINARY: {len(report['not_extracted'])} cases not extracted yet (not scored): "
+              + ", ".join(report["not_extracted"]))
     print(f"labels: {report['labels']}\n")
     print(f"{'policy':<15}{'right action':>18}{'harmful action':>20}{'cause right':>16}{'escalated':>11}")
     for p, s in report["summary"].items():
@@ -255,9 +272,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("extract", "evaluate"))
     parser.add_argument("--out", type=Path, default=OUT_DIR)
+    parser.add_argument("--cached-only", action="store_true",
+                        help="extract: use saved LLM results only; uncached cases are reported as not extracted")
     args = parser.parse_args(argv)
     if args.command == "extract":
-        _write_jsonl(args.out / "evidence.jsonl", extract(args.out))
+        _write_jsonl(args.out / "evidence.jsonl", extract(args.out, args.cached_only))
         return 0
     rows = read_jsonl(args.out / "evidence.jsonl")
     report = evaluate(rows)

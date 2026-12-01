@@ -29,6 +29,10 @@ class LLMError(RuntimeError):
     """No usable reply: missing key, network error, repeated failure or rate limit beyond the cap."""
 
 
+class DailyLimitError(LLMError):
+    """The key's daily quota is used up. Waiting minutes will not help, so callers should stop."""
+
+
 def groq_api_key() -> str | None:
     load_dotenv()
     return os.environ.get("GROQ_API_KEY") or None
@@ -57,6 +61,23 @@ def _retry_after(error: urllib.error.HTTPError) -> float:
             if parts:
                 return sum(float(n) * _UNIT_SECONDS[unit] for n, unit in parts)
     return 5.0
+
+
+def _error_message(error: urllib.error.HTTPError) -> str:
+    """Groq's error text, read once and kept on the exception."""
+    if not hasattr(error, "_triagecore_message"):
+        try:
+            body = json.loads(error.read() or b"{}")
+            message = str((body.get("error") or {}).get("message", ""))
+        except (ValueError, AttributeError, OSError):
+            message = ""
+        error._triagecore_message = message  # type: ignore[attr-defined]
+    return error._triagecore_message  # type: ignore[attr-defined]
+
+
+def _is_daily_limit(error: urllib.error.HTTPError) -> bool:
+    message = _error_message(error).lower()
+    return "per day" in message or "(tpd)" in message or "(rpd)" in message
 
 
 def chat(prompt: str, *, api_key: str | None = None, timeout_s: float | None = None, retries: int = 2,
@@ -88,6 +109,8 @@ def chat(prompt: str, *, api_key: str | None = None, timeout_s: float | None = N
             return str(data["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as exc:
             last_error = exc
+            if exc.code == 429 and _is_daily_limit(exc):
+                raise DailyLimitError(f"Groq daily limit reached: {_error_message(exc)[:200]}") from exc
             if exc.code == 429 and waited < max_wait_s:
                 pause = min(_retry_after(exc) + 0.5, max_wait_s - waited)
                 with _rate_lock:  # one waiter at a time keeps parallel workers from stampeding

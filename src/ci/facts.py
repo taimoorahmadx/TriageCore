@@ -90,6 +90,22 @@ def _last_json_object(reply: str) -> object:
     return parsed[-1][1]
 
 
+def _bounded(value: object) -> object:
+    """Trim display-only fields to the schema's limits instead of discarding a valid answer.
+
+    `error_excerpt` is shown to people and never used in a decision, and only the first 20
+    failing files are kept; every field is still validated by CILogFacts afterwards.
+    """
+    if not isinstance(value, dict):
+        return value
+    value = dict(value)
+    if isinstance(value.get("error_excerpt"), str):
+        value["error_excerpt"] = value["error_excerpt"][:300]
+    if isinstance(value.get("failing_files"), list):
+        value["failing_files"] = value["failing_files"][:20]
+    return value
+
+
 class GroqFactExtractor:
     """Extract schema-validated facts using Groq; failures produce empty evidence."""
 
@@ -106,7 +122,7 @@ class GroqFactExtractor:
         for _ in range(2):  # a malformed reply gets one more try
             try:
                 reply = chat(build_prompt(log), api_key=self.api_key, timeout_s=self.timeout_s, retries=1)
-                facts = CILogFacts.model_validate(_last_json_object(reply))
+                facts = CILogFacts.model_validate(_bounded(_last_json_object(reply)))
                 self.last_error = None
                 return facts
             except LLMError as exc:
