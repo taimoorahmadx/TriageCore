@@ -3,92 +3,101 @@
 Agent memory across sessions. Read this first in every session. Replace "Now" each session;
 append to "Lessons" only when something cost time. History lives in git and `docs/log/`.
 
-> **2026-11-17 MVP push.** The project owner paused the `TODO.md` task system for a 4-day push to
-> a usable MVP before the FYP-1 defense (~2026-11-23; last ~3 days are testing and rehearsal only).
-> Work from "Next steps" below, not from `TODO.md`, until the owner says otherwise.
-> `TODO.md`, `docs/tasks*`, `docs/spec.md` and `docs/plan.md` are partly stale (see "Docs out of date").
+> **MVP push (owner decision, 2026-11-17).** The `TODO.md` task system is paused. Work from "Next
+> steps" below, not from `TODO.md`. The defense date has moved and the time limit is lifted; the
+> goal is a solid, working, defensible MVP. `TODO.md`, `docs/tasks*`, `docs/spec.md` and
+> `docs/plan.md` are partly stale (see "Docs out of date"). The owner wants plain, brief answers
+> and honest reality checks; commits must NOT carry `Co-Authored-By` lines (`.claude/settings.json`).
 
-## Now (2026-11-17, branch `feature/mvp`, nothing committed)
+## What the product is (unchanged scope, `docs/brief.md`)
+When a browser test or a CI run fails, TriageCore diagnoses why and decides whether it is safe to
+handle automatically (heal / flag / rerun / auto-fix) or must go to a human (escalate), trading a
+bug reaching production against a developer's wasted minutes. It suggests, never applies.
+
+## Now (2026-12-01, branch `feature/mvp`)
+
+**Git:** all work pushed to `origin/feature/mvp`; each commit tested on its own.
+Push works over SSH with the owner's key (`git remote set-url --push` already set).
+All work is committed and pushed; CI benchmark data in `results/ci_benchmark/` is tracked.
 
 **Product (works end to end, verified live):**
-- `triagecore qa FLOW.yaml --url URL [--trace] [--json]`: runs a user's flow (`src/agents/flows.py`,
-  `src/agents/flow_runner.py`); broken selector -> evidence -> engine -> heal (suggested patch to the
-  flow file, never applied) / flag / escalate (flow stops). Exit 0 passed, 1 fix suggested, 2 human.
+- `triagecore qa FLOW.yaml --url URL [--trace] [--json]` (`src/agents/flows.py`, `flow_runner.py`,
+  `src/cli.py`): broken selector -> evidence -> engine -> heal (patch to the flow file, never applied)
+  / flag / escalate (flow stops). Exit 0 passed, 1 fix suggested, 2 human, 3 could not run.
   Verified on todomvc.com (React, Vue, Svelte) and a stale-selector heal.
 - `triagecore ci RUN_URL`: fetches a failed GitHub Actions run (`src/ci/github.py`), extracts facts,
-  traces commits, decides. Verified on a real pydantic run. Needs `GITHUB_TOKEN`.
+  traces commits, decides. Needs `GITHUB_TOKEN`.
 - API: `POST /api/qa/run-flow`, `GET /api/qa/flows`, `POST /api/ci/triage`,
   `GET /api/{qa,ci}/benchmark/latest`. Old scenario routes and UI screens untouched.
 
-**Engine (core changes, ADR 007):**
-- QA tables in `src/core/weights.yaml` are FITTED from a mutation benchmark (add-one smoothing,
-  uniform cause priors); hand-set values kept in `src/eval/baselines/hand_weights_2026-11-16.yaml`.
-- `likely_regression` is split into mechanisms (crash, silent, request, save) via `mechanisms:`;
-  output still reports contract causes. `background_noise` (console errors + third-party request
-  failures) is uninformative by design. First-party failed requests = runtime failure.
-- `confidence_score` = 100 x P(diagnosis); old meaning moved to `action_confidence`.
-- Relocated selectors are matched inside the step's `container` (author's scope), so per-row
-  controls are not ambiguous; page-wide duplicates still block heal.
-- CI: bug escalation moved from engine code into the loss table; `rerun` correct for `infra`
-  (owner approval 2026-11-02, now applied). CI probability tables still the provisional C9 ones.
+**Engine (ADR 007):** QA tables in `src/core/weights.yaml` are FITTED from the mutation benchmark
+(add-one smoothing, uniform cause priors); hand-set values kept in `src/eval/baselines/`.
+`likely_regression` is split into mechanisms (crash, silent, request, save); output still reports
+contract causes. `background_noise` is uninformative by design. `confidence_score` = P(diagnosis),
+old meaning = `action_confidence`. Relocation is scoped to the step's `container`. CI: bug
+escalation comes from the loss table; `rerun` correct for `infra`. **CI probability tables are still
+the provisional C9 (AI-proposed) ones.**
 
-**Benchmark (`src/eval/mutants.py`, `qa_benchmark.py`, `qa_fit.py`; data in `results/qa_benchmark/`):**
-- Flow `tests/flows/todomvc.yaml` on 12 TodoMVC builds in `tests/apps/` (MIT). Dev: vanilla, react,
-  vue, preact, svelte, angular, jquery, backbone. Held-out (`split: test`): es6, es5, knockout, mithril.
-- 10 dev operators + 5 held-out combinations; labels fixed by operator; oracle validation excludes
-  misbehaving mutants (jQuery/Backbone/ES5/ES6 bind handlers by class, so harmless renames are invalid
-  there; "complete_all" fails unmutated on svelte and the held-out apps).
-- Dev (leave-one-app-out, 358): fitted engine 0/187 masked, 90% acceptable; all 36 errors are
-  harmless renames escalated on high-risk steps (masking cost 100). `strict_rule` 99%.
-- **Held-out, frozen weights (211 scored, 5 excluded for Groq 429): 0/116 regressions masked
-  (95% upper 3.2%); low+medium tiers 101/104 = strict rule (3 misses = empty LLM reply ->
-  escalate); high tier escalates 24 harmless renames. Blind heal masked 110/116.**
-  Report: `results/qa_benchmark/report_test.json`. Honest framing: the engine is no more accurate
-  than a careful hand rule here; its case is risk-aware decisions, exact traces, learned tables.
+**QA evidence (`results/qa_benchmark/`, tracked in git):** 12 TodoMVC builds in `tests/apps/`, 15
+mutation operators, labels fixed by operator, oracle validation. Dev (8 apps, leave-one-app-out,
+358): 0/187 regressions masked. **Held-out (4 unseen apps + new combinations, frozen weights, 211):
+0/116 masked (95% upper 3.2%); blind heal masked 110/116; low+medium tiers equal a careful hand rule;
+high tier escalates 24 harmless renames (masking cost 100).** Honest framing: not more accurate than a
+careful rule; its case is risk-aware decisions, exact traces, tables learned from data.
 
-**CI data (important):**
-- Collector bug (fixed in `src/ci/github.py`): saved only `<job>/system.txt` (runner header) instead
-  of the full job log. 59 cases (58 `infra`, 1 `flaky`) re-downloaded by `scripts/refetch_ci_logs.py`;
-  their real failures are lint, pre-commit, Dependabot, PR-policy and test failures, so the `infra`
-  labels are wrong. Labels NOT changed. Review sheet: `results/ci_relabel_review.csv`. These cases
-  are excluded from CI scoring until a human sets `label`, `label_source` and
-  `label_reviewed_after_refetch: true` in each `case.yaml`.
-- 13 of 66 BUMP `dependency` logs contain no error at all (extraction correctly returns null).
-- Each cause comes from one source dataset (bump=dependency, lca=bug, mined=infra/flaky): CI
-  accuracy will be optimistic; `ci_benchmark.py` reports per source and groups folds by repository.
-- Dependency list in `src/ci/tracing.py` now covers Maven/Gradle/Cargo/Ruby/yarn/etc. (all 66
-  dependency cases were previously "unchanged").
-
-**Running when this was written:** `ci_benchmark extract` (31/206, 7 Groq failures). If it is not
-running, just rerun `make ci-extract`: successes are cached in `results/ci_benchmark/facts_cache.json`,
-only failures and missing cases call Groq. Then `make ci-bench`.
+**CI evidence (`results/ci_benchmark/`, tracked in git):**
+- 198 of 206 corpus logs have cached LLM facts (`facts_cache.json`). 8 still need Groq:
+  lca-googleapis-google-cloud-python-126, lca-skypilot-org-skypilot-37, nodejs-node-40347066441
+  (one of only 3 flaky cases), numpy-numpy-40340589471, pallets-flask-37633292268,
+  pytest-dev-pytest-40274394734, pytest-dev-pytest-40300247079, vercel-next.js-40337346383
+  (the last 4 are awaiting relabel anyway).
+- **Preliminary `make ci-bench` (143 scored, 59 held out for relabel, 8 not extracted):**
+  cause accuracy fitted 71% vs hand tables 45% vs LLM-kind-only 39%; harmful actions fitted 1/143,
+  hand 4, LLM-only 7, rerun-all 133. The engine escalates 139/143: auto-fix needs exactly one
+  attributed commit, which is rare. Per source fitted: bump 76%, lca 70%, mined 45% (n=11).
+  Fitted CI tables were NOT written to `weights.yaml` (preliminary, confounded).
+- Data problems found: (1) a collector bug saved only the runner header for 59 mined cases; their
+  real logs (re-downloaded, `scripts/refetch_ci_logs.py`) show lint, pre-commit, Dependabot, PR-policy
+  and test failures, so 58 `infra` labels look wrong. Labels NOT changed; review sheet
+  `results/ci_relabel_review.csv`; held out until a human sets `label`, `label_source` and
+  `label_reviewed_after_refetch: true`. (2) 13 of 66 BUMP logs contain no error. (3) Each cause comes
+  from one source (bump=dependency, lca=bug, mined=infra/flaky), so accuracy may be optimistic.
 
 ## Next steps (in order)
-1. Finish CI: `make ci-extract` until 0 extraction failures, then `make ci-bench`. Only write fitted
-   CI tables into `weights.yaml` if they beat the provisional ones on the repo-grouped split; state
-   the source caveat. Rerun after the human relabel.
-2. Demo mode: `triagecore qa ... --mutate STEP:OPERATOR` (clearly a demo tool) so the panel sees the
-   same broken selector heal vs escalate live. Script the 6 demo cases: heal; masked bug caught;
-   flaky flagged; same evidence escalated on a high-risk step; LLM down -> escalate; real CI run.
-3. Unseen-site evaluation (freeze first, run once, report whatever comes out): flows written before
-   running for 2-3 non-todo sites (test-practice sites or a RealWorld frontend), same operators;
-   ~20 never-seen CI runs labelled by a human before running. Real git-history breakage = stretch/FYP-2.
-4. Frontend (owner will ask): landing page, Try QA (URL + flow), Try CI (run URL), Results, Decisions.
-5. Cleanup (owner will ask): remove `frontend/src/legacy/`, `archive/poc/` + legacy routes,
+1. (done 2026-12-01: CI fixes committed, `results/ci_benchmark/` tracked)
+2. Finish CI extraction: `make ci-extract` (8 cases, ~40k tokens; needs a Groq key with daily quota,
+   see Lessons), then `make ci-extract` must report 0 failures, then `make ci-bench`.
+3. Fix the CI confound (plan agreed with the owner): (a) human relabel of the 59 cases (suggested
+   label for lint/format/PR-policy failures: `bug`; natural task for the CI owner, Shazil); (b) mine a
+   fresh, balanced test set (~10 per cause, repos not in the corpus, objective labelling rules:
+   rerun-passed-on-same-SHA = flaky, fix touches only manifests = dependency, code fix = bug,
+   runner/network/quota = infra; a human confirms every label before running); (c) fit on BUMP/LCA/
+   mined, freeze, evaluate once on the balanced set; only then consider writing fitted CI tables.
+4. Demo mode: `triagecore qa ... --mutate STEP:OPERATOR` (clearly labelled demo tool). Script the six
+   demo cases: heal; masked bug caught; flaky flagged; same evidence escalated on a high-risk step;
+   LLM down -> escalate; real CI run triaged.
+5. Breadth of testing (freeze first, run once, report whatever comes out): flows written before
+   running for 2-3 non-todo sites (e.g. saucedemo.com, the-internet.herokuapp.com, a RealWorld
+   frontend) with the same operators; a few cases of real breakage from open-source git history
+   (real selector renames, real bugs), labelled by a human before running.
+6. Frontend (when the owner asks): landing page, Try QA (URL + flow), Try CI (run URL), Results,
+   Decision history; replaces the old 22-step scenario screens.
+7. Cleanup (when the owner asks): remove `frontend/src/legacy/`, `archive/poc/` + legacy routes,
    `.agents/tasks/` audits, `docs/tasks/`, `docs/research/`; merge brief/plan/spec/project-guide into
-   README + architecture + `docs/evaluation.md`; add `docs/log/changes.md` rows (below).
-6. Serving: `make demo` (API + built UI, one port). Docker image if the owner wants it (~half day
-   incl. API token, FR-A3); VM only if the supervisor requires "remote machine".
-7. Freeze: `make verify`, rerun reports, rehearsal, claims sheet for the viva.
+   README + architecture + `docs/evaluation.md`; fix spec statuses; add `docs/log/changes.md` rows.
+8. Serving: `make demo` (API + built UI on one port) and a Docker image (owner leaning yes; ~half
+   day incl. API token, FR-A3). VM only if the supervisor requires "remote machine".
+9. Freeze: `make verify`, rerun every report, rehearse the demo, honest claims sheet for the viva.
 
 ## Decisions pending (owner)
 - QA masking cost on high-risk steps: keep 100 (always ask a human) or 50 (heals those renames,
-  still 0 masked on dev data). Costs are policy; do not change without the owner.
-- Who relabels the 59 CI cases, and the label for lint/format/PR-policy failures (suggested: `bug`).
-- Docker image yes/no (owner's "no" may have meant no VM).
+  still 0 masked on dev data). Costs are policy; never change without the owner.
+- Who labels CI data (relabel of 59 + the balanced test set), and the label for lint/policy failures.
+- Groq capacity: a paid Dev tier, or a key from a DIFFERENT Groq account (see Lessons).
+- Docker image: confirm yes.
 
 ## Docs out of date (fix during cleanup, add `docs/log/changes.md` rows)
-QA weights fitted (brief/plan said hand-elicited, no QA fitting) · FR-E8 shared engine claim dropped
+QA weights fitted (brief/plan said hand-elicited, no QA fitting) · FR-E8 shared-engine claim dropped
 for CI · FR-Q3 container scope · FR-Q7 patch targets the flow file · FR-C2 now `focus_log` (2,600-token
 budget, timestamps stripped) · NFR-2/3 measured (p95 8.6 s, 15 ms) · C12 blocked by label quality, not
 only flaky count · D1 Docker/VM changed · live CI by run URL pulled forward (no GitHub App, no PRs).
@@ -98,11 +107,16 @@ only flaky count · D1 Docker/VM changed · live CI by run URL pulled forward (n
 - Evidence of the CI owner's contribution for the viva without misrepresenting authorship.
 
 ## Lessons (gotchas that cost time)
+- Groq free tier per ORGANIZATION (not per key): 1,000 requests/day, 8,000 tokens/min,
+  **200,000 tokens/day** (TPD; not in response headers, only in the 429 body). `GROQ_API_KEY_2` in
+  `.env` belongs to the same organization, so it shares the daily limit and does not help. To use
+  another key for one command: `set -a; . ./.env; set +a; GROQ_API_KEY="$OTHER_KEY" make ci-extract`
+  (an exported variable wins over `.env`). One CI extraction is ~5k tokens (~40 cases/day).
+  Never drain the key the day before a live demo. gpt-oss "reasoning" tokens count.
+- Batch jobs: set `GROQ_MAX_WAIT_SECONDS=600+` (make targets do) or per-minute limits become fake
+  failures. Do not run two Groq-heavy jobs plus manual CLI tests at once.
 - `pkill -f PATTERN` also kills the shell running it; use `pkill -f "[x]yz"` and never put the
   pattern text elsewhere in the same command.
-- Groq free tier: 1,000 requests/day, 8,000 tokens/min, and gpt-oss "reasoning" tokens count.
-  Batch jobs: set `GROQ_MAX_WAIT_SECONDS=600+` (make targets do) or rate limits become fake
-  failures. Do not run two Groq-heavy jobs plus manual CLI tests at once.
 - CI logs are ~2.5 chars/token (not 4): budget accordingly or Groq returns 413.
 - GitHub log zip: full job log is top-level `N_<job>.txt`; `<job>/system.txt` is boilerplate.
 - Renaming a class breaks apps that delegate handlers by class (jQuery, Backbone, ES5/ES6 TodoMVC);
