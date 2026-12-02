@@ -27,6 +27,7 @@ DEFAULT_WEIGHTS_PATH = Path(__file__).resolve().parent / "weights.yaml"
 CLASSIFICATIONS = frozenset(get_args(ConfidenceEngineOutput.model_fields["classification"].annotation))
 ACTIONS = frozenset(get_args(ConfidenceEngineOutput.model_fields["recommended_action"].annotation))
 
+OPTIONAL_DOMAINS = ("fix_gate",)  # ADR 008; parsed and validated only when present
 REJECT_ACTION = "escalate"  # always available: hand the decision to a human
 UNINFORMATIVE = "uninformative"  # explicit "this group tells us nothing about this cause"
 SUM_TOLERANCE = 1e-6
@@ -298,7 +299,8 @@ def load_weights(path: str | Path = DEFAULT_WEIGHTS_PATH) -> Weights:
     domains: dict[str, DomainSpec] = {}
     disabled: set[str] = set()
     thresholds = raw["thresholds"] or {}
-    for name in ("qa", "ci"):
+    optional = [name for name in OPTIONAL_DOMAINS if name in raw]
+    for name in ("qa", "ci", *optional):
         section = raw[name]
         if isinstance(section, dict) and section.get("enabled") is False:
             disabled.add(name)

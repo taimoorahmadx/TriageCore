@@ -25,6 +25,7 @@ from src.core.evidence import (
     CIAdapter,
     EvidenceAdapter,
     EvidenceModel,
+    FixGateAdapter,
     Posterior,
     QAAdapter,
     SemiNaiveBayes,
@@ -52,7 +53,7 @@ class ConfidenceEngine:
         self.weights = load_weights(weights_path)  # raises RuntimeError if anything is missing
         self.model = model or SemiNaiveBayes()
         self.policy = policy or MinExpectedLossPolicy()
-        self.adapters = adapters or {"qa": QAAdapter(), "ci": CIAdapter()}
+        self.adapters = adapters or {"qa": QAAdapter(), "ci": CIAdapter(), "fix_gate": FixGateAdapter()}
         for spec in self.weights.domains.values():
             self._check_adapter_matches(spec)
 

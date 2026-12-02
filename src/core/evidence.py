@@ -196,6 +196,66 @@ class CIAdapter:
         return {}
 
 
+PATCH_CATEGORIES = ("none", "locator_only", "wait_or_timeout", "assertion_changed", "other",
+                    "test_removed_or_skipped")
+
+
+class FixGateAdapter:
+    """Maps a proposed test fix and the evidence of re-running it to group states (ADR 008).
+
+    raw_signals keys (all optional; a missing key is missing evidence, FR-E6):
+    - `patch_category`: one of PATCH_CATEGORIES, from the deterministic diff classifier (FR-G2)
+    - `target_same_kind`: bool, whether each re-targeted action now hits the same kind of element
+      (tag, type, role, label, test id; classes and ids ignored) as in the last passing run
+    - `uncaught_page_errors`, `failed_requests`: counts from the patched run's trace, counted from
+      the first changed step (src/browser/trace.py)
+    - `console_errors`, `third_party_failed_requests`: background noise counts
+    - `patched_test_status`: "passed", "failed", "skipped", ... (hard block input)
+    """
+
+    group_states_spec: dict[str, tuple[str, ...]] | None = {
+        "test_change": PATCH_CATEGORIES,
+        "target_identity": ("same", "different"),
+        "runtime_failure": ("0", "1", "2+"),
+        "background_noise": ("present", "absent"),
+    }
+
+    def group_states(self, raw_signals: Mapping[str, Any], spec: DomainSpec) -> GroupStates:
+        category = raw_signals.get("patch_category")
+        if category is not None and category not in PATCH_CATEGORIES:
+            raise ValueError(f"raw_signals.patch_category={category!r} is not one of {list(PATCH_CATEGORIES)}")
+        same = _optional_bool(raw_signals, "target_same_kind")
+        page_errors = _optional_count(raw_signals, "uncaught_page_errors")
+        failed_requests = _optional_count(raw_signals, "failed_requests")
+        observed = [n for n in (page_errors, failed_requests) if n is not None]
+        runtime = None
+        if observed:
+            fired = sum(1 for n in observed if n)
+            runtime = "0" if fired == 0 else "1" if fired == 1 else "2+"
+        return {
+            "test_change": category,
+            "target_identity": None if same is None else ("same" if same else "different"),
+            "runtime_failure": runtime,
+            "background_noise": _noise_state(
+                _optional_count(raw_signals, "console_errors"),
+                _optional_count(raw_signals, "third_party_failed_requests"),
+            ),
+        }
+
+    def blocked_actions(
+        self, raw_signals: Mapping[str, Any], context: Mapping[str, Any] | None = None
+    ) -> dict[str, str]:
+        """A fix can only be accepted if it makes the test pass and keeps the test (FR-G3)."""
+        status = raw_signals.get("patched_test_status")
+        if raw_signals.get("patch_category") == "test_removed_or_skipped":
+            return {"accept": "the fix removes or skips a test"}
+        if status is None:
+            return {"accept": "the patched test was not re-run"}
+        if status != "passed":
+            return {"accept": f"the patched test does not pass ({status})"}
+        return {}
+
+
 @dataclass(frozen=True)
 class Posterior:
     probs: dict[str, float]  # cause -> P(cause | evidence)

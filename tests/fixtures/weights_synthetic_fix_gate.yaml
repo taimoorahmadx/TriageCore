@@ -1,0 +1,341 @@
+# Synthetic weights for fix gate tests (ADR 008): tests/fixtures/weights_synthetic.yaml plus a
+# synthetic fix_gate domain. Numbers only exercise the mechanics; real tables: src/core/weights.yaml.
+# Regenerate by hand if weights_synthetic.yaml changes.
+qa:
+  hypotheses:
+  - stale_selector
+  - likely_regression
+  - flaky
+  priors:
+    stale_selector: 0.6
+    likely_regression: 0.3
+    flaky: 0.1
+  groups:
+    runtime_failure:
+      states:
+      - '0'
+      - '1'
+      - 2+
+      likelihoods:
+        stale_selector:
+          '0': 0.9
+          '1': 0.08
+          2+: 0.02
+        likely_regression:
+          '0': 0.2
+          '1': 0.3
+          2+: 0.5
+        flaky:
+          '0': 0.85
+          '1': 0.1
+          2+: 0.05
+    state_progression:
+      states:
+      - reached
+      - not_reached
+      likelihoods:
+        stale_selector:
+          reached: 0.9
+          not_reached: 0.1
+        likely_regression:
+          reached: 0.2
+          not_reached: 0.8
+        flaky:
+          reached: 0.5
+          not_reached: 0.5
+    background_noise:
+      states:
+      - present
+      - absent
+      likelihoods:
+        stale_selector:
+          present: 0.2
+          absent: 0.8
+        likely_regression:
+          present: 0.6
+          absent: 0.4
+        flaky: uninformative
+    action_outcome:
+      states:
+      - succeeded
+      - failed
+      likelihoods:
+        stale_selector:
+          succeeded: 0.95
+          failed: 0.05
+        likely_regression:
+          succeeded: 0.7
+          failed: 0.3
+        flaky:
+          succeeded: 0.9
+          failed: 0.1
+    timing:
+      states:
+      - resolved_after_wait
+      - not_resolved
+      likelihoods:
+        stale_selector:
+          resolved_after_wait: 0.02
+          not_resolved: 0.98
+        likely_regression:
+          resolved_after_wait: 0.02
+          not_resolved: 0.98
+        flaky:
+          resolved_after_wait: 0.9
+          not_resolved: 0.1
+  actions:
+    heal:
+    - stale_selector
+    flag:
+    - flaky
+ci:
+  hypotheses:
+  - flaky
+  - dependency
+  - bug
+  - infra
+  priors:
+    flaky: 0.25
+    dependency: 0.25
+    bug: 0.25
+    infra: 0.25
+  groups:
+    failure_kind:
+      states:
+      - test_assertion
+      - compile_or_syntax
+      - import_or_missing_module
+      - dependency_resolution
+      - network_or_timeout
+      - runner_or_resources
+      - other
+      likelihoods:
+        flaky:
+          test_assertion: 0.03
+          compile_or_syntax: 0.03
+          import_or_missing_module: 0.02
+          dependency_resolution: 0.04
+          network_or_timeout: 0.8
+          runner_or_resources: 0.06
+          other: 0.02
+        dependency:
+          test_assertion: 0.03
+          compile_or_syntax: 0.05
+          import_or_missing_module: 0.75
+          dependency_resolution: 0.12
+          network_or_timeout: 0.01
+          runner_or_resources: 0.02
+          other: 0.02
+        bug:
+          test_assertion: 0.75
+          compile_or_syntax: 0.1
+          import_or_missing_module: 0.02
+          dependency_resolution: 0.03
+          network_or_timeout: 0.02
+          runner_or_resources: 0.03
+          other: 0.05
+        infra:
+          test_assertion: 0.05
+          compile_or_syntax: 0.05
+          import_or_missing_module: 0.03
+          dependency_resolution: 0.04
+          network_or_timeout: 0.1
+          runner_or_resources: 0.63
+          other: 0.1
+    dependency_change:
+      states:
+      - changed
+      - unchanged
+      likelihoods:
+        flaky:
+          changed: 0.1
+          unchanged: 0.9
+        dependency:
+          changed: 0.8
+          unchanged: 0.2
+        bug:
+          changed: 0.3
+          unchanged: 0.7
+        infra:
+          changed: 0.2
+          unchanged: 0.8
+    code_link:
+      states:
+      - failing_file_touched
+      - not_touched
+      likelihoods:
+        flaky:
+          failing_file_touched: 0.1
+          not_touched: 0.9
+        dependency:
+          failing_file_touched: 0.8
+          not_touched: 0.2
+        bug:
+          failing_file_touched: 0.9
+          not_touched: 0.1
+        infra:
+          failing_file_touched: 0.1
+          not_touched: 0.9
+    log_coverage:
+      states:
+      - truncated
+      - complete
+      likelihoods:
+        flaky:
+          truncated: 0.1
+          complete: 0.9
+        dependency:
+          truncated: 0.1
+          complete: 0.9
+        bug:
+          truncated: 0.1
+          complete: 0.9
+        infra:
+          truncated: 0.6
+          complete: 0.4
+  actions:
+    rerun:
+    - flaky
+    - infra
+    auto-fix:
+    - dependency
+thresholds:
+  qa:
+    unknown_pattern_floor: 0.05
+    loss:
+      low:
+        heal:
+          stale_selector: 0
+          likely_regression: 10
+          flaky: 3
+        flag:
+          stale_selector: 2
+          likely_regression: 10
+          flaky: 0
+        escalate:
+          stale_selector: 1
+          likely_regression: 0
+          flaky: 1
+      high:
+        heal:
+          stale_selector: 0
+          likely_regression: 100
+          flaky: 3
+        flag:
+          stale_selector: 2
+          likely_regression: 100
+          flaky: 0
+        escalate:
+          stale_selector: 1
+          likely_regression: 0
+          flaky: 1
+  ci:
+    unknown_pattern_floor: 0.05
+    loss:
+      default:
+        rerun:
+          flaky: 0
+          dependency: 10
+          bug: 10
+          infra: 0
+        auto-fix:
+          flaky: 10
+          dependency: 0
+          bug: 10
+          infra: 10
+        escalate:
+          flaky: 2
+          dependency: 2
+          bug: 0
+          infra: 2
+  fix_gate:
+    unknown_pattern_floor: 0.01
+    loss:
+      low:
+        accept:
+          stale_test: 0
+          app_regression: 5
+        reject:
+          stale_test: 3
+          app_regression: 0
+        escalate:
+          stale_test: 1
+          app_regression: 1
+      high:
+        accept:
+          stale_test: 0
+          app_regression: 100
+        reject:
+          stale_test: 3
+          app_regression: 0
+        escalate:
+          stale_test: 1
+          app_regression: 1
+fix_gate:
+  hypotheses:
+  - stale_test
+  - app_regression
+  priors:
+    stale_test: 0.5
+    app_regression: 0.5
+  groups:
+    test_change:
+      states:
+      - none
+      - locator_only
+      - wait_or_timeout
+      - assertion_changed
+      - other
+      - test_removed_or_skipped
+      likelihoods:
+        stale_test:
+          none: 0.05
+          locator_only: 0.75
+          wait_or_timeout: 0.05
+          assertion_changed: 0.05
+          other: 0.05
+          test_removed_or_skipped: 0.05
+        app_regression:
+          none: 0.05
+          locator_only: 0.25
+          wait_or_timeout: 0.05
+          assertion_changed: 0.45
+          other: 0.1
+          test_removed_or_skipped: 0.1
+    target_identity:
+      states:
+      - same
+      - different
+      likelihoods:
+        stale_test:
+          same: 0.9
+          different: 0.1
+        app_regression:
+          same: 0.6
+          different: 0.4
+    runtime_failure:
+      states:
+      - '0'
+      - '1'
+      - 2+
+      likelihoods:
+        stale_test:
+          '0': 0.9
+          '1': 0.08
+          2+: 0.02
+        app_regression:
+          '0': 0.3
+          '1': 0.6
+          2+: 0.1
+    background_noise:
+      states:
+      - present
+      - absent
+      likelihoods:
+        stale_test: uninformative
+        app_regression: uninformative
+  actions:
+    accept:
+    - stale_test
+    reject:
+    - app_regression
