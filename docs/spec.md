@@ -53,6 +53,18 @@ Field and type details live in `docs/contracts/`; this file says what must happe
 | FR-V4 | CI evaluation compares `triagecore` with `rerun_all` and `keyword_rule` on the corpus, same metrics. | Task C10 | Partial (two-fixture preliminary smoke only; failed extractions are reported separately and excluded from ordinary model metrics; C3 real corpus pending) |
 | FR-V5 | At least 10 QA cases come from a real open-source web app, not only the team's pages. | Task B1 | Todo |
 
+## 4b. Fix verifier (`fix_gate`, ADR 008)
+
+| ID | Requirement | Check | Status |
+|---|---|---|---|
+| FR-G1 | `triagecore verify` takes the test before and after a proposed fix, the app URL and optionally a baseline URL, and returns `accept`, `reject` or `escalate` (a human reviews the fix) with `confidence_score` and `reasoning_trace`. | `tests/test_trace_and_verify.py`; live `triagecore verify` run (reject on a masking fix, accept on a rename) | Done (v0 tables, provisional) |
+| FR-G2 | The patch is classified as `locator_only`, `wait_or_timeout`, `assertion_changed`, `test_removed_or_skipped` or `other`; classification is deterministic (no LLM). | `tests/test_healer_bench.py::test_patch_categories` | Done |
+| FR-G3 | A removed or skipped test, or a new locator matching zero or several elements, can never be `accept`ed (hard block). | `tests/test_fix_gate.py::test_accept_is_hard_blocked` | Done (a locator matching several elements fails Playwright's strict mode, so the test cannot pass) |
+| FR-G4 | Evidence from re-running the patched test, read from its Playwright trace from the first changed step: runtime failures (page errors, failed first-party requests), background noise, and whether each re-targeted action hits the same kind of element as in the last passing run; missing evidence changes nothing (FR-E6). | `tests/test_fix_gate.py`, `tests/test_trace_and_verify.py` | Done |
+| FR-G5 | The healer masking benchmark runs each validated mutant through a third-party healer that cannot see the mutation, and reports `correct_heal`, `masked`, `refused`, `broke_other` per split with 95% intervals. | `make healer-bench` report | Partial (harness and oracle baseline built; real-healer runs pending model access, B5) |
+| FR-G6 | The gate is compared on held-out healer patches with accept-all, a locator-only diff rule and an LLM judge. | Gate evaluation report | Partial (accept-all and locator-only rule in the report; LLM judge and fitted tables pending, C5) |
+| NFR-G1 | Masked patches accepted by the gate: reported with a 95% upper bound on held-out data (target: lower than every baseline). | Gate evaluation report | Todo |
+
 ## 5. API and UI
 
 | ID | Requirement | Check | Status |

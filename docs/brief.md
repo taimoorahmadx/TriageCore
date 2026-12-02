@@ -21,6 +21,7 @@ One **ConfidenceEngine** (`src/core/`) used by two agents:
 |---|---|---|---|
 | QA agent | Browser telemetry after a relocated click | `stale_selector`, `likely_regression`, `flaky` | `heal`, `flag`, `escalate` |
 | CI agent | Facts extracted from a failed GitHub Actions log, rerun history, recent commits | `flaky`, `dependency`, `bug`, `infra` | `rerun`, `auto-fix`, `escalate` |
+| Fix verifier (ADR 008) | A proposed fix from any tool (test diff) + browser telemetry from re-running the patched test | fix is `genuine` or `masking` | `accept`, `review`, `reject` |
 
 The engine computes P(cause | evidence) with semi-naive Bayes and picks the action with the lowest
 expected cost, with `escalate` (hand it to a human) always available. QA weights are human-elicited;
@@ -29,9 +30,15 @@ calibration is planned for the end of FYP-1 using reviewed datasets and a held-o
 require project-owner approval. At runtime, the LLM (Groq) only proposes a replacement
 selector or structured facts; it never makes the decision.
 
+**Verifier extension (ADR 008, 2026-12-02).** Fixing failures is now free and built in (Playwright's
+healer agent, "Fix with Copilot", Nx Self-Healing CI), but nobody measures or bounds how often those
+fixes hide real bugs. TriageCore therefore also verifies fixes made by other tools, and measures
+how often current AI healers mask seeded regressions (the healer masking benchmark).
+
 **Contribution:** the decision engine (evidence grouping, cost-aware decision with a reject option,
 risk tiers, hard safety preconditions), the post-action evidence collector, the shared taxonomy, and
-an evaluation against baselines on labelled cases.
+an evaluation against baselines on labelled cases; and an independent verifier of automated fixes
+with a benchmark of how often AI healers mask regressions.
 
 ## Users
 
@@ -43,6 +50,7 @@ Small teams without dedicated QA, open-source maintainers with noisy CI, platfor
 |---|---|---|
 | QA | Engine, collector, relocation, pipeline, UI, evaluation with baselines, suggested selector patch (never auto-applied), decision store | Real-app benchmark at scale, calibration, applying patches as PRs |
 | CI | Log truncation, LLM fact extraction, commit tracing, provisional CI weights, fixture-based initial comparison, webhook endpoint tested with saved payloads | End-of-FYP-1 reviewed CI corpus, full benchmark and final calibration; live GitHub App, background queue, fix PRs (never merged), live 4-week trial |
+| Verifier | `fix_gate` domain, `triagecore verify`, healer masking benchmark on TodoMVC mutants, real-app sanity check (2 apps + git-history cases) | GitHub Action, MCP server, Playwright trace input, CI fixes through the gate, feedback-driven updates, conformal bound |
 | Platform | One FastAPI app, SQLite decision store, one Docker deployment on a VM | Dashboard of decisions, acceptance testing with real projects |
 
 **Out of scope:** visual (screenshot) matching, providers other than GitHub Actions, multi-repo

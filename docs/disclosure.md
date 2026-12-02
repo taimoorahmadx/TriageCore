@@ -19,6 +19,7 @@ Categories follow the FAST Idea Guide §14: **support** (does not touch the cont
 | React, Vite, Tailwind CSS, lucide-react | User interface | Support | — | Manual check, build | — |
 | pytest, ruff, oxlint | Testing and linting | Support | — | — | — |
 | GitHub REST API (planned, end-of-FYP-1 C3) | Download public workflow logs and commit file lists for the CI corpus | Support (data source) | Rate limits; logs may be incomplete | A human verifies every label | Fewer cases; injected failures, clearly marked |
+| opencode + Playwright test agents (healer), with a free external model (planned, ADR 008) | Subjects under test in the healer masking benchmark: they try to fix broken tests | Subject under test (not part of the TriageCore pipeline) | Non-deterministic; may edit assertions or delete tests (that is what is measured); free quota limits | Outcomes are judged by re-running the test against the mutant and the clean app, with labels fixed by operator before the run | Fewer runs (dev split only); report as measured |
 | Public open-source web app (planned, B1) | Real-app QA test cases | Support (test data) | Licence must allow copying | Licence checked and kept with the copy | Team-built pages only |
 
 **Not external:** the ConfidenceEngine (evidence model, decision policy, weights validation),

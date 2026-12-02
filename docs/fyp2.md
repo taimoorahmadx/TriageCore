@@ -64,6 +64,24 @@ Plan the participants and consent **before FYP-2 Mid**, not in the final weeks.
 | FYP-2 Mid (job-fair gate) | Integrated system (QA + CI + store + dashboard), system test report with defects by severity, evaluation running against baselines, NFRs measured not asserted |
 | FYP-2 Final | Deployed system operated by someone outside the team, completed evaluation and acceptance, deployment and rollback plan rehearsed, final report with traceability and an honest limitations section, every member able to defend their modules |
 
+## Verifier extension (ADR 008, added 2026-12-02)
+
+FYP-1 builds the healer masking benchmark, gate v0 (`fix_gate`) and a small real-app check. FYP-2 adds:
+
+| Item | Done when |
+|---|---|
+| Full Playwright input: triage from standard Playwright results and `trace.zip`, for QA and for E2E failures inside CI runs (restores the shared-engine claim, FR-E8) | A failed Playwright CI run is triaged from its trace artifact alone |
+| GitHub Action: on a failed run or a PR that changes tests, one check run and one PR comment with verdict, confidence and trace | Installed on a test repository by someone outside the team |
+| MCP server: `triage_failure`, `check_preexisting`, `verify_fix` for coding agents | A coding agent calls it inside its fix loop |
+| Base-branch and history evidence: "fails on main too" (pre-existing, as proof), same-SHA pass (flaky), per-test history from JUnit artifacts | New CI evidence group, measured on the balanced CI set |
+| Per-test Bayesian flakiness (Beta-Binomial, after Meta's probabilistic flakiness score) | Used as a prior input |
+| Commit attribution from stack frames ∩ changed files | Fewer `ambiguous_commit` blocks, measured |
+| Rerun as a value-of-information action | Policy chooses rerun when its expected value beats its cost |
+| CI fixes (Copilot, Nx, agents) through `fix_gate` | Gate evaluated on real CI fix patches |
+| Feedback loop: reviewer accept/reject updates per-repo tables (hierarchical prior over the global tables) | Acceptance log produced from the same store (M8) |
+| Conformal risk control on the accept threshold | Bound on masked accepts reported (NFR-6, NFR-G1) |
+| Larger real-app healer benchmark; a second healer (Copilot or Claude Code) once funded | Same metrics per healer |
+
 ## Optional improvements (only if the core is done)
 
 - Plain-English-to-test drafts: turn a user's request into a draft Playwright test, ask for missing details, run checks, and require human review before use.
