@@ -1,6 +1,6 @@
 # Progress
 
-Agent memory across sessions. Read this first in every session. Replace "Now" each session;
+Agent memory across sessions. Read `docs/HANDOVER.md` first, then this, in every session. Replace "Now" each session;
 append to "Lessons" only when something cost time. History lives in git and `docs/log/`.
 
 > **MVP push (owner decision, 2026-11-17).** The `TODO.md` task system is paused. Work from "Next

@@ -3,6 +3,10 @@
 Standing rules for every coding session (Claude Code, Codex, Antigravity). Short on purpose;
 everything else is in `docs/`.
 
+> **Current mode (owner decision): MVP push.** `TODO.md` and its short commands are paused. Start
+> with `docs/HANDOVER.md`, then `docs/progress.md`, and work from `docs/fyp1_todo.md` in order.
+> The rules below still apply.
+
 ## Project in three lines
 
 TriageCore is a final-year project: one **ConfidenceEngine** (`src/core/`) shared by a QA agent
