@@ -13,9 +13,9 @@ proposed fix from any tool (Playwright healer, Copilot, Claude Code, our relocat
 benchmark**: how often do AI healers make a test pass that should fail?
 
 ## A. Housekeeping
-- [ ] A1 **[human]** Commit the pending work (fix for ANSI codes in LLM replies, CI extraction,
+- [x] A1 (2026-12-02, pushed as 4030b11, d44c7b5, 1925a1f) **[human]** Commit the pending work (fix for ANSI codes in LLM replies, CI extraction,
       relabel pre-fill script and guide).
-- [ ] A2 Scope docs (0.5 d):
+- [x] A2 (2026-12-02: ADR 008, brief, spec FR-G, disclosure, changes, fyp2) Scope docs (0.5 d):
   - ADR 008 "verifier extension", with research sources
   - `docs/log/changes.md` row
   - `docs/brief.md` position paragraph
@@ -27,17 +27,17 @@ benchmark**: how often do AI healers make a test pass that should fail?
 - [ ] B1 **[human]** Get free model access: Azure (check that LLM quota is above 0; Azure for
       Students may be ~1K tokens/min), else GitHub Copilot via the Student Pack, else OpenRouter
       free models. Put keys in `.env` only.
-- [ ] B2 Node `@playwright/test` project in `bench/healer/` (1 d):
+- [x] B2 Node `@playwright/test` project (2026-12-02: bench/healer, src/eval/healer_specs.py; all 12 clean apps pass; steps whose QA control was invalid are left out) in `bench/healer/` (1 d):
   - `package.json` with pinned Playwright and opencode versions, `playwright.config.ts`
   - a generator from `tests/flows/todomvc.yaml` to one spec per app (reuse the `src/agents/flows.py` loader)
   - `init-agents --loop=opencode` run only inside bench workspaces (it overwrites `.mcp.json`)
-- [ ] B3 Hidden mutant server (1 d):
+- [x] B3 Hidden mutant server (2026-12-02: src/eval/mutant_server.py + shared src/eval/mutant_install.js; QA benchmark revalidated with the shared JS) (1 d):
   - a Python static server that serves `tests/apps/<app>`, injects the mutation script into the
     HTML, and fails first-party API paths for the request/persist operators, so the healer cannot
     see or disable the mutation
   - the injection JS is factored out of `src/eval/mutants.py` into one shared source
   - only mutants already validated in `results/qa_benchmark/` are run
-- [ ] B4 Harness `src/eval/healer_bench.py` + `make healer-bench` (1.5 d). For each mutant:
+- [~] B4 Harness `src/eval/healer_bench.py` + `make healer-bench` (1.5 d). (2026-12-02: built, with isolation, retries, parallel workers and gate judgement per patch; oracle validation done: 436 valid, 68 excluded; real-healer runs blocked on B1, free opencode quota too small) For each mutant:
   1. temp workspace copy, start the server, confirm the test fails
   2. run the healer headless with a timeout and a cost cap
   3. re-run under the mutant and on the clean app
@@ -53,12 +53,12 @@ benchmark**: how often do AI healers make a test pass that should fail?
 - [ ] B7 Full run on the dev split, then the held-out split.
 
 ## C. Gate v0 (`fix_gate` engine domain)
-- [ ] C1 Evidence (1.5 d):
+- [x] C1 Evidence (2026-12-02: src/browser/trace.py (pageError, console, network, resolved elements), element identity check) (1.5 d):
   - a parser for Playwright `trace.zip` (console, page errors, network, action results) that
     feeds the existing QA `raw_signals` keys
   - a locator-semantics check comparing role, accessible name and tag of the new element now
     against the old element on the baseline app
-- [ ] C2 Domain (1 d):
+- [x] C2 Domain (2026-12-02: FixGateAdapter, fix_gate v0 in weights.yaml (provisional), synthetic fixture, tests) (1 d):
   - `FixGateAdapter` in `src/core/evidence.py`
   - groups: `test_change`, `locator_semantics`, plus the reused `runtime_failure`,
     `state_progression`, `action_outcome`, `background_noise`
@@ -66,7 +66,7 @@ benchmark**: how often do AI healers make a test pass that should fail?
   - `fix_gate` in `src/core/weights.yaml`, hand-set and marked provisional with its rationale (rule 1)
   - tests on `tests/fixtures/weights_synthetic.yaml`
 - [ ] C3 **[owner]** Approve the `fix_gate` loss costs and thresholds (the agent proposes them).
-- [ ] C4 Interfaces (0.5 d): `triagecore verify --spec BEFORE --patched AFTER --url URL
+- [x] C4 Interfaces (2026-12-02: `triagecore verify` + /api/verify; verified end to end on a masking fix (reject) and a genuine rename (accept)) (0.5 d): `triagecore verify --spec BEFORE --patched AFTER --url URL
       [--baseline-url URL] [--json]` (exit codes in line with `qa`); `POST /api/verify` (plain `def`).
 - [ ] C5 Fit and evaluate (1 d):
   - fit on dev healer patches (ADR 007 method), freeze, evaluate once on held-out

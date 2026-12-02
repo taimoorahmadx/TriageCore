@@ -62,11 +62,29 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
   from one source (bump=dependency, lca=bug, mined=infra/flaky), so accuracy may be optimistic.
 
 ## Next steps
-**Work from `docs/fyp1_todo.md`** (approved 2026-12-02): an ordered checklist to the end of FYP-1.
-Direction: keep QA/CI triage, add a **verifier** for automated fixes from any tool (accept / review /
-reject) plus an independent healer masking benchmark. The old steps 3-9 are folded into it.
-**Current step:** A2 (scope docs), then B2 (Playwright bench project). A1 (commit) and B1 (free model
-access) are human steps.
+**Work from `docs/fyp1_todo.md`** (approved 2026-12-02). Direction: keep QA/CI triage, add a
+**verifier** for automated test fixes (ADR 008) plus an independent healer masking benchmark.
+
+**State 2026-12-02 (not yet committed):**
+- **Done:** A2, B2, B3, C1, C2, C4. B4 harness built: `make healer-setup/healer-validate/healer-bench/healer-report`,
+  `bench/healer/README.md`.
+- **Oracle validation done:** 436 valid mutants; 68 excluded (class-delegating apps: backbone,
+  es5, es6, jquery). A perfect locator-only fix masks 31/187 dev and 20/116 held-out regressions
+  (the failed-save family). The v0 gate accepts 2/187 dev (both failed saves on the LAST step:
+  the test ends before the request, so the trace misses it) and 0/116 held-out, but accepts only
+  57/93 and 20/40 genuine heals. v0 tables are hand-set (provisional); losses are not approved (C3).
+- **Healer isolation, learned the hard way:**
+  - opencode's shell tool is on by default
+  - opencode takes its directory from $PWD
+  - a healer read the benchmark's own source
+  - with GITHUB_TOKEN present, start-up failed
+
+  Healer runs now go through a user-namespace sandbox (repo, home, /tmp and Windows drives
+  hidden), with fresh opencode state per run and no project secrets.
+- **Blocked on B1 (owner):** opencode's free models hit "Free usage limit reached" after a few
+  smoke runs; no real-healer results exist yet. The harness stops on quota errors and resumes later.
+
+**Current agent step:** C5 prep (gate fitting script) can proceed; B5 pilot waits for B1.
 
 ## Decisions pending (owner)
 - QA masking cost on high-risk steps: keep 100 (always ask a human) or 50 (heals those renames,
