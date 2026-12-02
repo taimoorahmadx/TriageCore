@@ -2,9 +2,12 @@
 
     triagecore qa FLOW.yaml --url https://your-app.example     run a flow, decide every broken step
     triagecore ci https://github.com/OWNER/REPO/actions/runs/ID   triage one failed GitHub Actions run
+    triagecore verify --spec OLD.spec.ts --patched NEW.spec.ts --url URL [--baseline-url URL]
+                                                                  judge a proposed test fix (ADR 008)
 
-Exit codes (usable as a CI gate): 0 passed (qa) or an automatic next step (ci), 1 passed but a
-selector fix is suggested (qa), 2 a human must look (escalated), 3 could not run.
+Exit codes (usable as a CI gate): 0 passed (qa), an automatic next step (ci) or fix accepted
+(verify), 1 passed but a selector fix is suggested (qa) or fix rejected (verify), 2 a human must
+look (escalated), 3 could not run.
 """
 
 from __future__ import annotations
@@ -111,6 +114,45 @@ def cmd_ci(args: argparse.Namespace) -> int:
     return 2 if result["recommended_action"] == "escalate" else 0
 
 
+VERIFY_EXIT = {"accept": 0, "reject": 1, "escalate": 2}
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    from src.agents.fix_gate import run_and_verify
+    from src.db.store import default_store
+
+    try:
+        before, after = Path(args.spec).read_text(encoding="utf-8"), Path(args.patched).read_text(encoding="utf-8")
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    result = run_and_verify(before, after, args.url, spec_name=f"tests/{Path(args.spec).name}",
+                            baseline_url=args.baseline_url, patched_trace=args.patched_trace,
+                            baseline_trace=args.baseline_trace, risk_tier=args.tier,
+                            store=None if args.no_store else default_store())
+    if args.json:
+        print(json.dumps(result, indent=1, default=str))
+        return VERIFY_EXIT.get(result.get("recommended_action"), 3) if result["status"] == "ok" else 3
+    if result["status"] != "ok":
+        print(f"could not verify the fix: {result['error']}\n  decision: escalate (review the fix by hand)")
+        return 3
+    ev = result["evidence"]
+    raw = ev["raw_signals"]
+    print(f"\nproposed fix to {args.spec}")
+    print(f"  change       : {raw.get('patch_category')} ({', '.join(ev.get('patch_flags') or []) or '-'})")
+    print(f"  changed steps: {', '.join(str(s) for s in ev.get('changed_steps') or []) or '-'}")
+    print(f"  patched test : {result['patched_test_status']} on {args.url}")
+    if "target_same_kind" in raw:
+        print(f"  same element : {'yes' if raw['target_same_kind'] else 'NO'} (vs the last passing run)")
+    print(f"  after the fix: {raw.get('uncaught_page_errors', '?')} page errors, "
+          f"{raw.get('failed_requests', '?')} failed app requests")
+    print(f"  diagnosis    : {result['classification']} ({result['confidence_score']}%)")
+    print(f"  decision     : {result['recommended_action']} -> {result['next_step']}")
+    if args.trace:
+        print(f"\n{result['reasoning_trace']}")
+    return VERIFY_EXIT[result["recommended_action"]]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="triagecore", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -129,6 +171,19 @@ def main(argv: list[str] | None = None) -> int:
     ci.add_argument("--trace", action="store_true", help="print the engine's reasoning")
     ci.add_argument("--no-store", action="store_true")
     ci.set_defaults(func=cmd_ci)
+    verify = sub.add_parser("verify", help="judge a proposed fix to a failing Playwright test (ADR 008)")
+    verify.add_argument("--spec", required=True, help="the test before the fix (Playwright spec file)")
+    verify.add_argument("--patched", required=True, help="the test after the fix")
+    verify.add_argument("--url", required=True, help="base URL of the app as it is now")
+    verify.add_argument("--baseline-url", help="base URL of a version where the original test passed")
+    verify.add_argument("--patched-trace", help="trace.zip of the patched test's run (skips running it)")
+    verify.add_argument("--baseline-trace", help="trace.zip of the original test's last passing run")
+    verify.add_argument("--tier", choices=("low", "medium", "high"), default="medium",
+                        help="risk of the changed step (how costly a wrongly accepted fix is)")
+    verify.add_argument("--json", action="store_true")
+    verify.add_argument("--trace", action="store_true", help="print the engine's reasoning")
+    verify.add_argument("--no-store", action="store_true")
+    verify.set_defaults(func=cmd_verify)
     args = parser.parse_args(argv)
     return args.func(args)
 
