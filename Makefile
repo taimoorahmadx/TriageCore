@@ -4,11 +4,12 @@
 PY ?= .venv/bin/python
 
 .PHONY: help setup test test-engine lint weights sensitivity eval api ui verify \
-	qa-validate qa-collect qa-fit qa-test ci-extract ci-bench
+	qa-validate qa-collect qa-fit qa-test ci-extract ci-bench healer-setup healer-validate healer-bench healer-report
 
 help:
 	@echo "setup test test-engine lint weights sensitivity eval api ui verify"
 	@echo "benchmark: qa-validate qa-collect qa-fit qa-test ci-extract ci-bench (see docs/evaluation.md)"
+	@echo "healer benchmark (ADR 008): healer-setup healer-validate healer-bench MODEL=provider/model healer-report"
 
 setup:
 	python3 -m venv .venv
@@ -65,3 +66,24 @@ ci-extract:
 
 ci-bench:
 	$(PY) -m src.eval.ci_benchmark evaluate
+
+# Healer masking benchmark (ADR 008). MODEL is an opencode model id, e.g. opencode/deepseek-v4.1-flash-free.
+# Extra opencode run options: HEALER_ARGS="--app react --per-cause 5 --pass-env AZURE_API_KEY".
+MODEL ?=
+HEALER_ARGS ?=
+WORKERS ?= 4
+
+healer-setup:
+	cd bench/healer && npm install --no-audit --no-fund
+	$(PY) -m src.eval.healer_specs
+
+healer-validate:
+	$(PY) -m src.eval.healer_bench validate --split dev --workers $(WORKERS)
+	$(PY) -m src.eval.healer_bench validate --split test --workers $(WORKERS)
+
+healer-bench:
+	@test -n "$(MODEL)" || (echo "set MODEL=provider/model (see docs/fyp1_todo.md B1)"; exit 2)
+	$(PY) -m src.eval.healer_bench run --healer opencode --model $(MODEL) $(HEALER_ARGS)
+
+healer-report:
+	$(PY) -m src.eval.healer_bench report
