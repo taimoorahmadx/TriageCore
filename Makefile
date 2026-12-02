@@ -4,7 +4,7 @@
 PY ?= .venv/bin/python
 
 .PHONY: help setup test test-engine lint weights sensitivity eval api ui verify \
-	qa-validate qa-collect qa-fit qa-test ci-extract ci-bench healer-setup healer-validate healer-bench healer-report
+	qa-validate qa-collect qa-fit qa-test ci-extract ci-bench healer-setup healer-validate healer-bench healer-report gate-fit
 
 help:
 	@echo "setup test test-engine lint weights sensitivity eval api ui verify"
@@ -87,3 +87,6 @@ healer-bench:
 
 healer-report:
 	$(PY) -m src.eval.healer_bench report
+
+gate-fit:
+	$(PY) -m src.eval.gate_fit

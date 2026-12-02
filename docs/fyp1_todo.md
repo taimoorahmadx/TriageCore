@@ -68,7 +68,7 @@ benchmark**: how often do AI healers make a test pass that should fail?
 - [ ] C3 **[owner]** Approve the `fix_gate` loss costs and thresholds (the agent proposes them).
 - [x] C4 Interfaces (2026-12-02: `triagecore verify` + /api/verify; verified end to end on a masking fix (reject) and a genuine rename (accept)) (0.5 d): `triagecore verify --spec BEFORE --patched AFTER --url URL
       [--baseline-url URL] [--json]` (exit codes in line with `qa`); `POST /api/verify` (plain `def`).
-- [ ] C5 Fit and evaluate (1 d):
+- [~] C5 Fit and evaluate (1 d): (2026-12-02: `src/eval/gate_fit.py` written and tested; refuses to write weights until real-healer patches exist)
   - fit on dev healer patches (ADR 007 method), freeze, evaluate once on held-out
   - baselines: accept-all, locator-only diff rule, LLM judge
   - metrics: masked patches accepted (with upper bound), share of correct heals accepted
