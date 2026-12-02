@@ -14,11 +14,11 @@ When a browser test or a CI run fails, TriageCore diagnoses why and decides whet
 handle automatically (heal / flag / rerun / auto-fix) or must go to a human (escalate), trading a
 bug reaching production against a developer's wasted minutes. It suggests, never applies.
 
-## Now (2026-12-01, branch `feature/mvp`)
+## Now (2026-12-02, branch `feature/mvp`)
 
-**Git:** all work pushed to `origin/feature/mvp`; each commit tested on its own.
-Push works over SSH with the owner's key (`git remote set-url --push` already set).
-All work is committed and pushed; CI benchmark data in `results/ci_benchmark/` is tracked.
+**Git:** branch `feature/mvp`; push works over SSH with the owner's key (`git remote set-url
+--push` already set). 2026-12-02 work (ANSI fix, CI extraction, relabel pre-fill) is NOT yet
+committed (step A1 in `docs/fyp1_todo.md`).
 
 **Product (works end to end, verified live):**
 - `triagecore qa FLOW.yaml --url URL [--trace] [--json]` (`src/agents/flows.py`, `flow_runner.py`,
@@ -46,15 +46,13 @@ high tier escalates 24 harmless renames (masking cost 100).** Honest framing: no
 careful rule; its case is risk-aware decisions, exact traces, tables learned from data.
 
 **CI evidence (`results/ci_benchmark/`, tracked in git):**
-- 198 of 206 corpus logs have cached LLM facts (`facts_cache.json`). 8 still need Groq:
-  lca-googleapis-google-cloud-python-126, lca-skypilot-org-skypilot-37, nodejs-node-40347066441
-  (one of only 3 flaky cases), numpy-numpy-40340589471, pallets-flask-37633292268,
-  pytest-dev-pytest-40274394734, pytest-dev-pytest-40300247079, vercel-next.js-40337346383
-  (the last 4 are awaiting relabel anyway).
-- **Preliminary `make ci-bench` (143 scored, 59 held out for relabel, 8 not extracted):**
-  cause accuracy fitted 71% vs hand tables 45% vs LLM-kind-only 39%; harmful actions fitted 1/143,
-  hand 4, LLM-only 7, rerun-all 133. The engine escalates 139/143: auto-fix needs exactly one
-  attributed commit, which is rare. Per source fitted: bump 76%, lca 70%, mined 45% (n=11).
+- All 206 corpus logs have cached LLM facts (`facts_cache.json`; extraction finished 2026-12-02,
+  0 failures). The last case failed because the model copied raw ANSI colour codes into its JSON;
+  `src/ci/facts.py` now parses with `strict=False` and strips ANSI from `error_excerpt`.
+- **Preliminary `make ci-bench` (147 scored, 59 held out for relabel):** cause accuracy fitted 69%
+  vs hand tables 44% vs LLM-kind-only 39%; harmful actions fitted 1/147, hand 4, LLM-only 7,
+  rerun-all 135. The engine escalates 143/147: auto-fix needs exactly one attributed commit, which
+  is rare. Per source fitted: bump 76%, lca 68%, mined 38% (n=13). Only 2 flaky cases are scored.
   Fitted CI tables were NOT written to `weights.yaml` (preliminary, confounded).
 - Data problems found: (1) a collector bug saved only the runner header for 59 mined cases; their
   real logs (re-downloaded, `scripts/refetch_ci_logs.py`) show lint, pre-commit, Dependabot, PR-policy
@@ -63,31 +61,12 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
   `label_reviewed_after_refetch: true`. (2) 13 of 66 BUMP logs contain no error. (3) Each cause comes
   from one source (bump=dependency, lca=bug, mined=infra/flaky), so accuracy may be optimistic.
 
-## Next steps (in order)
-1. (done 2026-12-01: CI fixes committed, `results/ci_benchmark/` tracked)
-2. Finish CI extraction: `make ci-extract` (8 cases, ~40k tokens; needs a Groq key with daily quota,
-   see Lessons), then `make ci-extract` must report 0 failures, then `make ci-bench`.
-3. Fix the CI confound (plan agreed with the owner): (a) human relabel of the 59 cases (suggested
-   label for lint/format/PR-policy failures: `bug`; natural task for the CI owner, Shazil); (b) mine a
-   fresh, balanced test set (~10 per cause, repos not in the corpus, objective labelling rules:
-   rerun-passed-on-same-SHA = flaky, fix touches only manifests = dependency, code fix = bug,
-   runner/network/quota = infra; a human confirms every label before running); (c) fit on BUMP/LCA/
-   mined, freeze, evaluate once on the balanced set; only then consider writing fitted CI tables.
-4. Demo mode: `triagecore qa ... --mutate STEP:OPERATOR` (clearly labelled demo tool). Script the six
-   demo cases: heal; masked bug caught; flaky flagged; same evidence escalated on a high-risk step;
-   LLM down -> escalate; real CI run triaged.
-5. Breadth of testing (freeze first, run once, report whatever comes out): flows written before
-   running for 2-3 non-todo sites (e.g. saucedemo.com, the-internet.herokuapp.com, a RealWorld
-   frontend) with the same operators; a few cases of real breakage from open-source git history
-   (real selector renames, real bugs), labelled by a human before running.
-6. Frontend (when the owner asks): landing page, Try QA (URL + flow), Try CI (run URL), Results,
-   Decision history; replaces the old 22-step scenario screens.
-7. Cleanup (when the owner asks): remove `frontend/src/legacy/`, `archive/poc/` + legacy routes,
-   `.agents/tasks/` audits, `docs/tasks/`, `docs/research/`; merge brief/plan/spec/project-guide into
-   README + architecture + `docs/evaluation.md`; fix spec statuses; add `docs/log/changes.md` rows.
-8. Serving: `make demo` (API + built UI on one port) and a Docker image (owner leaning yes; ~half
-   day incl. API token, FR-A3). VM only if the supervisor requires "remote machine".
-9. Freeze: `make verify`, rerun every report, rehearse the demo, honest claims sheet for the viva.
+## Next steps
+**Work from `docs/fyp1_todo.md`** (approved 2026-12-02): an ordered checklist to the end of FYP-1.
+Direction: keep QA/CI triage, add a **verifier** for automated fixes from any tool (accept / review /
+reject) plus an independent healer masking benchmark. The old steps 3-9 are folded into it.
+**Current step:** A2 (scope docs), then B2 (Playwright bench project). A1 (commit) and B1 (free model
+access) are human steps.
 
 ## Decisions pending (owner)
 - QA masking cost on high-risk steps: keep 100 (always ask a human) or 50 (heals those renames,
@@ -95,6 +74,8 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
 - Who labels CI data (relabel of 59 + the balanced test set), and the label for lint/policy failures.
 - Groq capacity: a paid Dev tier, or a key from a DIFFERENT Groq account (see Lessons).
 - Docker image: confirm yes.
+- Free model provider for the healer benchmark (B1), full-run go/no-go (B6), `fix_gate` loss
+  costs (C3): see `docs/fyp1_todo.md`.
 
 ## Docs out of date (fix during cleanup, add `docs/log/changes.md` rows)
 QA weights fitted (brief/plan said hand-elicited, no QA fitting) · FR-E8 shared-engine claim dropped
