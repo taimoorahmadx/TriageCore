@@ -2,134 +2,125 @@
  "method": "5 folds grouped by repository; add-one smoothing; uniform priors; log_coverage uninformative",
  "limitation": "each cause comes mostly from one source dataset; accuracy may be optimistic",
  "cases": 206,
- "scored": 143,
+ "scored": 147,
  "extraction_failed": 0,
- "not_extracted": [
-  "lca-googleapis-google-cloud-python-126",
-  "lca-skypilot-org-skypilot-37",
-  "nodejs-node-40347066441",
-  "numpy-numpy-40340589471",
-  "pallets-flask-37633292268",
-  "pytest-dev-pytest-40274394734",
-  "pytest-dev-pytest-40300247079",
-  "vercel-next.js-40337346383"
- ],
+ "not_extracted": [],
  "awaiting_relabel": 59,
  "labels": {
   "dependency": 66,
-  "infra": 9,
-  "bug": 67,
-  "flaky": 1
+  "infra": 10,
+  "bug": 69,
+  "flaky": 2
  },
  "summary": {
   "rerun_all": {
-   "n": 143,
-   "action_correct": 10,
-   "action_accuracy": 0.06993006993006994,
+   "n": 147,
+   "action_correct": 12,
+   "action_accuracy": 0.08163265306122448,
    "action_accuracy_ci": [
-    0.038424681182066336,
-    0.12393802802295459
+    0.04731183180791329,
+    0.137263245624307
    ],
-   "harmful": 133,
-   "harmful_rate": 0.9300699300699301,
+   "harmful": 135,
+   "harmful_rate": 0.9183673469387755,
    "harmful_rate_ci": [
-    0.8760619719770455,
-    0.9615753188179337
+    0.8627367543756931,
+    0.9526881681920867
    ],
    "escalations": 0,
    "cause_correct": null,
    "cause_accuracy": null,
    "actions": {
-    "rerun": 143
+    "rerun": 147
    }
   },
   "keyword_rule": {
-   "n": 143,
-   "action_correct": 64,
-   "action_accuracy": 0.44755244755244755,
+   "n": 147,
+   "action_correct": 66,
+   "action_accuracy": 0.4489795918367347,
    "action_accuracy_ci": [
-    0.36848638099977826,
-    0.5293627298788828
+    0.37089170507358066,
+    0.5296662311986414
    ],
    "harmful": 8,
-   "harmful_rate": 0.055944055944055944,
+   "harmful_rate": 0.05442176870748299,
    "harmful_rate_ci": [
-    0.02861689216823484,
-    0.10650557993776238
+    0.027830924664003935,
+    0.10370838544673473
    ],
-   "escalations": 135,
+   "escalations": 139,
    "cause_correct": null,
    "cause_accuracy": null,
    "actions": {
-    "escalate": 135,
+    "escalate": 139,
     "rerun": 5,
     "auto-fix": 3
    }
   },
   "llm_kind_only": {
-   "n": 143,
-   "action_correct": 75,
-   "action_accuracy": 0.5244755244755245,
+   "n": 147,
+   "action_correct": 78,
+   "action_accuracy": 0.5306122448979592,
    "action_accuracy_ci": [
-    0.4430569997654572,
-    0.6046134151578343
+    0.4501853618648319,
+    0.6094798763718351
    ],
    "harmful": 7,
-   "harmful_rate": 0.04895104895104895,
+   "harmful_rate": 0.047619047619047616,
    "harmful_rate_ci": [
-    0.023911135172478493,
-    0.09759121838400686
+    0.023255121206704133,
+    0.09502524707366414
    ],
-   "escalations": 125,
+   "escalations": 128,
    "cause_correct": 30,
-   "cause_accuracy": 0.39473684210526316,
+   "cause_accuracy": 0.38961038961038963,
    "actions": {
-    "escalate": 125,
+    "escalate": 128,
     "auto-fix": 15,
-    "rerun": 3
+    "rerun": 4
    }
   },
   "hand_tables": {
-   "n": 143,
-   "action_correct": 67,
-   "action_accuracy": 0.46853146853146854,
+   "n": 147,
+   "action_correct": 70,
+   "action_accuracy": 0.47619047619047616,
    "action_accuracy_ci": [
-    0.3886382432496935,
-    0.5500712232775032
+    0.3970919332291601,
+    0.5565017703645435
    ],
    "harmful": 4,
-   "harmful_rate": 0.027972027972027972,
+   "harmful_rate": 0.027210884353741496,
    "harmful_rate_ci": [
-    0.010930213279755857,
-    0.06971178462819394
+    0.010631385443041692,
+    0.06787215734621538
    ],
-   "escalations": 137,
+   "escalations": 140,
    "cause_correct": 65,
-   "cause_accuracy": 0.45454545454545453,
+   "cause_accuracy": 0.4421768707482993,
    "actions": {
-    "escalate": 137,
-    "rerun": 6
+    "escalate": 140,
+    "rerun": 7
    }
   },
   "fitted": {
-   "n": 143,
-   "action_correct": 69,
-   "action_accuracy": 0.4825174825174825,
+   "n": 147,
+   "action_correct": 71,
+   "action_accuracy": 0.48299319727891155,
    "action_accuracy_ci": [
-    0.40215038678276555,
-    0.5637993168434547
+    0.40367818551880824,
+    0.5631744599052657
    ],
    "harmful": 1,
-   "harmful_rate": 0.006993006993006993,
+   "harmful_rate": 0.006802721088435374,
    "harmful_rate_ci": [
-    0.0012354740923871533,
-    0.03854616816702708
+    0.0012018274203265992,
+    0.03752488987781926
    ],
-   "escalations": 139,
+   "escalations": 143,
    "cause_correct": 101,
-   "cause_accuracy": 0.7062937062937062,
+   "cause_accuracy": 0.6870748299319728,
    "actions": {
-    "escalate": 139,
+    "escalate": 143,
     "rerun": 4
    }
   }
@@ -205,137 +196,137 @@
   },
   "lca": {
    "llm_kind_only": {
-    "n": 66,
-    "action_correct": 63,
-    "action_accuracy": 0.9545454545454546,
+    "n": 68,
+    "action_correct": 65,
+    "action_accuracy": 0.9558823529411765,
     "action_accuracy_ci": [
-     0.8746648398478928,
-     0.9844220081051898
+     0.8781260781761931,
+     0.984883654346468
     ],
     "harmful": 3,
-    "harmful_rate": 0.045454545454545456,
+    "harmful_rate": 0.04411764705882353,
     "harmful_rate_ci": [
-     0.015577991894810295,
-     0.12533516015210727
+     0.015116345653532108,
+     0.12187392182380694
     ],
-    "escalations": 63,
+    "escalations": 65,
     "cause_correct": 19,
     "cause_accuracy": 0.8636363636363636,
     "actions": {
-     "escalate": 63,
+     "escalate": 65,
      "auto-fix": 3
     }
    },
    "hand_tables": {
-    "n": 66,
-    "action_correct": 65,
-    "action_accuracy": 0.9848484848484849,
+    "n": 68,
+    "action_correct": 67,
+    "action_accuracy": 0.9852941176470589,
     "action_accuracy_ci": [
-     0.9190388760177447,
-     0.9973204284655433
+     0.9212883963845385,
+     0.9973993833976493
     ],
     "harmful": 1,
-    "harmful_rate": 0.015151515151515152,
+    "harmful_rate": 0.014705882352941176,
     "harmful_rate_ci": [
-     0.00267957153445675,
-     0.08096112398225536
+     0.002600616602350782,
+     0.07871160361546173
     ],
-    "escalations": 65,
+    "escalations": 67,
     "cause_correct": 33,
-    "cause_accuracy": 0.5,
+    "cause_accuracy": 0.4852941176470588,
     "actions": {
-     "escalate": 65,
+     "escalate": 67,
      "rerun": 1
     }
    },
    "fitted": {
-    "n": 66,
-    "action_correct": 65,
-    "action_accuracy": 0.9848484848484849,
+    "n": 68,
+    "action_correct": 67,
+    "action_accuracy": 0.9852941176470589,
     "action_accuracy_ci": [
-     0.9190388760177447,
-     0.9973204284655433
+     0.9212883963845385,
+     0.9973993833976493
     ],
     "harmful": 1,
-    "harmful_rate": 0.015151515151515152,
+    "harmful_rate": 0.014705882352941176,
     "harmful_rate_ci": [
-     0.00267957153445675,
-     0.08096112398225536
+     0.002600616602350782,
+     0.07871160361546173
     ],
-    "escalations": 65,
+    "escalations": 67,
     "cause_correct": 46,
-    "cause_accuracy": 0.696969696969697,
+    "cause_accuracy": 0.6764705882352942,
     "actions": {
-     "escalate": 65,
+     "escalate": 67,
      "rerun": 1
     }
    }
   },
   "mined": {
    "llm_kind_only": {
-    "n": 11,
-    "action_correct": 2,
-    "action_accuracy": 0.18181818181818182,
+    "n": 13,
+    "action_correct": 3,
+    "action_accuracy": 0.23076923076923078,
     "action_accuracy_ci": [
-     0.05136660067100062,
-     0.4769861375782449
+     0.08179379092465708,
+     0.5025687399512693
     ],
     "harmful": 2,
-    "harmful_rate": 0.18181818181818182,
+    "harmful_rate": 0.15384615384615385,
     "harmful_rate_ci": [
-     0.05136660067100062,
-     0.4769861375782449
+     0.04325726318273798,
+     0.4223517050863101
     ],
-    "escalations": 8,
+    "escalations": 9,
     "cause_correct": 1,
-    "cause_accuracy": 0.125,
+    "cause_accuracy": 0.1111111111111111,
     "actions": {
-     "escalate": 8,
+     "escalate": 9,
      "auto-fix": 2,
-     "rerun": 1
+     "rerun": 2
     }
    },
    "hand_tables": {
-    "n": 11,
-    "action_correct": 2,
-    "action_accuracy": 0.18181818181818182,
+    "n": 13,
+    "action_correct": 3,
+    "action_accuracy": 0.23076923076923078,
     "action_accuracy_ci": [
-     0.05136660067100062,
-     0.4769861375782449
+     0.08179379092465708,
+     0.5025687399512693
     ],
     "harmful": 1,
-    "harmful_rate": 0.09090909090909091,
+    "harmful_rate": 0.07692307692307693,
     "harmful_rate_ci": [
-     0.016231752262825985,
-     0.37736462548620375
+     0.013710066379696304,
+     0.3331453392824736
     ],
-    "escalations": 8,
+    "escalations": 9,
     "cause_correct": 2,
-    "cause_accuracy": 0.18181818181818182,
+    "cause_accuracy": 0.15384615384615385,
     "actions": {
-     "escalate": 8,
-     "rerun": 3
+     "escalate": 9,
+     "rerun": 4
     }
    },
    "fitted": {
-    "n": 11,
+    "n": 13,
     "action_correct": 4,
-    "action_accuracy": 0.36363636363636365,
+    "action_accuracy": 0.3076923076923077,
     "action_accuracy_ci": [
-     0.15166223614131386,
-     0.6462032231083628
+     0.1268049716161809,
+     0.5763111218666236
     ],
     "harmful": 0,
     "harmful_rate": 0.0,
     "harmful_rate_ci": [
-     2.057132194452876e-17,
-     0.2588400172488141
+     0.0,
+     0.22810184305529166
     ],
-    "escalations": 8,
+    "escalations": 10,
     "cause_correct": 5,
-    "cause_accuracy": 0.45454545454545453,
+    "cause_accuracy": 0.38461538461538464,
     "actions": {
-     "escalate": 8,
+     "escalate": 10,
      "rerun": 3
     }
    }
@@ -353,15 +344,17 @@
     "bug": 4,
     "None": 2,
     "dependency": 2,
+    "flaky": 1,
     "infra": 1
    },
    "bug": {
-    "None": 45,
+    "None": 47,
     "bug": 19,
     "dependency": 3
    },
    "flaky": {
-    "bug": 1
+    "bug": 1,
+    "None": 1
    }
   },
   "hand_tables": {
@@ -373,36 +366,40 @@
    "infra": {
     "bug": 4,
     "dependency": 3,
+    "flaky": 1,
     "infra": 2
    },
    "bug": {
-    "infra": 17,
-    "dependency": 17,
+    "infra": 18,
+    "dependency": 18,
     "bug": 33
    },
    "flaky": {
-    "bug": 1
+    "bug": 1,
+    "dependency": 1
    }
   },
   "fitted": {
    "dependency": {
     "dependency": 50,
-    "bug": 5,
-    "infra": 11
+    "bug": 6,
+    "infra": 10
    },
    "infra": {
     "infra": 5,
     "dependency": 2,
-    "bug": 2
+    "bug": 1,
+    "flaky": 2
    },
    "bug": {
     "bug": 46,
-    "dependency": 6,
-    "flaky": 4,
+    "dependency": 7,
+    "flaky": 5,
     "infra": 11
    },
    "flaky": {
-    "infra": 1
+    "infra": 1,
+    "bug": 1
    }
   }
  },
@@ -1040,7 +1037,7 @@
     ],
     "fitted": [
      "escalate",
-     "infra"
+     "bug"
     ]
    }
   },
@@ -4031,9 +4028,35 @@
    "repo": "googleapis/google-cloud-python",
    "source": "lca",
    "label": "bug",
-   "status": "not_extracted",
-   "raw_signals": null,
-   "decisions": null
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "dependency"
+    ]
+   }
   },
   {
    "id": "lca-hacs-integration-55",
@@ -4836,7 +4859,7 @@
     ],
     "fitted": [
      "escalate",
-     "bug"
+     "flaky"
     ]
    }
   },
@@ -5160,9 +5183,35 @@
    "repo": "skypilot-org/skypilot",
    "source": "lca",
    "label": "bug",
-   "status": "not_extracted",
-   "raw_signals": null,
-   "decisions": null
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "other",
+    "truncated": false
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "lca-tornadoweb-tornado-23",
@@ -5547,9 +5596,35 @@
    "repo": "nodejs/node",
    "source": "mined",
    "label": "flaky",
-   "status": "not_extracted",
-   "raw_signals": null,
-   "decisions": null
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40347076867",
@@ -5675,9 +5750,35 @@
    "repo": "numpy/numpy",
    "source": "mined",
    "label": "infra",
-   "status": "not_extracted",
-   "raw_signals": null,
-   "decisions": null
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "network_or_timeout",
+    "truncated": true
+   },
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "rerun",
+     "flaky"
+    ],
+    "hand_tables": [
+     "rerun",
+     "flaky"
+    ],
+    "fitted": [
+     "rerun",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "pallets-click-35104209368",
@@ -5810,8 +5911,13 @@
    "repo": "pallets/flask",
    "source": "mined",
    "label": "infra",
-   "status": "not_extracted",
-   "raw_signals": null,
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "compile_or_syntax",
+    "truncated": true
+   },
    "decisions": null
   },
   {
@@ -5872,7 +5978,7 @@
      "bug"
     ],
     "fitted": [
-     "rerun",
+     "escalate",
      "infra"
     ]
    }
@@ -6064,8 +6170,13 @@
    "repo": "pytest-dev/pytest",
    "source": "mined",
    "label": "infra",
-   "status": "not_extracted",
-   "raw_signals": null,
+   "status": "ok",
+   "raw_signals": {
+    "code_link": "not_touched",
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
    "decisions": null
   },
   {
@@ -6073,8 +6184,13 @@
    "repo": "pytest-dev/pytest",
    "source": "mined",
    "label": "infra",
-   "status": "not_extracted",
-   "raw_signals": null,
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "unchanged",
+    "failure_kind": "dependency_resolution",
+    "truncated": true
+   },
    "decisions": null
   },
   {
@@ -6178,7 +6294,7 @@
     ],
     "fitted": [
      "escalate",
-     "bug"
+     "flaky"
     ]
    }
   },
@@ -6250,8 +6366,13 @@
    "repo": "vercel/next.js",
    "source": "mined",
    "label": "infra",
-   "status": "not_extracted",
-   "raw_signals": null,
+   "status": "ok",
+   "raw_signals": {
+    "code_link": null,
+    "dependency_change": "changed",
+    "failure_kind": "other",
+    "truncated": true
+   },
    "decisions": null
   }
  ]

@@ -79,3 +79,11 @@ def test_invalid_failure_kind_is_still_rejected(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setattr("src.ci.facts.chat", lambda *a, **k: '{"failure_kind": "made_up"}')
     extractor = GroqFactExtractor(api_key="test-key")
     assert extractor.extract("log") == CILogFacts() and extractor.last_error
+
+
+def test_raw_ansi_codes_in_reply_are_accepted_and_stripped(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Real reply shape (vercel/next.js lint log): raw ESC characters inside a JSON string.
+    reply = '{"failure_kind":"other","failing_files":[],"error_excerpt":"\x1b[31mError:\x1b[0m 8 errors"}'
+    monkeypatch.setattr("src.ci.facts.chat", lambda *a, **k: reply)
+    facts = GroqFactExtractor(api_key="test-key").extract("log")
+    assert facts.failure_kind == "other" and facts.error_excerpt == "Error: 8 errors"

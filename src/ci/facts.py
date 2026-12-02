@@ -73,8 +73,13 @@ def build_prompt(log: str) -> str:
     )
 
 
+_ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
 def _last_json_object(reply: str) -> object:
-    decoder = json.JSONDecoder()
+    # strict=False: models copy raw control characters (e.g. ANSI colour codes from the log)
+    # into JSON strings; every field is still validated by CILogFacts afterwards.
+    decoder = json.JSONDecoder(strict=False)
     parsed: list[tuple[int, object]] = []
     for index, char in enumerate(reply):
         if char != "{":
@@ -100,7 +105,7 @@ def _bounded(value: object) -> object:
         return value
     value = dict(value)
     if isinstance(value.get("error_excerpt"), str):
-        value["error_excerpt"] = value["error_excerpt"][:300]
+        value["error_excerpt"] = _ANSI_ESCAPE.sub("", value["error_excerpt"])[:300]
     if isinstance(value.get("failing_files"), list):
         value["failing_files"] = value["failing_files"][:20]
     return value
