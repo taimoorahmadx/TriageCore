@@ -175,9 +175,14 @@ def healer_env(base_url: str, pass_env: tuple[str, ...] = ()) -> dict[str, str]:
     """The healer's environment: no project secrets (it is a subject under test).
 
     Inherited variables that look like secrets are dropped; only the provider variables named in
-    `pass_env` are added, from the environment or from .env.
+    `pass_env` are added, from the environment or from .env. DISPLAY/WAYLAND_DISPLAY are also
+    dropped because the sandbox replaces /tmp (hiding WSLg's X11 socket), which otherwise makes
+    Playwright MCP's `test_debug` attempt a headed launch and fail before creating a context.
     """
-    env = {k: v for k, v in os.environ.items() if not SECRET_ENV.search(k)}
+    env = {
+        k: v for k, v in os.environ.items()
+        if not SECRET_ENV.search(k) and k not in {"DISPLAY", "WAYLAND_DISPLAY"}
+    }
     dotenv = load_env_file()
     for name in pass_env:
         value = os.environ.get(name) or dotenv.get(name)
@@ -249,7 +254,7 @@ class OpencodeHealer:
                  pass_env: tuple[str, ...] = (), sandbox: bool = True) -> None:
         self.model, self.timeout_s, self.prompt, self.pass_env = model, timeout_s, prompt, pass_env
         self.sandbox = sandbox
-        self.name = "opencode:" + model.replace("/", "_")
+        self.name = "opencode__" + re.sub(r"[^A-Za-z0-9._-]+", "_", model)
 
     def heal(self, ws: Path, target: Target, base_url: str, artifacts: Path) -> dict[str, Any]:
         """Run the healer; retry (up to 3 attempts) only when it failed before using any tool,
@@ -269,6 +274,7 @@ class OpencodeHealer:
         # opencode takes its project directory from $PWD, not the process cwd: without this it opens
         # the session in the directory the harness was started from (the repository).
         env = {**healer_env(base_url, self.pass_env), "PWD": str(ws),
+               "PLAYWRIGHT_BROWSERS_PATH": str(Path.home() / ".cache" / "ms-playwright"),
                **{var: str(private / sub) for var, sub in (("XDG_CONFIG_HOME", "config"), ("XDG_DATA_HOME", "data"),
                                                            ("XDG_CACHE_HOME", "cache"), ("XDG_STATE_HOME", "state"))}}
         cmd = [str(private / "opencode"), "run", "--agent", "playwright-test-healer", "-m", self.model,

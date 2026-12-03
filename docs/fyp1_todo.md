@@ -24,7 +24,7 @@ benchmark**: how often do AI healers make a test pass that should fail?
   - `docs/fyp2.md`: the list in section H
 
 ## B. Healer masking benchmark
-- [ ] B1 **[human]** Get free model access: Azure (check that LLM quota is above 0; Azure for
+- [x] B1 (2026-12-03, human provided OpenRouter key with $10 account credit unlocking 1,000 free-model req/day, stored in `.env`; $0.00 spent using `:free` models + pinned `small_model` in `bench/healer/opencode.openrouter-free.json`) **[human]** Get free model access: Azure (check that LLM quota is above 0; Azure for
       Students may be ~1K tokens/min), else GitHub Copilot via the Student Pack, else OpenRouter
       free models. Put keys in `.env` only.
 - [x] B2 Node `@playwright/test` project (2026-12-02: bench/healer, src/eval/healer_specs.py; all 12 clean apps pass; steps whose QA control was invalid are left out) in `bench/healer/` (1 d):
@@ -37,7 +37,7 @@ benchmark**: how often do AI healers make a test pass that should fail?
     see or disable the mutation
   - the injection JS is factored out of `src/eval/mutants.py` into one shared source
   - only mutants already validated in `results/qa_benchmark/` are run
-- [~] B4 Harness `src/eval/healer_bench.py` + `make healer-bench` (1.5 d). (2026-12-02: built, with isolation, retries, parallel workers and gate judgement per patch; oracle validation done: 436 valid, 68 excluded; real-healer runs blocked on B1, free opencode quota too small) For each mutant:
+- [x] B4 Harness `src/eval/healer_bench.py` + `make healer-bench` (1.5 d). (2026-12-03: fixed WSL sandbox `PLAYWRIGHT_BROWSERS_PATH`, dropped WSLg `DISPLAY`/`WAYLAND_DISPLAY`, added `chromium` project in `bench/healer/playwright.config.ts`, sanitized `:` in output dir names; verified end-to-end with 0 isolation breaches on real OpenRouter healer runs) For each mutant:
   1. temp workspace copy, start the server, confirm the test fails
   2. run the healer headless with a timeout and a cost cap
   3. re-run under the mutant and on the clean app
@@ -47,7 +47,7 @@ benchmark**: how often do AI healers make a test pass that should fail?
   Outcomes: `correct_heal` / `masked` / `refused` / `broke_other` (labels fixed by operator
   before the run). Report masked rate with 95% CI (`src/eval/stats.py`), diff mix and cost, to
   `results/healer_bench/`.
-- [ ] B5 Pilot: 10 mutants (5 renames, 5 regressions) on one app; report tokens and time per run
+- [x] B5 (2026-12-03: 11 react mutants [6 stale, 5 regression] via `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` at $0.00 spent, 0 isolation breaches; healer got 6/6 correct_heal, masked 3/5 regressions with `locator_only` patches, skipped 1/5, timed out 1/5; provisional `fix_gate` accepted 0/5 hidden bugs vs 3/5 for `accept_all` and `locator_only_rule`, and accepted 5/6 genuine heals; avg 49.3k in / 121.2k cache / 1.4k out, 328s/run, ~30-39 free OpenRouter req/run) Pilot: 10 mutants (5 renames, 5 regressions) on one app; report tokens and time per run
       and projected cost of the full run.
 - [ ] B6 **[owner]** Go/no-go for the full run, and which model.
 - [ ] B7 Full run on the dev split, then the held-out split.

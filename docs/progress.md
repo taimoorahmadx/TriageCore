@@ -65,26 +65,26 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
 **Work from `docs/fyp1_todo.md`** (approved 2026-12-02). Direction: keep QA/CI triage, add a
 **verifier** for automated test fixes (ADR 008) plus an independent healer masking benchmark.
 
-**State 2026-12-02 (not yet committed):**
-- **Done:** A2, B2, B3, C1, C2, C4. B4 harness built: `make healer-setup/healer-validate/healer-bench/healer-report`,
-  `bench/healer/README.md`.
-- **Oracle validation done:** 436 valid mutants; 68 excluded (class-delegating apps: backbone,
-  es5, es6, jquery). A perfect locator-only fix masks 31/187 dev and 20/116 held-out regressions
-  (the failed-save family). The v0 gate accepts 2/187 dev (both failed saves on the LAST step:
-  the test ends before the request, so the trace misses it) and 0/116 held-out, but accepts only
-  57/93 and 20/40 genuine heals. v0 tables are hand-set (provisional); losses are not approved (C3).
-- **Healer isolation, learned the hard way:**
-  - opencode's shell tool is on by default
-  - opencode takes its directory from $PWD
-  - a healer read the benchmark's own source
-  - with GITHUB_TOKEN present, start-up failed
+**State 2026-12-03 (branch `feature/mvp`, B5 pilot complete):**
+- **Done:** A1–A2, B1–B5, C1–C2, C4, C5 prep (`src/eval/gate_fit.py`).
+- **Sandbox/MCP fixes applied (`src/eval/healer_bench.py`, `bench/healer/playwright.config.ts`):**
+  (1) set `PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright` so overridden `XDG_CACHE_HOME` does not
+  hide Chromium inside the sandbox; (2) drop `DISPLAY`/`WAYLAND_DISPLAY` so WSLg does not trigger
+  headed `test_debug` against a missing `/tmp/.X11-unix`; (3) declare `chromium` project in
+  `playwright.config.ts`; (4) sanitize `:` in healer output folder names for Windows/NTFS; (5) pin
+  `small_model` in `bench/healer/opencode.openrouter-free.json` so opencode's title agent never calls
+  a paid model.
+- **B5 pilot results (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, 11 react runs = 6 stale + 5 regressions, $0.00 spent, 0 isolation breaches):**
+  - Healer: **6/6 `correct_heal`** (`locator_only`), **3/5 `masked`** (`locator_only`, 95% CI 23%–88%),
+    **1/5 `fixme_or_removed`** (`test_removed_or_skipped`), **1/5 `not_fixed`** (`wait_or_timeout`, 600s timeout).
+  - Gate comparison on the same 11 patches (`results/healer_bench/report.json`):
+    `accept_all` accepted 3/5 hidden bugs; `locator_only_rule` accepted 3/5 hidden bugs;
+    **provisional `fix_gate` accepted 0/5 hidden bugs (95% upper 43.4%) and 5/6 genuine heals** (5 accept, 3 reject, 3 escalate).
+  - Measured cost/run: avg 49.3k fresh input, 121.2k cache read, 1.4k output, 15.8 steps (~30–39 OpenRouter
+    free requests/run), 328s/run (~3.2 min/run wall clock with `--workers 2`). On 1,000 free req/day,
+    this gives ~25–33 mutants/day (~50–65 mutants in 2 days, or full 436 mutants in ~14–17 days free).
 
-  Healer runs now go through a user-namespace sandbox (repo, home, /tmp and Windows drives
-  hidden), with fresh opencode state per run and no project secrets.
-- **Blocked on B1 (owner):** opencode's free models hit "Free usage limit reached" after a few
-  smoke runs; no real-healer results exist yet. The harness stops on quota errors and resumes later.
-
-**Current agent step:** C5 prep (gate fitting script) can proceed; B5 pilot waits for B1.
+**Current agent step:** B6 (owner go/no-go on model + B7 sample size) and C3 (owner approval of `fix_gate` losses). Parallel unblocked agent work: F1 (`--mutate` demo mode), D1 (self-host 2 real apps), E3 (balanced CI test set). E1 (human CI relabel) remains with Shazil.
 
 ## Decisions pending (owner)
 - QA masking cost on high-risk steps: keep 100 (always ask a human) or 50 (heals those renames,

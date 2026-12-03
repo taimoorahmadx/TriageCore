@@ -8,8 +8,13 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   reporter: [['list'], ['json', { outputFile: 'results.json' }]],
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
   use: {
-    ...devices['Desktop Chrome'],
     baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:8765',
     trace: 'on',
     actionTimeout: 5_000,
