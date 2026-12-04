@@ -84,6 +84,16 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
     free requests/run), 328s/run (~3.2 min/run wall clock with `--workers 2`). On 1,000 free req/day,
     this gives ~25–33 mutants/day (~50–65 mutants in 2 days, or full 436 mutants in ~14–17 days free).
 
+- **Budget safeguards** (`src/eval/healer_bench.py`, `src/eval/rate_proxy.py`, `tests/test_rate_proxy.py`).
+  **Owner rule: free models only; the $10 credit must never be spent** (it unlocks 1000 free req/day).
+  - paid OpenRouter models are refused unless `--allow-paid`
+  - `--max-steps` (default 40) caps model calls per run
+  - a local proxy (`--rate-limit N`) caps requests per minute and counts them
+  - a run stops on daily or credit limit messages, and before each mutant if fewer than 60 free
+    requests remain today
+- An earlier invalid pilot (healer tools could not find Chromium) is kept locally as
+  `runs_invalid_2026-12-03_browser_bug.jsonl`; it is not part of the results.
+
 **Current agent step:** B6 (owner go/no-go on model + B7 sample size) and C3 (owner approval of `fix_gate` losses). Parallel unblocked agent work: F1 (`--mutate` demo mode), D1 (self-host 2 real apps), E3 (balanced CI test set). E1 (human CI relabel) remains with Shazil.
 
 ## Decisions pending (owner)

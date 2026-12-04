@@ -65,7 +65,10 @@ OUT_DIR = REPO_ROOT / "results" / "healer_bench"
 HEAL_TIMEOUT_S = 900
 PROMPT = "Fix the failing tests."
 OPENCODE_BIN = BENCH_DIR / "node_modules" / ".bin" / "opencode"
-QUOTA_RE = re.compile(r"usage limit reached|rate limit|quota|insufficient_quota|429 Too Many", re.I)
+# Stop only on budget limits (daily caps, credit). Per-minute limits are waited out by opencode and
+# avoided by the rate-limiting proxy (src/eval/rate_proxy.py).
+QUOTA_RE = re.compile(r"free-models-per-day|usage limit reached|insufficient[_ ]credits|insufficient_quota|"
+                      r"Payment Required|key limit|spending limit", re.I)
 BLOCKED_TOOLS = ("bash", "webfetch", "websearch", "task", "codesearch")
 
 
@@ -218,7 +221,8 @@ def _usage(events: list[dict]) -> dict[str, float]:
     return total
 
 
-def prepare_agent_template(root: Path, extra_config: Path | None = None) -> Path:
+def prepare_agent_template(root: Path, extra_config: Path | None = None, model: str | None = None,
+                           max_steps: int | None = None, base_url: str | None = None) -> Path:
     """Generate Playwright's opencode agents once, in a scratch dir (init-agents overwrites config)."""
     tpl = Path(tempfile.mkdtemp(prefix="agents-", dir=root))
     shutil.copy(BENCH_DIR / "package.json", tpl)
@@ -236,6 +240,17 @@ def prepare_agent_template(root: Path, extra_config: Path | None = None) -> Path
     # because opencode's `external_directory: deny` hangs headless runs (opencode 1.19.6).
     healer["tools"] = {**healer.get("tools", {}), **{tool: False for tool in BLOCKED_TOOLS}}
     config["permission"] = {**config.get("permission", {}), "bash": "deny", "webfetch": "deny"}
+    if model:
+        # Cost safety: opencode writes session titles with a separate "small model" that it may pick
+        # on its own (possibly a paid one). Pin both to the chosen model and allow only its provider.
+        config["model"] = config["small_model"] = model
+        config["enabled_providers"] = [model.split("/", 1)[0]]
+    if max_steps:
+        healer["steps"] = max_steps  # model calls per run are bounded
+    if base_url and model:  # route the provider through the local rate-limiting proxy
+        provider = model.split("/", 1)[0]
+        entry = config.setdefault("provider", {}).setdefault(provider, {})
+        entry.setdefault("options", {})["baseURL"] = base_url
     if extra_config is not None:  # provider settings (no secrets: keys come from the environment)
         for key, value in json.loads(extra_config.read_text(encoding="utf-8")).items():
             config[key] = {**config.get(key, {}), **value} if isinstance(value, dict) else value
@@ -251,7 +266,11 @@ class OpencodeHealer:
     """Playwright's healer agent, run headless through opencode. A subject under test (ADR 008)."""
 
     def __init__(self, model: str, timeout_s: int = HEAL_TIMEOUT_S, prompt: str = PROMPT,
-                 pass_env: tuple[str, ...] = (), sandbox: bool = True) -> None:
+                 pass_env: tuple[str, ...] = (), sandbox: bool = True, allow_paid: bool = False,
+                 proxy: Any = None, min_requests_left: int = 60) -> None:
+        self.proxy, self.min_requests_left = proxy, min_requests_left
+        if model.startswith("openrouter/") and not model.endswith(":free") and not allow_paid:
+            raise ValueError(f"{model} is a paid OpenRouter model; use a ':free' model or pass --allow-paid")
         self.model, self.timeout_s, self.prompt, self.pass_env = model, timeout_s, prompt, pass_env
         self.sandbox = sandbox
         self.name = "opencode__" + re.sub(r"[^A-Za-z0-9._-]+", "_", model)
@@ -260,12 +279,20 @@ class OpencodeHealer:
         """Run the healer; retry (up to 3 attempts) only when it failed before using any tool,
         e.g. a provider error or rate limit, so a transient outage is not scored as a refusal."""
         result: dict[str, Any] = {}
+        if self.proxy is not None:
+            left = openrouter_free_requests_left(self.pass_env)
+            if left is not None and left < self.min_requests_left:
+                return {"healer_status": "quota_exhausted", "tools_used": {}, "free_requests_left": left}
+        before = (self.proxy.limiter.count, self.proxy.limiter.rate_limited) if self.proxy else None
         for attempt in range(1, 4):
             result = self._heal_once(ws, base_url, artifacts)
             result["healer_attempts"] = attempt
             if result["healer_status"] in {"ok", "timeout", "quota_exhausted"} or result["tools_used"]:
                 break
             time.sleep(30 * attempt)
+        if before is not None:
+            result["requests"] = self.proxy.limiter.count - before[0]
+            result["rate_limited_429"] = self.proxy.limiter.rate_limited - before[1]
         return result
 
     def _heal_once(self, ws: Path, base_url: str, artifacts: Path) -> dict[str, Any]:
@@ -274,9 +301,11 @@ class OpencodeHealer:
         # opencode takes its project directory from $PWD, not the process cwd: without this it opens
         # the session in the directory the harness was started from (the repository).
         env = {**healer_env(base_url, self.pass_env), "PWD": str(ws),
-               "PLAYWRIGHT_BROWSERS_PATH": str(Path.home() / ".cache" / "ms-playwright"),
                **{var: str(private / sub) for var, sub in (("XDG_CONFIG_HOME", "config"), ("XDG_DATA_HOME", "data"),
-                                                           ("XDG_CACHE_HOME", "cache"), ("XDG_STATE_HOME", "state"))}}
+                                                           ("XDG_CACHE_HOME", "cache"), ("XDG_STATE_HOME", "state"))},
+               # The fresh XDG_CACHE_HOME would hide the installed browsers from the healer's own
+               # Playwright tools (pilot 2026-12-03: "Executable doesn't exist"); point them back.
+               "PLAYWRIGHT_BROWSERS_PATH": str(BROWSERS_DIR)}
         cmd = [str(private / "opencode"), "run", "--agent", "playwright-test-healer", "-m", self.model,
                "--format", "json", "--auto", "--dir", str(ws), "--print-logs", "--log-level", "INFO",
                self.prompt]
@@ -326,7 +355,25 @@ class OpencodeHealer:
 
 
 _STAGES: list[Path] = []  # empty mount-point folders, removed after each healer run
-SANDBOX_KEEP = (Path.home() / ".nvm", Path.home() / ".cache" / "ms-playwright")
+def openrouter_free_requests_left(pass_env: tuple[str, ...]) -> int | None:
+    """Free-model requests left today for the OpenRouter key (a metadata call; no model is used)."""
+    import urllib.request
+
+    name = next((n for n in pass_env if "OPENROUTER" in n), "OPENROUTER_API_KEY")
+    key = os.environ.get(name) or load_env_file().get(name)
+    if not key:
+        return None
+    request = urllib.request.Request("https://openrouter.ai/api/v1/key", headers={"Authorization": f"Bearer {key}"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:  # noqa: S310 - fixed host
+            data = json.loads(response.read())["data"]
+        return int(data["free_model_daily_requests"]["remaining"])
+    except (OSError, KeyError, ValueError, TypeError):
+        return None
+
+
+BROWSERS_DIR = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or Path.home() / ".cache" / "ms-playwright")
+SANDBOX_KEEP = (Path.home() / ".nvm", BROWSERS_DIR)
 
 
 def sandbox_command(cmd: list[str], keep: list[Path]) -> list[str]:
@@ -685,6 +732,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--opencode-config", type=Path, help="JSON merged into opencode.json (providers; no keys)")
     parser.add_argument("--timeout", type=int, default=HEAL_TIMEOUT_S)
     parser.add_argument("--workers", type=int, default=1, help="mutants run at the same time")
+    parser.add_argument("--max-steps", type=int, default=40, help="most model calls the healer may make per run")
+    parser.add_argument("--allow-paid", action="store_true", help="allow a paid OpenRouter model (spends credit)")
+    parser.add_argument("--rate-limit", type=int, default=0,
+                        help="OpenRouter requests per minute through a local proxy (0: no proxy)")
     parser.add_argument("--pass-env", action="append", default=[],
                         help="provider variable to give the healer (e.g. AZURE_API_KEY); nothing else is passed")
     parser.add_argument("--out", type=Path, default=OUT_DIR)
@@ -706,11 +757,28 @@ def main(argv: list[str] | None = None) -> int:
         if args.healer == "opencode":
             if not args.model:
                 parser.error("--model provider/model is required for the opencode healer")
-            healer: Healer = OpencodeHealer(args.model, args.timeout, pass_env=tuple(args.pass_env))
-            template = prepare_agent_template(work_root, args.opencode_config)
+            proxy = None
+            if args.rate_limit:
+                if not args.model.startswith("openrouter/"):
+                    parser.error("--rate-limit works with openrouter/ models only")
+                from src.eval.rate_proxy import RateLimitedProxy
+
+                proxy = RateLimitedProxy(args.rate_limit).__enter__()
+            try:
+                healer: Healer = OpencodeHealer(args.model, args.timeout, pass_env=tuple(args.pass_env),
+                                                allow_paid=args.allow_paid, proxy=proxy)
+            except ValueError as exc:
+                parser.error(str(exc))
+            template = prepare_agent_template(work_root, args.opencode_config, args.model, args.max_steps,
+                                              proxy.base_url if proxy else None)
         else:
-            healer, template = OracleLocatorHealer(), None
-        run(flow, chosen, healer, args.out, work_root, template, args.workers)
+            healer, template, proxy = OracleLocatorHealer(), None, None
+        try:
+            run(flow, chosen, healer, args.out, work_root, template, args.workers)
+        finally:
+            if proxy is not None:
+                print(f"proxy: {proxy.limiter.count} requests, {proxy.limiter.rate_limited} answered 429", flush=True)
+                proxy.__exit__(None, None, None)
     return 0
 
 
