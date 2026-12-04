@@ -50,7 +50,7 @@ benchmark**: how often do AI healers make a test pass that should fail?
 - [x] B5 (2026-12-03: 11 react mutants [6 stale, 5 regression] via `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` at $0.00 spent, 0 isolation breaches; healer got 6/6 correct_heal, masked 3/5 regressions with `locator_only` patches, skipped 1/5, timed out 1/5; provisional `fix_gate` accepted 0/5 hidden bugs vs 3/5 for `accept_all` and `locator_only_rule`, and accepted 5/6 genuine heals; avg 49.3k in / 121.2k cache / 1.4k out, 328s/run, ~30-39 free OpenRouter req/run) Pilot: 10 mutants (5 renames, 5 regressions) on one app; report tokens and time per run
       and projected cost of the full run.
 - [ ] B6 **[owner]** Go/no-go for the full run, and which model.
-- [ ] B7 Full run on the dev split, then the held-out split.
+- [~] B7 (2026-12-04: Balanced Cut dev split 78/78 COMPLETE across all 8 dev apps + 13/48 held-out test runs saved at $0.00 spent; dev healer got 35/35 correct_heal, masked 15/43 regressions [35%, 95% CI 22%-50%], skipped/removed 21/43, unfixed 7/43; LOAO `gate_fit` dry run on 358 dev rows accepts 0/43 real-healer hidden bugs [95% upper 8.2%] vs 15/43 accept_all and 9/43 locator_only_rule, and 26/35 genuine heals; paused cleanly at user request with 35 held-out runs remaining — rerun `--split test --per-cause 30 --seed 1` to resume) Full run on the dev split, then the held-out split.
 
 ## C. Gate v0 (`fix_gate` engine domain)
 - [x] C1 Evidence (2026-12-02: src/browser/trace.py (pageError, console, network, resolved elements), element identity check) (1.5 d):

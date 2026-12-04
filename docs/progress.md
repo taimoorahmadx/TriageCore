@@ -65,8 +65,8 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
 **Work from `docs/fyp1_todo.md`** (approved 2026-12-02). Direction: keep QA/CI triage, add a
 **verifier** for automated test fixes (ADR 008) plus an independent healer masking benchmark.
 
-**State 2026-12-03 (branch `feature/mvp`, B5 pilot complete):**
-- **Done:** A1–A2, B1–B5, C1–C2, C4, C5 prep (`src/eval/gate_fit.py`).
+**State 2026-12-04 (branch `feature/mvp`, B7 Balanced Cut dev 78/78 COMPLETE; held-out 13/48 paused cleanly; merged with `4809a11`):**
+- **Done:** A1–A2, B1–B5, B7 dev (78/78 Balanced Cut), C1–C2, C4, C5 prep (`src/eval/gate_fit.py`), E1 (`results/ci_relabel_review.csv` filled).
 - **Sandbox/MCP fixes applied (`src/eval/healer_bench.py`, `bench/healer/playwright.config.ts`):**
   (1) set `PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright` so overridden `XDG_CACHE_HOME` does not
   hide Chromium inside the sandbox; (2) drop `DISPLAY`/`WAYLAND_DISPLAY` so WSLg does not trigger
@@ -74,16 +74,6 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
   `playwright.config.ts`; (4) sanitize `:` in healer output folder names for Windows/NTFS; (5) pin
   `small_model` in `bench/healer/opencode.openrouter-free.json` so opencode's title agent never calls
   a paid model.
-- **B5 pilot results (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, 11 react runs = 6 stale + 5 regressions, $0.00 spent, 0 isolation breaches):**
-  - Healer: **6/6 `correct_heal`** (`locator_only`), **3/5 `masked`** (`locator_only`, 95% CI 23%–88%),
-    **1/5 `fixme_or_removed`** (`test_removed_or_skipped`), **1/5 `not_fixed`** (`wait_or_timeout`, 600s timeout).
-  - Gate comparison on the same 11 patches (`results/healer_bench/report.json`):
-    `accept_all` accepted 3/5 hidden bugs; `locator_only_rule` accepted 3/5 hidden bugs;
-    **provisional `fix_gate` accepted 0/5 hidden bugs (95% upper 43.4%) and 5/6 genuine heals** (5 accept, 3 reject, 3 escalate).
-  - Measured cost/run: avg 49.3k fresh input, 121.2k cache read, 1.4k output, 15.8 steps (~30–39 OpenRouter
-    free requests/run), 328s/run (~3.2 min/run wall clock with `--workers 2`). On 1,000 free req/day,
-    this gives ~25–33 mutants/day (~50–65 mutants in 2 days, or full 436 mutants in ~14–17 days free).
-
 - **Budget safeguards** (`src/eval/healer_bench.py`, `src/eval/rate_proxy.py`, `tests/test_rate_proxy.py`).
   **Owner rule: free models only; the $10 credit must never be spent** (it unlocks 1000 free req/day).
   - paid OpenRouter models are refused unless `--allow-paid`
@@ -91,10 +81,18 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
   - a local proxy (`--rate-limit N`) caps requests per minute and counts them
   - a run stops on daily or credit limit messages, and before each mutant if fewer than 60 free
     requests remain today
+- **B7 Balanced Cut progress (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, $0.00 spent, 91 runs saved):**
+  - Dev (`--split dev --per-cause 40 --seed 1`, **78/78 COMPLETE** across all 8 dev apps):
+    Healer: **35/35 `correct_heal`**, **15/43 `masked`** (35%, 95% CI 22%–50%), **21/43 `fixme_or_removed`**, **7/43 `not_fixed`**.
+  - Full dev `make gate-fit` LOAO dry run (358 dev rows = 78 real + 280 oracle; no weights written yet pending C3):
+    - Real healer only: `accept_all` 15/43 hidden bugs, `locator_only_rule` 9/43, **`fitted_loao` 0/43** (95% upper 8.2%) and **26/35 genuine heals**.
+    - Combined dev: `accept_all` 46/230, `locator_only_rule` 40/230, **`fitted_loao` 2/230** (95% upper 3.1%) and **83/128 genuine heals**.
+  - Held-out (`--split test --per-cause 30 --seed 1`, **13/48 saved** across `es5`, `knockout`, `mithril`: 12/13 `correct_heal`, 1 timeout `not_fixed`; paused cleanly at user request with 35 held-out runs left to resume).
+  - Note: 1 row (`vue/complete_first/rename_noop`) flagged `isolation_breach` only because `opencode` read its own truncated `tool-output` file inside its private temp dir (zero repo files touched).
 - An earlier invalid pilot (healer tools could not find Chromium) is kept locally as
   `runs_invalid_2026-12-03_browser_bug.jsonl`; it is not part of the results.
 
-**Current agent step:** B6 (owner go/no-go on model + B7 sample size) and C3 (owner approval of `fix_gate` losses). Parallel unblocked agent work: F1 (`--mutate` demo mode), D1 (self-host 2 real apps), E3 (balanced CI test set). E1 (human CI relabel) remains with Shazil.
+**Current agent step:** Resume the remaining 35 held-out test runs (`--split test --per-cause 30 --seed 1`) and run E2 (`prefill_ci_labels.py apply` + `make ci-bench`, since `results/ci_relabel_review.csv` is now filled). Owner approvals pending for B6/C3 (`fix_gate` losses) before `gate_fit --write-weights`. Parallel unblocked agent work: F1 (`--mutate` demo mode), D1 (self-host 2 real apps), E3 (balanced CI test set).
 
 ## Decisions pending (owner)
 - QA masking cost on high-risk steps: keep 100 (always ask a human) or 50 (heals those renames,
