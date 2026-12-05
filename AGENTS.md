@@ -3,6 +3,8 @@
 Standing rules for every coding session (Claude Code, Codex, Antigravity). Short on purpose;
 everything else is in `docs/`.
 
+> **UI session?** On branch `feature/ui`, start with `docs/HANDOFF_UI.md`.
+>
 > **Current mode (owner decision): MVP push.** `TODO.md` and its short commands are paused. Start
 > with `docs/HANDOVER.md`, then `docs/progress.md`, and work from `docs/fyp1_todo.md` in order.
 > The rules below still apply.
