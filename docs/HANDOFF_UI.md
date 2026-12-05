@@ -43,11 +43,51 @@ Do not reread the rest of `docs/` unless a task needs it.
 
 ## Status (update this section at the end of every session)
 - [x] Contract frozen and pushed (`7fa4234`); branch `feature/ui` created from `feature/mvp`.
-- [ ] C1: scaffold, types, mocks, shell layout
-- [ ] C2: Runs and Run detail on the real API; New run page (merge both branches into `feature/mvp`)
+- [x] C1 (2026-12-05, not committed yet): scaffold, types, mocks, shell layout.
+  - Old UI deleted. New `frontend/` uses Vite 8, React 19, TS 7, Tailwind 4, shadcn (Radix base, Nova
+    preset, Geist fonts), react-router 8 and TanStack Query.
+  - `src/api/types.ts` mirrors contract section 3. `src/api/client.ts` switches on `VITE_API_MODE`:
+    `mock` (default) serves `src/mocks/*.json`, `live` uses the Vite proxy to :8000.
+  - Mocks are hand-made and illustrative (`src/mocks/README.md`). The sidebar footer shows "Mock data"
+    while they are in use.
+  - Shell: collapsible sidebar (Runs, New run · Results, Policy), breadcrumbs, a `/health` strip
+    (inline on wide screens, a hover summary on narrow ones, red "API unreachable" when down), and a
+    light/dark toggle. Screens are placeholders.
+  - next-themes was replaced with a small client-side provider (React 19 logged an error for its script tag).
+  - AGENTS.md: the `@config` and `frontend/public` copy rules were replaced with the new frontend rules.
+  - `npm run lint` and `npm run build` pass; no console errors in Chromium.
+- [x] C2 UI (2026-12-06, not committed yet): Runs, Run detail and New run on the real API. Branch merge pending.
+  - Built and tested against `origin/feature/backend` (`e55f240`), run from a temporary worktree in replay
+    mode. All 7 cases in `docs/demo_cases.md` gave their listed action through the API.
+  - `live` is now the default API mode. `VITE_API_MODE=mock` serves Shazil's saved responses (copied
+    unchanged from his branch, replacing the C1 hand mocks).
+  - `types.ts` follows his contract change (`EngineDetails.fit: number`) and accepts `null` for optional fields.
+  - **Runs:** TanStack Table v9. Source and outcome filters and search are kept in the URL. The list polls
+    every 4 s, with a toast when a webhook run arrives. Rows open with a click or with arrow keys and Enter.
+  - **Run detail:** a step list (F jumps to the first triaged step), a decision summary, and tabs for
+    Pipeline (the four slide-7 zones, numbered in execution order, animated on a fresh run), Engine,
+    Patch and Reasoning trace. Also: a ground-truth reveal, an alert drawer (Slack Block Kit preview,
+    PR comment and check-run previews, Send to Slack with a confirm step) and a raw JSON view.
+  - **New run:** QA (app, mutant picker with demo cases first, risk override), CI (corpus case or live
+    URL) and Verify (healer fix picker, the diff shown before the run, risk tier). Opens the finished run.
+    Mutant labels (e.g. "Selector renamed (app works)") are hidden because they give away the expected
+    cause; the picker shows only step and operator.
+  - Lint shows no findings; type-check and build pass; the click-through in Chromium logs no console
+    errors in live or mock mode.
+- [ ] C2 merge: merge `feature/ui` and `feature/backend` into `feature/mvp` (owner's git step).
 - [ ] C3: Results and Policy; screenshots for the slides
 - [ ] C4: report and slides final; demo dry run
 - [ ] C5: submit
 
-**Next step:** C1. Scaffold the new `frontend/` with shadcn, write `types.ts` from contract section 3,
-create the mocks, and build the app shell (sidebar: Runs, New run, Results, Policy; health strip).
+**Next step:** C1 and C2 are committed and pushed on `feature/ui`. Merge both branches into `feature/mvp`.
+The untracked `results/healer_bench/opencode:openrouter_…:free/runs_invalid_2026-12-03_browser_bug.jsonl`
+stays local on purpose: `docs/progress.md` says it is not part of the results, and its folder name
+contains colons, which Windows cannot check out.
+`frontend/src/mocks/` is identical on both branches, so the merge has no conflicts there. Then C3:
+Results (endpoint 15) and Policy (endpoint 13; `usePolicy` already exists).
+Open items for Shazil:
+- `.env` needs `GITHUB_WEBHOOK_SECRET` for the webhook replay scene (`/health` reports it missing).
+- Verify needs `bench/healer/node_modules` (`npm install` in `bench/healer`). Without it, every verify
+  run escalates because the stage that re-runs the test fails; `make setup` should cover it.
+Older docs still name the deleted UI files (`docs/spec.md`, `docs/troubleshooting.md`, `docs/progress.md`,
+and old task files); fix those at C4 or leave them as history.
