@@ -4,11 +4,13 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from archive.poc.legacy_routes import router as legacy_router
+from src.api.alerts_routes import router as alerts_router
 from src.api.ci_routes import router as ci_router
 from src.api.healer_routes import router as healer_router
 from src.api.qa_routes import get_engine
@@ -20,6 +22,7 @@ from src.ci.github import _github_token
 from src.ci.webhooks import router as ci_webhook_router
 from src.llm_cache import cache_entries, llm_mode
 
+load_dotenv()
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 app = FastAPI(title="TriageCore API", version="0.2.0")
@@ -40,6 +43,7 @@ app.add_middleware(
 app.mount("/tests/dummy", StaticFiles(directory=str(REPO_ROOT / "tests" / "dummy")), name="dummy")
 app.mount("/apps", StaticFiles(directory=str(REPO_ROOT / "tests" / "apps")), name="apps")
 app.include_router(runs_router)
+app.include_router(alerts_router)
 app.include_router(qa_router)
 app.include_router(healer_router)
 app.include_router(ci_webhook_router)
@@ -88,3 +92,23 @@ def health_check() -> dict:
         chromium=_chromium_installed(),
         cache_entries=CacheEntries(**counts),
     ).model_dump()
+
+
+FRONTEND_DIST = REPO_ROOT / "frontend" / "dist"
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_spa(full_path: str):
+    """Serve built Vite frontend from frontend/dist when present (`make demo`)."""
+    if full_path.startswith(("api/", "apps/", "tests/")) or full_path in {"api", "health"}:
+        raise HTTPException(status_code=404, detail="Not Found")
+    if not FRONTEND_DIST.is_dir():
+        raise HTTPException(status_code=404, detail="Frontend not built (run `make demo` or `cd frontend && npm run build`)")
+    root = FRONTEND_DIST.resolve()
+    candidate = (root / full_path).resolve() if full_path else (root / "index.html")
+    if candidate.is_file() and (candidate == root or root in candidate.parents):
+        return FileResponse(candidate)
+    index = root / "index.html"
+    if index.is_file():
+        return FileResponse(index)
+    raise HTTPException(status_code=404, detail="Frontend index.html missing")

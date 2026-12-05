@@ -3,7 +3,7 @@
 
 PY ?= .venv/bin/python
 
-.PHONY: help setup test test-engine lint weights sensitivity eval api ui verify \
+.PHONY: help setup test test-engine lint weights sensitivity eval api ui demo demo-check verify \
 	qa-validate qa-collect qa-fit qa-test ci-extract ci-bench healer-setup healer-validate healer-bench healer-report gate-fit
 
 help:
@@ -40,6 +40,13 @@ api:
 
 ui:
 	cd frontend && npm run dev
+
+demo:
+	cd frontend && npm run build
+	TRIAGECORE_LLM_MODE=fallback $(PY) -m uvicorn src.api.app:app --port 8000
+
+demo-check:
+	$(PY) scripts/demo_check.py
 
 verify: test weights
 	cd frontend && npm run lint && npm run build
