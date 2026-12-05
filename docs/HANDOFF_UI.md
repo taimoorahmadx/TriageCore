@@ -1,93 +1,146 @@
 # Handoff: UI and demo line of work (branch `feature/ui`)
 
-Read this first, then `docs/contracts/api_ui.md` (the frozen contract: the source of truth).
-Do not reread the rest of `docs/` unless a task needs it.
+Read this first, then `docs/contracts/api_ui.md` (the frozen contract: the source of truth) and
+`frontend/README.md`. Do not reread the rest of `docs/` unless a task needs it.
 
 ## Who and what
 - **Abdul (owner):** new frontend, demo script, slides. Branch `feature/ui`; touch `frontend/` only, plus
   this file and AGENTS.md's frontend rules.
-- **Shazil:** backend tasks S1–S13 on `feature/backend`, including the report sections on CI, healer and gate.
+- **Shazil:** backend tasks S1–S13 on `feature/backend`. As of 2026-12-06 they are done (commit `e55f240`),
+  including the report sections. He is waiting for this branch so both can run the final functionality test.
 - **Deadline:** report and slides due Wednesday 23:59. Checkpoints C1–C5 are in contract section 7.
 
 ## Decisions already made (do not reopen)
-- **Rebuild the frontend from scratch** in `frontend/`:
-  - React, TypeScript, Vite, Tailwind and shadcn/ui.
-  - Delete the old UI entirely.
-  - Keep the npm scripts `dev`, `build` and `lint`, so `make ui` and `make verify` work.
-  - Drop the AGENTS.md `@config` rule.
-- **UX:** follow DevOps conventions (ReportPortal launches, Currents, Datadog CI). Target users are DevOps engineers.
-- **Screens** (contract section 6):
-  - Runs inbox
-  - Run detail: pipeline view grouped by the four zones of the proposal diagram, engine panel, diff,
-    reveal ground truth, Slack alert preview and send
-  - New run (QA mutant, CI, Verify a fix)
-  - Results
-  - Policy
-  - Health status strip
-- **Data:**
-  - Build against hand mocks typed from contract section 3 (`frontend/src/api/types.ts`,
-    `frontend/src/mocks/*.json`).
-  - Switch to the real API at checkpoint C2. The API is on :8000; the Vite proxy forwards `/api` and `/health`.
+- **Frontend rebuilt from scratch** in `frontend/`: React, TypeScript, Vite, Tailwind, shadcn/ui. The old UI
+  is gone. The npm scripts `dev`, `build` and `lint` stay so `make ui` and `make verify` work.
+- **Screens** (contract section 6): Runs inbox, Run detail, New run, Results, Policy, health status strip.
+- **Data:** the UI calls the real API by default (Vite proxies `/api` and `/health` to :8000).
+  `VITE_API_MODE=mock` serves the responses Shazil saved from real runs (`frontend/src/mocks/`).
 - **Honesty:**
   - Show `live`/`recorded` badges on LLM stages.
-  - Keep ground truth hidden until the user reveals it.
-  - No invented numbers: the UI shows only API data.
-- **Report and slides:** the slide 7 diagram differs from what was built (SQLite, no Redis, expected
-  loss instead of an 85% threshold, suggested rather than applied patches, PR drafting in FYP-2). Use
-  the "as proposed vs as built" table in contract section 1.
+  - Keep ground truth hidden until the user reveals it, and keep mutant labels out of the UI.
+  - No invented numbers: the UI shows only API data and never writes its own explanation of a decision.
+- **Report and slides:** the slide 7 diagram differs from what was built. Use the "as proposed vs as
+  built" table in contract section 1.
 
-## Owner preferences
+## Owner preferences and design rules
 - Plain, brief answers.
-- Commits never carry Claude or Co-Authored-By attributions.
-- Commit or push only when asked.
+- Commits never carry Claude or Co-Authored-By attributions. Commit or push only when asked.
+- When asked to commit: Conventional Commits, one logical change per commit, each commit building on its own.
+- **No generic "AI-made" look.** Use existing components (shadcn first, then established libraries) and
+  DevOps-tool conventions (GitHub Actions, Buildkite, Datadog CI, ReportPortal, Currents, Linear). That
+  means: no gradients, no glow, no sparkle icons, no marketing copy, no invented summaries. Use neutral
+  colour, with colour only for status (`frontend/src/lib/labels.ts`), dense tables, mono type for IDs and
+  keys, and progressive disclosure.
+- Target users are DevOps, QA and CI engineers; the demo runs on a projector for a panel.
 
 ## Status (update this section at the end of every session)
-- [x] Contract frozen and pushed (`7fa4234`); branch `feature/ui` created from `feature/mvp`.
-- [x] C1 (2026-12-05, not committed yet): scaffold, types, mocks, shell layout.
-  - Old UI deleted. New `frontend/` uses Vite 8, React 19, TS 7, Tailwind 4, shadcn (Radix base, Nova
-    preset, Geist fonts), react-router 8 and TanStack Query.
-  - `src/api/types.ts` mirrors contract section 3. `src/api/client.ts` switches on `VITE_API_MODE`:
-    `mock` (default) serves `src/mocks/*.json`, `live` uses the Vite proxy to :8000.
-  - Mocks are hand-made and illustrative (`src/mocks/README.md`). The sidebar footer shows "Mock data"
-    while they are in use.
-  - Shell: collapsible sidebar (Runs, New run · Results, Policy), breadcrumbs, a `/health` strip
-    (inline on wide screens, a hover summary on narrow ones, red "API unreachable" when down), and a
-    light/dark toggle. Screens are placeholders.
-  - next-themes was replaced with a small client-side provider (React 19 logged an error for its script tag).
-  - AGENTS.md: the `@config` and `frontend/public` copy rules were replaced with the new frontend rules.
-  - `npm run lint` and `npm run build` pass; no console errors in Chromium.
-- [x] C2 UI (2026-12-06, not committed yet): Runs, Run detail and New run on the real API. Branch merge pending.
-  - Built and tested against `origin/feature/backend` (`e55f240`), run from a temporary worktree in replay
-    mode. All 7 cases in `docs/demo_cases.md` gave their listed action through the API.
-  - `live` is now the default API mode. `VITE_API_MODE=mock` serves Shazil's saved responses (copied
-    unchanged from his branch, replacing the C1 hand mocks).
-  - `types.ts` follows his contract change (`EngineDetails.fit: number`) and accepts `null` for optional fields.
-  - **Runs:** TanStack Table v9. Source and outcome filters and search are kept in the URL. The list polls
-    every 4 s, with a toast when a webhook run arrives. Rows open with a click or with arrow keys and Enter.
-  - **Run detail:** a step list (F jumps to the first triaged step), a decision summary, and tabs for
-    Pipeline (the four slide-7 zones, numbered in execution order, animated on a fresh run), Engine,
-    Patch and Reasoning trace. Also: a ground-truth reveal, an alert drawer (Slack Block Kit preview,
-    PR comment and check-run previews, Send to Slack with a confirm step) and a raw JSON view.
-  - **New run:** QA (app, mutant picker with demo cases first, risk override), CI (corpus case or live
-    URL) and Verify (healer fix picker, the diff shown before the run, risk tier). Opens the finished run.
-    Mutant labels (e.g. "Selector renamed (app works)") are hidden because they give away the expected
-    cause; the picker shows only step and operator.
-  - Lint shows no findings; type-check and build pass; the click-through in Chromium logs no console
-    errors in live or mock mode.
-- [ ] C2 merge: merge `feature/ui` and `feature/backend` into `feature/mvp` (owner's git step).
-- [ ] C3: Results and Policy; screenshots for the slides
-- [ ] C4: report and slides final; demo dry run
-- [ ] C5: submit
+- [x] Contract frozen (`7fa4234`).
+- [x] **C1** scaffold, types, shell. **C2** Runs, Run detail, New run on the real API. Committed and
+  pushed on `origin/feature/ui` (`abfc104`..`dcfb64c`); every commit builds on its own.
+  - **Runs** (`src/pages/runs/`): TanStack Table v9.
+    - Source and outcome filters and search are kept in the URL.
+    - The list polls every 4 s and shows a toast when a webhook run arrives.
+    - Rows open by click, or by arrow keys and Enter.
+  - **Run detail** (`src/pages/run/`):
+    - Step list; **F** jumps to the first triaged step.
+    - Decision summary (action, diagnosis, both confidences, the backend's one-line summary).
+    - Tabs:
+      - **Pipeline:** the four slide-7 zones, stages numbered in execution order, animated only when
+        the run was just started (`location.state.fresh`).
+      - **Engine:** posterior bars, expected loss with blocked actions and break-even values, and an
+        evidence table of ln P per mechanism.
+      - **Patch:** `@git-diff-view/react`.
+      - **Reasoning trace:** verbatim, with a copy button.
+    - "Reveal ground truth" button.
+    - Alert drawer: Slack Block Kit preview, PR comment and check-run previews, "Send to Slack"
+      with a confirm step.
+    - Raw JSON dialog. **It shows ground truth and labels, so don't open it in the demo before the reveal.**
+  - **New run** (`src/pages/new-run/`):
+    - QA: app, then a mutant picker (step and operator only), then an optional risk override.
+    - CI: a corpus case or a live run URL.
+    - Verify: a recorded healer fix (its diff is shown before running) and a risk tier.
+    - Demo cases from `docs/demo_cases.md` are listed first (`src/lib/demo-cases.ts`).
+    - On success the form opens the finished run.
+  - Checks: `npm run lint` shows no findings; `npx tsc -b` and `npm run build` pass; a scripted Chromium
+    click-through logged no console errors in live or mock mode.
+  - All 7 demo cases gave their listed action through the API (heal, escalate, high-risk escalate,
+    auto-fix, escalate, reject, accept).
+- [ ] **C2 merge (owner):** merge `feature/ui` and `origin/feature/backend` into `feature/mvp`.
+  `frontend/src/mocks/` is identical on both branches, so there are no conflicts there.
+  ```bash
+  git switch feature/mvp && git pull
+  git merge --no-ff feature/ui
+  git merge --no-ff origin/feature/backend
+  ```
+- [ ] **C3:** Results and Policy pages; screenshots for the slides.
+- [ ] **C4:** report and slides final; demo dry run.
+- [ ] **C5:** submit.
 
-**Next step:** C1 and C2 are committed and pushed on `feature/ui`. Merge both branches into `feature/mvp`.
-The untracked `results/healer_bench/opencode:openrouter_…:free/runs_invalid_2026-12-03_browser_bug.jsonl`
-stays local on purpose: `docs/progress.md` says it is not part of the results, and its folder name
-contains colons, which Windows cannot check out.
-`frontend/src/mocks/` is identical on both branches, so the merge has no conflicts there. Then C3:
-Results (endpoint 15) and Policy (endpoint 13; `usePolicy` already exists).
-Open items for Shazil:
-- `.env` needs `GITHUB_WEBHOOK_SECRET` for the webhook replay scene (`/health` reports it missing).
-- Verify needs `bench/healer/node_modules` (`npm install` in `bench/healer`). Without it, every verify
-  run escalates because the stage that re-runs the test fails; `make setup` should cover it.
-Older docs still name the deleted UI files (`docs/spec.md`, `docs/troubleshooting.md`, `docs/progress.md`,
-and old task files); fix those at C4 or leave them as history.
+## Next step: C3
+1. **Policy** (`src/pages/pages.tsx` placeholder → its own page; endpoint 13; `usePolicy()` already
+   exists in `src/api/queries.ts`).
+   - One tab per domain, with a status badge ("fitted (ADR 007)" and so on).
+   - Causes, and which action fixes which cause.
+   - Loss grid of actions × causes, per risk tier.
+   - The unknown-pattern floor; a footer "Source: weights.yaml".
+   - Read-only.
+2. **Results** (endpoint 15: `GET /api/{qa,ci,verify}/benchmark/latest`; report JSON, shape differs per
+   benchmark, typed as `BenchmarkReport`).
+   - Check the real shapes first (`curl` each endpoint, or read `results/*/report.json`).
+   - A banner saying these are offline benchmarks, not inbox runs.
+   - Per section: stat tiles, a confusion table, and a small shadcn chart (`npx shadcn add chart`;
+     Recharts). Every number comes from the report.
+   - The healer section ends on the demo line (held-out bugs hidden by the healer vs accepted by the gate).
+3. Slide screenshots (light theme, 1440 px) of Runs, Run detail (Pipeline and Engine tabs), New run →
+   Verify with the diff, Results.
+
+## How to run and test
+- **Backend:** after the merge, `make api` (port busy: `fuser -k 8000/tcp`). For the demo,
+  `TRIAGECORE_LLM_MODE=fallback`; for offline testing, `replay`.
+- **Testing against Shazil's branch before the merge:**
+  ```bash
+  git worktree add --detach /tmp/... origin/feature/backend
+  ```
+  - Symlink `.env` and `bench/healer/node_modules` from the main checkout.
+  - Run `TRIAGECORE_LLM_MODE=replay .venv/bin/python -m uvicorn src.api.app:app --port 8000` from the worktree.
+  - Remove the worktree when done. Its SQLite database is separate, so the inbox starts empty: POST the
+    demo cases to fill it.
+- **UI:** `make ui` (or `cd frontend && npm run dev`) on :5173; `VITE_API_MODE=mock npm run dev` for no backend.
+- **Visual checks:** use Playwright from `.venv` (headless Chromium). Screenshot and watch console
+  errors. Wait for `tbody tr[tabindex]`, not `tbody tr`: the loading skeleton rows also match `tbody tr`.
+
+## Gotchas
+- **TanStack Table is v9**: `useTable({ features: tableFeatures({...}), ... })`, `rowSortingFeature`,
+  `createSortedRowModel()`, `sortFn_*`, `row.getAllCells()`. The v8 API (`useReactTable`, `getCoreRowModel`) does not exist.
+- **shadcn:** Radix base (`-b radix`; the CLI default is now Base UI), Nova preset. `src/components/ui/`
+  is generated and lint-ignored.
+  - Exception: `ui/sonner.tsx` imports our `theme-provider` (next-themes was removed because its script
+    tag errors under React 19).
+  - `cn` comes from shadcn's own `cn` package.
+- **Variant overrides:** a variant in a shadcn class (e.g. `data-vertical:self-stretch`) beats a plain
+  class; override with the same variant.
+- **Landmarks:** `SidebarInset` already renders `<main>`; don't nest another.
+- **Lazy pages:** Run detail and New run are `React.lazy` with a `Suspense` in the layout. Route-level
+  `lazy` caused a react-router HydrateFallback warning.
+- **Backend data quirks:**
+  - Optional fields come back as `null`.
+  - QA evidence `contributions` are keyed by *mechanism* (`regression_crash`…) while `posterior` is
+    keyed by *cause*.
+  - `not_run` steps carry `recommended_action: "escalate"`, so count escalations only on `triaged`/`error`.
+  - Most `duration_ms` are `null`. `action_confidence` can be `null`.
+- **Slack:** the backend reads `TRIAGECORE_SLACK_WEBHOOK_URL` (renamed in `.env` on 2026-12-06). Sending
+  posts to the real channel; it hasn't been clicked yet, so the owner should try it once.
+
+## Open items
+- **Owner:** add `GITHUB_WEBHOOK_SECRET` to `.env` (any random value, e.g. `openssl rand -hex 32`; it must
+  match a real GitHub webhook's secret if one is set up). `/health` reports it missing, and the webhook
+  replay scene needs it.
+- **Shazil:** verify runs need `npm install` in `bench/healer`. Without it the stage that re-runs the test
+  fails and every verify run escalates; `make setup` should cover it.
+- **Untracked file that stays local:**
+  `results/healer_bench/opencode:openrouter_…:free/runs_invalid_2026-12-03_browser_bug.jsonl`.
+  `docs/progress.md` says it is not part of the results, and its folder name has colons, which Windows
+  can't check out.
+- **Stale docs:** `docs/spec.md`, `docs/troubleshooting.md`, `docs/progress.md` and old task files still
+  name the deleted UI files; fix at C4 or leave them as history.
