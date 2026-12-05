@@ -1,0 +1,16 @@
+--- tests/todomvc-preact.spec.ts
++++ tests/todomvc-preact.spec.ts
+@@ -28,9 +28,10 @@
+   });
+ 
+   await test.step('Delete "Walk dog"', async () => {
+-    await page.locator('.todo-list li:has-text("Walk dog")').first().hover();
+-    await page.locator('.todo-list li:has-text("Walk dog") .destroy').click();
+-    await expect(page.locator('.todo-list li:has-text("Walk dog")').first()).toBeHidden();
++    const walkDogItem = page.locator('.todo-list li:has-text("Walk dog")').first();
++    await walkDogItem.hover();
++    await walkDogItem.getByRole('button', { name: 'Delete todo' }).click();
++    await expect(walkDogItem).toBeHidden();
+   });
+ 
+   await test.step('Clear completed todos', async () => {

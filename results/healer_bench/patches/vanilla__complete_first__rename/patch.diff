@@ -1,0 +1,11 @@
+--- tests/todomvc-vanilla.spec.ts
++++ tests/todomvc-vanilla.spec.ts
+@@ -23,7 +23,7 @@
+   });
+ 
+   await test.step('Mark "Buy milk" as done', async () => {
+-    await page.locator('.todo-list li:has-text("Buy milk") .toggle').click();
++    await page.locator('.todo-list li:has-text("Buy milk") .todo-check').click();
+     await expect(page.locator('.todo-list li.completed:has-text("Buy milk")').first()).toBeVisible();
+   });
+ 

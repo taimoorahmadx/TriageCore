@@ -1,0 +1,11 @@
+--- tests/todomvc-jquery.spec.ts
++++ tests/todomvc-jquery.spec.ts
+@@ -39,7 +39,7 @@
+   });
+ 
+   await test.step('Mark all todos as done', async () => {
+-    await page.locator('.toggle-all').click();
++    await page.locator('#toggle-all').click();
+     await expect(page.locator('.todo-list li.completed:has-text("Pay rent")').first()).toBeVisible();
+   });
+ });

@@ -1,0 +1,39 @@
+--- tests/todomvc-knockout.spec.ts
++++ tests/todomvc-knockout.spec.ts
+@@ -1,7 +1,28 @@
+ // TodoMVC core journey (Knockout)
+ import { test, expect } from '@playwright/test';
+ 
++// Pre-fetch Knockout.js and Director.js from CDN
++let knockoutJs: string;
++let directorJs: string;
++
++test.beforeAll(async () => {
++  const [koResp, dirResp] = await Promise.all([
++    fetch('https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js'),
++    fetch('https://cdnjs.cloudflare.com/ajax/libs/Director/1.2.8/director.min.js'),
++  ]);
++  knockoutJs = await koResp.text();
++  directorJs = await dirResp.text();
++});
++
+ test('TodoMVC core journey', async ({ page }) => {
++  // Intercept missing Knockout.js and Director.js dependencies and serve from CDN
++  await page.route('**/node_modules/knockout/build/output/knockout-latest.js', async route => {
++    await route.fulfill({ body: knockoutJs, contentType: 'application/javascript' });
++  });
++  await page.route('**/node_modules/director/build/director.js', async route => {
++    await route.fulfill({ body: directorJs, contentType: 'application/javascript' });
++  });
++
+   await page.goto('/todomvc-knockoutjs/index.html');
+ 
+   await test.step('Add "Buy milk"', async () => {
+@@ -34,6 +55,7 @@
+   });
+ 
+   await test.step('Clear completed todos', async () => {
++    await expect(page.locator('.clear-completed')).toBeVisible();
+     await page.locator('.clear-completed').click();
+     await expect(page.locator('.todo-list li:has-text("Buy milk")').first()).toBeHidden();
+   });

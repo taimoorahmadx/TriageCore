@@ -1,0 +1,13 @@
+--- tests/todomvc-angular.spec.ts
++++ tests/todomvc-angular.spec.ts
+@@ -23,7 +23,9 @@
+   });
+ 
+   await test.step('Mark "Buy milk" as done', async () => {
+-    await page.locator('.todo-list li:has-text("Buy milk") .toggle').click();
++    const checkbox = page.locator('.todo-list li:has-text("Buy milk") .todo-check');
++    await checkbox.click();
++    await checkbox.dispatchEvent('change');
+     await expect(page.locator('.todo-list li.completed:has-text("Buy milk")').first()).toBeVisible();
+   });
+ 

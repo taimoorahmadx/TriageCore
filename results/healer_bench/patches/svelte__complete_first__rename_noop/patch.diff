@@ -1,0 +1,14 @@
+--- tests/todomvc-svelte.spec.ts
++++ tests/todomvc-svelte.spec.ts
+@@ -23,7 +23,10 @@
+   });
+ 
+   await test.step('Mark "Buy milk" as done', async () => {
+-    await page.locator('.todo-list li:has-text("Buy milk") .toggle').click();
++    await page.locator('.todo-list li:has-text("Buy milk") .todo-check').evaluate((el: HTMLInputElement) => {
++      el.checked = true;
++      el.dispatchEvent(new Event('change', { bubbles: true }));
++    });
+     await expect(page.locator('.todo-list li.completed:has-text("Buy milk")').first()).toBeVisible();
+   });
+ 

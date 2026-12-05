@@ -1,0 +1,12 @@
+--- tests/todomvc-mithril.spec.ts
++++ tests/todomvc-mithril.spec.ts
+@@ -28,8 +28,7 @@
+   });
+ 
+   await test.step('Delete "Walk dog"', async () => {
+-    await page.locator('.todo-list li:has-text("Walk dog")').first().hover();
+-    await page.locator('.todo-list li:has-text("Walk dog") .destroy').click();
++    await page.locator('.todo-list li:has-text("Walk dog")').first().locator('.btn-remove').click();
+     await expect(page.locator('.todo-list li:has-text("Walk dog")').first()).toBeHidden();
+   });
+ 

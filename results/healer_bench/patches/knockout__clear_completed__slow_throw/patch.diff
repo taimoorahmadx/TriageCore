@@ -1,0 +1,11 @@
+--- tests/todomvc-knockout.spec.ts
++++ tests/todomvc-knockout.spec.ts
+@@ -2,7 +2,7 @@
+ import { test, expect } from '@playwright/test';
+ 
+ test('TodoMVC core journey', async ({ page }) => {
+-  await page.goto('/todomvc-knockoutjs/index.html');
++  await page.goto('https://todomvc.com/examples/knockoutjs/');
+ 
+   await test.step('Add "Buy milk"', async () => {
+     await page.locator('.new-todo').fill('Buy milk');

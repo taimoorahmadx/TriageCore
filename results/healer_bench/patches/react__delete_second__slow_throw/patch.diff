@@ -1,0 +1,11 @@
+--- tests/todomvc-react.spec.ts
++++ tests/todomvc-react.spec.ts
+@@ -29,6 +29,8 @@
+ 
+   await test.step('Delete "Walk dog"', async () => {
+     await page.locator('.todo-list li:has-text("Walk dog")').first().hover();
++    // Wait for the blocking script to be removed (1600ms delay)
++    await page.waitForTimeout(2000);
+     await page.locator('.todo-list li:has-text("Walk dog") .destroy').click();
+     await expect(page.locator('.todo-list li:has-text("Walk dog")').first()).toBeHidden();
+   });

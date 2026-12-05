@@ -1,0 +1,32 @@
+--- tests/todomvc-vue.spec.ts
++++ tests/todomvc-vue.spec.ts
+@@ -4,21 +4,23 @@
+ test('TodoMVC core journey', async ({ page }) => {
+   await page.goto('/todomvc-vue/index.html');
+ 
++  const newTodoInput = page.getByPlaceholder('What needs to be done?');
++
+   await test.step('Add "Buy milk"', async () => {
+-    await page.locator('.new-todo').fill('Buy milk');
+-    await page.locator('.new-todo').press('Enter');
++    await newTodoInput.fill('Buy milk');
++    await newTodoInput.press('Enter');
+     await expect(page.locator('.todo-list li:has-text("Buy milk")').first()).toBeVisible();
+   });
+ 
+   await test.step('Add "Walk dog"', async () => {
+-    await page.locator('.new-todo').fill('Walk dog');
+-    await page.locator('.new-todo').press('Enter');
++    await newTodoInput.fill('Walk dog');
++    await newTodoInput.press('Enter');
+     await expect(page.locator('.todo-list li:has-text("Walk dog")').first()).toBeVisible();
+   });
+ 
+   await test.step('Add "Pay rent"', async () => {
+-    await page.locator('.new-todo').fill('Pay rent');
+-    await page.locator('.new-todo').press('Enter');
++    await newTodoInput.fill('Pay rent');
++    await newTodoInput.press('Enter');
+     await expect(page.locator('.todo-list li:has-text("Pay rent")').first()).toBeVisible();
+   });
+ 
