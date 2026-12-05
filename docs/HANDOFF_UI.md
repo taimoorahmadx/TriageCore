@@ -73,11 +73,29 @@ Read this first, then `docs/contracts/api_ui.md` (the frozen contract: the sourc
   git merge --no-ff feature/ui
   git merge --no-ff origin/feature/backend
   ```
-- [ ] **C3:** Results and Policy pages; screenshots for the slides.
+- [x] **C3:** Results and Policy pages; screenshots for the slides (2026-12-06, not committed yet).
+  - **Policy** (`src/pages/policy/`): one tab per domain with its weights status badge, a cause → fixing
+    action table, a loss grid (action × true cause) with a risk-tier switch, the unknown-pattern floor,
+    and a source footer. Read-only.
+  - **Results** (`src/pages/benchmarks/`, route `/results`): an "offline benchmarks" banner, then QA, CI
+    and healer sections. Each has stat tiles for the policy in use (`fitted` for QA and CI, `triagecore`
+    for the gate), a Recharts bar chart (`ui/chart.tsx`), a table of every policy with 95% Wilson
+    intervals, and for CI a confusion matrix you can switch between policies. The healer section has
+    healer and split switches (default: nemotron, held-out test split). It ends on the demo line:
+    8/28 bugs hidden by the healer, 0/28 accepted by the gate.
+    - Report shapes are typed in `report-types.ts` (endpoint 15 is `BenchmarkReport` in the contract).
+    - The only arithmetic in the page is k / n next to the report's own count.
+  - Mock mode: `src/mocks/benchmark_{qa,ci,verify}.json` were saved from the live endpoints.
+  - Checks:
+    - `npm run lint` shows no findings; `npx tsc -b` and `npm run build` pass.
+    - Headless Chromium, live and mock mode: no console errors.
+    - All 7 demo cases gave their listed action again through `origin/feature/backend` (`e55f240`).
+  - Slide screenshots (1440 px, light) are outside the repo in `/home/a/Projects/university/slides-screenshots/`.
+    They show `llm: replay` in the health strip; retake them in `fallback` mode if that matters.
 - [ ] **C4:** report and slides final; demo dry run.
 - [ ] **C5:** submit.
 
-## Next step: C3
+## C3 plan (done; kept for reference)
 1. **Policy** (`src/pages/pages.tsx` placeholder → its own page; endpoint 13; `usePolicy()` already
    exists in `src/api/queries.ts`).
    - One tab per domain, with a status badge ("fitted (ADR 007)" and so on).
@@ -111,6 +129,10 @@ Read this first, then `docs/contracts/api_ui.md` (the frozen contract: the sourc
   errors. Wait for `tbody tr[tabindex]`, not `tbody tr`: the loading skeleton rows also match `tbody tr`.
 
 ## Gotchas
+- **Never name a frontend folder `results`.** The root `.gitignore` has `results/*`, and Tailwind's
+  automatic source scan then skips that folder, so classes used only there are never generated. Git
+  itself is unaffected. That is why the Results page lives in `src/pages/benchmarks/`.
+- **Recharts:** bars use `isAnimationActive={false}`, so screenshots don't catch a half-drawn chart.
 - **TanStack Table is v9**: `useTable({ features: tableFeatures({...}), ... })`, `rowSortingFeature`,
   `createSortedRowModel()`, `sortFn_*`, `row.getAllCells()`. The v8 API (`useReactTable`, `getCoreRowModel`) does not exist.
 - **shadcn:** Radix base (`-b radix`; the CLI default is now Base UI), Nova preset. `src/components/ui/`
