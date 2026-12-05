@@ -10,12 +10,13 @@ from typing import Any
 
 import yaml
 
-from src.ci.facts import FactExtractor, GroqFactExtractor, mask_secrets
+from src.ci.facts import FactExtractor, mask_secrets
 from src.ci.tracing import Commit, attribute
 from src.ci.truncate import focus_log
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
 from src.db.store import DecisionStore
+from src.llm_cache import default_fact_extractor, llm_meta
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CASES_DIR = REPO_ROOT / "tests" / "fixtures" / "ci_cases"
@@ -80,8 +81,12 @@ def collect_ci_evidence(case: dict[str, Any], extractor: FactExtractor) -> dict[
         log_excerpt = "[Earlier log content omitted from the UI excerpt.]\n" + log_excerpt
     facts = extractor.extract(safe_log)
     extraction_error = getattr(extractor, "last_error", None)
-    evidence: dict[str, Any] = {"log_excerpt": log_excerpt, "facts": facts.model_dump(),
-                                "extraction_error": mask_secrets(str(extraction_error)) if extraction_error else None}
+    evidence: dict[str, Any] = {
+        "log_excerpt": log_excerpt,
+        "facts": facts.model_dump(),
+        "llm": llm_meta(extractor),
+        "extraction_error": mask_secrets(str(extraction_error)) if extraction_error else None,
+    }
     if extraction_error:
         return evidence
     commits = [Commit(str(c["sha"]), str(c.get("author", "")), tuple(c.get("files") or []))
@@ -133,6 +138,7 @@ def run_case(
             result = {
                 **base, "status": "extraction_failed",
                 "extraction_error": evidence["extraction_error"],
+                "llm": evidence.get("llm"),
                 "classification": None, "recommended_action": "escalate",
                 "diagnosis_reliable": None,
                 "confidence_score": None, "score": None,
@@ -158,6 +164,7 @@ def run_case(
             "diagnosis_reliable": output.diagnosis_reliable,
             "confidence_score": output.confidence_score, "reasoning_trace": output.reasoning_trace,
             "raw_signals": raw_signals, "context": context, "facts": evidence["facts"],
+            "llm": evidence.get("llm"),
             "log_excerpt": evidence["log_excerpt"], "trace": evidence["trace"],
             "details": details, "score": score_case(output.recommended_action, output.classification, label),
             "duration_ms": round((time.perf_counter() - started) * 1000, 3),
@@ -198,7 +205,7 @@ def run_cases(
     cases_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
     engine = engine or ConfidenceEngine()
-    extractor = extractor or GroqFactExtractor()
+    extractor = extractor or default_fact_extractor()
     cases = load_demo_cases() if cases_dir is None else load_cases(cases_dir)
     if ids is not None:
         available = {case["id"] for case in cases}

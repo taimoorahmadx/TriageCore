@@ -32,6 +32,7 @@ from playwright.sync_api import Locator, Page
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 from src.browser.relocator import RelocationError, RelocationRequest, Relocator
+from src.llm_cache import llm_meta
 
 
 @dataclass(frozen=True)
@@ -76,6 +77,7 @@ class StepEvidence:
     context: dict[str, Any] = field(default_factory=dict)
     observations: dict[str, list[str]] = field(default_factory=dict)  # the actual messages, for the UI
     relocation_error: str | None = None
+    relocation_llm: dict[str, str] | None = None
     timings_ms: dict[str, int] = field(default_factory=dict)
 
 
@@ -204,10 +206,12 @@ def collect_step_evidence(page: Page, step: StepSpec, relocator: Relocator, timi
         scoped = scope is not page
         try:
             proposed = relocator.relocate(RelocationRequest(step.original_selector, step.intent, html))
+            ev.relocation_llm = llm_meta(relocator)
             match_count, invalid = _count(scope, proposed)
             if invalid:
                 ev.relocation_error = invalid
         except RelocationError as exc:
+            ev.relocation_llm = llm_meta(relocator)
             ev.relocation_error = str(exc)
             match_count = 0
         ev.timings_ms["relocation"] = ms(t0)

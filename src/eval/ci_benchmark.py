@@ -32,12 +32,13 @@ from pathlib import Path
 from typing import Any
 
 from src.agents.ci_pipeline import CI_CORPUS_DIR, collect_ci_evidence, load_cases, score_case
-from src.ci.facts import CILogFacts, GroqFactExtractor, build_prompt
+from src.ci.facts import GroqFactExtractor
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
 from src.core.weights import DEFAULT_WEIGHTS_PATH, DomainSpec, GroupSpec, Weights
 from src.eval.qa_benchmark import read_jsonl
 from src.eval.stats import wilson_interval
+from src.llm_cache import CachingFactExtractor
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "results" / "ci_benchmark"
@@ -52,34 +53,6 @@ KIND_TO_CAUSE = {
     "dependency_resolution": "dependency", "network_or_timeout": "flaky", "runner_or_resources": "infra",
 }
 CAUSE_TO_ACTION = {"flaky": "rerun", "infra": "rerun", "dependency": "auto-fix", "bug": "escalate"}
-
-
-class CachingFactExtractor:
-    """Identical prompts reuse the stored facts. Failed extractions are not cached."""
-
-    def __init__(self, inner: GroqFactExtractor, path: Path, cached_only: bool = False) -> None:
-        self.inner, self.path, self.cached_only = inner, path, cached_only
-        self.cache: dict[str, dict] = json.loads(path.read_text()) if path.exists() else {}
-        self.last_error: str | None = None
-        self.hits = self.misses = 0
-
-    def extract(self, log: str) -> CILogFacts:
-        key = hashlib.sha256(build_prompt(log).encode()).hexdigest()
-        if key in self.cache:
-            self.hits += 1
-            self.last_error = None
-            return CILogFacts.model_validate(self.cache[key])
-        self.misses += 1
-        if self.cached_only:  # never call the LLM; the case is reported as not extracted
-            self.last_error = NOT_EXTRACTED
-            return CILogFacts()
-        facts = self.inner.extract(log)
-        self.last_error = self.inner.last_error
-        if not self.last_error:
-            self.cache[key] = facts.model_dump()
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps(self.cache, indent=1, sort_keys=True))
-        return facts
 
 
 def reviewed_cases() -> list[dict[str, Any]]:
@@ -100,7 +73,13 @@ NOT_EXTRACTED = "not extracted yet (run without --cached-only to call the LLM)"
 
 
 def extract(out: Path, cached_only: bool = False) -> list[dict[str, Any]]:
-    extractor = CachingFactExtractor(GroqFactExtractor(), out / "facts_cache.json", cached_only)
+    extractor = CachingFactExtractor(
+        GroqFactExtractor(),
+        out / "facts_cache.json",
+        cached_only,
+        prefer_cache=True,
+        not_extracted_error=NOT_EXTRACTED,
+    )
     rows = []
     cases = reviewed_cases()
     for i, case in enumerate(cases, 1):

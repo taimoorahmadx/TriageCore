@@ -24,11 +24,12 @@ from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
 from src.agents.flows import Flow
-from src.browser.relocator import GroqRelocator, Relocator
+from src.browser.relocator import Relocator
 from src.browser.runner import DEFAULT_TIMING, Timing, collect_step_evidence
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
 from src.db.store import DecisionStore
+from src.llm_cache import default_relocator
 
 PAGE_LOAD_TIMEOUT_MS = 20_000
 
@@ -82,7 +83,7 @@ def run_flow(
     timing: Timing = DEFAULT_TIMING,
 ) -> dict[str, Any]:
     engine = engine or ConfidenceEngine()
-    relocator = relocator or GroqRelocator()
+    relocator = relocator or default_relocator()
     started = time.perf_counter()
     run_id = str(uuid4())
     steps_out: list[dict[str, Any]] = []
@@ -138,6 +139,7 @@ def _run_step(page, spec, engine, relocator, timing, flow_path) -> dict[str, Any
         "context": ev.context,
         "observations": ev.observations,
         "relocation_error": ev.relocation_error,
+        "llm": ev.relocation_llm,
         "timings_ms": ev.timings_ms,
         "engine": None,
         "details": None,

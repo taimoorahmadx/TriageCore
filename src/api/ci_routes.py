@@ -17,10 +17,10 @@ from pydantic import BaseModel
 
 from src.agents.ci_pipeline import REPO_ROOT, load_demo_cases, run_case, run_cases
 from src.api.qa_routes import get_engine
-from src.ci.facts import GroqFactExtractor
 from src.ci.github import GitHubError, fetch_failed_run
 from src.db.store import default_store
 from src.eval.evaluate_ci import RESULTS_DIR
+from src.llm_cache import default_fact_extractor
 
 router = APIRouter(prefix="/api/ci", tags=["ci"])
 
@@ -52,7 +52,7 @@ class RunRequest(BaseModel):
 @router.post("/run")
 def run(req: RunRequest) -> dict[str, Any]:
     try:
-        return run_cases([req.case_id], engine=get_engine(), extractor=GroqFactExtractor(), store=default_store())[0]
+        return run_cases([req.case_id], engine=get_engine(), extractor=default_fact_extractor(), store=default_store())[0]
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
@@ -79,7 +79,7 @@ def triage(req: TriageRequest) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except GitHubError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
-    result = run_case(case, get_engine(), GroqFactExtractor(), default_store())
+    result = run_case(case, get_engine(), default_fact_extractor(), default_store())
     result.update({k: case.get(k) for k in ("url", "workflow", "branch", "head_sha")})
     return result
 

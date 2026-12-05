@@ -13,7 +13,6 @@ the same observations without rerunning the browser or the LLM.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import multiprocessing
 import sys
@@ -25,7 +24,7 @@ from playwright.sync_api import Browser, sync_playwright
 from playwright.sync_api import Error as PlaywrightError
 
 from src.agents.flows import Flow, FlowApp, FlowStep, load_flow
-from src.browser.relocator import GroqRelocator, RelocationRequest, Relocator, build_prompt
+from src.browser.relocator import GroqRelocator, Relocator
 from src.browser.runner import DEFAULT_TIMING, collect_step_evidence, perform, serve_directory
 from src.eval.mutants import (
     OPERATORS,
@@ -36,36 +35,13 @@ from src.eval.mutants import (
     install_routes,
     mutant_behaves_as_labelled,
 )
+from src.llm_cache import CachingRelocator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 APPS_DIR = REPO_ROOT / "tests" / "apps"
 FLOW_FILE = REPO_ROOT / "tests" / "flows" / "todomvc.yaml"
 OUT_DIR = REPO_ROOT / "results" / "qa_benchmark"
 SETUP_TIMEOUT_MS = 3000
-
-
-class CachingRelocator:
-    """Wraps a relocator; identical prompts reuse the stored answer (Groq runs at temperature 0).
-
-    Failures are not cached, so a rate-limited call is retried on the next run.
-    """
-
-    def __init__(self, inner: Relocator, path: Path) -> None:
-        self.inner, self.path = inner, path
-        self.cache: dict[str, str] = json.loads(path.read_text()) if path.exists() else {}
-        self.hits = self.misses = 0
-
-    def relocate(self, request: RelocationRequest) -> str:
-        key = hashlib.sha256(build_prompt(request).encode()).hexdigest()
-        if key in self.cache:
-            self.hits += 1
-            return self.cache[key]
-        self.misses += 1
-        selector = self.inner.relocate(request)
-        self.cache[key] = selector
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.cache, indent=1, sort_keys=True))
-        return selector
 
 
 def mutant_id(app: FlowApp, step: FlowStep, op: Operator) -> str:
@@ -216,7 +192,9 @@ def _worker(job: dict[str, Any]) -> list[dict[str, Any]]:
     app = next(a for a in flow.apps if a.id == job["app"])
     if job["command"] == "validate":
         return validate_app(flow, app, job["steps"], job["ops"], job["headless"])
-    relocator = CachingRelocator(GroqRelocator(), job["out"] / "relocation_cache" / f"{app.id}.json")
+    relocator = CachingRelocator(
+        GroqRelocator(), job["out"] / "relocation_cache" / f"{app.id}.json", prefer_cache=True
+    )
     rows = collect_app(flow, app, job["valid_ids"], relocator, job["headless"])
     print(f"   {app.id}: relocation cache hits {relocator.hits}, misses {relocator.misses}", flush=True)
     return rows
