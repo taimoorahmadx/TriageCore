@@ -1,0 +1,750 @@
+{
+  "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2",
+  "created_at": "2026-12-05T18:45:46.394585+00:00",
+  "source": "qa",
+  "trigger": "ui",
+  "title": "TodoMVC core journey on react",
+  "status": "done",
+  "outcome": "passed_with_suggestions",
+  "duration_ms": 16421,
+  "subject": {
+    "app": "react",
+    "flow_id": "todomvc",
+    "url": "http://127.0.0.1:42241/todomvc-react/index.html",
+    "repo": null,
+    "run_url": null,
+    "branch": null,
+    "head_sha": null,
+    "workflow": null,
+    "spec_name": null
+  },
+  "demo": {
+    "mutant": {
+      "app": "react",
+      "step": "add_first",
+      "operator": "rename",
+      "label": "Selector renamed (app works)",
+      "expected_cause": "stale_selector"
+    },
+    "healer_run_id": null
+  },
+  "decisions": [
+    {
+      "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:add_first",
+      "step_id": "add_first",
+      "title": "Add \"Buy milk\"",
+      "risk_tier": "low",
+      "status": "triaged",
+      "classification": "stale_selector",
+      "diagnosis_reliable": true,
+      "confidence_score": 98,
+      "action_confidence": 98,
+      "recommended_action": "heal",
+      "summary": "selector healed to .header >> [data-testid=\"text-input\"] (patch suggested, not applied)",
+      "stages": [
+        {
+          "name": "run_step",
+          "label": "Run test step and collect browser telemetry",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": 1003,
+          "llm": null,
+          "inputs": {
+            "selector": ".new-todo",
+            "url": "http://127.0.0.1:42241/todomvc-react/index.html"
+          },
+          "outputs": {
+            "original_resolved_after_wait": false,
+            "action_succeeded": true,
+            "expected_state_reached": true,
+            "uncaught_page_errors": 0,
+            "failed_requests": 0,
+            "observations": {}
+          },
+          "note": null
+        },
+        {
+          "name": "relocate",
+          "label": "Ask the LLM for a replacement selector",
+          "zone": "extraction",
+          "kind": "llm",
+          "status": "ok",
+          "duration_ms": 14,
+          "llm": {
+            "source": "recorded",
+            "model": "openai/gpt-oss-20b"
+          },
+          "inputs": {
+            "original_selector": ".new-todo",
+            "scope": ".header"
+          },
+          "outputs": {
+            "proposed_selector": "[data-testid=\"text-input\"]",
+            "match_count": 1
+          },
+          "note": null
+        },
+        {
+          "name": "engine",
+          "label": "Compute cause probabilities and minimum expected loss",
+          "zone": "engine",
+          "kind": "engine",
+          "status": "ok",
+          "duration_ms": 0,
+          "llm": null,
+          "inputs": {
+            "risk_tier": "low",
+            "group_states": {
+              "runtime_failure": "0",
+              "state_progression": "reached",
+              "background_noise": "absent",
+              "action_outcome": "succeeded",
+              "timing": "not_resolved"
+            }
+          },
+          "outputs": {
+            "classification": "stale_selector",
+            "confidence_score": 98,
+            "recommended_action": "heal",
+            "expected_loss": {
+              "heal": 0.10044167072964495,
+              "flag": 1.0387517025759736,
+              "escalate": 0.9872531306789669
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "store",
+          "label": "Record run and step decision in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "run_id": "44729def-93a9-4cff-8acf-3a5ed5e559b2",
+            "step_id": "add_first"
+          },
+          "note": null
+        },
+        {
+          "name": "suggest_patch",
+          "label": "Suggest selector patch (never applied automatically)",
+          "zone": "remediation",
+          "kind": "policy",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "action": "heal",
+            "suggested_selector": ".header >> [data-testid=\"text-input\"]",
+            "applied": false
+          },
+          "note": null
+        },
+        {
+          "name": "alert",
+          "label": "Prepare Slack alert and PR/check preview",
+          "zone": "remediation",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "alert_id": "alert-44729def",
+            "severity": "info"
+          },
+          "note": null
+        }
+      ],
+      "engine": {
+        "group_states": {
+          "runtime_failure": "0",
+          "state_progression": "reached",
+          "background_noise": "absent",
+          "action_outcome": "succeeded",
+          "timing": "not_resolved"
+        },
+        "contributions": {
+          "runtime_failure": {
+            "stale_selector": -0.021530118550363214,
+            "regression_crash": -4.398156016603766,
+            "regression_silent": -0.04877016436942931,
+            "regression_request": -3.738069698304708,
+            "regression_save": -3.5267606046375013,
+            "flaky": -0.025010163004167762
+          },
+          "state_progression": {
+            "stale_selector": -0.010858743334875945,
+            "regression_crash": -4.382026634673881,
+            "regression_silent": -3.713172146682981,
+            "regression_request": -3.713172146682981,
+            "regression_save": -0.030768533671636483,
+            "flaky": -0.012578782206860073
+          },
+          "background_noise": {
+            "stale_selector": -0.6931471805599453,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.6931471805599453,
+            "regression_request": -0.6931471805599453,
+            "regression_save": -0.6931471805599453,
+            "flaky": -0.6931471805599453
+          },
+          "action_outcome": {
+            "stale_selector": -0.010858743334875945,
+            "regression_crash": -0.012578782206860073,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -0.012578782206860073
+          },
+          "timing": {
+            "stale_selector": -0.010555513939516587,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -4.382026634673881
+          }
+        },
+        "missing_groups": [],
+        "posterior": {
+          "stale_selector": 0.9750173559708073,
+          "likely_regression": 0.01274686932103325,
+          "flaky": 0.012235774708159569
+        },
+        "fit": 0.8612331168322752,
+        "diagnosis_reliability_reason": null,
+        "risk_tier": "low",
+        "expected_loss": {
+          "heal": 0.10044167072964495,
+          "flag": 1.0387517025759736,
+          "escalate": 0.9872531306789669
+        },
+        "blocked": {},
+        "thresholds": {
+          "heal": 0.8333333333333334,
+          "flag": 0.8333333333333334
+        }
+      },
+      "reasoning_trace": "Evidence: runtime_failure=0 [ln P: stale_selector -0.02, regression_crash -4.40, regression_silent -0.05, regression_request -3.74, regression_save -3.53, flaky -0.03]; state_progression=reached [ln P: stale_selector -0.01, regression_crash -4.38, regression_silent -3.71, regression_request -3.71, regression_save -0.03, flaky -0.01]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.975, likely_regression 0.013, flaky 0.012 -> most probable cause: stale_selector. Mechanisms: regression_crash 0.000, regression_silent 0.006, regression_request 0.000, regression_save 0.007. Diagnosis reliability: reliable. Risk tier 'low', expected loss: heal 0.10, flag 1.04, escalate 0.99. Decision: heal.",
+      "patch": {
+        "kind": "flow_selector",
+        "diff": "--- todomvc.yaml\n+++ todomvc.yaml\n@@ -28,7 +28,7 @@\n     name: Add \"Buy milk\"\n     intent: Text input for typing a new todo, in the page header\n     action: fill\n-    selector: .new-todo\n+    selector: '.header >> [data-testid=\"text-input\"]'\n     value: Buy milk\n     press: Enter\n     container: .header\n",
+        "applied": false,
+        "note": "Suggested selector update for the flow file (never applied automatically)."
+      },
+      "ground_truth": {
+        "expected_cause": "stale_selector",
+        "benchmark_outcome": null,
+        "source": "mutant:react/add_first/rename"
+      }
+    },
+    {
+      "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:add_second",
+      "step_id": "add_second",
+      "title": "Add \"Walk dog\"",
+      "risk_tier": "low",
+      "status": "triaged",
+      "classification": "stale_selector",
+      "diagnosis_reliable": true,
+      "confidence_score": 98,
+      "action_confidence": 98,
+      "recommended_action": "heal",
+      "summary": "selector healed to .header >> [data-testid=\"text-input\"] (patch suggested, not applied)",
+      "stages": [
+        {
+          "name": "run_step",
+          "label": "Run test step and collect browser telemetry",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": 1001,
+          "llm": null,
+          "inputs": {
+            "selector": ".new-todo",
+            "url": "http://127.0.0.1:42241/todomvc-react/index.html"
+          },
+          "outputs": {
+            "original_resolved_after_wait": false,
+            "action_succeeded": true,
+            "expected_state_reached": true,
+            "uncaught_page_errors": 0,
+            "failed_requests": 0,
+            "observations": {}
+          },
+          "note": null
+        },
+        {
+          "name": "relocate",
+          "label": "Ask the LLM for a replacement selector",
+          "zone": "extraction",
+          "kind": "llm",
+          "status": "ok",
+          "duration_ms": 10,
+          "llm": {
+            "source": "recorded",
+            "model": "openai/gpt-oss-20b"
+          },
+          "inputs": {
+            "original_selector": ".new-todo",
+            "scope": ".header"
+          },
+          "outputs": {
+            "proposed_selector": "[data-testid=\"text-input\"]",
+            "match_count": 1
+          },
+          "note": null
+        },
+        {
+          "name": "engine",
+          "label": "Compute cause probabilities and minimum expected loss",
+          "zone": "engine",
+          "kind": "engine",
+          "status": "ok",
+          "duration_ms": 0,
+          "llm": null,
+          "inputs": {
+            "risk_tier": "low",
+            "group_states": {
+              "runtime_failure": "0",
+              "state_progression": "reached",
+              "background_noise": "absent",
+              "action_outcome": "succeeded",
+              "timing": "not_resolved"
+            }
+          },
+          "outputs": {
+            "classification": "stale_selector",
+            "confidence_score": 98,
+            "recommended_action": "heal",
+            "expected_loss": {
+              "heal": 0.10044167072964495,
+              "flag": 1.0387517025759736,
+              "escalate": 0.9872531306789669
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "store",
+          "label": "Record run and step decision in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "run_id": "44729def-93a9-4cff-8acf-3a5ed5e559b2",
+            "step_id": "add_second"
+          },
+          "note": null
+        },
+        {
+          "name": "suggest_patch",
+          "label": "Suggest selector patch (never applied automatically)",
+          "zone": "remediation",
+          "kind": "policy",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "action": "heal",
+            "suggested_selector": ".header >> [data-testid=\"text-input\"]",
+            "applied": false
+          },
+          "note": null
+        },
+        {
+          "name": "alert",
+          "label": "Prepare Slack alert and PR/check preview",
+          "zone": "remediation",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "alert_id": "alert-44729def",
+            "severity": "info"
+          },
+          "note": null
+        }
+      ],
+      "engine": {
+        "group_states": {
+          "runtime_failure": "0",
+          "state_progression": "reached",
+          "background_noise": "absent",
+          "action_outcome": "succeeded",
+          "timing": "not_resolved"
+        },
+        "contributions": {
+          "runtime_failure": {
+            "stale_selector": -0.021530118550363214,
+            "regression_crash": -4.398156016603766,
+            "regression_silent": -0.04877016436942931,
+            "regression_request": -3.738069698304708,
+            "regression_save": -3.5267606046375013,
+            "flaky": -0.025010163004167762
+          },
+          "state_progression": {
+            "stale_selector": -0.010858743334875945,
+            "regression_crash": -4.382026634673881,
+            "regression_silent": -3.713172146682981,
+            "regression_request": -3.713172146682981,
+            "regression_save": -0.030768533671636483,
+            "flaky": -0.012578782206860073
+          },
+          "background_noise": {
+            "stale_selector": -0.6931471805599453,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.6931471805599453,
+            "regression_request": -0.6931471805599453,
+            "regression_save": -0.6931471805599453,
+            "flaky": -0.6931471805599453
+          },
+          "action_outcome": {
+            "stale_selector": -0.010858743334875945,
+            "regression_crash": -0.012578782206860073,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -0.012578782206860073
+          },
+          "timing": {
+            "stale_selector": -0.010555513939516587,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -4.382026634673881
+          }
+        },
+        "missing_groups": [],
+        "posterior": {
+          "stale_selector": 0.9750173559708073,
+          "likely_regression": 0.01274686932103325,
+          "flaky": 0.012235774708159569
+        },
+        "fit": 0.8612331168322752,
+        "diagnosis_reliability_reason": null,
+        "risk_tier": "low",
+        "expected_loss": {
+          "heal": 0.10044167072964495,
+          "flag": 1.0387517025759736,
+          "escalate": 0.9872531306789669
+        },
+        "blocked": {},
+        "thresholds": {
+          "heal": 0.8333333333333334,
+          "flag": 0.8333333333333334
+        }
+      },
+      "reasoning_trace": "Evidence: runtime_failure=0 [ln P: stale_selector -0.02, regression_crash -4.40, regression_silent -0.05, regression_request -3.74, regression_save -3.53, flaky -0.03]; state_progression=reached [ln P: stale_selector -0.01, regression_crash -4.38, regression_silent -3.71, regression_request -3.71, regression_save -0.03, flaky -0.01]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.975, likely_regression 0.013, flaky 0.012 -> most probable cause: stale_selector. Mechanisms: regression_crash 0.000, regression_silent 0.006, regression_request 0.000, regression_save 0.007. Diagnosis reliability: reliable. Risk tier 'low', expected loss: heal 0.10, flag 1.04, escalate 0.99. Decision: heal.",
+      "patch": {
+        "kind": "flow_selector",
+        "diff": "--- todomvc.yaml\n+++ todomvc.yaml\n@@ -40,7 +40,7 @@\n     name: Add \"Walk dog\"\n     intent: Text input for typing a new todo, in the page header\n     action: fill\n-    selector: .new-todo\n+    selector: '.header >> [data-testid=\"text-input\"]'\n     value: Walk dog\n     press: Enter\n     container: .header\n",
+        "applied": false,
+        "note": "Suggested selector update for the flow file (never applied automatically)."
+      },
+      "ground_truth": null
+    },
+    {
+      "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:add_third",
+      "step_id": "add_third",
+      "title": "Add \"Pay rent\"",
+      "risk_tier": "low",
+      "status": "triaged",
+      "classification": "stale_selector",
+      "diagnosis_reliable": true,
+      "confidence_score": 98,
+      "action_confidence": 98,
+      "recommended_action": "heal",
+      "summary": "selector healed to .header >> [data-testid=\"text-input\"] (patch suggested, not applied)",
+      "stages": [
+        {
+          "name": "run_step",
+          "label": "Run test step and collect browser telemetry",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": 1001,
+          "llm": null,
+          "inputs": {
+            "selector": ".new-todo",
+            "url": "http://127.0.0.1:42241/todomvc-react/index.html"
+          },
+          "outputs": {
+            "original_resolved_after_wait": false,
+            "action_succeeded": true,
+            "expected_state_reached": true,
+            "uncaught_page_errors": 0,
+            "failed_requests": 0,
+            "observations": {}
+          },
+          "note": null
+        },
+        {
+          "name": "relocate",
+          "label": "Ask the LLM for a replacement selector",
+          "zone": "extraction",
+          "kind": "llm",
+          "status": "ok",
+          "duration_ms": 12,
+          "llm": {
+            "source": "recorded",
+            "model": "openai/gpt-oss-20b"
+          },
+          "inputs": {
+            "original_selector": ".new-todo",
+            "scope": ".header"
+          },
+          "outputs": {
+            "proposed_selector": "[data-testid=\"text-input\"]",
+            "match_count": 1
+          },
+          "note": null
+        },
+        {
+          "name": "engine",
+          "label": "Compute cause probabilities and minimum expected loss",
+          "zone": "engine",
+          "kind": "engine",
+          "status": "ok",
+          "duration_ms": 0,
+          "llm": null,
+          "inputs": {
+            "risk_tier": "low",
+            "group_states": {
+              "runtime_failure": "0",
+              "state_progression": "reached",
+              "background_noise": "absent",
+              "action_outcome": "succeeded",
+              "timing": "not_resolved"
+            }
+          },
+          "outputs": {
+            "classification": "stale_selector",
+            "confidence_score": 98,
+            "recommended_action": "heal",
+            "expected_loss": {
+              "heal": 0.10044167072964495,
+              "flag": 1.0387517025759736,
+              "escalate": 0.9872531306789669
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "store",
+          "label": "Record run and step decision in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "run_id": "44729def-93a9-4cff-8acf-3a5ed5e559b2",
+            "step_id": "add_third"
+          },
+          "note": null
+        },
+        {
+          "name": "suggest_patch",
+          "label": "Suggest selector patch (never applied automatically)",
+          "zone": "remediation",
+          "kind": "policy",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "action": "heal",
+            "suggested_selector": ".header >> [data-testid=\"text-input\"]",
+            "applied": false
+          },
+          "note": null
+        },
+        {
+          "name": "alert",
+          "label": "Prepare Slack alert and PR/check preview",
+          "zone": "remediation",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "alert_id": "alert-44729def",
+            "severity": "info"
+          },
+          "note": null
+        }
+      ],
+      "engine": {
+        "group_states": {
+          "runtime_failure": "0",
+          "state_progression": "reached",
+          "background_noise": "absent",
+          "action_outcome": "succeeded",
+          "timing": "not_resolved"
+        },
+        "contributions": {
+          "runtime_failure": {
+            "stale_selector": -0.021530118550363214,
+            "regression_crash": -4.398156016603766,
+            "regression_silent": -0.04877016436942931,
+            "regression_request": -3.738069698304708,
+            "regression_save": -3.5267606046375013,
+            "flaky": -0.025010163004167762
+          },
+          "state_progression": {
+            "stale_selector": -0.010858743334875945,
+            "regression_crash": -4.382026634673881,
+            "regression_silent": -3.713172146682981,
+            "regression_request": -3.713172146682981,
+            "regression_save": -0.030768533671636483,
+            "flaky": -0.012578782206860073
+          },
+          "background_noise": {
+            "stale_selector": -0.6931471805599453,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.6931471805599453,
+            "regression_request": -0.6931471805599453,
+            "regression_save": -0.6931471805599453,
+            "flaky": -0.6931471805599453
+          },
+          "action_outcome": {
+            "stale_selector": -0.010858743334875945,
+            "regression_crash": -0.012578782206860073,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -0.012578782206860073
+          },
+          "timing": {
+            "stale_selector": -0.010555513939516587,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -4.382026634673881
+          }
+        },
+        "missing_groups": [],
+        "posterior": {
+          "stale_selector": 0.9750173559708073,
+          "likely_regression": 0.01274686932103325,
+          "flaky": 0.012235774708159569
+        },
+        "fit": 0.8612331168322752,
+        "diagnosis_reliability_reason": null,
+        "risk_tier": "low",
+        "expected_loss": {
+          "heal": 0.10044167072964495,
+          "flag": 1.0387517025759736,
+          "escalate": 0.9872531306789669
+        },
+        "blocked": {},
+        "thresholds": {
+          "heal": 0.8333333333333334,
+          "flag": 0.8333333333333334
+        }
+      },
+      "reasoning_trace": "Evidence: runtime_failure=0 [ln P: stale_selector -0.02, regression_crash -4.40, regression_silent -0.05, regression_request -3.74, regression_save -3.53, flaky -0.03]; state_progression=reached [ln P: stale_selector -0.01, regression_crash -4.38, regression_silent -3.71, regression_request -3.71, regression_save -0.03, flaky -0.01]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.975, likely_regression 0.013, flaky 0.012 -> most probable cause: stale_selector. Mechanisms: regression_crash 0.000, regression_silent 0.006, regression_request 0.000, regression_save 0.007. Diagnosis reliability: reliable. Risk tier 'low', expected loss: heal 0.10, flag 1.04, escalate 0.99. Decision: heal.",
+      "patch": {
+        "kind": "flow_selector",
+        "diff": "--- todomvc.yaml\n+++ todomvc.yaml\n@@ -51,7 +51,7 @@\n     name: Add \"Pay rent\"\n     intent: Text input for typing a new todo, in the page header\n     action: fill\n-    selector: .new-todo\n+    selector: '.header >> [data-testid=\"text-input\"]'\n     value: Pay rent\n     press: Enter\n     container: .header\n",
+        "applied": false,
+        "note": "Suggested selector update for the flow file (never applied automatically)."
+      },
+      "ground_truth": null
+    },
+    {
+      "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:complete_first",
+      "step_id": "complete_first",
+      "title": "Mark \"Buy milk\" as done",
+      "risk_tier": "medium",
+      "status": "passed",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "pass",
+      "summary": "original selector worked and the expected result appeared",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:delete_second",
+      "step_id": "delete_second",
+      "title": "Delete \"Walk dog\"",
+      "risk_tier": "high",
+      "status": "passed",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "pass",
+      "summary": "original selector worked and the expected result appeared",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:clear_completed",
+      "step_id": "clear_completed",
+      "title": "Clear completed todos",
+      "risk_tier": "high",
+      "status": "passed",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "pass",
+      "summary": "original selector worked and the expected result appeared",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:complete_all",
+      "step_id": "complete_all",
+      "title": "Mark all todos as done",
+      "risk_tier": "medium",
+      "status": "passed",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "pass",
+      "summary": "original selector worked and the expected result appeared",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    }
+  ],
+  "alert": {
+    "id": "alert-44729def",
+    "severity": "info",
+    "sent": []
+  }
+}

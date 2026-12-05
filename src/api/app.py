@@ -1,16 +1,24 @@
 """Run: .venv/bin/python -m uvicorn src.api.app:app --port 8000"""
 
+import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from archive.poc.legacy_routes import router as legacy_router
 from src.api.ci_routes import router as ci_router
+from src.api.healer_routes import router as healer_router
+from src.api.qa_routes import get_engine
 from src.api.qa_routes import router as qa_router
+from src.api.runs_routes import router as runs_router
+from src.api.schemas import CacheEntries, Health
 from src.api.verify_routes import router as verify_router
+from src.ci.github import _github_token
 from src.ci.webhooks import router as ci_webhook_router
+from src.llm_cache import cache_entries, llm_mode
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -31,13 +39,52 @@ app.add_middleware(
 )
 app.mount("/tests/dummy", StaticFiles(directory=str(REPO_ROOT / "tests" / "dummy")), name="dummy")
 app.mount("/apps", StaticFiles(directory=str(REPO_ROOT / "tests" / "apps")), name="apps")
+app.include_router(runs_router)
 app.include_router(qa_router)
+app.include_router(healer_router)
 app.include_router(ci_webhook_router)
 app.include_router(ci_router)
 app.include_router(verify_router)
 app.include_router(legacy_router)  # scripted proposal demo; routes stay under /api/legacy/*
 
 
+def _chromium_installed() -> bool:
+    candidates = [
+        Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"])
+        if os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
+        else None,
+        Path.home() / ".cache" / "ms-playwright",
+        Path(os.environ.get("LOCALAPPDATA", "")) / "ms-playwright"
+        if os.environ.get("LOCALAPPDATA")
+        else None,
+    ]
+    for root in candidates:
+        if root and root.is_dir() and any(root.glob("chromium-*")):
+            return True
+    return False
+
+
 @app.get("/health")
-def health_check():
-    return {"status": "ok", "service": "triagecore-api"}
+def health_check() -> dict:
+    load_dotenv()
+    try:
+        get_engine()
+        engine_ok = True
+    except Exception:  # noqa: BLE001
+        engine_ok = False
+    try:
+        mode = llm_mode()
+    except ValueError:
+        mode = "live"
+        engine_ok = False
+    counts = cache_entries()
+    return Health(
+        ok=engine_ok,
+        llm_mode=mode,
+        groq_key=bool(os.environ.get("GROQ_API_KEY")),
+        github_token=bool(_github_token()),
+        slack_configured=bool(os.environ.get("TRIAGECORE_SLACK_WEBHOOK_URL")),
+        webhook_secret=bool(os.environ.get("GITHUB_WEBHOOK_SECRET")),
+        chromium=_chromium_installed(),
+        cache_entries=CacheEntries(**counts),
+    ).model_dump()

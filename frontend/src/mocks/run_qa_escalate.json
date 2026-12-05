@@ -1,0 +1,359 @@
+{
+  "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6",
+  "created_at": "2026-12-05T18:45:53.926031+00:00",
+  "source": "qa",
+  "trigger": "ui",
+  "title": "TodoMVC core journey on react",
+  "status": "done",
+  "outcome": "needs_human",
+  "duration_ms": 6919,
+  "subject": {
+    "app": "react",
+    "flow_id": "todomvc",
+    "url": "http://127.0.0.1:41303/todomvc-react/index.html",
+    "repo": null,
+    "run_url": null,
+    "branch": null,
+    "head_sha": null,
+    "workflow": null,
+    "spec_name": null
+  },
+  "demo": {
+    "mutant": {
+      "app": "react",
+      "step": "add_first",
+      "operator": "rename_throw",
+      "label": "Selector renamed + handler throws error",
+      "expected_cause": "likely_regression"
+    },
+    "healer_run_id": null
+  },
+  "decisions": [
+    {
+      "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:add_first",
+      "step_id": "add_first",
+      "title": "Add \"Buy milk\"",
+      "risk_tier": "low",
+      "status": "triaged",
+      "classification": "likely_regression",
+      "diagnosis_reliable": true,
+      "confidence_score": 100,
+      "action_confidence": 0,
+      "recommended_action": "escalate",
+      "summary": "healing blocked: expected state was not reached; most likely cause likely_regression",
+      "stages": [
+        {
+          "name": "run_step",
+          "label": "Run test step and collect browser telemetry",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": 1001,
+          "llm": null,
+          "inputs": {
+            "selector": ".new-todo",
+            "url": "http://127.0.0.1:41303/todomvc-react/index.html"
+          },
+          "outputs": {
+            "original_resolved_after_wait": false,
+            "action_succeeded": true,
+            "expected_state_reached": false,
+            "uncaught_page_errors": 1,
+            "failed_requests": 0,
+            "observations": {
+              "page_errors": [
+                "Cannot read properties of undefined (reading 'completed')"
+              ]
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "relocate",
+          "label": "Ask the LLM for a replacement selector",
+          "zone": "extraction",
+          "kind": "llm",
+          "status": "ok",
+          "duration_ms": 15,
+          "llm": {
+            "source": "recorded",
+            "model": "openai/gpt-oss-20b"
+          },
+          "inputs": {
+            "original_selector": ".new-todo",
+            "scope": ".header"
+          },
+          "outputs": {
+            "proposed_selector": "[data-testid=\"text-input\"]",
+            "match_count": 1
+          },
+          "note": null
+        },
+        {
+          "name": "engine",
+          "label": "Compute cause probabilities and minimum expected loss",
+          "zone": "engine",
+          "kind": "engine",
+          "status": "ok",
+          "duration_ms": 0,
+          "llm": null,
+          "inputs": {
+            "risk_tier": "low",
+            "group_states": {
+              "runtime_failure": "1",
+              "state_progression": "not_reached",
+              "background_noise": "absent",
+              "action_outcome": "succeeded",
+              "timing": "not_resolved"
+            }
+          },
+          "outputs": {
+            "classification": "likely_regression",
+            "confidence_score": 100,
+            "recommended_action": "escalate",
+            "expected_loss": {
+              "flag": 4.998700866315875,
+              "escalate": 0.00032343633400019314
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "store",
+          "label": "Record run and step decision in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "run_id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6",
+            "step_id": "add_first"
+          },
+          "note": null
+        },
+        {
+          "name": "escalate",
+          "label": "Escalate to a human reviewer",
+          "zone": "remediation",
+          "kind": "policy",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "action": "escalate",
+            "reason": "healing blocked: expected state was not reached; most likely cause likely_regression"
+          },
+          "note": null
+        },
+        {
+          "name": "alert",
+          "label": "Prepare Slack alert and PR/check preview",
+          "zone": "remediation",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "alert_id": "alert-3bac6043",
+            "severity": "action_needed"
+          },
+          "note": null
+        }
+      ],
+      "engine": {
+        "group_states": {
+          "runtime_failure": "1",
+          "state_progression": "not_reached",
+          "background_noise": "absent",
+          "action_outcome": "succeeded",
+          "timing": "not_resolved"
+        },
+        "contributions": {
+          "runtime_failure": {
+            "stale_selector": -4.546901277864116,
+            "regression_crash": -0.025010163004167762,
+            "regression_silent": -3.738069698304708,
+            "regression_request": -0.04877016436942931,
+            "regression_save": -0.060599622128929595,
+            "flaky": -4.398156016603766
+          },
+          "state_progression": {
+            "stale_selector": -4.528209144851963,
+            "regression_crash": -0.012578782206860073,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -3.4966075664668135,
+            "flaky": -4.382026634673881
+          },
+          "background_noise": {
+            "stale_selector": -0.6931471805599453,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.6931471805599453,
+            "regression_request": -0.6931471805599453,
+            "regression_save": -0.6931471805599453,
+            "flaky": -0.6931471805599453
+          },
+          "action_outcome": {
+            "stale_selector": -0.010858743334875945,
+            "regression_crash": -0.012578782206860073,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -0.012578782206860073
+          },
+          "timing": {
+            "stale_selector": -0.010555513939516587,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.02470261264037181,
+            "regression_request": -0.02470261264037181,
+            "regression_save": -0.030768533671636483,
+            "flaky": -4.382026634673881
+          }
+        },
+        "missing_groups": [],
+        "posterior": {
+          "stale_selector": 0.00031804798587744046,
+          "likely_regression": 0.9996765636659997,
+          "flaky": 5.388348122752685e-06
+        },
+        "fit": 0.8494170090085165,
+        "diagnosis_reliability_reason": null,
+        "risk_tier": "low",
+        "expected_loss": {
+          "flag": 4.998700866315875,
+          "escalate": 0.00032343633400019314
+        },
+        "blocked": {
+          "heal": "expected state was not reached"
+        },
+        "thresholds": {
+          "flag": 0.8333333333333334
+        }
+      },
+      "reasoning_trace": "Evidence: runtime_failure=1 [ln P: stale_selector -4.55, regression_crash -0.03, regression_silent -3.74, regression_request -0.05, regression_save -0.06, flaky -4.40]; state_progression=not_reached [ln P: stale_selector -4.53, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -3.50, flaky -4.38]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.000, likely_regression 1.000, flaky 0.000 -> most probable cause: likely_regression. Mechanisms: regression_crash 0.337, regression_silent 0.016, regression_request 0.628, regression_save 0.019. Diagnosis reliability: reliable. Blocked: heal (expected state was not reached). Risk tier 'low', expected loss: flag 5.00, escalate 0.00. Decision: escalate to a human.",
+      "patch": null,
+      "ground_truth": {
+        "expected_cause": "likely_regression",
+        "benchmark_outcome": null,
+        "source": "mutant:react/add_first/rename_throw"
+      }
+    },
+    {
+      "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:add_second",
+      "step_id": "add_second",
+      "title": "Add \"Walk dog\"",
+      "risk_tier": "medium",
+      "status": "not_run",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "escalate",
+      "summary": "not run (earlier step escalated)",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:add_third",
+      "step_id": "add_third",
+      "title": "Add \"Pay rent\"",
+      "risk_tier": "medium",
+      "status": "not_run",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "escalate",
+      "summary": "not run (earlier step escalated)",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:complete_first",
+      "step_id": "complete_first",
+      "title": "Mark \"Buy milk\" as done",
+      "risk_tier": "medium",
+      "status": "not_run",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "escalate",
+      "summary": "not run (earlier step escalated)",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:delete_second",
+      "step_id": "delete_second",
+      "title": "Delete \"Walk dog\"",
+      "risk_tier": "medium",
+      "status": "not_run",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "escalate",
+      "summary": "not run (earlier step escalated)",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:clear_completed",
+      "step_id": "clear_completed",
+      "title": "Clear completed todos",
+      "risk_tier": "medium",
+      "status": "not_run",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "escalate",
+      "summary": "not run (earlier step escalated)",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    },
+    {
+      "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:complete_all",
+      "step_id": "complete_all",
+      "title": "Mark all todos as done",
+      "risk_tier": "medium",
+      "status": "not_run",
+      "classification": null,
+      "diagnosis_reliable": null,
+      "confidence_score": null,
+      "action_confidence": null,
+      "recommended_action": "escalate",
+      "summary": "not run (earlier step escalated)",
+      "stages": [],
+      "engine": null,
+      "reasoning_trace": null,
+      "patch": null,
+      "ground_truth": null
+    }
+  ],
+  "alert": {
+    "id": "alert-3bac6043",
+    "severity": "action_needed",
+    "sent": []
+  }
+}

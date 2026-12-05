@@ -10,7 +10,9 @@ def test_cases_withhold_historical_label_and_form_safe_source_link():
         f"https://github.com/{historical['repo']}/actions/runs/{historical['run_id']}"
     )
     fixture = next(item for item in items if item["source_type"] == "fixture")
-    assert "label" in fixture
+    assert "label" not in fixture
+    assert fixture["label_hidden"] is True
+    assert historical["label_hidden"] is True
 
 
 def test_cases_omit_source_link_for_unsafe_metadata(monkeypatch):

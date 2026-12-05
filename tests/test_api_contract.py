@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+from fastapi.testclient import TestClient
+
 from src.agents.ci_pipeline import run_case
 from src.api.adapters import (
     attach_alert,
@@ -11,7 +14,8 @@ from src.api.adapters import (
     qa_result_to_run,
     verify_result_to_run,
 )
-from src.api.schemas import Alert, HealerRun, Mutant, Run
+from src.api.app import app
+from src.api.schemas import Alert, HealerRun, Health, Mutant, Run
 from src.ci.facts import CILogFacts, FixedFactExtractor
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
@@ -298,3 +302,116 @@ def test_sqlite_store_runs_and_alerts_roundtrip(tmp_path: Path) -> None:
     fetched_alert = store.get_alert(qa_alert.id)
     assert fetched_alert is not None
     Alert.model_validate(fetched_alert)
+
+
+# ---------------------------------------------------------------- S5 HTTP endpoint contract tests
+
+def test_health_mutants_healer_runs_and_ci_cases_endpoints(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TRIAGECORE_DB_PATH", str(tmp_path / "api.sqlite3"))
+    monkeypatch.setenv("TRIAGECORE_LLM_MODE", "replay")
+    client = TestClient(app)
+
+    # Endpoint 14: GET /health
+    r_health = client.get("/health")
+    assert r_health.status_code == 200
+    health = Health.model_validate(r_health.json())
+    assert health.ok is True
+    assert health.llm_mode == "replay"
+    assert health.cache_entries.relocation >= 60
+    assert health.cache_entries.ci_facts >= 200
+
+    # Endpoint 3: GET /api/qa/mutants?app=react
+    r_mutants = client.get("/api/qa/mutants", params={"app": "react"})
+    assert r_mutants.status_code == 200
+    mutants = [Mutant.model_validate(m) for m in r_mutants.json()]
+    assert len(mutants) > 0
+    assert all(m.app == "react" for m in mutants)
+
+    # Endpoint 5: GET /api/healer/runs?app=react&outcome=masked
+    r_healer = client.get("/api/healer/runs", params={"app": "react", "outcome": "masked"})
+    assert r_healer.status_code == 200
+    hruns = [HealerRun.model_validate(h) for h in r_healer.json()]
+    assert len(hruns) > 0
+    assert all(h.app == "react" and h.benchmark_outcome == "masked" for h in hruns)
+
+    # Endpoint 7: GET /api/ci/cases (labels hidden)
+    r_cases = client.get("/api/ci/cases")
+    assert r_cases.status_code == 200
+    ci_cases = r_cases.json()
+    assert len(ci_cases) > 50
+    assert all("label" not in c and c["label_hidden"] is True for c in ci_cases)
+
+    # Endpoint 8: POST /api/ci/run -> Run (recorded cache, 0 network calls)
+    corpus_case = next(c for c in ci_cases if c["source_type"] == "historical_github_actions")
+    r_ci = client.post("/api/ci/run", json={"case_id": corpus_case["id"]})
+    assert r_ci.status_code == 200
+    ci_run = Run.model_validate(r_ci.json())
+    assert ci_run.source == "ci"
+    assert len(ci_run.decisions) == 1
+    ext_stage = next(s for s in ci_run.decisions[0].stages if s.name == "extract_facts")
+    assert ext_stage.llm is not None and ext_stage.llm.source == "recorded"
+
+    # Endpoint 1 & 2: GET /api/runs and GET /api/runs/{id}
+    r_list = client.get("/api/runs", params={"source": "ci", "limit": 10})
+    assert r_list.status_code == 200
+    listed = [Run.model_validate(x) for x in r_list.json()]
+    assert any(x.id == ci_run.id for x in listed)
+    assert listed[0].decisions[0].stages == []
+
+    r_detail = client.get(f"/api/runs/{ci_run.id}")
+    assert r_detail.status_code == 200
+    detail = Run.model_validate(r_detail.json())
+    assert len(detail.decisions[0].stages) > 0
+
+    # Error codes: 404 unknown ids, 400 invalid source
+    assert client.get("/api/runs/does-not-exist").status_code == 404
+    assert client.get("/api/runs", params={"source": "bogus"}).status_code == 400
+    assert client.post("/api/ci/run", json={"case_id": "missing"}).status_code == 404
+    assert client.post("/api/verify/run", json={"healer_run_id": "missing"}).status_code == 404
+
+
+def test_qa_run_and_verify_run_endpoints_contract(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TRIAGECORE_DB_PATH", str(tmp_path / "api2.sqlite3"))
+    monkeypatch.setenv("TRIAGECORE_LLM_MODE", "replay")
+    client = TestClient(app)
+
+    # Endpoint 4: POST /api/qa/run (real Playwright + recorded Groq relocation)
+    r_qa = client.post(
+        "/api/qa/run",
+        json={"app": "react", "flow_id": "todomvc", "mutant": {"step": "add_first", "operator": "rename"}},
+    )
+    assert r_qa.status_code == 200
+    qa_run = Run.model_validate(r_qa.json())
+    assert qa_run.source == "qa"
+    assert qa_run.demo.mutant is not None and qa_run.demo.mutant.operator == "rename"
+    assert qa_run.decisions[0].recommended_action == "heal"
+    assert qa_run.decisions[0].patch is not None and qa_run.decisions[0].patch.applied is False
+
+    # Bad input returns 400/404, never 500
+    assert client.post("/api/qa/run", json={"app": "no-such-app"}).status_code == 404
+    assert client.post(
+        "/api/qa/run",
+        json={"app": "react", "mutant": {"step": "add_first", "operator": "not_an_op"}},
+    ).status_code == 400
+
+    # Endpoint 6: POST /api/verify/run (mock run_and_verify to keep unit contract test fast & OS-independent)
+    from src.api import verify_routes
+
+    monkeypatch.setattr(verify_routes, "run_and_verify", lambda *a, **kw: _sample_verify_result())
+    masked_id = client.get("/api/healer/runs", params={"app": "react", "outcome": "masked"}).json()[0]["id"]
+    r_verify = client.post("/api/verify/run", json={"healer_run_id": masked_id, "risk_tier": "medium"})
+    assert r_verify.status_code == 200
+    v_run = Run.model_validate(r_verify.json())
+    assert v_run.source == "fix_gate"
+    assert v_run.demo.healer_run_id == masked_id
+    assert v_run.decisions[0].recommended_action == "reject"
+    assert v_run.decisions[0].ground_truth is not None
+    assert v_run.decisions[0].ground_truth.benchmark_outcome == "masked"
+
+    # Both QA and Verify runs appear in inbox (Endpoint 1)
+    inbox = client.get("/api/runs", params={"limit": 10}).json()
+    assert {r["id"] for r in inbox} >= {qa_run.id, v_run.id}
