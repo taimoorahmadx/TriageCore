@@ -14,7 +14,17 @@ When a browser test or a CI run fails, TriageCore diagnoses why and decides whet
 handle automatically (heal / flag / rerun / auto-fix) or must go to a human (escalate), trading a
 bug reaching production against a developer's wasted minutes. It suggests, never applies.
 
-## Now (2026-12-02, branch `feature/mvp`)
+## Now (2026-12-05): final 12-hour push
+
+**Work from `docs/contracts/api_ui.md`** (frozen v1).
+- **What it holds:** the UI/API contract, task lists, checkpoints C1–C5 and the cut list.
+- **Who does what:**
+  - Abdul: new frontend (`feature/ui`), demo, slides.
+  - Shazil: backend tasks S1–S13 (`feature/backend`).
+- **Deadline:** report and slides due Wednesday 23:59.
+- **Status:** B5–B7, C3–C5, E1–E2 done. E5 (writing the CI tables) is task S1.
+
+## Earlier state (2026-12-02, branch `feature/mvp`)
 
 **Git:** branch `feature/mvp`; push works over SSH with the owner's key (`git remote set-url
 --push` already set). 2026-12-02 work (ANSI fix, CI extraction, relabel pre-fill) is NOT yet
