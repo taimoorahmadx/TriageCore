@@ -35,12 +35,13 @@ from src.agents.ci_pipeline import CI_CORPUS_DIR, collect_ci_evidence, load_case
 from src.ci.facts import CILogFacts, GroqFactExtractor, build_prompt
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
-from src.core.weights import DomainSpec, GroupSpec, Weights
+from src.core.weights import DEFAULT_WEIGHTS_PATH, DomainSpec, GroupSpec, Weights
 from src.eval.qa_benchmark import read_jsonl
 from src.eval.stats import wilson_interval
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "results" / "ci_benchmark"
+HAND_WEIGHTS_PATH = REPO_ROOT / "src" / "eval" / "baselines" / "hand_weights_2026-11-16.yaml"
 FOLDS = 5
 FITTED_GROUPS = ("failure_kind", "dependency_change", "code_link")
 CAUSES = ("flaky", "dependency", "bug", "infra")
@@ -172,7 +173,8 @@ def _fold_of(repo: str) -> int:
 
 def evaluate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     base_engine = ConfidenceEngine()
-    base = base_engine.weights.domain("ci")
+    hand_engine = ConfidenceEngine(weights_path=HAND_WEIGHTS_PATH)
+    base = hand_engine.weights.domain("ci")
     scored = [r for r in rows if r["status"] == "ok" and not r.get("awaiting_relabel")]
     for row in scored:
         row["decisions"] = {}
@@ -181,7 +183,7 @@ def evaluate(rows: list[dict[str, Any]]) -> dict[str, Any]:
         row["decisions"]["rerun_all"] = ("rerun", None)
         row["decisions"]["keyword_rule"] = (keyword_rule(row.get("log_excerpt") or ""), None)
         row["decisions"]["llm_kind_only"] = (CAUSE_TO_ACTION.get(llm_cause, "escalate"), llm_cause)
-        row["decisions"]["hand_tables"] = _decide(base_engine, row)
+        row["decisions"]["hand_tables"] = _decide(hand_engine, row)
     for fold in range(FOLDS):
         train = [r for r in scored if _fold_of(r["repo"]) != fold]
         test = [r for r in scored if _fold_of(r["repo"]) == fold]
@@ -263,6 +265,57 @@ def print_report(report: dict[str, Any]) -> None:
     print(f"\nlimitation: {report['limitation']}")
 
 
+def _rounded(probs: dict[str, float]) -> dict[str, float]:
+    keys = list(probs)
+    out = {k: round(probs[k], 4) for k in keys}
+    out[keys[-1]] = round(1 - sum(out[k] for k in keys[:-1]), 4)
+    return out
+
+
+def render_section(spec: DomainSpec, rows: list[dict[str, Any]]) -> str:
+    def flow(mapping: dict[str, Any]) -> str:
+        return "{" + ", ".join(f"{k}: {v}" for k, v in mapping.items()) + "}"
+
+    counts = Counter(r["label"] for r in rows)
+    out = [
+        "ci:",
+        "  # FITTED, preliminary: repo-grouped CV only, no independent test set",
+        f"  # Fitted by src/eval/ci_benchmark.py on {len(rows)} scored corpus cases (add-one smoothing,",
+        "  # uniform priors, log_coverage uninformative). See results/ci_benchmark/report.json.",
+        "  # Regenerate:  python -m src.eval.ci_benchmark evaluate --write-weights",
+        f"  # Cases per label: {flow(dict(sorted(counts.items())))}",
+        "  # Shazil approved the single `default` tier loss policy on 2026-10-27.",
+        "  enabled: true",
+        "  hypotheses: [" + ", ".join(spec.causes) + "]",
+        "  # Uniform priors: the corpus mix is not a real-world base rate.",
+        "  priors: " + flow(_rounded(spec.priors)),
+        "  groups:",
+    ]
+    width = max(len(h) for h in spec.hypotheses) + 1
+    for name, g in spec.groups.items():
+        out.append(f"    {name}:")
+        out.append("      states: [" + ", ".join(g.states) + "]")
+        out.append("      likelihoods:")
+        if name == "log_coverage":
+            out.append("        # Equal likelihoods make coverage non-discriminating; truncation does not imply a cause.")
+        for h in spec.hypotheses:
+            out.append(f"        {(h + ':').ljust(width)} {flow(_rounded(g.likelihoods[h]))}")
+    out += [
+        "  actions:",
+        "    rerun: [flaky, infra]   # a transient infra failure is fixed by a rerun",
+        "    auto-fix: [dependency]",
+        "",
+    ]
+    return "\n".join(out)
+
+
+def write_section(text: str, weights_path: Path = DEFAULT_WEIGHTS_PATH) -> None:
+    current = weights_path.read_text(encoding="utf-8")
+    start = current.index("\nci:\n") + 1
+    end = current.index("\nfix_gate:\n") + 1
+    weights_path.write_text(current[:start] + text + "\n" + current[end:], encoding="utf-8")
+
+
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows), encoding="utf-8")
@@ -274,14 +327,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=OUT_DIR)
     parser.add_argument("--cached-only", action="store_true",
                         help="extract: use saved LLM results only; uncached cases are reported as not extracted")
+    parser.add_argument("--write-weights", action="store_true",
+                        help="evaluate: write fitted CI tables into src/core/weights.yaml")
     args = parser.parse_args(argv)
     if args.command == "extract":
         _write_jsonl(args.out / "evidence.jsonl", extract(args.out, args.cached_only))
         return 0
     rows = read_jsonl(args.out / "evidence.jsonl")
     report = evaluate(rows)
-    (args.out / "report.json").write_text(json.dumps(report, indent=1, default=str))
+    (args.out / "report.json").write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
     print_report(report)
+    if args.write_weights:
+        scored = [r for r in rows if r["status"] == "ok" and not r.get("awaiting_relabel")]
+        if not scored:
+            print("refusing to write weights: no scored CI rows available")
+            return 1
+        hand_base = ConfidenceEngine(weights_path=HAND_WEIGHTS_PATH).weights.domain("ci")
+        spec = fit_ci_tables(scored, hand_base)
+        write_section(render_section(spec, scored))
+        ConfidenceEngine()  # written file must load and validate
+        print(f"wrote fitted ci tables to {DEFAULT_WEIGHTS_PATH}")
     return 0
 
 
