@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { NotFoundPage, PolicyPage, ResultsPage } from "@/pages/pages";
 import { Placeholder } from "@/pages/placeholder";
+import { RunsPage } from "@/pages/runs/runs-page";
 
 const crumb = (label: string | RouteHandle["crumb"]): RouteHandle => ({
   crumb: typeof label === "string" ? () => label : label,
@@ -21,7 +22,7 @@ const router = createBrowserRouter([
         path: "runs",
         handle: crumb("Runs"),
         children: [
-          { index: true, element: <Placeholder checkpoint="C2" /> },
+          { index: true, element: <RunsPage /> },
           {
             path: ":runId",
             element: <Placeholder checkpoint="C2" />,
