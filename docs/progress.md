@@ -65,8 +65,8 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
 **Work from `docs/fyp1_todo.md`** (approved 2026-12-02). Direction: keep QA/CI triage, add a
 **verifier** for automated test fixes (ADR 008) plus an independent healer masking benchmark.
 
-**State 2026-12-04 (branch `feature/mvp`, B7 Balanced Cut dev 78/78 COMPLETE; held-out 13/48 paused cleanly; merged with `4809a11`):**
-- **Done:** A1–A2, B1–B5, B7 dev (78/78 Balanced Cut), C1–C2, C4, C5 prep (`src/eval/gate_fit.py`), E1 (`results/ci_relabel_review.csv` filled).
+**State 2026-12-05 (branch `feature/mvp`, B7 Balanced Cut 126/126 COMPLETE — 78/78 dev + 48/48 held-out, $0.00 spent):**
+- **Done:** A1–A2, B1–B5, **B7 Balanced Cut (126/126 COMPLETE)**, C1–C2, C4, C5 prep (`src/eval/gate_fit.py`), E1 (`results/ci_relabel_review.csv` filled).
 - **Sandbox/MCP fixes applied (`src/eval/healer_bench.py`, `bench/healer/playwright.config.ts`):**
   (1) set `PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright` so overridden `XDG_CACHE_HOME` does not
   hide Chromium inside the sandbox; (2) drop `DISPLAY`/`WAYLAND_DISPLAY` so WSLg does not trigger
@@ -81,18 +81,23 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
   - a local proxy (`--rate-limit N`) caps requests per minute and counts them
   - a run stops on daily or credit limit messages, and before each mutant if fewer than 60 free
     requests remain today
-- **B7 Balanced Cut progress (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, $0.00 spent, 91 runs saved):**
-  - Dev (`--split dev --per-cause 40 --seed 1`, **78/78 COMPLETE** across all 8 dev apps):
-    Healer: **35/35 `correct_heal`**, **15/43 `masked`** (35%, 95% CI 22%–50%), **21/43 `fixme_or_removed`**, **7/43 `not_fixed`**.
-  - Full dev `make gate-fit` LOAO dry run (358 dev rows = 78 real + 280 oracle; no weights written yet pending C3):
-    - Real healer only: `accept_all` 15/43 hidden bugs, `locator_only_rule` 9/43, **`fitted_loao` 0/43** (95% upper 8.2%) and **26/35 genuine heals**.
-    - Combined dev: `accept_all` 46/230, `locator_only_rule` 40/230, **`fitted_loao` 2/230** (95% upper 3.1%) and **83/128 genuine heals**.
-  - Held-out (`--split test --per-cause 30 --seed 1`, **13/48 saved** across `es5`, `knockout`, `mithril`: 12/13 `correct_heal`, 1 timeout `not_fixed`; paused cleanly at user request with 35 held-out runs left to resume).
-  - Note: 1 row (`vue/complete_first/rename_noop`) flagged `isolation_breach` only because `opencode` read its own truncated `tool-output` file inside its private temp dir (zero repo files touched).
+- **B7 Balanced Cut COMPLETE (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, $0.00 spent total, 126/126 unique runs verified in `runs.jsonl` and `report.json`):**
+  - **Dev (`--split dev --per-cause 40 --seed 1`, 78/78 COMPLETE across all 8 dev apps):**
+    - Healer: **35/35 `correct_heal`**, **15/43 `masked`** (35%, 95% CI 22%–50%), **21/43 `fixme_or_removed`**, **7/43 `not_fixed`**.
+    - Full dev `make gate-fit` LOAO dry run (358 dev rows = 78 real + 280 oracle; no weights written yet pending C3):
+      - Real healer only: `accept_all` 15/43 hidden bugs, `locator_only_rule` 9/43, **`fitted_loao` 0/43** (95% upper 8.2%) and **26/35 genuine heals**.
+      - Combined dev: `accept_all` 46/230, `locator_only_rule` 40/230, **`fitted_loao` 2/230** (95% upper 3.1%) and **83/128 genuine heals**.
+  - **Held-out (`--split test --per-cause 30 --seed 1`, 48/48 COMPLETE across all 4 unseen apps: `es5` 13, `es6` 5, `knockout` 15, `mithril` 15):**
+    - Healer: **16/20 `correct_heal`**, **8/28 `masked`** (29%, 95% CI 15%–47%), **15/28 `fixme_or_removed`**, **9 `not_fixed`**.
+    - Gate comparison on held-out (`results/healer_bench/report.json`, provisional `fix_gate` weights — untouched):
+      - `accept_all`: **8/28** hidden bugs accepted (95% upper 47.1%), 16/16 genuine heals accepted.
+      - `locator_only_rule`: **1/28** hidden bugs accepted (95% upper 17.7%), 14/16 genuine heals accepted.
+      - **`triagecore` (`fix_gate`):** **0/28 hidden bugs accepted** (95% upper 12.1%) and **8/16 genuine heals accepted** (8 accept, 20 reject, 20 escalate).
+  - **Isolation check across all 126 runs:** 9 rows flagged benign path strings (URL paths `/api/todos`, `/todomvc`, `/`, or opencode reading its own truncated `tool-output` temp file; zero repo files or secrets exposed inside the unshare mount namespace).
 - An earlier invalid pilot (healer tools could not find Chromium) is kept locally as
   `runs_invalid_2026-12-03_browser_bug.jsonl`; it is not part of the results.
 
-**Current agent step:** Resume the remaining 35 held-out test runs (`--split test --per-cause 30 --seed 1`) and run E2 (`prefill_ci_labels.py apply` + `make ci-bench`, since `results/ci_relabel_review.csv` is now filled). Owner approvals pending for B6/C3 (`fix_gate` losses) before `gate_fit --write-weights`. Parallel unblocked agent work: F1 (`--mutate` demo mode), D1 (self-host 2 real apps), E3 (balanced CI test set).
+**Current agent step:** B7 Balanced Cut (126/126) is complete. Next unblocked steps: (1) E2 (`prefill_ci_labels.py apply` + `make ci-bench`, since `results/ci_relabel_review.csv` is filled), (2) owner sign-off on B6 (confirm Balanced Cut sample) and C3 (`fix_gate` loss costs) -> then run C5 (`python -m src.eval.gate_fit --write-weights`, freeze, and `make healer-report` once on held-out), (3) F1 (`--mutate` demo mode), D1 (self-host 2 real apps), E3 (balanced CI test set).
 
 ## Decisions pending (owner)
 - QA masking cost on high-risk steps: keep 100 (always ask a human) or 50 (heals those renames,

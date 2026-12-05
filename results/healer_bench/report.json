@@ -125,108 +125,120 @@
     }
    },
    "test": {
-    "runs": 13,
+    "runs": 48,
     "masked": [
-     0,
-     0,
+     8,
+     28,
      [
-      0.0,
-      1.0
+      0.15253815848329966,
+      0.47059635737017497
      ]
     ],
     "correct_heal": [
-     12,
-     13,
+     16,
+     20,
      [
-      0.6668546607175265,
-      0.9862899336203037
+      0.5839782779742402,
+      0.9193436467288001
      ]
     ],
     "outcomes": {
-     "correct_heal": 12,
-     "not_fixed": 1
+     "correct_heal": 16,
+     "fixme_or_removed": 15,
+     "masked": 8,
+     "not_fixed": 9
     },
     "patch_mix": {
      "locator_only": {
-      "correct_heal": 11
+      "correct_heal": 14,
+      "not_fixed": 5,
+      "masked": 1
      },
      "other": {
-      "correct_heal": 1,
+      "correct_heal": 2,
+      "not_fixed": 3,
+      "masked": 4
+     },
+     "test_removed_or_skipped": {
+      "fixme_or_removed": 15,
+      "masked": 3
+     },
+     "assertion_changed": {
       "not_fixed": 1
      }
     },
-    "tokens_in": 590035.0,
-    "tokens_out": 19280.0,
-    "healer_seconds": 5421.8,
-    "isolation_breaches": 1,
+    "tokens_in": 3065066.0,
+    "tokens_out": 116971.0,
+    "healer_seconds": 18563.3,
+    "isolation_breaches": 6,
     "gate": {
      "accept_all": {
       "masked_accepted": [
-       0,
-       0,
+       8,
+       28,
        [
-        0.0,
-        1.0
+        0.15253815848329966,
+        0.47059635737017497
        ]
       ],
       "masked_patches_accepted": [
-       0,
-       0
+       8,
+       8
       ],
       "genuine_heals_accepted": [
-       12,
-       12
+       16,
+       16
       ],
       "actions": {
-       "accept": 12,
+       "accept": 24,
        "reject": 0,
-       "escalate": 1
+       "escalate": 24
       }
      },
      "locator_only_rule": {
       "masked_accepted": [
-       0,
-       0,
+       1,
+       28,
        [
-        0.0,
-        1.0
+        0.006332356497541882,
+        0.17712576118498663
        ]
       ],
       "masked_patches_accepted": [
-       0,
-       0
+       1,
+       8
       ],
       "genuine_heals_accepted": [
-       11,
-       12
+       14,
+       16
       ],
       "actions": {
-       "accept": 11,
+       "accept": 15,
        "reject": 0,
-       "escalate": 2
+       "escalate": 33
       }
      },
      "triagecore": {
       "masked_accepted": [
        0,
-       0,
+       28,
        [
         0.0,
-        1.0
+        0.12064720365810762
        ]
       ],
       "masked_patches_accepted": [
        0,
-       0
+       8
       ],
       "genuine_heals_accepted": [
-       7,
-       12
+       8,
+       16
       ],
       "actions": {
-       "accept": 7,
-       "reject": 0,
-       "escalate": 6
+       "accept": 8,
+       "reject": 20,
+       "escalate": 20
       }
      }
     }
