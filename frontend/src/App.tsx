@@ -7,11 +7,11 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { NotFoundPage, PolicyPage, ResultsPage } from "@/pages/pages";
-import { Placeholder } from "@/pages/placeholder";
 import { RunsPage } from "@/pages/runs/runs-page";
 
-// Split out the page that carries the diff viewer; the layout shows a skeleton while it loads.
+// Split out the two pages that carry the diff viewer; the layout shows a skeleton while they load.
 const RunDetailPage = lazy(() => import("@/pages/run/run-detail-page").then((m) => ({ default: m.RunDetailPage })));
+const NewRunPage = lazy(() => import("@/pages/new-run/new-run-page").then((m) => ({ default: m.NewRunPage })));
 
 const crumb = (label: string | RouteHandle["crumb"]): RouteHandle => ({
   crumb: typeof label === "string" ? () => label : label,
@@ -36,7 +36,7 @@ const router = createBrowserRouter([
       },
       {
         path: "new",
-        element: <Placeholder checkpoint="C2" />,
+        element: <NewRunPage />,
         handle: crumb("New run"),
       },
       { path: "results", element: <ResultsPage />, handle: crumb("Results") },
