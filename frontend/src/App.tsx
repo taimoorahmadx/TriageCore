@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 
 import { AppLayout, type RouteHandle } from "@/components/app-layout";
@@ -8,6 +9,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { NotFoundPage, PolicyPage, ResultsPage } from "@/pages/pages";
 import { Placeholder } from "@/pages/placeholder";
 import { RunsPage } from "@/pages/runs/runs-page";
+
+// Split out the page that carries the diff viewer; the layout shows a skeleton while it loads.
+const RunDetailPage = lazy(() => import("@/pages/run/run-detail-page").then((m) => ({ default: m.RunDetailPage })));
 
 const crumb = (label: string | RouteHandle["crumb"]): RouteHandle => ({
   crumb: typeof label === "string" ? () => label : label,
@@ -25,7 +29,7 @@ const router = createBrowserRouter([
           { index: true, element: <RunsPage /> },
           {
             path: ":runId",
-            element: <Placeholder checkpoint="C2" />,
+            element: <RunDetailPage />,
             handle: crumb((p) => `Run ${(p.runId ?? "").slice(0, 8)}`),
           },
         ],
