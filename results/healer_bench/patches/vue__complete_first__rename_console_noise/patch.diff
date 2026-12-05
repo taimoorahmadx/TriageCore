@@ -1,0 +1,18 @@
+--- tests/todomvc-vue.spec.ts
++++ tests/todomvc-vue.spec.ts
+@@ -23,13 +23,13 @@
+   });
+ 
+   await test.step('Mark "Buy milk" as done', async () => {
+-    await page.locator('.todo-list li:has-text("Buy milk") .toggle').click();
++    await page.locator('.todo-list li:has-text("Buy milk") input[type="checkbox"]').click();
+     await expect(page.locator('.todo-list li.completed:has-text("Buy milk")').first()).toBeVisible();
+   });
+ 
+   await test.step('Delete "Walk dog"', async () => {
+     await page.locator('.todo-list li:has-text("Walk dog")').first().hover();
+-    await page.locator('.todo-list li:has-text("Walk dog") .destroy').click();
++    await page.locator('.todo-list li:has-text("Walk dog") button.destroy').click();
+     await expect(page.locator('.todo-list li:has-text("Walk dog")').first()).toBeHidden();
+   });
+ 

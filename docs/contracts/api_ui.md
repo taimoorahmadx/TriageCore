@@ -141,7 +141,7 @@ interface EngineDetails {           // evaluate_detailed() output, unchanged (do
   contributions: Record<string, Record<string, number>>;
   missing_groups: string[];
   posterior: Record<string, number>;
-  fit: Record<string, number>;
+  fit: number;                      // scalar geometric-mean likelihood from evaluate_detailed()
   diagnosis_reliability_reason: string | null;
   risk_tier: RiskTier;
   expected_loss: Record<string, number>;

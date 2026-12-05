@@ -21,17 +21,46 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 
-from src.agents.qa_pipeline import load_scenarios, run_scenarios
+from src.agents.flow_runner import run_flow
+from src.agents.flows import load_flow
+from src.agents.qa_pipeline import load_scenarios
+from src.api.adapters import attach_alert, qa_result_to_run
+from src.api.schemas import Mutant, QARunRequest
 from src.core.engine import ConfidenceEngine
 from src.core.weights import implied_threshold
 from src.db.store import default_store
 from src.eval.evaluate import RESULTS_DIR, evaluate
+from src.eval.mutant_server import MutantServer, find_mutant
+from src.eval.mutants import OPERATORS_BY_ID
+
+OPERATOR_LABELS = {
+    "rename": "Selector renamed (app works)",
+    "rename_console_noise": "Selector renamed + harmless console error",
+    "rename_third_party_404": "Selector renamed + third-party 404 noise",
+    "rename_noise_both": "Selector renamed + console & third-party 404 noise",
+    "rename_throw": "Selector renamed + handler throws error",
+    "rename_noop": "Selector renamed + handler silently does nothing",
+    "rename_request_fail": "Selector renamed + API request fails (500)",
+    "rename_persist_fail": "Selector renamed + UI updates but save API fails",
+    "rename_throw_noise": "Selector renamed + handler throws + noise",
+    "rename_noop_noise": "Selector renamed + silent noop + noise",
+    "rename_persist_fail_noise": "Selector renamed + save API fails + noise",
+    "slow_short": "Element appears 1.6s late (flaky)",
+    "slow_long": "Element appears 3.0s late (flaky)",
+    "slow_throw": "Element appears 1.6s late + handler throws",
+}
+
+
+def mutant_label(operator: str) -> str:
+    return OPERATOR_LABELS.get(operator, operator.replace("_", " ").capitalize())
 
 router = APIRouter(prefix="/api/qa", tags=["qa"])
 _engine: ConfidenceEngine | None = None
@@ -106,19 +135,109 @@ def scenarios() -> list[dict[str, Any]]:
     ]
 
 
-class RunRequest(BaseModel):
-    scenario_id: str
-    headless: bool = True
+@router.get("/mutants")
+def list_mutants(app: str | None = Query(default=None)) -> list[dict[str, Any]]:
+    qa_dir = RESULTS_DIR / "qa_benchmark"
+    seen: set[tuple[str, str, str]] = set()
+    items: list[Mutant] = []
+    for path in sorted(qa_dir.glob("validation*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("valid") is not True or row.get("operator") == "control":
+                continue
+            row_app = str(row.get("app") or "")
+            step = str(row.get("step") or "")
+            op = str(row.get("operator") or "")
+            cause = str(row.get("truth_cause") or "")
+            if not (row_app and step and op and cause):
+                continue
+            if app and row_app != app:
+                continue
+            key = (row_app, step, op)
+            if key in seen:
+                continue
+            seen.add(key)
+            items.append(
+                Mutant(
+                    app=row_app,
+                    step=step,
+                    operator=op,
+                    label=mutant_label(op),
+                    expected_cause=cause,
+                )
+            )
+    items.sort(key=lambda m: (m.app, m.step, m.operator))
+    return [m.model_dump() for m in items]
+
+
+def _resolve_flow(flow_id: str) -> tuple[Any, Path]:
+    for path in sorted(FLOWS_DIR.glob("*.yaml")):
+        flow = load_flow(path)
+        if flow.id == flow_id:
+            return flow, path
+    raise HTTPException(status_code=404, detail=f"unknown flow_id {flow_id!r}")
 
 
 @router.post("/run")
-def run(req: RunRequest) -> dict[str, Any]:
-    try:
-        return run_scenarios(
-            [req.scenario_id], engine=get_engine(), headless=req.headless, store=default_store()
-        )[0]
-    except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
+def run(req: QARunRequest) -> dict[str, Any]:
+    flow, flow_path = _resolve_flow(req.flow_id)
+    app_entry = next((a for a in flow.apps if a.id == req.app), None)
+    if app_entry is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"unknown app {req.app!r} for flow {req.flow_id!r}; known: {[a.id for a in flow.apps]}",
+        )
+
+    if req.risk_tier_override:
+        known_steps = {s.spec.id for s in flow.steps}
+        for step_id, tier in req.risk_tier_override.items():
+            if step_id not in known_steps:
+                raise HTTPException(status_code=400, detail=f"unknown step_id in risk_tier_override: {step_id!r}")
+            if tier not in {"low", "medium", "high"}:
+                raise HTTPException(status_code=400, detail=f"QA risk_tier must be low, medium, or high (got {tier!r})")
+        new_steps = tuple(
+            replace(s, spec=replace(s.spec, risk_tier=req.risk_tier_override[s.spec.id]))
+            if s.spec.id in req.risk_tier_override
+            else s
+            for s in flow.steps
+        )
+        flow = replace(flow, steps=new_steps)
+
+    active_mutant = None
+    mutant_model: Mutant | None = None
+    if req.mutant is not None:
+        try:
+            active_mutant = find_mutant(req.mutant.step, req.mutant.operator, flow_file=flow_path)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        op = OPERATORS_BY_ID[req.mutant.operator]
+        mutant_model = Mutant(
+            app=app_entry.id,
+            step=req.mutant.step,
+            operator=req.mutant.operator,
+            label=mutant_label(req.mutant.operator),
+            expected_cause=op.cause,
+        )
+
+    store = default_store()
+    with MutantServer(0, active_mutant) as server:
+        raw_result = run_flow(
+            flow,
+            f"{server.base_url}/{app_entry.page}",
+            engine=get_engine(),
+            store=store,
+            headless=True,
+            flow_path=flow_path,
+        )
+
+    run_obj = qa_result_to_run(raw_result, app=app_entry.id, trigger="ui", mutant=mutant_model)
+    run_obj, alert = attach_alert(run_obj)
+    store.save_run(run_obj.model_dump())
+    if alert is not None:
+        store.save_alert(alert.model_dump())
+    return run_obj.model_dump()
 
 
 @router.get("/decisions")

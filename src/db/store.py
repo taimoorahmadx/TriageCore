@@ -53,6 +53,25 @@ class SqliteStore:
                     payload_json TEXT NOT NULL,
                     state TEXT NOT NULL DEFAULT 'pending'
                 );
+                CREATE TABLE IF NOT EXISTS runs (
+                    id TEXT PRIMARY KEY,
+                    created_at TEXT NOT NULL,
+                    source TEXT NOT NULL,
+                    trigger TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    outcome TEXT NOT NULL,
+                    duration_ms INTEGER NOT NULL,
+                    run_json TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_runs_created ON runs (created_at DESC);
+                CREATE TABLE IF NOT EXISTS alerts (
+                    id TEXT PRIMARY KEY,
+                    run_id TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    severity TEXT NOT NULL,
+                    alert_json TEXT NOT NULL
+                );
                 """
             )
 
@@ -117,6 +136,86 @@ class SqliteStore:
                 "SELECT id FROM ci_jobs WHERE delivery_id = ?", (job["delivery_id"],)
             ).fetchone()
             return int(row["id"])
+
+    def update_ci_job_state(self, job_id: int, state: str) -> None:
+        with self._connect() as connection:
+            connection.execute("UPDATE ci_jobs SET state = ? WHERE id = ?", (state, job_id))
+
+    def save_run(self, run: dict) -> str:
+        payload = self._dump(run)
+        with self._connect() as connection:
+            connection.execute(
+                """INSERT INTO runs
+                   (id, created_at, source, trigger, title, status, outcome, duration_ms, run_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(id) DO UPDATE SET
+                     status = excluded.status,
+                     outcome = excluded.outcome,
+                     duration_ms = excluded.duration_ms,
+                     run_json = excluded.run_json""",
+                (
+                    run["id"],
+                    run["created_at"],
+                    run["source"],
+                    run["trigger"],
+                    run["title"],
+                    run["status"],
+                    run["outcome"],
+                    int(run["duration_ms"]),
+                    payload,
+                ),
+            )
+        return str(run["id"])
+
+    def get_run(self, run_id: str) -> dict | None:
+        with self._connect() as connection:
+            row = connection.execute("SELECT run_json FROM runs WHERE id = ?", (run_id,)).fetchone()
+        return json.loads(row["run_json"]) if row is not None else None
+
+    def list_runs(
+        self,
+        limit: int = 50,
+        source: str | None = None,
+        *,
+        summary: bool = False,
+    ) -> list[dict]:
+        query = "SELECT run_json FROM runs"
+        params: tuple[object, ...] = ()
+        if source is not None:
+            query += " WHERE source = ?"
+            params = (source,)
+        query += " ORDER BY created_at DESC, rowid DESC LIMIT ?"
+        params += (limit,)
+        with self._connect() as connection:
+            rows = connection.execute(query, params).fetchall()
+        runs = [json.loads(row["run_json"]) for row in rows]
+        if summary:
+            for run in runs:
+                for dec in run.get("decisions") or []:
+                    dec["stages"] = []
+                    dec["engine"] = None
+        return runs
+
+    def save_alert(self, alert: dict) -> str:
+        created_at = datetime.now(timezone.utc).isoformat()
+        payload = self._dump(alert)
+        with self._connect() as connection:
+            connection.execute(
+                """INSERT INTO alerts (id, run_id, created_at, severity, alert_json)
+                   VALUES (?, ?, ?, ?, ?)
+                   ON CONFLICT(id) DO UPDATE SET
+                     severity = excluded.severity,
+                     alert_json = excluded.alert_json""",
+                (alert["id"], alert["run_id"], created_at, alert["severity"], payload),
+            )
+        return str(alert["id"])
+
+    def get_alert(self, alert_id: str) -> dict | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT alert_json FROM alerts WHERE id = ?", (alert_id,)
+            ).fetchone()
+        return json.loads(row["alert_json"]) if row is not None else None
 
 
 def default_store() -> SqliteStore:

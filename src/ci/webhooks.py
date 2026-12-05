@@ -1,4 +1,4 @@
-"""GitHub Actions webhook intake."""
+"""GitHub Actions webhook intake and background triage (Endpoint 10, S9)."""
 
 from __future__ import annotations
 
@@ -7,18 +7,105 @@ import hmac
 import json
 import logging
 import os
+from typing import Any
+from uuid import uuid4
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, BackgroundTasks, Request
 from fastapi.responses import JSONResponse
 
+from src.agents.ci_pipeline import CI_CORPUS_DIR, load_cases, run_case
+from src.api.adapters import attach_alert, ci_result_to_run
+from src.api.alerts_routes import deliver_slack_alert, slack_webhook_url
+from src.api.qa_routes import get_engine
+from src.ci.facts import GroqFactExtractor
+from src.ci.github import GitHubError, fetch_failed_run
 from src.db.store import default_store
+from src.llm_cache import DEFAULT_CI_FACTS_CACHE, CachingFactExtractor, llm_mode
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/ci", tags=["ci"])
 
 
+def _find_cached_corpus_case(repo: str, gh_run_id: int) -> dict[str, Any] | None:
+    """Match a webhook payload to a local corpus case when already cached (enables offline replay)."""
+    target_repo = repo.lower()
+    for case in load_cases(CI_CORPUS_DIR):
+        if str(case.get("repo") or "").lower() == target_repo and str(case.get("run_id") or "") == str(gh_run_id):
+            case["source_type"] = "historical_github_actions"
+            return case
+    return None
+
+
+def process_webhook_job(job_id: int, payload: dict[str, Any], triage_run_id: str) -> dict[str, Any]:
+    """Triage a stored webhook job in the background -> Run(trigger='webhook') -> optional Slack alert."""
+    store = default_store()
+    workflow_run = payload.get("workflow_run") or {}
+    repo = str((payload.get("repository") or {}).get("full_name") or "")
+    gh_run_id = int(workflow_run["id"])
+    html_url = str(workflow_run.get("html_url") or f"https://github.com/{repo}/actions/runs/{gh_run_id}")
+
+    try:
+        case = _find_cached_corpus_case(repo, gh_run_id)
+        if case is None:
+            case = fetch_failed_run(html_url)
+        else:
+            case = {
+                **case,
+                "url": html_url,
+                "workflow": workflow_run.get("name") or case.get("workflow"),
+                "branch": workflow_run.get("head_branch") or case.get("branch"),
+                "head_sha": workflow_run.get("head_sha") or case.get("head_sha"),
+            }
+        mode = llm_mode()
+        extractor = CachingFactExtractor(
+            None if mode == "replay" else GroqFactExtractor(),
+            DEFAULT_CI_FACTS_CACHE,
+            mode=mode,
+            prefer_cache=True,
+        )
+        raw_result = run_case(case, get_engine(), extractor, store)
+        raw_result.update({k: case.get(k) for k in ("url", "workflow", "branch", "head_sha") if case.get(k)})
+        run_obj = ci_result_to_run(raw_result, case=case, trigger="webhook", run_id=triage_run_id)
+        run_obj, alert = attach_alert(run_obj)
+        store.save_run(run_obj.model_dump())
+        if alert is not None:
+            store.save_alert(alert.model_dump())
+            if slack_webhook_url():
+                try:
+                    deliver_slack_alert(alert.id, store)
+                except Exception:  # noqa: BLE001 - Slack failure must never lose the triaged run
+                    logger.warning("Slack delivery failed for webhook alert %s", alert.id)
+        store.update_ci_job_state(job_id, "done")
+        return run_obj.model_dump()
+    except (GitHubError, Exception) as exc:  # noqa: BLE001 - fail-safe escalate (AGENTS rule 5)
+        logger.exception("Webhook job %s failed", job_id)
+        fail_raw = {
+            "case_id": f"{repo}#{gh_run_id}",
+            "repo": repo,
+            "run_id": gh_run_id,
+            "url": html_url,
+            "workflow": workflow_run.get("name"),
+            "branch": workflow_run.get("head_branch"),
+            "head_sha": workflow_run.get("head_sha"),
+            "status": "error",
+            "error": f"{type(exc).__name__}: {exc}",
+            "recommended_action": "escalate",
+            "duration_ms": 0,
+        }
+        run_obj = ci_result_to_run(fail_raw, trigger="webhook", run_id=triage_run_id)
+        run_obj, alert = attach_alert(run_obj)
+        store.save_run(run_obj.model_dump())
+        if alert is not None:
+            store.save_alert(alert.model_dump())
+        store.update_ci_job_state(job_id, "failed")
+        return run_obj.model_dump()
+
+
 @router.post("/webhook")
-async def github_webhook(request: Request) -> JSONResponse:
+async def github_webhook(
+    request: Request,
+    background_tasks: BackgroundTasks = None,  # type: ignore[assignment]
+) -> JSONResponse:
     body = await request.body()
     secret = os.environ.get("GITHUB_WEBHOOK_SECRET")
     if not secret:
@@ -75,8 +162,17 @@ async def github_webhook(request: Request) -> JSONResponse:
                 "state": "pending",
             }
         )
+        triage_run_id = str(uuid4())
+        if background_tasks is not None:
+            background_tasks.add_task(process_webhook_job, job_id, payload, triage_run_id)
         return JSONResponse(
-            {"accepted": True, "run_id": int(run_id), "job_id": job_id}, status_code=202
+            {
+                "accepted": True,
+                "run_id": int(run_id),
+                "job_id": job_id,
+                "triage_run_id": triage_run_id,
+            },
+            status_code=202,
         )
     except Exception:
         logger.exception("Rejected malformed GitHub webhook")

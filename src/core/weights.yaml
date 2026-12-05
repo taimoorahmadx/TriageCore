@@ -80,42 +80,46 @@ qa:
     flag: [flaky]             # keep the original selector, report the step as flaky
 
 ci:
-  # C9 proposal; values are provisional and not calibrated. See ci_weights_elicitation.md.
+  # FITTED, preliminary: repo-grouped CV only, no independent test set
+  # Fitted by src/eval/ci_benchmark.py on 186 scored corpus cases (add-one smoothing,
+  # uniform priors, log_coverage uninformative). See results/ci_benchmark/report.json.
+  # Regenerate:  python -m src.eval.ci_benchmark evaluate --write-weights
+  # Cases per label: {bug: 103, dependency: 66, flaky: 7, infra: 10}
   # Shazil approved the single `default` tier loss policy on 2026-10-27.
   enabled: true
   hypotheses: [flaky, dependency, bug, infra]
-  # No representative reviewed CI dataset exists yet; equal priors avoid asserting prevalence.
+  # Uniform priors: the corpus mix is not a real-world base rate.
   priors: {flaky: 0.25, dependency: 0.25, bug: 0.25, infra: 0.25}
   groups:
     failure_kind:
       states: [test_assertion, compile_or_syntax, import_or_missing_module, dependency_resolution, network_or_timeout, runner_or_resources, other]
       likelihoods:
-        flaky:      {test_assertion: 0.05, compile_or_syntax: 0.02, import_or_missing_module: 0.02, dependency_resolution: 0.03, network_or_timeout: 0.45, runner_or_resources: 0.35, other: 0.08}
-        dependency: {test_assertion: 0.02, compile_or_syntax: 0.03, import_or_missing_module: 0.35, dependency_resolution: 0.45, network_or_timeout: 0.02, runner_or_resources: 0.03, other: 0.10}
-        bug:        {test_assertion: 0.55, compile_or_syntax: 0.20, import_or_missing_module: 0.02, dependency_resolution: 0.02, network_or_timeout: 0.02, runner_or_resources: 0.02, other: 0.17}
-        infra:      {test_assertion: 0.03, compile_or_syntax: 0.02, import_or_missing_module: 0.02, dependency_resolution: 0.03, network_or_timeout: 0.20, runner_or_resources: 0.50, other: 0.20}
+        flaky:      {test_assertion: 0.0833, compile_or_syntax: 0.1667, import_or_missing_module: 0.0833, dependency_resolution: 0.0833, network_or_timeout: 0.0833, runner_or_resources: 0.0833, other: 0.4168}
+        dependency: {test_assertion: 0.1, compile_or_syntax: 0.5, import_or_missing_module: 0.0667, dependency_resolution: 0.1333, network_or_timeout: 0.0167, runner_or_resources: 0.05, other: 0.1333}
+        bug:        {test_assertion: 0.2294, compile_or_syntax: 0.1009, import_or_missing_module: 0.0367, dependency_resolution: 0.0092, network_or_timeout: 0.0092, runner_or_resources: 0.0275, other: 0.5871}
+        infra:      {test_assertion: 0.2353, compile_or_syntax: 0.1176, import_or_missing_module: 0.1765, dependency_resolution: 0.0588, network_or_timeout: 0.1176, runner_or_resources: 0.1176, other: 0.1766}
     dependency_change:
       states: [changed, unchanged]
       likelihoods:
-        flaky:      {changed: 0.10, unchanged: 0.90}
-        dependency: {changed: 0.80, unchanged: 0.20}
-        bug:        {changed: 0.35, unchanged: 0.65}
-        infra:      {changed: 0.20, unchanged: 0.80}
+        flaky:      {changed: 0.2222, unchanged: 0.7778}
+        dependency: {changed: 0.9853, unchanged: 0.0147}
+        bug:        {changed: 0.381, unchanged: 0.619}
+        infra:      {changed: 0.5, unchanged: 0.5}
     code_link:
       states: [failing_file_touched, not_touched]
       likelihoods:
-        flaky:      {failing_file_touched: 0.15, not_touched: 0.85}
-        dependency: {failing_file_touched: 0.45, not_touched: 0.55}
-        bug:        {failing_file_touched: 0.80, not_touched: 0.20}
-        infra:      {failing_file_touched: 0.10, not_touched: 0.90}
+        flaky:      {failing_file_touched: 0.25, not_touched: 0.75}
+        dependency: {failing_file_touched: 0.3429, not_touched: 0.6571}
+        bug:        {failing_file_touched: 0.4894, not_touched: 0.5106}
+        infra:      {failing_file_touched: 0.1, not_touched: 0.9}
     log_coverage:
       states: [truncated, complete]
       likelihoods:
         # Equal likelihoods make coverage non-discriminating; truncation does not imply a cause.
-        flaky:      {truncated: 0.10, complete: 0.90}
-        dependency: {truncated: 0.10, complete: 0.90}
-        bug:        {truncated: 0.10, complete: 0.90}
-        infra:      {truncated: 0.10, complete: 0.90}
+        flaky:      {truncated: 0.1, complete: 0.9}
+        dependency: {truncated: 0.1, complete: 0.9}
+        bug:        {truncated: 0.1, complete: 0.9}
+        infra:      {truncated: 0.1, complete: 0.9}
   actions:
     rerun: [flaky, infra]   # a transient infra failure is fixed by a rerun
     auto-fix: [dependency]

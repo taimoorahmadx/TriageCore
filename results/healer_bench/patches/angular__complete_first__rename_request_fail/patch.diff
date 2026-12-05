@@ -1,0 +1,69 @@
+--- tests/todomvc-angular.spec.ts
++++ tests/todomvc-angular.spec.ts
+@@ -4,42 +4,48 @@
+ test('TodoMVC core journey', async ({ page }) => {
+   await page.goto('/todomvc-angular/index.html');
+ 
++  // Helper to get todo item by text
++  const getTodoItem = (text: string) => page.getByRole('listitem').filter({ hasText: text });
++
+   await test.step('Add "Buy milk"', async () => {
+-    await page.locator('.new-todo').fill('Buy milk');
+-    await page.locator('.new-todo').press('Enter');
+-    await expect(page.locator('.todo-list li:has-text("Buy milk")').first()).toBeVisible();
++    await page.getByPlaceholder('What needs to be done?').fill('Buy milk');
++    await page.getByPlaceholder('What needs to be done?').press('Enter');
++    await expect(getTodoItem('Buy milk')).toBeVisible();
+   });
+ 
+   await test.step('Add "Walk dog"', async () => {
+-    await page.locator('.new-todo').fill('Walk dog');
+-    await page.locator('.new-todo').press('Enter');
+-    await expect(page.locator('.todo-list li:has-text("Walk dog")').first()).toBeVisible();
++    await page.getByPlaceholder('What needs to be done?').fill('Walk dog');
++    await page.getByPlaceholder('What needs to be done?').press('Enter');
++    await expect(getTodoItem('Walk dog')).toBeVisible();
+   });
+ 
+   await test.step('Add "Pay rent"', async () => {
+-    await page.locator('.new-todo').fill('Pay rent');
+-    await page.locator('.new-todo').press('Enter');
+-    await expect(page.locator('.todo-list li:has-text("Pay rent")').first()).toBeVisible();
++    await page.getByPlaceholder('What needs to be done?').fill('Pay rent');
++    await page.getByPlaceholder('What needs to be done?').press('Enter');
++    await expect(getTodoItem('Pay rent')).toBeVisible();
+   });
+ 
+   await test.step('Mark "Buy milk" as done', async () => {
+-    await page.locator('.todo-list li:has-text("Buy milk") .toggle').click();
+-    await expect(page.locator('.todo-list li.completed:has-text("Buy milk")').first()).toBeVisible();
++    await getTodoItem('Buy milk').getByRole('checkbox').click();
++    // Check that the item gets completed class (or check checkbox state)
++    await expect(getTodoItem('Buy milk').getByRole('checkbox')).toBeChecked();
+   });
+ 
+   await test.step('Delete "Walk dog"', async () => {
+-    await page.locator('.todo-list li:has-text("Walk dog")').first().hover();
+-    await page.locator('.todo-list li:has-text("Walk dog") .destroy').click();
+-    await expect(page.locator('.todo-list li:has-text("Walk dog")').first()).toBeHidden();
++    const walkDogItem = getTodoItem('Walk dog');
++    await walkDogItem.hover();
++    // The destroy button is the "×" text - click it
++    await walkDogItem.locator('text=×').click();
++    await expect(walkDogItem).toBeHidden();
+   });
+ 
+   await test.step('Clear completed todos', async () => {
+-    await page.locator('.clear-completed').click();
+-    await expect(page.locator('.todo-list li:has-text("Buy milk")').first()).toBeHidden();
++    await page.getByRole('button', { name: 'Clear completed' }).click();
++    await expect(getTodoItem('Buy milk')).toBeHidden();
+   });
+ 
+   await test.step('Mark all todos as done', async () => {
+-    await page.locator('.toggle-all').click();
+-    await expect(page.locator('.todo-list li.completed:has-text("Pay rent")').first()).toBeVisible();
++    await page.getByRole('checkbox', { name: 'Toggle All' }).click();
++    await expect(getTodoItem('Pay rent').getByRole('checkbox')).toBeChecked();
+   });
+ });

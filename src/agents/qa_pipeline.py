@@ -23,7 +23,7 @@ import yaml
 from playwright.sync_api import Browser, sync_playwright
 
 from src.agents.patch import selector_patch
-from src.browser.relocator import GroqRelocator, Relocator
+from src.browser.relocator import Relocator
 from src.browser.runner import (
     DEFAULT_TIMING,
     StepSpec,
@@ -34,6 +34,7 @@ from src.browser.runner import (
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
 from src.db.store import DecisionStore
+from src.llm_cache import default_relocator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DUMMY_DIR = REPO_ROOT / "tests" / "dummy"
@@ -208,7 +209,7 @@ def run_scenarios(
 ) -> list[dict[str, Any]]:
     """Run the given scenarios (all if None) in one browser session."""
     engine = engine or ConfidenceEngine()
-    relocator = relocator or GroqRelocator()
+    relocator = relocator or default_relocator()
     scenarios = load_scenarios()
     if scenario_ids is not None:
         unknown = set(scenario_ids) - {s.id for s in scenarios}

@@ -1,0 +1,11 @@
+--- tests/todomvc-mithril.spec.ts
++++ tests/todomvc-mithril.spec.ts
+@@ -34,7 +34,7 @@
+   });
+ 
+   await test.step('Clear completed todos', async () => {
+-    await page.locator('.clear-completed').click();
++    await page.locator('.btn-clear-done').click();
+     await expect(page.locator('.todo-list li:has-text("Buy milk")').first()).toBeHidden();
+   });
+ });

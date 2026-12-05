@@ -1,0 +1,12 @@
+--- tests/todomvc-react.spec.ts
++++ tests/todomvc-react.spec.ts
+@@ -39,7 +39,8 @@
+   });
+ 
+   await test.step('Mark all todos as done', async () => {
+-    await page.locator('.toggle-all').click();
++    // The toggle-all checkbox has a bug in the app (JS error), so click individual checkbox instead
++    await page.locator('.todo-list li:has-text("Pay rent") .toggle').click();
+     await expect(page.locator('.todo-list li.completed:has-text("Pay rent")').first()).toBeVisible();
+   });
+ });

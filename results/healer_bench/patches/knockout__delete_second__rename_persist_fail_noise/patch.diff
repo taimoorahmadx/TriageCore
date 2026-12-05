@@ -1,0 +1,35 @@
+--- package.json
++++ package.json
+@@ -5,6 +5,10 @@
+   "scripts": {
+     "test": "playwright test"
+   },
++  "dependencies": {
++    "knockout": "3.5.1",
++    "director": "1.2.8"
++  },
+   "devDependencies": {
+     "@playwright/test": "1.65.2",
+     "opencode-ai": "1.19.6"
+--- tests/todomvc-knockout.spec.ts
++++ tests/todomvc-knockout.spec.ts
+@@ -2,6 +2,19 @@
+ import { test, expect } from '@playwright/test';
+ 
+ test('TodoMVC core journey', async ({ page }) => {
++  // Intercept requests for missing Knockout and Director dependencies and serve from CDN
++  await page.route('**/knockout/build/output/knockout-latest.js', async (route) => {
++    await route.fulfill({
++      url: 'https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js',
++    });
++  });
++
++  await page.route('**/director/build/director.js', async (route) => {
++    await route.fulfill({
++      url: 'https://cdnjs.cloudflare.com/ajax/libs/director/1.2.8/director.js',
++    });
++  });
++
+   await page.goto('/todomvc-knockoutjs/index.html');
+ 
+   await test.step('Add "Buy milk"', async () => {
