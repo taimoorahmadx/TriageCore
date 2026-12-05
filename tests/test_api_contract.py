@@ -415,3 +415,98 @@ def test_qa_run_and_verify_run_endpoints_contract(
     # Both QA and Verify runs appear in inbox (Endpoint 1)
     inbox = client.get("/api/runs", params={"limit": 10}).json()
     assert {r["id"] for r in inbox} >= {qa_run.id, v_run.id}
+
+
+# ---------------------------------------------------------------- S8 Alerts & S9 Webhook replay tests
+
+def test_alerts_endpoints_and_slack_delivery(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TRIAGECORE_DB_PATH", str(tmp_path / "alerts.sqlite3"))
+    monkeypatch.setenv("TRIAGECORE_LLM_MODE", "replay")
+    monkeypatch.delenv("TRIAGECORE_SLACK_WEBHOOK_URL", raising=False)
+    client = TestClient(app)
+
+    # Create a CI run with an alert
+    ci_cases = client.get("/api/ci/cases").json()
+    corpus_case = next(c for c in ci_cases if c["source_type"] == "historical_github_actions")
+    run = Run.model_validate(client.post("/api/ci/run", json={"case_id": corpus_case["id"]}).json())
+    assert run.alert is not None
+    alert_id = run.alert.id
+
+    # Endpoint 11: GET /api/alerts/{id}
+    r_alert = client.get(f"/api/alerts/{alert_id}")
+    assert r_alert.status_code == 200
+    alert = Alert.model_validate(r_alert.json())
+    assert alert.run_id == run.id
+    assert alert.sent == []
+
+    # Endpoint 12: 503 when Slack webhook is not configured
+    assert client.post(f"/api/alerts/{alert_id}/send", json={"channel": "slack"}).status_code == 503
+    assert client.get("/api/alerts/no-such-alert").status_code == 404
+
+    # Endpoint 12: 200 when configured (mocked Slack HTTP call) and records sent timestamp
+    from src.api import alerts_routes
+
+    sent_payloads: list[dict] = []
+    monkeypatch.setenv("TRIAGECORE_SLACK_WEBHOOK_URL", "https://hooks.slack.test/services/T/B/X")
+    monkeypatch.setattr(alerts_routes, "post_slack_webhook", lambda url, payload: sent_payloads.append(payload))
+
+    r_send = client.post(f"/api/alerts/{alert_id}/send", json={"channel": "slack"})
+    assert r_send.status_code == 200
+    updated_alert = Alert.model_validate(r_send.json())
+    assert len(updated_alert.sent) == 1 and updated_alert.sent[0].channel == "slack"
+    assert len(sent_payloads) == 1 and "blocks" in sent_payloads[0]
+
+    # Run record also reflects the sent Slack delivery
+    updated_run = Run.model_validate(client.get(f"/api/runs/{run.id}").json())
+    assert updated_run.alert is not None and len(updated_run.alert.sent) == 1
+
+
+def test_webhook_replay_creates_run_and_sends_slack_alert(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import hashlib
+    import hmac
+
+    from src.api import alerts_routes
+
+    secret = "demo-webhook-secret"
+    monkeypatch.setenv("TRIAGECORE_DB_PATH", str(tmp_path / "webhook_replay.sqlite3"))
+    monkeypatch.setenv("TRIAGECORE_LLM_MODE", "replay")
+    monkeypatch.setenv("GITHUB_WEBHOOK_SECRET", secret)
+    monkeypatch.setenv("TRIAGECORE_SLACK_WEBHOOK_URL", "https://hooks.slack.test/services/T/B/Y")
+
+    sent_payloads: list[dict] = []
+    monkeypatch.setattr(alerts_routes, "post_slack_webhook", lambda url, payload: sent_payloads.append(payload))
+
+    payload_bytes = Path("tests/fixtures/webhooks/demo_workflow_run.json").read_bytes()
+    sig = "sha256=" + hmac.new(secret.encode(), payload_bytes, hashlib.sha256).hexdigest()
+
+    client = TestClient(app)
+    r = client.post(
+        "/api/ci/webhook",
+        content=payload_bytes,
+        headers={
+            "Content-Type": "application/json",
+            "X-GitHub-Event": "workflow_run",
+            "X-GitHub-Delivery": "demo-replay-001",
+            "X-Hub-Signature-256": sig,
+        },
+    )
+    assert r.status_code == 202
+    body = r.json()
+    assert body["accepted"] is True
+    assert body["run_id"] == 40113062409
+    triage_run_id = body["triage_run_id"]
+
+    # TestClient runs FastAPI BackgroundTasks synchronously before returning
+    r_run = client.get(f"/api/runs/{triage_run_id}")
+    assert r_run.status_code == 200
+    run = Run.model_validate(r_run.json())
+    assert run.source == "ci"
+    assert run.trigger == "webhook"
+    assert run.decisions[0].classification == "bug"
+    assert run.decisions[0].recommended_action == "escalate"
+    assert run.alert is not None and len(run.alert.sent) == 1
+    assert len(sent_payloads) == 1
