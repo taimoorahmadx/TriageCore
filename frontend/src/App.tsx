@@ -6,10 +6,13 @@ import { AppLayout, type RouteHandle } from "@/components/app-layout";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { NotFoundPage, PolicyPage, ResultsPage } from "@/pages/pages";
+import { NotFoundPage } from "@/pages/pages";
+import { PolicyPage } from "@/pages/policy/policy-page";
 import { RunsPage } from "@/pages/runs/runs-page";
 
-// Split out the two pages that carry the diff viewer; the layout shows a skeleton while they load.
+// Split out the pages that carry the diff viewer or the chart library; the layout shows a skeleton
+// while they load.
+const ResultsPage = lazy(() => import("@/pages/benchmarks/results-page").then((m) => ({ default: m.ResultsPage })));
 const RunDetailPage = lazy(() => import("@/pages/run/run-detail-page").then((m) => ({ default: m.RunDetailPage })));
 const NewRunPage = lazy(() => import("@/pages/new-run/new-run-page").then((m) => ({ default: m.NewRunPage })));
 
