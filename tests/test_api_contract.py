@@ -15,7 +15,7 @@ from src.api.adapters import (
     verify_result_to_run,
 )
 from src.api.app import app
-from src.api.schemas import Alert, HealerRun, Health, Mutant, Run
+from src.api.schemas import Alert, HealerRun, Health, Mutant, Policy, Run
 from src.ci.facts import CILogFacts, FixedFactExtractor
 from src.core.engine import ConfidenceEngine
 from src.core.models import ConfidenceEngineInput
@@ -510,3 +510,66 @@ def test_webhook_replay_creates_run_and_sends_slack_alert(
     assert run.decisions[0].recommended_action == "escalate"
     assert run.alert is not None and len(run.alert.sent) == 1
     assert len(sent_payloads) == 1
+
+
+# ---------------------------------------------------------------- S10 Endpoints 9 & 13, S11 Legacy removal
+
+def test_policy_and_live_ci_triage_endpoints_and_legacy_removed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from src.api import ci_routes
+    from src.ci.github import GitHubError
+
+    monkeypatch.setenv("TRIAGECORE_DB_PATH", str(tmp_path / "s10.sqlite3"))
+    monkeypatch.setenv("TRIAGECORE_LLM_MODE", "replay")
+    client = TestClient(app)
+
+    # Endpoint 13: GET /api/policy
+    r_policy = client.get("/api/policy")
+    assert r_policy.status_code == 200
+    policy = Policy.model_validate(r_policy.json())
+    assert set(policy.domains) == {"qa", "ci", "fix_gate"}
+    assert policy.domains["qa"].causes == ["stale_selector", "likely_regression", "flaky"]
+    assert policy.domains["ci"].causes == ["flaky", "dependency", "bug", "infra"]
+    assert policy.domains["fix_gate"].causes == ["stale_test", "app_regression"]
+    assert policy.domains["fix_gate"].loss["high"]["accept"]["app_regression"] == 100.0
+
+    # Endpoint 9: POST /api/ci/triage -> 400 on bad URL, 502 on GitHubError, 200 Run on success
+    assert client.post("/api/ci/triage", json={"run_url": "not-a-url"}).status_code == 400
+
+    def _gh_fail(_url: str) -> dict:
+        raise GitHubError("GitHub rate limited")
+
+    monkeypatch.setattr(ci_routes, "fetch_failed_run", _gh_fail)
+    assert client.post(
+        "/api/ci/triage",
+        json={"run_url": "https://github.com/example/repo/actions/runs/999"},
+    ).status_code == 502
+
+    cached_case = next(
+        c for c in ci_routes.load_demo_cases()
+        if c["id"] == "fastapi-fastapi-40113062409"
+    )
+    monkeypatch.setattr(
+        ci_routes,
+        "fetch_failed_run",
+        lambda _url: {
+            **cached_case,
+            "url": "https://github.com/fastapi/fastapi/actions/runs/40113062409",
+            "workflow": "Test",
+            "branch": "master",
+        },
+    )
+    r_triage = client.post(
+        "/api/ci/triage",
+        json={"run_url": "https://github.com/fastapi/fastapi/actions/runs/40113062409"},
+    )
+    assert r_triage.status_code == 200
+    triaged = Run.model_validate(r_triage.json())
+    assert triaged.source == "ci"
+    assert triaged.subject.run_url == "https://github.com/fastapi/fastapi/actions/runs/40113062409"
+    assert client.get(f"/api/runs/{triaged.id}").status_code == 200
+
+    # S11: /api/legacy/* routes are removed
+    paths = set(app.openapi()["paths"])
+    assert not any(p.startswith("/api/legacy") for p in paths)

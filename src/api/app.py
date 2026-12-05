@@ -9,14 +9,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from archive.poc.legacy_routes import router as legacy_router
 from src.api.alerts_routes import router as alerts_router
 from src.api.ci_routes import router as ci_router
 from src.api.healer_routes import router as healer_router
 from src.api.qa_routes import get_engine
 from src.api.qa_routes import router as qa_router
 from src.api.runs_routes import router as runs_router
-from src.api.schemas import CacheEntries, Health
+from src.api.schemas import CacheEntries, Health, Policy, PolicyDomain, Source
 from src.api.verify_routes import router as verify_router
 from src.ci.github import _github_token
 from src.ci.webhooks import router as ci_webhook_router
@@ -49,7 +48,42 @@ app.include_router(healer_router)
 app.include_router(ci_webhook_router)
 app.include_router(ci_router)
 app.include_router(verify_router)
-app.include_router(legacy_router)  # scripted proposal demo; routes stay under /api/legacy/*
+
+
+DOMAIN_STATUS: dict[Source, str] = {
+    "qa": "fitted (ADR 007)",
+    "ci": "fitted, preliminary (E5)",
+    "fix_gate": "fitted (ADR 008)",
+}
+
+
+@app.get("/api/policy")
+def get_policy() -> dict:
+    """Read-only loss tables, actions, and provenance from src/core/weights.yaml (Endpoint 13)."""
+    weights = get_engine().weights
+    domains: dict[Source, PolicyDomain] = {}
+    for name in ("qa", "ci", "fix_gate"):
+        spec = weights.domain(name)
+        collapsed_loss: dict = {}
+        for tier, actions_map in spec.loss.items():
+            collapsed_loss[tier] = {}
+            for action, hyp_costs in actions_map.items():
+                per_cause: dict[str, float] = {}
+                for h, cost in hyp_costs.items():
+                    per_cause.setdefault(spec.cause(h), float(cost))
+                collapsed_loss[tier][action] = per_cause
+        actions = {
+            act: sorted({spec.cause(h) for h in hyps})
+            for act, hyps in spec.correct_under.items()
+        }
+        domains[name] = PolicyDomain(
+            status=DOMAIN_STATUS[name],
+            causes=list(spec.causes),
+            actions=actions,
+            loss=collapsed_loss,
+            unknown_pattern_floor=spec.unknown_pattern_floor,
+        )
+    return Policy(domains=domains).model_dump()
 
 
 def _chromium_installed() -> bool:

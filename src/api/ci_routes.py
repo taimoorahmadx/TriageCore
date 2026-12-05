@@ -13,12 +13,11 @@ import json
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
 
 from src.agents.ci_pipeline import REPO_ROOT, load_demo_cases, run_case
 from src.api.adapters import attach_alert, ci_result_to_run
 from src.api.qa_routes import get_engine
-from src.api.schemas import CIRunRequest
+from src.api.schemas import CIRunRequest, CITriageRequest
 from src.ci.facts import GroqFactExtractor
 from src.ci.github import GitHubError, fetch_failed_run
 from src.db.store import default_store
@@ -93,21 +92,23 @@ def latest_evaluation() -> dict[str, Any]:
     return report
 
 
-class TriageRequest(BaseModel):
-    run_url: str
-
-
 @router.post("/triage")
-def triage(req: TriageRequest) -> dict[str, Any]:
+def triage(req: CITriageRequest) -> dict[str, Any]:
     try:
         case = fetch_failed_run(req.run_url)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except GitHubError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
-    result = run_case(case, get_engine(), default_fact_extractor(), default_store())
-    result.update({k: case.get(k) for k in ("url", "workflow", "branch", "head_sha")})
-    return result
+    store = default_store()
+    raw_result = run_case(case, get_engine(), default_fact_extractor(), store)
+    raw_result.update({k: case.get(k) for k in ("url", "workflow", "branch", "head_sha") if case.get(k)})
+    run_obj = ci_result_to_run(raw_result, case=case, trigger="ui")
+    run_obj, alert = attach_alert(run_obj)
+    store.save_run(run_obj.model_dump())
+    if alert is not None:
+        store.save_alert(alert.model_dump())
+    return run_obj.model_dump()
 
 
 @router.get("/benchmark/latest")
