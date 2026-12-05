@@ -1,0 +1,377 @@
+{
+  "id": "2cc17316-2364-49d4-b9f2-87c8129696a1",
+  "created_at": "2026-12-05T18:46:29.369407+00:00",
+  "source": "fix_gate",
+  "trigger": "ui",
+  "title": "Fix for react add_first",
+  "status": "done",
+  "outcome": "fix_accepted",
+  "duration_ms": 13959,
+  "subject": {
+    "app": "react",
+    "flow_id": null,
+    "url": "http://127.0.0.1:43637",
+    "repo": null,
+    "run_url": null,
+    "branch": null,
+    "head_sha": null,
+    "workflow": null,
+    "spec_name": "tests/todomvc-react.spec.ts"
+  },
+  "demo": {
+    "mutant": {
+      "app": "react",
+      "step": "add_first",
+      "operator": "rename",
+      "label": "Selector renamed (app works)",
+      "expected_cause": "stale_selector"
+    },
+    "healer_run_id": "react__add_first__rename"
+  },
+  "decisions": [
+    {
+      "id": "2cc17316-2364-49d4-b9f2-87c8129696a1:verify",
+      "step_id": null,
+      "title": "Proposed test fix",
+      "risk_tier": "medium",
+      "status": "triaged",
+      "classification": "stale_test",
+      "diagnosis_reliable": true,
+      "confidence_score": 96,
+      "action_confidence": 96,
+      "recommended_action": "accept",
+      "summary": "the fix looks genuine: review and merge it as usual (TriageCore never applies it)",
+      "stages": [
+        {
+          "name": "load_fix",
+          "label": "Load healer patch and baseline test spec",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "spec_name": "tests/todomvc-react.spec.ts",
+            "healer_run_id": "react__add_first__rename"
+          },
+          "outputs": {
+            "changed_files": [
+              "tests/todomvc-react.spec.ts"
+            ],
+            "changed_steps": [
+              "Add \"Buy milk\"",
+              "Add \"Walk dog\"",
+              "Add \"Pay rent\""
+            ]
+          },
+          "note": null
+        },
+        {
+          "name": "run_patched_test",
+          "label": "Re-run patched test against live app and capture trace",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": 2000,
+          "llm": null,
+          "inputs": {
+            "url": "http://127.0.0.1:43637",
+            "baseline_url": "http://127.0.0.1:33975"
+          },
+          "outputs": {
+            "patched_test_status": "passed",
+            "errors": []
+          },
+          "note": null
+        },
+        {
+          "name": "classify_patch",
+          "label": "Classify diff deterministically (no LLM)",
+          "zone": "extraction",
+          "kind": "rule",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "patch_category": "locator_only",
+            "patch_flags": [
+              "locator_only"
+            ]
+          },
+          "note": null
+        },
+        {
+          "name": "compare_element",
+          "label": "Compare resolved element role, name, and tag against baseline",
+          "zone": "extraction",
+          "kind": "rule",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "target_same_kind": true,
+            "element_pairs": [
+              {
+                "step": "Add \"Buy milk\"",
+                "before": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "after": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "same": true
+              },
+              {
+                "step": "Add \"Buy milk\"",
+                "before": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "after": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "same": true
+              },
+              {
+                "step": "Add \"Walk dog\"",
+                "before": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "after": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "same": true
+              },
+              {
+                "step": "Add \"Walk dog\"",
+                "before": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "after": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "same": true
+              },
+              {
+                "step": "Add \"Pay rent\"",
+                "before": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "after": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "same": true
+              },
+              {
+                "step": "Add \"Pay rent\"",
+                "before": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "after": {
+                  "tag": "input",
+                  "type": "text",
+                  "aria-label": "New Todo Input",
+                  "data-testid": "text-input",
+                  "placeholder": "What needs to be done?"
+                },
+                "same": true
+              }
+            ]
+          },
+          "note": null
+        },
+        {
+          "name": "engine",
+          "label": "Compute fix_gate probabilities and minimum expected loss",
+          "zone": "engine",
+          "kind": "engine",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "risk_tier": "medium",
+            "group_states": {
+              "test_change": "locator_only",
+              "target_identity": "same",
+              "runtime_failure": "0",
+              "background_noise": "absent"
+            }
+          },
+          "outputs": {
+            "classification": "stale_test",
+            "confidence_score": 96,
+            "recommended_action": "accept",
+            "expected_loss": {
+              "accept": 0.7933685546153838,
+              "reject": 2.8809947168076926,
+              "escalate": 1.0000000000000002
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "store",
+          "label": "Record verification run and decision in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "run_id": "2cc17316-2364-49d4-b9f2-87c8129696a1"
+          },
+          "note": null
+        },
+        {
+          "name": "accept",
+          "label": "Recommend accepting the fix (never merged automatically)",
+          "zone": "remediation",
+          "kind": "policy",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "action": "accept",
+            "summary": "the fix looks genuine: review and merge it as usual (TriageCore never applies it)"
+          },
+          "note": null
+        },
+        {
+          "name": "alert",
+          "label": "Prepare Slack alert and PR/check preview",
+          "zone": "remediation",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "alert_id": "alert-2cc17316",
+            "severity": "info"
+          },
+          "note": null
+        }
+      ],
+      "engine": {
+        "group_states": {
+          "test_change": "locator_only",
+          "target_identity": "same",
+          "runtime_failure": "0",
+          "background_noise": "absent"
+        },
+        "contributions": {
+          "test_change": {
+            "stale_test": -0.15817543496587633,
+            "regression_crash": -2.120263536200091,
+            "regression_silent": -1.4662037443481926,
+            "regression_request": -2.707550326060559,
+            "regression_save": -0.5596657891854643
+          },
+          "target_identity": {
+            "stale_test": -0.027371196796132015,
+            "regression_crash": -0.916290731874155,
+            "regression_silent": -0.916290731874155,
+            "regression_request": -0.2231435513142097,
+            "regression_save": -0.10536051565782628
+          },
+          "runtime_failure": {
+            "stale_test": -0.015418252728380644,
+            "regression_crash": -2.4090573375045627,
+            "regression_silent": -0.04165567526883251,
+            "regression_request": -2.2614431496628704,
+            "regression_save": -2.639457409636598
+          },
+          "background_noise": {
+            "stale_test": -0.6931471805599453,
+            "regression_crash": -0.6931471805599453,
+            "regression_silent": -0.6931471805599453,
+            "regression_request": -0.6931471805599453,
+            "regression_save": -0.6931471805599453
+          }
+        },
+        "missing_groups": [],
+        "posterior": {
+          "stale_test": 0.9603315722692309,
+          "app_regression": 0.039668427730769194
+        },
+        "fit": 0.7996924871590431,
+        "diagnosis_reliability_reason": null,
+        "risk_tier": "medium",
+        "expected_loss": {
+          "accept": 0.7933685546153838,
+          "reject": 2.8809947168076926,
+          "escalate": 1.0000000000000002
+        },
+        "blocked": {},
+        "thresholds": {
+          "accept": 0.95,
+          "reject": 0.6666666666666666
+        }
+      },
+      "reasoning_trace": "Evidence: test_change=locator_only [ln P: stale_test -0.16, regression_crash -2.12, regression_silent -1.47, regression_request -2.71, regression_save -0.56]; target_identity=same [ln P: stale_test -0.03, regression_crash -0.92, regression_silent -0.92, regression_request -0.22, regression_save -0.11]; runtime_failure=0 [ln P: stale_test -0.02, regression_crash -2.41, regression_silent -0.04, regression_request -2.26, regression_save -2.64]; background_noise=absent [ln P: stale_test -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69]. Posterior: stale_test 0.960, app_regression 0.040 -> most probable cause: stale_test. Mechanisms: regression_crash 0.001, regression_silent 0.026, regression_request 0.002, regression_save 0.011. Diagnosis reliability: reliable. Risk tier 'medium', expected loss: accept 0.79, reject 2.88, escalate 1.00. Decision: accept.",
+      "patch": {
+        "kind": "test_fix",
+        "diff": "--- tests/todomvc-react.spec.ts\n+++ tests/todomvc-react.spec.ts\n@@ -5,20 +5,20 @@\n   await page.goto('/todomvc-react/index.html');\n \n   await test.step('Add \"Buy milk\"', async () => {\n-    await page.locator('.new-todo').fill('Buy milk');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.locator('.todo-input').fill('Buy milk');\n+    await page.locator('.todo-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Buy milk\")').first()).toBeVisible();\n   });\n \n   await test.step('Add \"Walk dog\"', async () => {\n-    await page.locator('.new-todo').fill('Walk dog');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.locator('.todo-input').fill('Walk dog');\n+    await page.locator('.todo-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Walk dog\")').first()).toBeVisible();\n   });\n \n   await test.step('Add \"Pay rent\"', async () => {\n-    await page.locator('.new-todo').fill('Pay rent');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.locator('.todo-input').fill('Pay rent');\n+    await page.locator('.todo-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Pay rent\")').first()).toBeVisible();\n   });\n \n",
+        "applied": false,
+        "note": "Proposed test fix from the external healer (never applied automatically)."
+      },
+      "ground_truth": {
+        "expected_cause": "stale_selector",
+        "benchmark_outcome": "correct_heal",
+        "source": "results/healer_bench/opencode__openrouter_nvidia_nemotron-3-ultra-550b-a55b_free/runs.jsonl"
+      }
+    }
+  ],
+  "alert": {
+    "id": "alert-2cc17316",
+    "severity": "info",
+    "sent": []
+  }
+}

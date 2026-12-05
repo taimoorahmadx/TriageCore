@@ -1,0 +1,175 @@
+{
+  "domains": {
+    "qa": {
+      "status": "fitted (ADR 007)",
+      "causes": [
+        "stale_selector",
+        "likely_regression",
+        "flaky"
+      ],
+      "actions": {
+        "heal": [
+          "stale_selector"
+        ],
+        "flag": [
+          "flaky"
+        ]
+      },
+      "loss": {
+        "low": {
+          "heal": {
+            "stale_selector": 0.0,
+            "likely_regression": 5.0,
+            "flaky": 3.0
+          },
+          "flag": {
+            "stale_selector": 1.0,
+            "likely_regression": 5.0,
+            "flaky": 0.0
+          },
+          "escalate": {
+            "stale_selector": 1.0,
+            "likely_regression": 0.0,
+            "flaky": 1.0
+          }
+        },
+        "medium": {
+          "heal": {
+            "stale_selector": 0.0,
+            "likely_regression": 20.0,
+            "flaky": 3.0
+          },
+          "flag": {
+            "stale_selector": 1.0,
+            "likely_regression": 20.0,
+            "flaky": 0.0
+          },
+          "escalate": {
+            "stale_selector": 1.0,
+            "likely_regression": 0.0,
+            "flaky": 1.0
+          }
+        },
+        "high": {
+          "heal": {
+            "stale_selector": 0.0,
+            "likely_regression": 100.0,
+            "flaky": 3.0
+          },
+          "flag": {
+            "stale_selector": 1.0,
+            "likely_regression": 100.0,
+            "flaky": 0.0
+          },
+          "escalate": {
+            "stale_selector": 1.0,
+            "likely_regression": 0.0,
+            "flaky": 1.0
+          }
+        }
+      },
+      "unknown_pattern_floor": 0.1
+    },
+    "ci": {
+      "status": "fitted, preliminary (E5)",
+      "causes": [
+        "flaky",
+        "dependency",
+        "bug",
+        "infra"
+      ],
+      "actions": {
+        "rerun": [
+          "flaky",
+          "infra"
+        ],
+        "auto-fix": [
+          "dependency"
+        ]
+      },
+      "loss": {
+        "default": {
+          "rerun": {
+            "flaky": 0.0,
+            "dependency": 10.0,
+            "bug": 10.0,
+            "infra": 0.0
+          },
+          "auto-fix": {
+            "flaky": 10.0,
+            "dependency": 0.0,
+            "bug": 10.0,
+            "infra": 10.0
+          },
+          "escalate": {
+            "flaky": 2.0,
+            "dependency": 2.0,
+            "bug": 0.0,
+            "infra": 2.0
+          }
+        }
+      },
+      "unknown_pattern_floor": 0.05
+    },
+    "fix_gate": {
+      "status": "fitted (ADR 008)",
+      "causes": [
+        "stale_test",
+        "app_regression"
+      ],
+      "actions": {
+        "accept": [
+          "stale_test"
+        ],
+        "reject": [
+          "app_regression"
+        ]
+      },
+      "loss": {
+        "low": {
+          "accept": {
+            "stale_test": 0.0,
+            "app_regression": 5.0
+          },
+          "reject": {
+            "stale_test": 3.0,
+            "app_regression": 0.0
+          },
+          "escalate": {
+            "stale_test": 1.0,
+            "app_regression": 1.0
+          }
+        },
+        "medium": {
+          "accept": {
+            "stale_test": 0.0,
+            "app_regression": 20.0
+          },
+          "reject": {
+            "stale_test": 3.0,
+            "app_regression": 0.0
+          },
+          "escalate": {
+            "stale_test": 1.0,
+            "app_regression": 1.0
+          }
+        },
+        "high": {
+          "accept": {
+            "stale_test": 0.0,
+            "app_regression": 100.0
+          },
+          "reject": {
+            "stale_test": 3.0,
+            "app_regression": 0.0
+          },
+          "escalate": {
+            "stale_test": 1.0,
+            "app_regression": 1.0
+          }
+        }
+      },
+      "unknown_pattern_floor": 0.1
+    }
+  }
+}
