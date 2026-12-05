@@ -79,8 +79,11 @@ commits:
   files:
   - tools/nix/openssl-matrix.nix
   - tools/nix/pkgs.nix
-label: infra
-label_source: "Human approved the log-based suggestion: runner, network, or service error."
+label: bug
+label_source: yamllint found trailing spaces and shellcheck found unused variables in update-nixpkgs-pin.sh;
+  the next commit edited that script and the workflows.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

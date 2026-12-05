@@ -72,8 +72,11 @@ commits:
   - pandas/io/common.py
   - pandas/tests/io/parser/test_network.py
   - pandas/tests/io/test_common.py
-label: infra
-label_source: "Human approved the log-based suggestion: runner, network, or service error."
+label: bug
+label_source: The pandas-stubs test for DatetimeIndex.snap failed on the new Pandas4Warning deprecation
+  that pandas' own code added, so code or tests must change.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

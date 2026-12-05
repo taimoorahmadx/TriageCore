@@ -37,9 +37,11 @@ commits:
 - sha: addd0778e996cf886972b8024113d79f8d0a3580
   author: pr-submit[bot]
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: flaky
+label_source: smokeshow could not find the coverage-html artifact; run 40247823341 of the same workflow
+  later passed on the same commit.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

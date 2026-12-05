@@ -37,9 +37,11 @@ commits:
 - sha: 7203feabf723edae0286ae5dc64fec8ac4c91735
   author: lkk7
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: bug
+label_source: Development Versions failed; three commits later the fix changed src/flask/app.py, src/flask/sansio/app.py
+  and tests/test_testing.py.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

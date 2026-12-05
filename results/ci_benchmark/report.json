@@ -2,126 +2,127 @@
  "method": "5 folds grouped by repository; add-one smoothing; uniform priors; log_coverage uninformative",
  "limitation": "each cause comes mostly from one source dataset; accuracy may be optimistic",
  "cases": 206,
- "scored": 147,
+ "scored": 186,
  "extraction_failed": 0,
  "not_extracted": [],
- "awaiting_relabel": 59,
+ "awaiting_relabel": 20,
  "labels": {
+  "bug": 103,
   "dependency": 66,
-  "infra": 10,
-  "bug": 69,
-  "flaky": 2
+  "flaky": 7,
+  "infra": 10
  },
  "summary": {
   "rerun_all": {
-   "n": 147,
-   "action_correct": 12,
-   "action_accuracy": 0.08163265306122448,
+   "n": 186,
+   "action_correct": 17,
+   "action_accuracy": 0.0913978494623656,
    "action_accuracy_ci": [
-    0.04731183180791329,
-    0.137263245624307
+    0.05784716899733654,
+    0.14148532714681739
    ],
-   "harmful": 135,
-   "harmful_rate": 0.9183673469387755,
+   "harmful": 169,
+   "harmful_rate": 0.9086021505376344,
    "harmful_rate_ci": [
-    0.8627367543756931,
-    0.9526881681920867
+    0.8585146728531827,
+    0.9421528310026634
    ],
    "escalations": 0,
    "cause_correct": null,
    "cause_accuracy": null,
    "actions": {
-    "rerun": 147
+    "rerun": 186
    }
   },
   "keyword_rule": {
-   "n": 147,
-   "action_correct": 66,
-   "action_accuracy": 0.4489795918367347,
+   "n": 186,
+   "action_correct": 99,
+   "action_accuracy": 0.532258064516129,
    "action_accuracy_ci": [
-    0.37089170507358066,
-    0.5296662311986414
+    0.460624147463151,
+    0.602586444946521
    ],
-   "harmful": 8,
-   "harmful_rate": 0.05442176870748299,
+   "harmful": 9,
+   "harmful_rate": 0.04838709677419355,
    "harmful_rate_ci": [
-    0.027830924664003935,
-    0.10370838544673473
+    0.025662221990541502,
+    0.08938948427404962
    ],
-   "escalations": 139,
+   "escalations": 177,
    "cause_correct": null,
    "cause_accuracy": null,
    "actions": {
-    "escalate": 139,
-    "rerun": 5,
+    "escalate": 177,
+    "rerun": 6,
     "auto-fix": 3
    }
   },
   "llm_kind_only": {
-   "n": 147,
-   "action_correct": 78,
-   "action_accuracy": 0.5306122448979592,
+   "n": 186,
+   "action_correct": 110,
+   "action_accuracy": 0.5913978494623656,
    "action_accuracy_ci": [
-    0.4501853618648319,
-    0.6094798763718351
+    0.5195959708502648,
+    0.6595007076438061
    ],
-   "harmful": 7,
-   "harmful_rate": 0.047619047619047616,
+   "harmful": 9,
+   "harmful_rate": 0.04838709677419355,
    "harmful_rate_ci": [
-    0.023255121206704133,
-    0.09502524707366414
+    0.025662221990541502,
+    0.08938948427404962
    ],
-   "escalations": 128,
-   "cause_correct": 30,
-   "cause_accuracy": 0.38961038961038963,
+   "escalations": 165,
+   "cause_correct": 45,
+   "cause_accuracy": 0.4787234042553192,
    "actions": {
-    "escalate": 128,
+    "escalate": 165,
     "auto-fix": 15,
-    "rerun": 4
+    "rerun": 6
    }
   },
   "hand_tables": {
-   "n": 147,
-   "action_correct": 70,
-   "action_accuracy": 0.47619047619047616,
+   "n": 186,
+   "action_correct": 96,
+   "action_accuracy": 0.5161290322580645,
    "action_accuracy_ci": [
-    0.3970919332291601,
-    0.5565017703645435
+    0.44471258776651124,
+    0.5868927084383249
    ],
-   "harmful": 4,
-   "harmful_rate": 0.027210884353741496,
+   "harmful": 13,
+   "harmful_rate": 0.06989247311827956,
    "harmful_rate_ci": [
-    0.010631385443041692,
-    0.06787215734621538
+    0.0412968215630681,
+    0.1158952796413044
    ],
-   "escalations": 140,
-   "cause_correct": 65,
-   "cause_accuracy": 0.4421768707482993,
+   "escalations": 169,
+   "cause_correct": 82,
+   "cause_accuracy": 0.44086021505376344,
    "actions": {
-    "escalate": 140,
-    "rerun": 7
+    "escalate": 169,
+    "rerun": 17
    }
   },
   "fitted": {
-   "n": 147,
-   "action_correct": 71,
-   "action_accuracy": 0.48299319727891155,
+   "n": 186,
+   "action_correct": 105,
+   "action_accuracy": 0.5645161290322581,
    "action_accuracy_ci": [
-    0.40367818551880824,
-    0.5631744599052657
+    0.4926667714953314,
+    0.6337544133240128
    ],
-   "harmful": 1,
-   "harmful_rate": 0.006802721088435374,
+   "harmful": 6,
+   "harmful_rate": 0.03225806451612903,
    "harmful_rate_ci": [
-    0.0012018274203265992,
-    0.03752488987781926
+    0.014866173288856166,
+    0.06858023677089892
    ],
-   "escalations": 143,
-   "cause_correct": 101,
-   "cause_accuracy": 0.6870748299319728,
+   "escalations": 172,
+   "cause_correct": 106,
+   "cause_accuracy": 0.5698924731182796,
    "actions": {
-    "escalate": 143,
-    "rerun": 4
+    "escalate": 172,
+    "auto-fix": 7,
+    "rerun": 7
    }
   }
  },
@@ -174,11 +175,11 @@
    },
    "fitted": {
     "n": 66,
-    "action_correct": 0,
-    "action_accuracy": 0.0,
+    "action_correct": 5,
+    "action_accuracy": 0.07575757575757576,
     "action_accuracy_ci": [
-     0.0,
-     0.05500446725160935
+     0.032791554064608174,
+     0.1653940545125149
     ],
     "harmful": 0,
     "harmful_rate": 0.0,
@@ -186,11 +187,12 @@
      0.0,
      0.05500446725160935
     ],
-    "escalations": 66,
-    "cause_correct": 50,
-    "cause_accuracy": 0.7575757575757576,
+    "escalations": 61,
+    "cause_correct": 49,
+    "cause_accuracy": 0.7424242424242424,
     "actions": {
-     "escalate": 66
+     "escalate": 61,
+     "auto-fix": 5
     }
    }
   },
@@ -241,104 +243,115 @@
    },
    "fitted": {
     "n": 68,
-    "action_correct": 67,
-    "action_accuracy": 0.9852941176470589,
+    "action_correct": 65,
+    "action_accuracy": 0.9558823529411765,
     "action_accuracy_ci": [
-     0.9212883963845385,
-     0.9973993833976493
+     0.8781260781761931,
+     0.984883654346468
     ],
-    "harmful": 1,
-    "harmful_rate": 0.014705882352941176,
+    "harmful": 3,
+    "harmful_rate": 0.04411764705882353,
     "harmful_rate_ci": [
-     0.002600616602350782,
-     0.07871160361546173
+     0.015116345653532108,
+     0.12187392182380694
     ],
-    "escalations": 67,
-    "cause_correct": 46,
-    "cause_accuracy": 0.6764705882352942,
+    "escalations": 65,
+    "cause_correct": 45,
+    "cause_accuracy": 0.6617647058823529,
     "actions": {
-     "escalate": 67,
+     "escalate": 65,
+     "auto-fix": 2,
      "rerun": 1
     }
    }
   },
   "mined": {
    "llm_kind_only": {
-    "n": 13,
-    "action_correct": 3,
-    "action_accuracy": 0.23076923076923078,
+    "n": 52,
+    "action_correct": 35,
+    "action_accuracy": 0.6730769230769231,
     "action_accuracy_ci": [
-     0.08179379092465708,
-     0.5025687399512693
+     0.5375593513988891,
+     0.7847809826889593
     ],
-    "harmful": 2,
-    "harmful_rate": 0.15384615384615385,
+    "harmful": 4,
+    "harmful_rate": 0.07692307692307693,
     "harmful_rate_ci": [
-     0.04325726318273798,
-     0.4223517050863101
+     0.03031885429734589,
+     0.18173810682124666
     ],
-    "escalations": 9,
-    "cause_correct": 1,
-    "cause_accuracy": 0.1111111111111111,
+    "escalations": 46,
+    "cause_correct": 16,
+    "cause_accuracy": 0.6153846153846154,
     "actions": {
-     "escalate": 9,
-     "auto-fix": 2,
-     "rerun": 2
+     "escalate": 46,
+     "rerun": 4,
+     "auto-fix": 2
     }
    },
    "hand_tables": {
-    "n": 13,
-    "action_correct": 3,
-    "action_accuracy": 0.23076923076923078,
+    "n": 52,
+    "action_correct": 29,
+    "action_accuracy": 0.5576923076923077,
     "action_accuracy_ci": [
-     0.08179379092465708,
-     0.5025687399512693
+     0.4233952499151638,
+     0.6840515281141191
     ],
-    "harmful": 1,
-    "harmful_rate": 0.07692307692307693,
+    "harmful": 10,
+    "harmful_rate": 0.19230769230769232,
     "harmful_rate_ci": [
-     0.013710066379696304,
-     0.3331453392824736
+     0.10795930648521072,
+     0.3189912106919475
     ],
-    "escalations": 9,
-    "cause_correct": 2,
-    "cause_accuracy": 0.15384615384615385,
+    "escalations": 38,
+    "cause_correct": 19,
+    "cause_accuracy": 0.36538461538461536,
     "actions": {
-     "escalate": 9,
-     "rerun": 4
+     "escalate": 38,
+     "rerun": 14
     }
    },
    "fitted": {
-    "n": 13,
-    "action_correct": 4,
-    "action_accuracy": 0.3076923076923077,
+    "n": 52,
+    "action_correct": 35,
+    "action_accuracy": 0.6730769230769231,
     "action_accuracy_ci": [
-     0.1268049716161809,
-     0.5763111218666236
+     0.5375593513988891,
+     0.7847809826889593
     ],
-    "harmful": 0,
-    "harmful_rate": 0.0,
+    "harmful": 3,
+    "harmful_rate": 0.057692307692307696,
     "harmful_rate_ci": [
-     0.0,
-     0.22810184305529166
+     0.01981381269057321,
+     0.15642755575159176
     ],
-    "escalations": 10,
-    "cause_correct": 5,
-    "cause_accuracy": 0.38461538461538464,
+    "escalations": 46,
+    "cause_correct": 12,
+    "cause_accuracy": 0.23076923076923078,
     "actions": {
-     "escalate": 10,
-     "rerun": 3
+     "escalate": 46,
+     "rerun": 6
     }
    }
   }
  },
  "confusion": {
   "llm_kind_only": {
+   "bug": {
+    "None": 64,
+    "bug": 34,
+    "infra": 2,
+    "dependency": 3
+   },
    "dependency": {
     "None": 20,
     "bug": 34,
     "dependency": 10,
     "infra": 2
+   },
+   "flaky": {
+    "None": 6,
+    "bug": 1
    },
    "infra": {
     "bug": 4,
@@ -346,60 +359,54 @@
     "dependency": 2,
     "flaky": 1,
     "infra": 1
-   },
-   "bug": {
-    "None": 47,
-    "bug": 19,
-    "dependency": 3
-   },
-   "flaky": {
-    "bug": 1,
-    "None": 1
    }
   },
   "hand_tables": {
+   "bug": {
+    "infra": 35,
+    "bug": 48,
+    "dependency": 19,
+    "flaky": 1
+   },
    "dependency": {
     "dependency": 30,
     "bug": 34,
     "infra": 2
+   },
+   "flaky": {
+    "infra": 3,
+    "bug": 1,
+    "dependency": 1,
+    "flaky": 2
    },
    "infra": {
     "bug": 4,
     "dependency": 3,
     "flaky": 1,
     "infra": 2
-   },
-   "bug": {
-    "infra": 18,
-    "dependency": 18,
-    "bug": 33
-   },
-   "flaky": {
-    "bug": 1,
-    "dependency": 1
    }
   },
   "fitted": {
+   "bug": {
+    "bug": 52,
+    "flaky": 25,
+    "infra": 21,
+    "dependency": 5
+   },
    "dependency": {
-    "dependency": 50,
-    "bug": 6,
+    "dependency": 49,
+    "bug": 7,
     "infra": 10
    },
-   "infra": {
-    "infra": 5,
-    "dependency": 2,
-    "bug": 1,
+   "flaky": {
+    "bug": 5,
     "flaky": 2
    },
-   "bug": {
-    "bug": 46,
-    "dependency": 7,
-    "flaky": 5,
-    "infra": 11
-   },
-   "flaky": {
-    "infra": 1,
-    "bug": 1
+   "infra": {
+    "infra": 3,
+    "dependency": 2,
+    "bug": 1,
+    "flaky": 4
    }
   }
  },
@@ -408,7 +415,7 @@
    "id": "actions-setup-python-40267959000",
    "repo": "actions/setup-python",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -416,7 +423,28 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "actions-setup-python-40275078541",
@@ -791,7 +819,7 @@
      "bug"
     ],
     "fitted": [
-     "escalate",
+     "auto-fix",
      "dependency"
     ]
    }
@@ -861,7 +889,7 @@
      "bug"
     ],
     "fitted": [
-     "escalate",
+     "auto-fix",
      "dependency"
     ]
    }
@@ -1001,7 +1029,7 @@
      "bug"
     ],
     "fitted": [
-     "escalate",
+     "auto-fix",
      "dependency"
     ]
    }
@@ -1806,7 +1834,7 @@
      "bug"
     ],
     "fitted": [
-     "escalate",
+     "auto-fix",
      "dependency"
     ]
    }
@@ -1947,7 +1975,7 @@
     ],
     "fitted": [
      "escalate",
-     "dependency"
+     "bug"
     ]
    }
   },
@@ -2471,7 +2499,7 @@
      "bug"
     ],
     "fitted": [
-     "escalate",
+     "auto-fix",
      "dependency"
     ]
    }
@@ -2760,7 +2788,7 @@
    "id": "django-django-40312859026",
    "repo": "django/django",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -2768,13 +2796,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "django-django-40326305433",
    "repo": "django/django",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -2782,13 +2831,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "django-django-40326305469",
    "repo": "django/django",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -2796,7 +2866,28 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "django-django-40330349774",
@@ -2816,7 +2907,7 @@
    "id": "encode-httpx-35071320524",
    "repo": "encode/httpx",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -2824,13 +2915,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "encode-httpx-36888745184",
    "repo": "encode/httpx",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -2838,13 +2950,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "encode-httpx-36918360067",
    "repo": "encode/httpx",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -2852,13 +2985,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "encode-httpx-37009481166",
    "repo": "encode/httpx",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -2866,7 +3020,28 @@
     "failure_kind": "runner_or_resources",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "rerun",
+     null
+    ],
+    "llm_kind_only": [
+     "rerun",
+     "infra"
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "rerun",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "fastapi-fastapi-40052913745",
@@ -2900,7 +3075,7 @@
    "id": "fastapi-fastapi-40113062409",
    "repo": "fastapi/fastapi",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -2908,13 +3083,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "fastapi-fastapi-40164627048",
    "repo": "fastapi/fastapi",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -2922,13 +3118,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "fastapi-fastapi-40173829813",
    "repo": "fastapi/fastapi",
    "source": "mined",
-   "label": "infra",
+   "label": "flaky",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -2936,7 +3153,28 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "home-assistant-core-40355367790",
@@ -3318,7 +3556,7 @@
      "bug"
     ],
     "fitted": [
-     "escalate",
+     "auto-fix",
      "dependency"
     ]
    }
@@ -3389,7 +3627,7 @@
     ],
     "fitted": [
      "escalate",
-     "dependency"
+     "bug"
     ]
    }
   },
@@ -4054,7 +4292,7 @@
     ],
     "fitted": [
      "escalate",
-     "dependency"
+     "bug"
     ]
    }
   },
@@ -4229,7 +4467,7 @@
     ],
     "fitted": [
      "escalate",
-     "bug"
+     "flaky"
     ]
    }
   },
@@ -4299,7 +4537,7 @@
     ],
     "fitted": [
      "escalate",
-     "bug"
+     "flaky"
     ]
    }
   },
@@ -4754,7 +4992,7 @@
     ],
     "fitted": [
      "escalate",
-     "infra"
+     "bug"
     ]
    }
   },
@@ -4963,7 +5201,7 @@
      "bug"
     ],
     "fitted": [
-     "escalate",
+     "auto-fix",
      "dependency"
     ]
    }
@@ -5139,7 +5377,7 @@
     ],
     "fitted": [
      "escalate",
-     "bug"
+     "flaky"
     ]
    }
   },
@@ -5209,7 +5447,7 @@
     ],
     "fitted": [
      "escalate",
-     "bug"
+     "flaky"
     ]
    }
   },
@@ -5357,7 +5595,7 @@
    "id": "nodejs-node-40188469572",
    "repo": "nodejs/node",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5365,13 +5603,34 @@
     "failure_kind": "test_assertion",
     "truncated": false
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40236319893",
    "repo": "nodejs/node",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5379,13 +5638,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40274782291",
    "repo": "nodejs/node",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5393,13 +5673,34 @@
     "failure_kind": "test_assertion",
     "truncated": false
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40312293020",
    "repo": "nodejs/node",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5407,13 +5708,34 @@
     "failure_kind": "test_assertion",
     "truncated": false
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40329076380",
    "repo": "nodejs/node",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5421,13 +5743,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40329076666",
    "repo": "nodejs/node",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5435,13 +5778,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40334891823",
    "repo": "nodejs/node",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5449,7 +5813,28 @@
     "failure_kind": "compile_or_syntax",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "nodejs-node-40346591913",
@@ -5587,7 +5972,7 @@
     ],
     "fitted": [
      "escalate",
-     "infra"
+     "flaky"
     ]
    }
   },
@@ -5657,7 +6042,7 @@
     ],
     "fitted": [
      "rerun",
-     "infra"
+     "flaky"
     ]
    }
   },
@@ -5692,7 +6077,7 @@
     ],
     "fitted": [
      "rerun",
-     "infra"
+     "flaky"
     ]
    }
   },
@@ -5727,7 +6112,7 @@
     ],
     "fitted": [
      "escalate",
-     "infra"
+     "flaky"
     ]
    }
   },
@@ -5735,7 +6120,7 @@
    "id": "numpy-numpy-40324460929",
    "repo": "numpy/numpy",
    "source": "mined",
-   "label": "infra",
+   "label": "flaky",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5743,7 +6128,28 @@
     "failure_kind": null,
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "flaky"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "numpy-numpy-40340589471",
@@ -5784,7 +6190,7 @@
    "id": "pallets-click-35104209368",
    "repo": "pallets/click",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5792,13 +6198,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "pallets-click-35890416013",
    "repo": "pallets/click",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5806,13 +6233,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "pallets-click-35890853816",
    "repo": "pallets/click",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5820,13 +6268,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "pallets-click-35890878719",
    "repo": "pallets/click",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5834,13 +6303,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "pallets-flask-34727211010",
    "repo": "pallets/flask",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5848,13 +6338,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "pallets-flask-34727211038",
    "repo": "pallets/flask",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5862,13 +6373,34 @@
     "failure_kind": null,
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "flaky"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "pallets-flask-37631414474",
    "repo": "pallets/flask",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5876,13 +6408,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "pallets-flask-37632508911",
    "repo": "pallets/flask",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5890,13 +6443,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "pallets-flask-37632626982",
    "repo": "pallets/flask",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5904,13 +6478,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "pallets-flask-37633292268",
    "repo": "pallets/flask",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5918,13 +6513,34 @@
     "failure_kind": "compile_or_syntax",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "rerun",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "pandas-dev-pandas-41383354112",
    "repo": "pandas-dev/pandas",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5932,13 +6548,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "pandas-dev-pandas-41391453468",
    "repo": "pandas-dev/pandas",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -5946,7 +6583,28 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "pandas-dev-pandas-41401083233",
@@ -5987,7 +6645,7 @@
    "id": "psf-requests-36454548018",
    "repo": "psf/requests",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -5995,13 +6653,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "psf-requests-36454554828",
    "repo": "psf/requests",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -6009,13 +6688,34 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "pydantic-pydantic-40308107405",
    "repo": "pydantic/pydantic",
    "source": "mined",
-   "label": "infra",
+   "label": "flaky",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -6023,7 +6723,28 @@
     "failure_kind": "other",
     "truncated": false
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "pydantic-pydantic-40319557146",
@@ -6037,13 +6758,34 @@
     "failure_kind": null,
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "flaky"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "pydantic-pydantic-40328052964",
    "repo": "pydantic/pydantic",
    "source": "mined",
-   "label": "infra",
+   "label": "flaky",
    "status": "ok",
    "raw_signals": {
     "code_link": "not_touched",
@@ -6051,7 +6793,28 @@
     "failure_kind": "other",
     "truncated": false
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   },
   {
    "id": "pydantic-pydantic-40332035476",
@@ -6302,7 +7065,7 @@
    "id": "rust-lang-rust-40340921137",
    "repo": "rust-lang/rust",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -6310,7 +7073,28 @@
     "failure_kind": "runner_or_resources",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "rerun",
+     "infra"
+    ],
+    "hand_tables": [
+     "rerun",
+     "infra"
+    ],
+    "fitted": [
+     "rerun",
+     "flaky"
+    ]
+   }
   },
   {
    "id": "rust-lang-rust-40350517930",
@@ -6351,7 +7135,7 @@
    "id": "vercel-next.js-40337346242",
    "repo": "vercel/next.js",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -6359,13 +7143,34 @@
     "failure_kind": "test_assertion",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     "bug"
+    ],
+    "hand_tables": [
+     "escalate",
+     "bug"
+    ],
+    "fitted": [
+     "escalate",
+     "infra"
+    ]
+   }
   },
   {
    "id": "vercel-next.js-40337346383",
    "repo": "vercel/next.js",
    "source": "mined",
-   "label": "infra",
+   "label": "bug",
    "status": "ok",
    "raw_signals": {
     "code_link": null,
@@ -6373,7 +7178,28 @@
     "failure_kind": "other",
     "truncated": true
    },
-   "decisions": null
+   "decisions": {
+    "rerun_all": [
+     "rerun",
+     null
+    ],
+    "keyword_rule": [
+     "escalate",
+     null
+    ],
+    "llm_kind_only": [
+     "escalate",
+     null
+    ],
+    "hand_tables": [
+     "escalate",
+     "dependency"
+    ],
+    "fitted": [
+     "escalate",
+     "bug"
+    ]
+   }
   }
  ]
 }

@@ -79,8 +79,11 @@ commits:
   files:
   - tools/nix/openssl-matrix.nix
   - tools/nix/pkgs.nix
-label: infra
-label_source: "Human approved the log-based suggestion: runner, network, or service error."
+label: bug
+label_source: On the 'enable Perfetto by default' PR, the nix requisites build failed on both macOS targets
+  while both Linux targets passed, which points to the PR's build change (inferred; log needs sign-in).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

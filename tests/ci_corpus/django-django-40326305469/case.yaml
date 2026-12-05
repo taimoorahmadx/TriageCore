@@ -37,9 +37,11 @@ commits:
 - sha: 32a46625c24cbc72adc5a77296b085a49c47ae12
   author: Gerry Mcbride
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: bug
+label_source: benchmark.yml exits 1 only when asv reports PERFORMANCE DECREASED, so the PR slowed a benchmark;
+  the CondaValueError is a setup-step warning, not the failure.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

@@ -37,9 +37,11 @@ commits:
 - sha: af9bcc7548695e66d75709de6f29e337624b8de8
   author: dependabot[bot]
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: bug
+label_source: check-dist found the committed dist/ bundle out of date; the next commit regenerated dist/setup,
+  dist/cache-save and the undici license file.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

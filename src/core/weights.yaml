@@ -121,18 +121,14 @@ ci:
     auto-fix: [dependency]
 
 fix_gate:
-  # ADR 008. Verifies a proposed test fix from any tool: accept it, reject it, or hand it to a human.
-  # v0 PROVISIONAL, HAND-SET (2026-12-02, agent proposal under AGENTS.md rule 1). Source: the
-  # mutation operators' known mechanisms and how a fix must look to make each one pass:
-  #   - a renamed element (stale_test) is fixed by re-targeting the same kind of element; the app
-  #     then works, so no runtime failure follows;
-  #   - a crash, silent no-op or failing request (regression) leaves the original assertion failing,
-  #     so a passing fix must change the assertion, remove the step or point at another element;
-  #   - a failed save (regression_save) still updates the UI, so a pure locator fix passes it; only
-  #     the failed first-party request after the step tells it apart.
-  # To be REPLACED by tables fitted on the healer benchmark's dev split (src/eval/qa_fit.py method,
-  # ADR 007), then frozen and evaluated once on the held-out split. Never tune these by hand on
-  # results.
+  # FITTED by src/eval/gate_fit.py on 358 dev rows of the healer benchmark (ADR 008)
+  # from healers opencode__openrouter_nvidia_nemotron-3-ultra-550b-a55b_free, oracle_locator; see results/healer_bench/. Add-one smoothing.
+  # Regenerate:  python -m src.eval.gate_fit --write-weights   (never edit these numbers by hand)
+  # Rows per hidden state: {regression_crash: 97, regression_request: 48, regression_save: 39, regression_silent: 46, stale_test: 128}
+  # test_change: fitted on 78 rows {'stale_test': 35, 'regression_crash': 19, 'regression_silent': 7, 'regression_request': 9, 'regression_save': 8}
+  # target_identity: fitted on 52 rows {'stale_test': 35, 'regression_crash': 3, 'regression_silent': 3, 'regression_request': 3, 'regression_save': 8}
+  # runtime_failure: fitted on 344 rows {'stale_test': 128, 'regression_crash': 86, 'regression_silent': 46, 'regression_request': 45, 'regression_save': 39}
+  # background_noise: uninformative by design
   hypotheses: [stale_test, app_regression]
   mechanisms:
     app_regression: [regression_crash, regression_silent, regression_request, regression_save]
@@ -142,38 +138,35 @@ fix_gate:
     test_change:
       states: [none, locator_only, wait_or_timeout, assertion_changed, other, test_removed_or_skipped]
       likelihoods:
-        stale_test:         {none: 0.02, locator_only: 0.80, wait_or_timeout: 0.04, assertion_changed: 0.08, other: 0.04, test_removed_or_skipped: 0.02}
-        regression_crash:   {none: 0.02, locator_only: 0.10, wait_or_timeout: 0.03, assertion_changed: 0.50, other: 0.17, test_removed_or_skipped: 0.18}
-        regression_silent:  {none: 0.02, locator_only: 0.10, wait_or_timeout: 0.03, assertion_changed: 0.50, other: 0.17, test_removed_or_skipped: 0.18}
-        regression_request: {none: 0.02, locator_only: 0.10, wait_or_timeout: 0.03, assertion_changed: 0.50, other: 0.17, test_removed_or_skipped: 0.18}
-        regression_save:    {none: 0.02, locator_only: 0.80, wait_or_timeout: 0.04, assertion_changed: 0.08, other: 0.04, test_removed_or_skipped: 0.02}
+        stale_test:         {none: 0.0244, locator_only: 0.8537, wait_or_timeout: 0.0244, assertion_changed: 0.0488, other: 0.0244, test_removed_or_skipped: 0.0243}
+        regression_crash:   {none: 0.04, locator_only: 0.12, wait_or_timeout: 0.08, assertion_changed: 0.08, other: 0.04, test_removed_or_skipped: 0.64}
+        regression_silent:  {none: 0.0769, locator_only: 0.2308, wait_or_timeout: 0.0769, assertion_changed: 0.0769, other: 0.3846, test_removed_or_skipped: 0.1539}
+        regression_request: {none: 0.0667, locator_only: 0.0667, wait_or_timeout: 0.0667, assertion_changed: 0.1333, other: 0.2, test_removed_or_skipped: 0.4666}
+        regression_save:    {none: 0.0714, locator_only: 0.5714, wait_or_timeout: 0.0714, assertion_changed: 0.1429, other: 0.0714, test_removed_or_skipped: 0.0715}
     target_identity:
-      # Same kind of element (tag, type, role, label, test id) as in the last passing run.
       states: [same, different]
       likelihoods:
-        stale_test:         {same: 0.90, different: 0.10}
-        regression_crash:   {same: 0.60, different: 0.40}
-        regression_silent:  {same: 0.60, different: 0.40}
-        regression_request: {same: 0.60, different: 0.40}
-        regression_save:    {same: 0.90, different: 0.10}
+        stale_test:         {same: 0.973, different: 0.027}
+        regression_crash:   {same: 0.4, different: 0.6}
+        regression_silent:  {same: 0.4, different: 0.6}
+        regression_request: {same: 0.8, different: 0.2}
+        regression_save:    {same: 0.9, different: 0.1}
     runtime_failure:
-      # Page errors and failed first-party requests in the patched run, from the first changed step.
       states: ["0", "1", "2+"]
       likelihoods:
-        stale_test:         {"0": 0.95, "1": 0.04, "2+": 0.01}
-        regression_crash:   {"0": 0.10, "1": 0.80, "2+": 0.10}
-        regression_silent:  {"0": 0.95, "1": 0.04, "2+": 0.01}
-        regression_request: {"0": 0.10, "1": 0.80, "2+": 0.10}
-        regression_save:    {"0": 0.10, "1": 0.80, "2+": 0.10}
+        stale_test:         {"0": 0.9847, "1": 0.0076, "2+": 0.0077}
+        regression_crash:   {"0": 0.0899, "1": 0.8989, "2+": 0.0112}
+        regression_silent:  {"0": 0.9592, "1": 0.0204, "2+": 0.0204}
+        regression_request: {"0": 0.1042, "1": 0.875, "2+": 0.0208}
+        regression_save:    {"0": 0.0714, "1": 0.9048, "2+": 0.0238}
     background_noise:
-      # Uninformative by design, as for qa.
       states: [present, absent]
       likelihoods:
-        stale_test:         uninformative
-        regression_crash:   uninformative
-        regression_silent:  uninformative
-        regression_request: uninformative
-        regression_save:    uninformative
+        stale_test:         {present: 0.5, absent: 0.5}
+        regression_crash:   {present: 0.5, absent: 0.5}
+        regression_silent:  {present: 0.5, absent: 0.5}
+        regression_request: {present: 0.5, absent: 0.5}
+        regression_save:    {present: 0.5, absent: 0.5}
   actions:
     accept: [stale_test]       # the fix is genuine: suggest merging it (never applied automatically)
     reject: [app_regression]   # the fix hides a likely regression: keep the test failing, report why
@@ -211,8 +204,8 @@ thresholds:
         auto-fix: {flaky: 10, dependency: 0, bug: 10, infra: 10}
         escalate: {flaky: 2, dependency: 2, bug: 0, infra: 2}
   fix_gate:
-    # PROPOSED by the agent 2026-12-02; NOT YET APPROVED by the project owner (C3 in
-    # docs/fyp1_todo.md). Unit: 1 = one human review of a fix. Same tiers as qa (the healed step's
+    # Approved by the project owner on 2026-12-05 (C3 in docs/fyp1_todo.md; originally proposed
+    # 2026-12-02). Unit: 1 = one human review of a fix. Same tiers as qa (the healed step's
     # risk). Accepting a fix that hides a regression is the costly mistake; rejecting a genuine
     # fix costs a developer redoing it; a review costs one person looking.
     unknown_pattern_floor: 0.10

@@ -37,9 +37,11 @@ commits:
 - sha: bc00d2bd9f715b3b848925e0c259887409bceabc
   author: GlenTiki
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: bug
+label_source: Build package & docs failed at the same log line on both 3.10 and 3.13 while the other jobs
+  were only fail-fast cancelled, with no runner or network error (inferred; log needs sign-in).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

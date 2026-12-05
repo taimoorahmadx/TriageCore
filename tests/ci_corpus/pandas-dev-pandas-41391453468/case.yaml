@@ -87,8 +87,11 @@ commits:
   author: Abhishek1106kr
   files:
   - doc/source/index.rst.template
-label: infra
-label_source: "Human approved the log-based suggestion: runner, network, or service error."
+label: bug
+label_source: The ASAN job errored in the dateutil cases of test_setitem_object_dtype with an AttributeError
+  on None; the fix is not isolated (15 commits later).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

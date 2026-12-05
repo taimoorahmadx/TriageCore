@@ -37,9 +37,11 @@ commits:
 - sha: de8429ffda8cfb54db175529e2bae72a24e1fa7e
   author: lkk7
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: bug
+label_source: pre-commit lint/format hooks failed on this commit, so the code must change (pre-commit
+  rule).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

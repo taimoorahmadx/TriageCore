@@ -114,8 +114,10 @@ commits:
   files:
   - turbopack/crates/turbopack-go/src/inputs.rs
   - turbopack/crates/turbopack-go/src/lib.rs
-label: infra
-label_source: "Human approved the log-based suggestion: runner, network, or service error."
+label: bug
+label_source: The ast-grep lint rule failed on variables named `context` (lint rule).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

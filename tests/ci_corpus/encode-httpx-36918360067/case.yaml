@@ -37,9 +37,11 @@ commits:
 - sha: 3fee27838e9fd0cb528861e41f3ff98164081a4b
   author: ftnext
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: bug
+label_source: Build package & docs failed the same way on all five Python versions with no runner or network
+  error, so the PR's code or docs broke the build (inferred; log needs sign-in).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

@@ -37,9 +37,11 @@ commits:
 - sha: 3596b1ab61cea85edb8970e83ff61daa073facf8
   author: davidism
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: bug
+label_source: mypy reported an incompatible assignment at src/flask/app.py:206; the next commit ('fix
+  typing') changed src/flask/sansio/app.py.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

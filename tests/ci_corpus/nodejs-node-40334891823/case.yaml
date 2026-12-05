@@ -83,8 +83,11 @@ commits:
   - tools/nix/cross-compile-perfetto.nix
   - tools/perfetto/get_trace_processor.py
   - tools/perfetto/trace_processor_shell.json
-label: infra
-label_source: "Human approved the log-based suggestion: runner, network, or service error."
+label: bug
+label_source: A later commit of the same Perfetto PR failed both macOS nix requisites builds again, so
+  the failure reproduces and is not a runner blip (inferred; log needs sign-in).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

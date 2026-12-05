@@ -91,8 +91,11 @@ commits:
   author: JonathanBrouwer
   files:
   - compiler/rustc_lint/src/levels.rs
-label: infra
-label_source: The failed PR job logs end before execution while stating that the hosted runner is waiting to come online.
+label: bug
+label_source: test-pr-check-2 failed deep in the build (step 29, about 1,400 log lines in), and every
+  other job was only fail-fast cancelled; nothing points to the runner (inferred; log needs sign-in).
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

@@ -37,9 +37,11 @@ commits:
 - sha: 5660ab563832647e4d2a09580744cf49190f53ce
   author: sh4dhub4b4
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: flaky
+label_source: Install dependencies failed on nightly OpenBLAS, but the same run re-run on Nov 4 on the
+  same commit passed every job.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil

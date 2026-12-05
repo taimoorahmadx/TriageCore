@@ -65,8 +65,8 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
 **Work from `docs/fyp1_todo.md`** (approved 2026-12-02). Direction: keep QA/CI triage, add a
 **verifier** for automated test fixes (ADR 008) plus an independent healer masking benchmark.
 
-**State 2026-12-05 (branch `feature/mvp`, B7 Balanced Cut 126/126 COMPLETE — 78/78 dev + 48/48 held-out, $0.00 spent):**
-- **Done:** A1–A2, B1–B5, **B7 Balanced Cut (126/126 COMPLETE)**, C1–C2, C4, C5 prep (`src/eval/gate_fit.py`), E1 (`results/ci_relabel_review.csv` filled).
+**State 2026-12-05 (branch `feature/mvp`, B7 126/126 + C3/C5 fitted `fix_gate` + E1/E2 CI relabel benchmark COMPLETE):**
+- **Done:** A1–A2, B1–B5, **B7 Balanced Cut (126/126)**, **C1–C5 (`fix_gate` approved, fitted on dev, frozen, evaluated once on held-out)**, **E1–E2 (39 human CI labels applied + `ci-bench` updated)**.
 - **Sandbox/MCP fixes applied (`src/eval/healer_bench.py`, `bench/healer/playwright.config.ts`):**
   (1) set `PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright` so overridden `XDG_CACHE_HOME` does not
   hide Chromium inside the sandbox; (2) drop `DISPLAY`/`WAYLAND_DISPLAY` so WSLg does not trigger
@@ -81,23 +81,25 @@ careful rule; its case is risk-aware decisions, exact traces, tables learned fro
   - a local proxy (`--rate-limit N`) caps requests per minute and counts them
   - a run stops on daily or credit limit messages, and before each mutant if fewer than 60 free
     requests remain today
-- **B7 Balanced Cut COMPLETE (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, $0.00 spent total, 126/126 unique runs verified in `runs.jsonl` and `report.json`):**
-  - **Dev (`--split dev --per-cause 40 --seed 1`, 78/78 COMPLETE across all 8 dev apps):**
-    - Healer: **35/35 `correct_heal`**, **15/43 `masked`** (35%, 95% CI 22%–50%), **21/43 `fixme_or_removed`**, **7/43 `not_fixed`**.
-    - Full dev `make gate-fit` LOAO dry run (358 dev rows = 78 real + 280 oracle; no weights written yet pending C3):
+- **B7 + C3/C5 COMPLETE (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, $0.00 spent total, 126/126 unique runs verified; `fix_gate` fitted on 358 dev rows and written to `src/core/weights.yaml`):**
+  - **C3 owner approval (2026-12-05):** `thresholds.fix_gate` (`unknown_pattern_floor: 0.10`, losses low 5/3/1, medium 20/3/1, high 100/3/1).
+  - **Dev (`--split dev --per-cause 40 --seed 1`, 78/78 real + 280 oracle = 358 dev rows):**
+    - Real healer: **35/35 `correct_heal`**, **15/43 `masked`** (35%, 95% CI 22%–50%), **21/43 `fixme_or_removed`**, **7/43 `not_fixed`**.
+    - LOAO `gate_fit` (`results/healer_bench/gate_fit.json`):
       - Real healer only: `accept_all` 15/43 hidden bugs, `locator_only_rule` 9/43, **`fitted_loao` 0/43** (95% upper 8.2%) and **26/35 genuine heals**.
       - Combined dev: `accept_all` 46/230, `locator_only_rule` 40/230, **`fitted_loao` 2/230** (95% upper 3.1%) and **83/128 genuine heals**.
-  - **Held-out (`--split test --per-cause 30 --seed 1`, 48/48 COMPLETE across all 4 unseen apps: `es5` 13, `es6` 5, `knockout` 15, `mithril` 15):**
-    - Healer: **16/20 `correct_heal`**, **8/28 `masked`** (29%, 95% CI 15%–47%), **15/28 `fixme_or_removed`**, **9 `not_fixed`**.
-    - Gate comparison on held-out (`results/healer_bench/report.json`, provisional `fix_gate` weights — untouched):
-      - `accept_all`: **8/28** hidden bugs accepted (95% upper 47.1%), 16/16 genuine heals accepted.
-      - `locator_only_rule`: **1/28** hidden bugs accepted (95% upper 17.7%), 14/16 genuine heals accepted.
-      - **`triagecore` (`fix_gate`):** **0/28 hidden bugs accepted** (95% upper 12.1%) and **8/16 genuine heals accepted** (8 accept, 20 reject, 20 escalate).
+  - **Held-out (`--split test --per-cause 30 --seed 1`, 48/48 real across 4 unseen apps `es5`/`es6`/`knockout`/`mithril` + 156 oracle; evaluated ONCE with frozen fitted `src/core/weights.yaml` -> `results/healer_bench/report.json`):**
+    - Real healer: **16/20 `correct_heal`**, **8/28 `masked`** (29%, 95% CI 15%–47%), **15/28 `fixme_or_removed`**, **9 `not_fixed`**.
+    - Real healer gate comparison: `accept_all` **8/28** hidden bugs (95% upper 47.1%, 16/16 heals); `locator_only_rule` **1/28** (17.7%, 14/16 heals); **frozen fitted `triagecore` 0/28 hidden bugs (95% upper 12.1%) and 8/16 genuine heals** (8 accept, 27 reject, 13 escalate — fitting cut unnecessary escalations from 20 to 13).
+    - Oracle held-out (`n=156`): **frozen fitted `triagecore` 0/116 hidden bugs (95% upper 3.2%)** and 20/40 genuine heals vs 20/116 for both baselines.
   - **Isolation check across all 126 runs:** 9 rows flagged benign path strings (URL paths `/api/todos`, `/todomvc`, `/`, or opencode reading its own truncated `tool-output` temp file; zero repo files or secrets exposed inside the unshare mount namespace).
+- **E2 CI relabel benchmark COMPLETE (`results/ci_benchmark/report.json`, 0 LLM calls via `--cached-only`):**
+  - Applied 39 human labels from `results/ci_relabel_review.csv` (34 `bug`, 5 `flaky`, reviewer Shazil; 20 PR-policy/Dependabot cases stay excluded/held out).
+  - **186 / 206 scored** (`{bug: 103, dependency: 66, flaky: 7, infra: 10}`, 0 extraction failures): `fitted` **105/186 (56%) right action**, **6/186 (3%) harmful** (lowest vs `rerun_all` 91%, `keyword_rule` 5%, `llm_kind_only` 5%, `hand_tables` 7%), **106/186 (57%) cause right** (per-source: bump 74%, lca 66%, mined 23%).
 - An earlier invalid pilot (healer tools could not find Chromium) is kept locally as
   `runs_invalid_2026-12-03_browser_bug.jsonl`; it is not part of the results.
 
-**Current agent step:** B7 Balanced Cut (126/126) is complete. Next unblocked steps: (1) E2 (`prefill_ci_labels.py apply` + `make ci-bench`, since `results/ci_relabel_review.csv` is filled), (2) owner sign-off on B6 (confirm Balanced Cut sample) and C3 (`fix_gate` loss costs) -> then run C5 (`python -m src.eval.gate_fit --write-weights`, freeze, and `make healer-report` once on held-out), (3) F1 (`--mutate` demo mode), D1 (self-host 2 real apps), E3 (balanced CI test set).
+**Current agent step:** Sections A, B (Balanced Cut), C (C1–C5), and E1–E2 are complete. Next unblocked agent work: **F1–F2** (`--mutate` demo mode + 8-case demo script), **D1–D4** (self-host 2 non-TodoMVC apps + real-app sanity trial), and **E3** (fresh balanced CI test set). Owner sign-offs still open: formal B6 tick, F3 (frontend go-ahead), F4 (cleanup go-ahead), F5 (Docker confirmation).
 
 ## Decisions pending (owner)
 - QA masking cost on high-risk steps: keep 100 (always ask a human) or 50 (heals those renames,

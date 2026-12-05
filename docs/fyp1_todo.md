@@ -65,10 +65,10 @@ benchmark**: how often do AI healers make a test pass that should fail?
   - hard blocks: never accept a removed or skipped test, or an ambiguous locator
   - `fix_gate` in `src/core/weights.yaml`, hand-set and marked provisional with its rationale (rule 1)
   - tests on `tests/fixtures/weights_synthetic.yaml`
-- [ ] C3 **[owner]** Approve the `fix_gate` loss costs and thresholds (the agent proposes them).
+- [x] C3 (2026-12-05: owner approved `thresholds.fix_gate` in `src/core/weights.yaml` — `unknown_pattern_floor: 0.10`, loss costs low 5/3/1, medium 20/3/1, high 100/3/1) **[owner]** Approve the `fix_gate` loss costs and thresholds (the agent proposes them).
 - [x] C4 Interfaces (2026-12-02: `triagecore verify` + /api/verify; verified end to end on a masking fix (reject) and a genuine rename (accept)) (0.5 d): `triagecore verify --spec BEFORE --patched AFTER --url URL
       [--baseline-url URL] [--json]` (exit codes in line with `qa`); `POST /api/verify` (plain `def`).
-- [~] C5 Fit and evaluate (1 d): (2026-12-02: `src/eval/gate_fit.py` written and tested; refuses to write weights until real-healer patches exist)
+- [x] C5 (2026-12-05: fitted `fix_gate` on 358 dev rows [78 real + 280 oracle] via `gate_fit --write-weights`, validated `src/core/weights.yaml`, frozen and evaluated once on held-out via `healer_bench report`. Real healer held-out [n=48, 4 unseen apps]: `triagecore` 0/28 hidden bugs accepted [95% upper 12.1%], 8/16 genuine heals [8 accept, 27 reject, 13 escalate] vs `accept_all` 8/28 [47.1%] and `locator_only_rule` 1/28 [17.7%]. Oracle held-out [n=156]: `triagecore` 0/116 [95% upper 3.2%], 20/40 genuine heals vs 20/116 for both baselines. Note: LLM-judge baseline not run on `fix_gate` to preserve Groq quota.) Fit and evaluate (1 d):
   - fit on dev healer patches (ADR 007 method), freeze, evaluate once on held-out
   - baselines: accept-all, locator-only diff rule, LLM judge
   - metrics: masked patches accepted (with upper bound), share of correct heals accepted
@@ -84,10 +84,10 @@ benchmark**: how often do AI healers make a test pass that should fail?
 - [ ] D5 **[human]** Label the D4 cases before running; then run QA + healer + gate once, report as-is.
 
 ## E. CI track (parallel; depends on Shazil)
-- [ ] E1 **[human]** Relabel the 59 cases (`results/ci_relabel_review.csv`,
+- [x] E1 (2026-12-04, committed in `4809a11`, reviewer Shazil: 39 cases relabeled [34 bug, 5 flaky], 20 PR-policy/Dependabot cases explicitly excluded/unresolved in `results/ci_relabel_review.csv`) **[human]** Relabel the 59 cases (`results/ci_relabel_review.csv`,
       `docs/ci_relabel_guide.md`). **[owner]** first decides the three open rules (lint,
       PR-policy, Dependabot).
-- [ ] E2 `scripts/prefill_ci_labels.py apply`, then `make ci-bench`.
+- [x] E2 (2026-12-05: applied 39 human labels to `tests/ci_corpus/*/case.yaml`, refreshed `results/ci_benchmark/evidence.jsonl` with `--cached-only` [206/206 cache hits, 0 LLM calls], and ran `ci_benchmark evaluate` -> `results/ci_benchmark/report.json`: 186 scored / 206 [20 excluded], labels `{bug: 103, dependency: 66, flaky: 7, infra: 10}`; `fitted` 105/186 [56%] right action, 6/186 [3%] harmful [lowest of all policies], 106/186 [57%] cause right; per-source cause accuracy: bump 74%, lca 66%, mined 23%) `scripts/prefill_ci_labels.py apply`, then `make ci-bench`.
 - [ ] E3 Balanced fresh CI test set (1.5 d): mine ~10 failed runs per cause from repos not in the
       corpus; pre-fill labels with the same rules.
 - [ ] E4 **[human]** Confirm every E3 label.

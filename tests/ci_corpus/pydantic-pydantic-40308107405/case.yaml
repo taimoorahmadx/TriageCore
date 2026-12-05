@@ -37,9 +37,11 @@ commits:
 - sha: 03c7e0fb6a3dda7b21da188d0eb65fc8930b415b
   author: Viicos
   files: []
-label: infra
-label_source: The failed job log ends while waiting for a hosted runner to come online;
-  no test or build error appears in the captured log.
+label: flaky
+label_source: upload-previews found no workflow run with artifacts; run 40310588648 of the same workflow
+  later passed on the same commit.
 risk_tier: medium
 suggested_label: infra
-log_refetched: '2026-11-17'  # full job log replaced a runner-header-only capture
+log_refetched: '2026-11-17'
+label_reviewed_after_refetch: true
+label_reviewed_by: Shazil
