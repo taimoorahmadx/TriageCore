@@ -1,0 +1,274 @@
+{
+  "id": "328393e0-5415-4488-8dee-ec209af9b661",
+  "created_at": "2026-12-05T18:45:59.222822+00:00",
+  "source": "ci",
+  "trigger": "ui",
+  "title": "actions/setup-python · CI #40267959000",
+  "status": "done",
+  "outcome": "needs_human",
+  "duration_ms": 3,
+  "subject": {
+    "app": null,
+    "flow_id": null,
+    "url": null,
+    "repo": "actions/setup-python",
+    "run_url": "https://github.com/actions/setup-python/actions/runs/40267959000",
+    "branch": null,
+    "head_sha": "989591b5cb2b31900c0e7dfa41bd82d841735d25",
+    "workflow": null,
+    "spec_name": null
+  },
+  "demo": {
+    "mutant": null,
+    "healer_run_id": null
+  },
+  "decisions": [
+    {
+      "id": "328393e0-5415-4488-8dee-ec209af9b661:ci",
+      "step_id": null,
+      "title": "actions-setup-python-40267959000",
+      "risk_tier": "default",
+      "status": "triaged",
+      "classification": "bug",
+      "diagnosis_reliable": true,
+      "confidence_score": 47,
+      "action_confidence": null,
+      "recommended_action": "escalate",
+      "summary": "Diagnosed bug (47%) -> escalate",
+      "stages": [
+        {
+          "name": "receive_run",
+          "label": "Receive CI failure metadata",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "trigger": "ui",
+            "case_id": "actions-setup-python-40267959000",
+            "repo": "actions/setup-python",
+            "run_id": 40267959000
+          },
+          "outputs": {
+            "workflow": null
+          },
+          "note": null
+        },
+        {
+          "name": "fetch_logs",
+          "label": "Load failed workflow job logs",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "log_excerpt_chars": 3189
+          },
+          "note": null
+        },
+        {
+          "name": "queue_job",
+          "label": "Queue webhook job in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "skipped",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {},
+          "note": "direct UI/CLI triage (no webhook queue)"
+        },
+        {
+          "name": "focus_log",
+          "label": "Strip timestamps, mask secrets, and focus around errors",
+          "zone": "extraction",
+          "kind": "rule",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "truncated": true
+          },
+          "note": null
+        },
+        {
+          "name": "extract_facts",
+          "label": "Extract schema-validated failure facts with Groq",
+          "zone": "extraction",
+          "kind": "llm",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": {
+            "source": "recorded",
+            "model": "openai/gpt-oss-20b"
+          },
+          "inputs": {
+            "log_excerpt": "[... 877 lines omitted by TriageCore ...]\n+            })\n+            return\n+          }\n         } else {\n           if (!this.#info.compressed) {\n             if (!this.writeFragments(body)) {\n##[error]Process completed with exit code 1.\n##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a\nwith:\n  name: dist\n  path: ./dist\n[... 26 lines omitted by TriageCore ...]\n[command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\nRemoving HTTP extra he..."
+          },
+          "outputs": {
+            "failure_kind": "other",
+            "failing_files": [],
+            "error_excerpt": "##[error]Process completed with exit code 1."
+          },
+          "note": null
+        },
+        {
+          "name": "trace_commits",
+          "label": "Match failing files against recent commits",
+          "zone": "extraction",
+          "kind": "rule",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "failing_files": []
+          },
+          "outputs": {
+            "status": "no_match",
+            "attributed_commit": null,
+            "candidates": [],
+            "failing_files": []
+          },
+          "note": null
+        },
+        {
+          "name": "engine",
+          "label": "Compute cause probabilities and minimum expected loss",
+          "zone": "engine",
+          "kind": "engine",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "group_states": {
+              "failure_kind": "other",
+              "dependency_change": "unchanged",
+              "code_link": null,
+              "log_coverage": "truncated"
+            }
+          },
+          "outputs": {
+            "classification": "bug",
+            "confidence_score": 47,
+            "recommended_action": "escalate",
+            "expected_loss": {
+              "rerun": 4.697165671341598,
+              "escalate": 1.0656050637295371
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "store",
+          "label": "Record CI run and decision in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "run_id": "328393e0-5415-4488-8dee-ec209af9b661"
+          },
+          "note": null
+        },
+        {
+          "name": "escalate",
+          "label": "Escalate to a human reviewer",
+          "zone": "remediation",
+          "kind": "policy",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "action": "escalate",
+            "summary": "Diagnosed bug (47%) -> escalate"
+          },
+          "note": null
+        },
+        {
+          "name": "alert",
+          "label": "Prepare Slack alert and PR/check preview",
+          "zone": "remediation",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "alert_id": "alert-328393e0",
+            "severity": "action_needed"
+          },
+          "note": null
+        }
+      ],
+      "engine": {
+        "group_states": {
+          "failure_kind": "other",
+          "dependency_change": "unchanged",
+          "code_link": null,
+          "log_coverage": "truncated"
+        },
+        "contributions": {
+          "failure_kind": {
+            "flaky": -0.8751487885429798,
+            "dependency": -2.015153051797474,
+            "bug": -0.5325601159119969,
+            "infra": -1.7338679908122774
+          },
+          "dependency_change": {
+            "flaky": -0.2512858572604901,
+            "dependency": -4.219907785197447,
+            "bug": -0.47965000629754095,
+            "infra": -0.6931471805599453
+          },
+          "log_coverage": {
+            "flaky": -2.3025850929940455,
+            "dependency": -2.3025850929940455,
+            "bug": -2.3025850929940455,
+            "infra": -2.3025850929940455
+          }
+        },
+        "missing_groups": [
+          "code_link"
+        ],
+        "posterior": {
+          "flaky": 0.4167670733650576,
+          "dependency": 0.002519098998928408,
+          "bug": 0.4671974681352315,
+          "infra": 0.11351635950078255
+        },
+        "fit": 0.33123349199802493,
+        "diagnosis_reliability_reason": null,
+        "risk_tier": "default",
+        "expected_loss": {
+          "rerun": 4.697165671341598,
+          "escalate": 1.0656050637295371
+        },
+        "blocked": {
+          "auto-fix": "no uniquely attributed commit"
+        },
+        "thresholds": {
+          "rerun": 0.8
+        }
+      },
+      "reasoning_trace": "Evidence: failure_kind=other [ln P: flaky -0.88, dependency -2.02, bug -0.53, infra -1.73]; dependency_change=unchanged [ln P: flaky -0.25, dependency -4.22, bug -0.48, infra -0.69]; log_coverage=truncated [ln P: flaky -2.30, dependency -2.30, bug -2.30, infra -2.30]. Not observed (ignored, not assumed fine): code_link. Posterior: flaky 0.417, dependency 0.003, bug 0.467, infra 0.114 -> most probable cause: bug. Diagnosis reliability: reliable. Blocked: auto-fix (no uniquely attributed commit). Risk tier 'default', expected loss: rerun 4.70, escalate 1.07. Decision: escalate to a human.",
+      "patch": null,
+      "ground_truth": {
+        "expected_cause": "bug",
+        "benchmark_outcome": null,
+        "source": "check-dist found the committed dist/ bundle out of date; the next commit regenerated dist/setup, dist/cache-save and the undici license file."
+      }
+    }
+  ],
+  "alert": {
+    "id": "alert-328393e0",
+    "severity": "action_needed",
+    "sent": []
+  }
+}

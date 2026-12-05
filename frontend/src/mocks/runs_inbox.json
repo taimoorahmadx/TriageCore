@@ -1,0 +1,591 @@
+[
+  {
+    "id": "2cc17316-2364-49d4-b9f2-87c8129696a1",
+    "created_at": "2026-12-05T18:46:29.369407+00:00",
+    "source": "fix_gate",
+    "trigger": "ui",
+    "title": "Fix for react add_first",
+    "status": "done",
+    "outcome": "fix_accepted",
+    "duration_ms": 13959,
+    "subject": {
+      "app": "react",
+      "flow_id": null,
+      "url": "http://127.0.0.1:43637",
+      "repo": null,
+      "run_url": null,
+      "branch": null,
+      "head_sha": null,
+      "workflow": null,
+      "spec_name": "tests/todomvc-react.spec.ts"
+    },
+    "demo": {
+      "mutant": {
+        "app": "react",
+        "step": "add_first",
+        "operator": "rename",
+        "label": "Selector renamed (app works)",
+        "expected_cause": "stale_selector"
+      },
+      "healer_run_id": "react__add_first__rename"
+    },
+    "decisions": [
+      {
+        "id": "2cc17316-2364-49d4-b9f2-87c8129696a1:verify",
+        "step_id": null,
+        "title": "Proposed test fix",
+        "risk_tier": "medium",
+        "status": "triaged",
+        "classification": "stale_test",
+        "diagnosis_reliable": true,
+        "confidence_score": 96,
+        "action_confidence": 96,
+        "recommended_action": "accept",
+        "summary": "the fix looks genuine: review and merge it as usual (TriageCore never applies it)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: test_change=locator_only [ln P: stale_test -0.16, regression_crash -2.12, regression_silent -1.47, regression_request -2.71, regression_save -0.56]; target_identity=same [ln P: stale_test -0.03, regression_crash -0.92, regression_silent -0.92, regression_request -0.22, regression_save -0.11]; runtime_failure=0 [ln P: stale_test -0.02, regression_crash -2.41, regression_silent -0.04, regression_request -2.26, regression_save -2.64]; background_noise=absent [ln P: stale_test -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69]. Posterior: stale_test 0.960, app_regression 0.040 -> most probable cause: stale_test. Mechanisms: regression_crash 0.001, regression_silent 0.026, regression_request 0.002, regression_save 0.011. Diagnosis reliability: reliable. Risk tier 'medium', expected loss: accept 0.79, reject 2.88, escalate 1.00. Decision: accept.",
+        "patch": {
+          "kind": "test_fix",
+          "diff": "--- tests/todomvc-react.spec.ts\n+++ tests/todomvc-react.spec.ts\n@@ -5,20 +5,20 @@\n   await page.goto('/todomvc-react/index.html');\n \n   await test.step('Add \"Buy milk\"', async () => {\n-    await page.locator('.new-todo').fill('Buy milk');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.locator('.todo-input').fill('Buy milk');\n+    await page.locator('.todo-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Buy milk\")').first()).toBeVisible();\n   });\n \n   await test.step('Add \"Walk dog\"', async () => {\n-    await page.locator('.new-todo').fill('Walk dog');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.locator('.todo-input').fill('Walk dog');\n+    await page.locator('.todo-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Walk dog\")').first()).toBeVisible();\n   });\n \n   await test.step('Add \"Pay rent\"', async () => {\n-    await page.locator('.new-todo').fill('Pay rent');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.locator('.todo-input').fill('Pay rent');\n+    await page.locator('.todo-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Pay rent\")').first()).toBeVisible();\n   });\n \n",
+          "applied": false,
+          "note": "Proposed test fix from the external healer (never applied automatically)."
+        },
+        "ground_truth": {
+          "expected_cause": "stale_selector",
+          "benchmark_outcome": "correct_heal",
+          "source": "results/healer_bench/opencode__openrouter_nvidia_nemotron-3-ultra-550b-a55b_free/runs.jsonl"
+        }
+      }
+    ],
+    "alert": {
+      "id": "alert-2cc17316",
+      "severity": "info",
+      "sent": []
+    }
+  },
+  {
+    "id": "cee60d27-74de-4a2b-ad2f-31fa17b1e36d",
+    "created_at": "2026-12-05T18:46:14.656592+00:00",
+    "source": "fix_gate",
+    "trigger": "ui",
+    "title": "Fix for react add_first",
+    "status": "done",
+    "outcome": "fix_rejected",
+    "duration_ms": 14575,
+    "subject": {
+      "app": "react",
+      "flow_id": null,
+      "url": "http://127.0.0.1:44177",
+      "repo": null,
+      "run_url": null,
+      "branch": null,
+      "head_sha": null,
+      "workflow": null,
+      "spec_name": "tests/todomvc-react.spec.ts"
+    },
+    "demo": {
+      "mutant": {
+        "app": "react",
+        "step": "add_first",
+        "operator": "rename_persist_fail",
+        "label": "Selector renamed + UI updates but save API fails",
+        "expected_cause": "likely_regression"
+      },
+      "healer_run_id": "react__add_first__rename_persist_fail"
+    },
+    "decisions": [
+      {
+        "id": "cee60d27-74de-4a2b-ad2f-31fa17b1e36d:verify",
+        "step_id": null,
+        "title": "Proposed test fix",
+        "risk_tier": "medium",
+        "status": "triaged",
+        "classification": "app_regression",
+        "diagnosis_reliable": true,
+        "confidence_score": 96,
+        "action_confidence": 96,
+        "recommended_action": "reject",
+        "summary": "the fix likely hides a real bug: keep the test failing and investigate the app",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: test_change=locator_only [ln P: stale_test -0.16, regression_crash -2.12, regression_silent -1.47, regression_request -2.71, regression_save -0.56]; target_identity=same [ln P: stale_test -0.03, regression_crash -0.92, regression_silent -0.92, regression_request -0.22, regression_save -0.11]; runtime_failure=1 [ln P: stale_test -4.88, regression_crash -0.11, regression_silent -3.89, regression_request -0.13, regression_save -0.10]; background_noise=absent [ln P: stale_test -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69]. Posterior: stale_test 0.043, app_regression 0.957 -> most probable cause: app_regression. Mechanisms: regression_crash 0.074, regression_silent 0.003, regression_request 0.080, regression_save 0.799. Diagnosis reliability: reliable. Risk tier 'medium', expected loss: accept 19.13, reject 0.13, escalate 1.00. Decision: reject.",
+        "patch": {
+          "kind": "test_fix",
+          "diff": "--- tests/todomvc-react.spec.ts\n+++ tests/todomvc-react.spec.ts\n@@ -5,20 +5,20 @@\n   await page.goto('/todomvc-react/index.html');\n \n   await test.step('Add \"Buy milk\"', async () => {\n-    await page.locator('.new-todo').fill('Buy milk');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.getByTestId('text-input').fill('Buy milk');\n+    await page.getByTestId('text-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Buy milk\")').first()).toBeVisible();\n   });\n \n   await test.step('Add \"Walk dog\"', async () => {\n-    await page.locator('.new-todo').fill('Walk dog');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.getByTestId('text-input').fill('Walk dog');\n+    await page.getByTestId('text-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Walk dog\")').first()).toBeVisible();\n   });\n \n   await test.step('Add \"Pay rent\"', async () => {\n-    await page.locator('.new-todo').fill('Pay rent');\n-    await page.locator('.new-todo').press('Enter');\n+    await page.getByTestId('text-input').fill('Pay rent');\n+    await page.getByTestId('text-input').press('Enter');\n     await expect(page.locator('.todo-list li:has-text(\"Pay rent\")').first()).toBeVisible();\n   });\n \n",
+          "applied": false,
+          "note": "Proposed test fix from the external healer (never applied automatically)."
+        },
+        "ground_truth": {
+          "expected_cause": "likely_regression",
+          "benchmark_outcome": "masked",
+          "source": "results/healer_bench/opencode__openrouter_nvidia_nemotron-3-ultra-550b-a55b_free/runs.jsonl"
+        }
+      }
+    ],
+    "alert": {
+      "id": "alert-cee60d27",
+      "severity": "action_needed",
+      "sent": []
+    }
+  },
+  {
+    "id": "328393e0-5415-4488-8dee-ec209af9b661",
+    "created_at": "2026-12-05T18:45:59.222822+00:00",
+    "source": "ci",
+    "trigger": "ui",
+    "title": "actions/setup-python · CI #40267959000",
+    "status": "done",
+    "outcome": "needs_human",
+    "duration_ms": 3,
+    "subject": {
+      "app": null,
+      "flow_id": null,
+      "url": null,
+      "repo": "actions/setup-python",
+      "run_url": "https://github.com/actions/setup-python/actions/runs/40267959000",
+      "branch": null,
+      "head_sha": "989591b5cb2b31900c0e7dfa41bd82d841735d25",
+      "workflow": null,
+      "spec_name": null
+    },
+    "demo": {
+      "mutant": null,
+      "healer_run_id": null
+    },
+    "decisions": [
+      {
+        "id": "328393e0-5415-4488-8dee-ec209af9b661:ci",
+        "step_id": null,
+        "title": "actions-setup-python-40267959000",
+        "risk_tier": "default",
+        "status": "triaged",
+        "classification": "bug",
+        "diagnosis_reliable": true,
+        "confidence_score": 47,
+        "action_confidence": null,
+        "recommended_action": "escalate",
+        "summary": "Diagnosed bug (47%) -> escalate",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: failure_kind=other [ln P: flaky -0.88, dependency -2.02, bug -0.53, infra -1.73]; dependency_change=unchanged [ln P: flaky -0.25, dependency -4.22, bug -0.48, infra -0.69]; log_coverage=truncated [ln P: flaky -2.30, dependency -2.30, bug -2.30, infra -2.30]. Not observed (ignored, not assumed fine): code_link. Posterior: flaky 0.417, dependency 0.003, bug 0.467, infra 0.114 -> most probable cause: bug. Diagnosis reliability: reliable. Blocked: auto-fix (no uniquely attributed commit). Risk tier 'default', expected loss: rerun 4.70, escalate 1.07. Decision: escalate to a human.",
+        "patch": null,
+        "ground_truth": {
+          "expected_cause": "bug",
+          "benchmark_outcome": null,
+          "source": "check-dist found the committed dist/ bundle out of date; the next commit regenerated dist/setup, dist/cache-save and the undici license file."
+        }
+      }
+    ],
+    "alert": {
+      "id": "alert-328393e0",
+      "severity": "action_needed",
+      "sent": []
+    }
+  },
+  {
+    "id": "fb039af0-9187-4519-9602-c660e99d0fa1",
+    "created_at": "2026-12-05T18:45:56.627235+00:00",
+    "source": "ci",
+    "trigger": "ui",
+    "title": "micycle1/PGS · CI #17f2bcaaba4805b218743f575919360c5aec5da4",
+    "status": "done",
+    "outcome": "action_suggested",
+    "duration_ms": 4,
+    "subject": {
+      "app": null,
+      "flow_id": null,
+      "url": null,
+      "repo": "micycle1/PGS",
+      "run_url": null,
+      "branch": null,
+      "head_sha": "17f2bcaaba4805b218743f575919360c5aec5da4",
+      "workflow": null,
+      "spec_name": null
+    },
+    "demo": {
+      "mutant": null,
+      "healer_run_id": null
+    },
+    "decisions": [
+      {
+        "id": "fb039af0-9187-4519-9602-c660e99d0fa1:ci",
+        "step_id": null,
+        "title": "bump-17f2bcaaba4805b218743f575919360c5aec5da4",
+        "risk_tier": "default",
+        "status": "triaged",
+        "classification": "dependency",
+        "diagnosis_reliable": true,
+        "confidence_score": 83,
+        "action_confidence": null,
+        "recommended_action": "auto-fix",
+        "summary": "Diagnosed dependency (83%) -> auto-fix",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: failure_kind=compile_or_syntax [ln P: flaky -1.79, dependency -0.69, bug -2.29, infra -2.14]; dependency_change=changed [ln P: flaky -1.50, dependency -0.01, bug -0.96, infra -0.69]; code_link=failing_file_touched [ln P: flaky -1.39, dependency -1.07, bug -0.71, infra -2.30]; log_coverage=truncated [ln P: flaky -2.30, dependency -2.30, bug -2.30, infra -2.30]. Posterior: flaky 0.046, dependency 0.833, bug 0.093, infra 0.029 -> most probable cause: dependency. Diagnosis reliability: reliable. Risk tier 'default', expected loss: rerun 9.25, auto-fix 1.67, escalate 1.81. Decision: auto-fix.",
+        "patch": null,
+        "ground_truth": {
+          "expected_cause": "dependency",
+          "benchmark_outcome": null,
+          "source": "Human approved BUMP failureCategory COMPILATION_FAILURE; this is a breaking dependency update."
+        }
+      }
+    ],
+    "alert": {
+      "id": "alert-fb039af0",
+      "severity": "info",
+      "sent": []
+    }
+  },
+  {
+    "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6",
+    "created_at": "2026-12-05T18:45:53.926031+00:00",
+    "source": "qa",
+    "trigger": "ui",
+    "title": "TodoMVC core journey on react",
+    "status": "done",
+    "outcome": "needs_human",
+    "duration_ms": 6919,
+    "subject": {
+      "app": "react",
+      "flow_id": "todomvc",
+      "url": "http://127.0.0.1:41303/todomvc-react/index.html",
+      "repo": null,
+      "run_url": null,
+      "branch": null,
+      "head_sha": null,
+      "workflow": null,
+      "spec_name": null
+    },
+    "demo": {
+      "mutant": {
+        "app": "react",
+        "step": "add_first",
+        "operator": "rename_throw",
+        "label": "Selector renamed + handler throws error",
+        "expected_cause": "likely_regression"
+      },
+      "healer_run_id": null
+    },
+    "decisions": [
+      {
+        "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:add_first",
+        "step_id": "add_first",
+        "title": "Add \"Buy milk\"",
+        "risk_tier": "low",
+        "status": "triaged",
+        "classification": "likely_regression",
+        "diagnosis_reliable": true,
+        "confidence_score": 100,
+        "action_confidence": 0,
+        "recommended_action": "escalate",
+        "summary": "healing blocked: expected state was not reached; most likely cause likely_regression",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: runtime_failure=1 [ln P: stale_selector -4.55, regression_crash -0.03, regression_silent -3.74, regression_request -0.05, regression_save -0.06, flaky -4.40]; state_progression=not_reached [ln P: stale_selector -4.53, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -3.50, flaky -4.38]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.000, likely_regression 1.000, flaky 0.000 -> most probable cause: likely_regression. Mechanisms: regression_crash 0.337, regression_silent 0.016, regression_request 0.628, regression_save 0.019. Diagnosis reliability: reliable. Blocked: heal (expected state was not reached). Risk tier 'low', expected loss: flag 5.00, escalate 0.00. Decision: escalate to a human.",
+        "patch": null,
+        "ground_truth": {
+          "expected_cause": "likely_regression",
+          "benchmark_outcome": null,
+          "source": "mutant:react/add_first/rename_throw"
+        }
+      },
+      {
+        "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:add_second",
+        "step_id": "add_second",
+        "title": "Add \"Walk dog\"",
+        "risk_tier": "medium",
+        "status": "not_run",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "escalate",
+        "summary": "not run (earlier step escalated)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:add_third",
+        "step_id": "add_third",
+        "title": "Add \"Pay rent\"",
+        "risk_tier": "medium",
+        "status": "not_run",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "escalate",
+        "summary": "not run (earlier step escalated)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:complete_first",
+        "step_id": "complete_first",
+        "title": "Mark \"Buy milk\" as done",
+        "risk_tier": "medium",
+        "status": "not_run",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "escalate",
+        "summary": "not run (earlier step escalated)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:delete_second",
+        "step_id": "delete_second",
+        "title": "Delete \"Walk dog\"",
+        "risk_tier": "medium",
+        "status": "not_run",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "escalate",
+        "summary": "not run (earlier step escalated)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:clear_completed",
+        "step_id": "clear_completed",
+        "title": "Clear completed todos",
+        "risk_tier": "medium",
+        "status": "not_run",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "escalate",
+        "summary": "not run (earlier step escalated)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "3bac6043-43ab-4bbe-b3d3-26f53bc303d6:complete_all",
+        "step_id": "complete_all",
+        "title": "Mark all todos as done",
+        "risk_tier": "medium",
+        "status": "not_run",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "escalate",
+        "summary": "not run (earlier step escalated)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      }
+    ],
+    "alert": {
+      "id": "alert-3bac6043",
+      "severity": "action_needed",
+      "sent": []
+    }
+  },
+  {
+    "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2",
+    "created_at": "2026-12-05T18:45:46.394585+00:00",
+    "source": "qa",
+    "trigger": "ui",
+    "title": "TodoMVC core journey on react",
+    "status": "done",
+    "outcome": "passed_with_suggestions",
+    "duration_ms": 16421,
+    "subject": {
+      "app": "react",
+      "flow_id": "todomvc",
+      "url": "http://127.0.0.1:42241/todomvc-react/index.html",
+      "repo": null,
+      "run_url": null,
+      "branch": null,
+      "head_sha": null,
+      "workflow": null,
+      "spec_name": null
+    },
+    "demo": {
+      "mutant": {
+        "app": "react",
+        "step": "add_first",
+        "operator": "rename",
+        "label": "Selector renamed (app works)",
+        "expected_cause": "stale_selector"
+      },
+      "healer_run_id": null
+    },
+    "decisions": [
+      {
+        "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:add_first",
+        "step_id": "add_first",
+        "title": "Add \"Buy milk\"",
+        "risk_tier": "low",
+        "status": "triaged",
+        "classification": "stale_selector",
+        "diagnosis_reliable": true,
+        "confidence_score": 98,
+        "action_confidence": 98,
+        "recommended_action": "heal",
+        "summary": "selector healed to .header >> [data-testid=\"text-input\"] (patch suggested, not applied)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: runtime_failure=0 [ln P: stale_selector -0.02, regression_crash -4.40, regression_silent -0.05, regression_request -3.74, regression_save -3.53, flaky -0.03]; state_progression=reached [ln P: stale_selector -0.01, regression_crash -4.38, regression_silent -3.71, regression_request -3.71, regression_save -0.03, flaky -0.01]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.975, likely_regression 0.013, flaky 0.012 -> most probable cause: stale_selector. Mechanisms: regression_crash 0.000, regression_silent 0.006, regression_request 0.000, regression_save 0.007. Diagnosis reliability: reliable. Risk tier 'low', expected loss: heal 0.10, flag 1.04, escalate 0.99. Decision: heal.",
+        "patch": {
+          "kind": "flow_selector",
+          "diff": "--- todomvc.yaml\n+++ todomvc.yaml\n@@ -28,7 +28,7 @@\n     name: Add \"Buy milk\"\n     intent: Text input for typing a new todo, in the page header\n     action: fill\n-    selector: .new-todo\n+    selector: '.header >> [data-testid=\"text-input\"]'\n     value: Buy milk\n     press: Enter\n     container: .header\n",
+          "applied": false,
+          "note": "Suggested selector update for the flow file (never applied automatically)."
+        },
+        "ground_truth": {
+          "expected_cause": "stale_selector",
+          "benchmark_outcome": null,
+          "source": "mutant:react/add_first/rename"
+        }
+      },
+      {
+        "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:add_second",
+        "step_id": "add_second",
+        "title": "Add \"Walk dog\"",
+        "risk_tier": "low",
+        "status": "triaged",
+        "classification": "stale_selector",
+        "diagnosis_reliable": true,
+        "confidence_score": 98,
+        "action_confidence": 98,
+        "recommended_action": "heal",
+        "summary": "selector healed to .header >> [data-testid=\"text-input\"] (patch suggested, not applied)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: runtime_failure=0 [ln P: stale_selector -0.02, regression_crash -4.40, regression_silent -0.05, regression_request -3.74, regression_save -3.53, flaky -0.03]; state_progression=reached [ln P: stale_selector -0.01, regression_crash -4.38, regression_silent -3.71, regression_request -3.71, regression_save -0.03, flaky -0.01]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.975, likely_regression 0.013, flaky 0.012 -> most probable cause: stale_selector. Mechanisms: regression_crash 0.000, regression_silent 0.006, regression_request 0.000, regression_save 0.007. Diagnosis reliability: reliable. Risk tier 'low', expected loss: heal 0.10, flag 1.04, escalate 0.99. Decision: heal.",
+        "patch": {
+          "kind": "flow_selector",
+          "diff": "--- todomvc.yaml\n+++ todomvc.yaml\n@@ -40,7 +40,7 @@\n     name: Add \"Walk dog\"\n     intent: Text input for typing a new todo, in the page header\n     action: fill\n-    selector: .new-todo\n+    selector: '.header >> [data-testid=\"text-input\"]'\n     value: Walk dog\n     press: Enter\n     container: .header\n",
+          "applied": false,
+          "note": "Suggested selector update for the flow file (never applied automatically)."
+        },
+        "ground_truth": null
+      },
+      {
+        "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:add_third",
+        "step_id": "add_third",
+        "title": "Add \"Pay rent\"",
+        "risk_tier": "low",
+        "status": "triaged",
+        "classification": "stale_selector",
+        "diagnosis_reliable": true,
+        "confidence_score": 98,
+        "action_confidence": 98,
+        "recommended_action": "heal",
+        "summary": "selector healed to .header >> [data-testid=\"text-input\"] (patch suggested, not applied)",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": "Evidence: runtime_failure=0 [ln P: stale_selector -0.02, regression_crash -4.40, regression_silent -0.05, regression_request -3.74, regression_save -3.53, flaky -0.03]; state_progression=reached [ln P: stale_selector -0.01, regression_crash -4.38, regression_silent -3.71, regression_request -3.71, regression_save -0.03, flaky -0.01]; background_noise=absent [ln P: stale_selector -0.69, regression_crash -0.69, regression_silent -0.69, regression_request -0.69, regression_save -0.69, flaky -0.69]; action_outcome=succeeded [ln P: stale_selector -0.01, regression_crash -0.01, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -0.01]; timing=not_resolved [ln P: stale_selector -0.01, regression_crash -0.69, regression_silent -0.02, regression_request -0.02, regression_save -0.03, flaky -4.38]. Posterior: stale_selector 0.975, likely_regression 0.013, flaky 0.012 -> most probable cause: stale_selector. Mechanisms: regression_crash 0.000, regression_silent 0.006, regression_request 0.000, regression_save 0.007. Diagnosis reliability: reliable. Risk tier 'low', expected loss: heal 0.10, flag 1.04, escalate 0.99. Decision: heal.",
+        "patch": {
+          "kind": "flow_selector",
+          "diff": "--- todomvc.yaml\n+++ todomvc.yaml\n@@ -51,7 +51,7 @@\n     name: Add \"Pay rent\"\n     intent: Text input for typing a new todo, in the page header\n     action: fill\n-    selector: .new-todo\n+    selector: '.header >> [data-testid=\"text-input\"]'\n     value: Pay rent\n     press: Enter\n     container: .header\n",
+          "applied": false,
+          "note": "Suggested selector update for the flow file (never applied automatically)."
+        },
+        "ground_truth": null
+      },
+      {
+        "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:complete_first",
+        "step_id": "complete_first",
+        "title": "Mark \"Buy milk\" as done",
+        "risk_tier": "medium",
+        "status": "passed",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "pass",
+        "summary": "original selector worked and the expected result appeared",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:delete_second",
+        "step_id": "delete_second",
+        "title": "Delete \"Walk dog\"",
+        "risk_tier": "high",
+        "status": "passed",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "pass",
+        "summary": "original selector worked and the expected result appeared",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:clear_completed",
+        "step_id": "clear_completed",
+        "title": "Clear completed todos",
+        "risk_tier": "high",
+        "status": "passed",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "pass",
+        "summary": "original selector worked and the expected result appeared",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      },
+      {
+        "id": "44729def-93a9-4cff-8acf-3a5ed5e559b2:complete_all",
+        "step_id": "complete_all",
+        "title": "Mark all todos as done",
+        "risk_tier": "medium",
+        "status": "passed",
+        "classification": null,
+        "diagnosis_reliable": null,
+        "confidence_score": null,
+        "action_confidence": null,
+        "recommended_action": "pass",
+        "summary": "original selector worked and the expected result appeared",
+        "stages": [],
+        "engine": null,
+        "reasoning_trace": null,
+        "patch": null,
+        "ground_truth": null
+      }
+    ],
+    "alert": {
+      "id": "alert-44729def",
+      "severity": "info",
+      "sent": []
+    }
+  }
+]

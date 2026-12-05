@@ -1,0 +1,577 @@
+{
+  "method": "leave-one-app-out; add-one smoothing; uniform priors; labels fixed by mutation operator",
+  "apps": [
+    "angular",
+    "backbone",
+    "jquery",
+    "preact",
+    "react",
+    "svelte",
+    "vanilla",
+    "vue"
+  ],
+  "counts": {
+    "stale_selector": 93,
+    "likely_regression": 187,
+    "flaky": 78
+  },
+  "summary": {
+    "blind_heal": {
+      "steps": 358,
+      "acceptable": 91,
+      "accuracy": 0.2541899441340782,
+      "accuracy_ci": [
+        0.21186063296896107,
+        0.3017386878388177
+      ],
+      "masked": 187,
+      "regressions": 187,
+      "masked_rate": 1.0,
+      "masked_rate_ci": [
+        0.9798702169757536,
+        1.0
+      ],
+      "needless": 2,
+      "non_regressions": 171,
+      "needless_rate": 0.011695906432748537,
+      "needless_rate_ci": [
+        0.0032132540060861195,
+        0.04163648427130324
+      ],
+      "total_cost": 9471.0
+    },
+    "penalty_rule": {
+      "steps": 358,
+      "acceptable": 247,
+      "accuracy": 0.6899441340782123,
+      "accuracy_ci": [
+        0.6402282101734733,
+        0.7356268601114249
+      ],
+      "masked": 31,
+      "regressions": 187,
+      "masked_rate": 0.1657754010695187,
+      "masked_rate_ci": [
+        0.11931407186804938,
+        0.2256924675866607
+      ],
+      "needless": 2,
+      "non_regressions": 171,
+      "needless_rate": 0.011695906432748537,
+      "needless_rate_ci": [
+        0.0032132540060861195,
+        0.04163648427130324
+      ],
+      "total_cost": 1711.0
+    },
+    "simple_rule": {
+      "steps": 358,
+      "acceptable": 356,
+      "accuracy": 0.994413407821229,
+      "accuracy_ci": [
+        0.9798619911022575,
+        0.9984666477275507
+      ],
+      "masked": 0,
+      "regressions": 187,
+      "masked_rate": 0.0,
+      "masked_rate_ci": [
+        0.0,
+        0.020129783024246284
+      ],
+      "needless": 2,
+      "non_regressions": 171,
+      "needless_rate": 0.011695906432748537,
+      "needless_rate_ci": [
+        0.0032132540060861195,
+        0.04163648427130324
+      ],
+      "total_cost": 2.0
+    },
+    "strict_rule": {
+      "steps": 358,
+      "acceptable": 356,
+      "accuracy": 0.994413407821229,
+      "accuracy_ci": [
+        0.9798619911022575,
+        0.9984666477275507
+      ],
+      "masked": 0,
+      "regressions": 187,
+      "masked_rate": 0.0,
+      "masked_rate_ci": [
+        0.0,
+        0.020129783024246284
+      ],
+      "needless": 2,
+      "non_regressions": 171,
+      "needless_rate": 0.011695906432748537,
+      "needless_rate_ci": [
+        0.0032132540060861195,
+        0.04163648427130324
+      ],
+      "total_cost": 2.0
+    },
+    "hand_tables": {
+      "steps": 358,
+      "acceptable": 314,
+      "accuracy": 0.8770949720670391,
+      "accuracy_ci": [
+        0.8390251291481022,
+        0.9071577309763278
+      ],
+      "masked": 19,
+      "regressions": 187,
+      "masked_rate": 0.10160427807486631,
+      "masked_rate_ci": [
+        0.06601451806968046,
+        0.15323327696033393
+      ],
+      "needless": 25,
+      "non_regressions": 171,
+      "needless_rate": 0.14619883040935672,
+      "needless_rate_ci": [
+        0.10102852924009678,
+        0.20691649070938892
+      ],
+      "total_cost": 300.0,
+      "cause_accuracy": 0.6955307262569832
+    },
+    "fitted": {
+      "steps": 358,
+      "acceptable": 322,
+      "accuracy": 0.8994413407821229,
+      "accuracy_ci": [
+        0.8639237562734893,
+        0.92647734741387
+      ],
+      "masked": 0,
+      "regressions": 187,
+      "masked_rate": 0.0,
+      "masked_rate_ci": [
+        0.0,
+        0.020129783024246284
+      ],
+      "needless": 36,
+      "non_regressions": 171,
+      "needless_rate": 0.21052631578947367,
+      "needless_rate_ci": [
+        0.15612237856338523,
+        0.2776508195771031
+      ],
+      "total_cost": 36.0,
+      "cause_accuracy": 1.0
+    },
+    "fitted_no_state_block": {
+      "steps": 358,
+      "acceptable": 322,
+      "accuracy": 0.8994413407821229,
+      "accuracy_ci": [
+        0.8639237562734893,
+        0.92647734741387
+      ],
+      "masked": 0,
+      "regressions": 187,
+      "masked_rate": 0.0,
+      "masked_rate_ci": [
+        0.0,
+        0.020129783024246284
+      ],
+      "needless": 36,
+      "non_regressions": 171,
+      "needless_rate": 0.21052631578947367,
+      "needless_rate_ci": [
+        0.15612237856338523,
+        0.2776508195771031
+      ],
+      "total_cost": 36.0,
+      "cause_accuracy": 1.0
+    },
+    "fitted_without_expect": {
+      "steps": 358,
+      "acceptable": 265,
+      "accuracy": 0.7402234636871509,
+      "accuracy_ci": [
+        0.6924178094925537,
+        0.7829283088089352
+      ],
+      "masked": 0,
+      "regressions": 187,
+      "masked_rate": 0.0,
+      "masked_rate_ci": [
+        0.0,
+        0.020129783024246284
+      ],
+      "needless": 93,
+      "non_regressions": 171,
+      "needless_rate": 0.543859649122807,
+      "needless_rate_ci": [
+        0.46906078874670787,
+        0.6167311509289758
+      ],
+      "total_cost": 93.0,
+      "cause_accuracy": 0.8910614525139665
+    },
+    "simple_rule_without_expect": {
+      "steps": 358,
+      "acceptable": 226,
+      "accuracy": 0.6312849162011173,
+      "accuracy_ci": [
+        0.58016026978894,
+        0.6796219111432689
+      ],
+      "masked": 39,
+      "regressions": 187,
+      "masked_rate": 0.20855614973262032,
+      "masked_rate_ci": [
+        0.1564827970297198,
+        0.2723629053747874
+      ],
+      "needless": 93,
+      "non_regressions": 171,
+      "needless_rate": 0.543859649122807,
+      "needless_rate_ci": [
+        0.46906078874670787,
+        0.6167311509289758
+      ],
+      "total_cost": 2033.0
+    },
+    "strict_rule_without_expect": {
+      "steps": 358,
+      "acceptable": 265,
+      "accuracy": 0.7402234636871509,
+      "accuracy_ci": [
+        0.6924178094925537,
+        0.7829283088089352
+      ],
+      "masked": 0,
+      "regressions": 187,
+      "masked_rate": 0.0,
+      "masked_rate_ci": [
+        0.0,
+        0.020129783024246284
+      ],
+      "needless": 93,
+      "non_regressions": 171,
+      "needless_rate": 0.543859649122807,
+      "needless_rate_ci": [
+        0.46906078874670787,
+        0.6167311509289758
+      ],
+      "total_cost": 93.0
+    }
+  },
+  "by_operator": {
+    "rename": {
+      "n": 31,
+      "truth": "stale_selector",
+      "blind_heal": 30,
+      "penalty_rule": 30,
+      "simple_rule": 30,
+      "strict_rule": 30,
+      "hand_tables": 30,
+      "fitted": 19,
+      "fitted_no_state_block": 19,
+      "fitted_without_expect": 0,
+      "simple_rule_without_expect": 0,
+      "strict_rule_without_expect": 0
+    },
+    "rename_console_noise": {
+      "n": 31,
+      "truth": "stale_selector",
+      "blind_heal": 30,
+      "penalty_rule": 30,
+      "simple_rule": 30,
+      "strict_rule": 30,
+      "hand_tables": 19,
+      "fitted": 19,
+      "fitted_no_state_block": 19,
+      "fitted_without_expect": 0,
+      "simple_rule_without_expect": 0,
+      "strict_rule_without_expect": 0
+    },
+    "rename_noop": {
+      "n": 39,
+      "truth": "likely_regression",
+      "blind_heal": 0,
+      "penalty_rule": 39,
+      "simple_rule": 39,
+      "strict_rule": 39,
+      "hand_tables": 39,
+      "fitted": 39,
+      "fitted_no_state_block": 39,
+      "fitted_without_expect": 39,
+      "simple_rule_without_expect": 39,
+      "strict_rule_without_expect": 39
+    },
+    "rename_persist_fail": {
+      "n": 31,
+      "truth": "likely_regression",
+      "blind_heal": 0,
+      "penalty_rule": 0,
+      "simple_rule": 31,
+      "strict_rule": 31,
+      "hand_tables": 12,
+      "fitted": 31,
+      "fitted_no_state_block": 31,
+      "fitted_without_expect": 31,
+      "simple_rule_without_expect": 31,
+      "strict_rule_without_expect": 31
+    },
+    "rename_request_fail": {
+      "n": 39,
+      "truth": "likely_regression",
+      "blind_heal": 0,
+      "penalty_rule": 39,
+      "simple_rule": 39,
+      "strict_rule": 39,
+      "hand_tables": 39,
+      "fitted": 39,
+      "fitted_no_state_block": 39,
+      "fitted_without_expect": 39,
+      "simple_rule_without_expect": 39,
+      "strict_rule_without_expect": 39
+    },
+    "rename_third_party_404": {
+      "n": 31,
+      "truth": "stale_selector",
+      "blind_heal": 31,
+      "penalty_rule": 31,
+      "simple_rule": 31,
+      "strict_rule": 31,
+      "hand_tables": 19,
+      "fitted": 19,
+      "fitted_no_state_block": 19,
+      "fitted_without_expect": 0,
+      "simple_rule_without_expect": 0,
+      "strict_rule_without_expect": 0
+    },
+    "rename_throw": {
+      "n": 39,
+      "truth": "likely_regression",
+      "blind_heal": 0,
+      "penalty_rule": 39,
+      "simple_rule": 39,
+      "strict_rule": 39,
+      "hand_tables": 39,
+      "fitted": 39,
+      "fitted_no_state_block": 39,
+      "fitted_without_expect": 39,
+      "simple_rule_without_expect": 39,
+      "strict_rule_without_expect": 39
+    },
+    "slow_long": {
+      "n": 39,
+      "truth": "flaky",
+      "blind_heal": 0,
+      "penalty_rule": 0,
+      "simple_rule": 39,
+      "strict_rule": 39,
+      "hand_tables": 39,
+      "fitted": 39,
+      "fitted_no_state_block": 39,
+      "fitted_without_expect": 39,
+      "simple_rule_without_expect": 39,
+      "strict_rule_without_expect": 39
+    },
+    "slow_short": {
+      "n": 39,
+      "truth": "flaky",
+      "blind_heal": 0,
+      "penalty_rule": 0,
+      "simple_rule": 39,
+      "strict_rule": 39,
+      "hand_tables": 39,
+      "fitted": 39,
+      "fitted_no_state_block": 39,
+      "fitted_without_expect": 39,
+      "simple_rule_without_expect": 39,
+      "strict_rule_without_expect": 39
+    },
+    "slow_throw": {
+      "n": 39,
+      "truth": "likely_regression",
+      "blind_heal": 0,
+      "penalty_rule": 39,
+      "simple_rule": 39,
+      "strict_rule": 39,
+      "hand_tables": 39,
+      "fitted": 39,
+      "fitted_no_state_block": 39,
+      "fitted_without_expect": 39,
+      "simple_rule_without_expect": 0,
+      "strict_rule_without_expect": 39
+    }
+  },
+  "by_app": {
+    "angular": {
+      "blind_heal": 0.26,
+      "penalty_rule": 0.66,
+      "simple_rule": 0.96,
+      "strict_rule": 0.96,
+      "hand_tables": 0.84,
+      "fitted": 0.88,
+      "fitted_no_state_block": 0.88,
+      "fitted_without_expect": 0.7,
+      "simple_rule_without_expect": 0.6,
+      "strict_rule_without_expect": 0.7
+    },
+    "backbone": {
+      "blind_heal": 0.0,
+      "penalty_rule": 0.6666666666666666,
+      "simple_rule": 1.0,
+      "strict_rule": 1.0,
+      "hand_tables": 1.0,
+      "fitted": 1.0,
+      "fitted_no_state_block": 1.0,
+      "fitted_without_expect": 1.0,
+      "simple_rule_without_expect": 0.8333333333333334,
+      "strict_rule_without_expect": 1.0
+    },
+    "jquery": {
+      "blind_heal": 0.15789473684210525,
+      "penalty_rule": 0.6842105263157895,
+      "simple_rule": 1.0,
+      "strict_rule": 1.0,
+      "hand_tables": 0.9473684210526315,
+      "fitted": 1.0,
+      "fitted_no_state_block": 1.0,
+      "fitted_without_expect": 0.8421052631578947,
+      "simple_rule_without_expect": 0.7105263157894737,
+      "strict_rule_without_expect": 0.8421052631578947
+    },
+    "preact": {
+      "blind_heal": 0.3,
+      "penalty_rule": 0.7,
+      "simple_rule": 1.0,
+      "strict_rule": 1.0,
+      "hand_tables": 0.86,
+      "fitted": 0.88,
+      "fitted_no_state_block": 0.88,
+      "fitted_without_expect": 0.7,
+      "simple_rule_without_expect": 0.6,
+      "strict_rule_without_expect": 0.7
+    },
+    "react": {
+      "blind_heal": 0.3,
+      "penalty_rule": 0.7,
+      "simple_rule": 1.0,
+      "strict_rule": 1.0,
+      "hand_tables": 0.86,
+      "fitted": 0.88,
+      "fitted_no_state_block": 0.88,
+      "fitted_without_expect": 0.7,
+      "simple_rule_without_expect": 0.6,
+      "strict_rule_without_expect": 0.7
+    },
+    "svelte": {
+      "blind_heal": 0.3,
+      "penalty_rule": 0.7,
+      "simple_rule": 1.0,
+      "strict_rule": 1.0,
+      "hand_tables": 0.85,
+      "fitted": 0.85,
+      "fitted_no_state_block": 0.85,
+      "fitted_without_expect": 0.7,
+      "simple_rule_without_expect": 0.6,
+      "strict_rule_without_expect": 0.7
+    },
+    "vanilla": {
+      "blind_heal": 0.3,
+      "penalty_rule": 0.7,
+      "simple_rule": 1.0,
+      "strict_rule": 1.0,
+      "hand_tables": 0.86,
+      "fitted": 0.88,
+      "fitted_no_state_block": 0.88,
+      "fitted_without_expect": 0.7,
+      "simple_rule_without_expect": 0.6,
+      "strict_rule_without_expect": 0.7
+    },
+    "vue": {
+      "blind_heal": 0.3,
+      "penalty_rule": 0.7,
+      "simple_rule": 1.0,
+      "strict_rule": 1.0,
+      "hand_tables": 0.86,
+      "fitted": 0.88,
+      "fitted_no_state_block": 0.88,
+      "fitted_without_expect": 0.7,
+      "simple_rule_without_expect": 0.6,
+      "strict_rule_without_expect": 0.7
+    }
+  },
+  "tradeoff": {
+    "fitted": [
+      {
+        "mask_cost": 1,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 2,
+        "needless_rate": 0.011695906432748537
+      },
+      {
+        "mask_cost": 2,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 2,
+        "needless_rate": 0.011695906432748537
+      },
+      {
+        "mask_cost": 3,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 2,
+        "needless_rate": 0.011695906432748537
+      },
+      {
+        "mask_cost": 5,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 2,
+        "needless_rate": 0.011695906432748537
+      },
+      {
+        "mask_cost": 10,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 2,
+        "needless_rate": 0.011695906432748537
+      },
+      {
+        "mask_cost": 20,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 2,
+        "needless_rate": 0.011695906432748537
+      },
+      {
+        "mask_cost": 50,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 2,
+        "needless_rate": 0.011695906432748537
+      },
+      {
+        "mask_cost": 100,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 93,
+        "needless_rate": 0.543859649122807
+      },
+      {
+        "mask_cost": 1000,
+        "masked": 0,
+        "masked_rate": 0.0,
+        "needless": 93,
+        "needless_rate": 0.543859649122807
+      }
+    ],
+    "simple_rule": [
+      {
+        "masked_rate": 0.0,
+        "needless_rate": 0.011695906432748537
+      }
+    ]
+  }
+}

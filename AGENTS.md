@@ -3,6 +3,8 @@
 Standing rules for every coding session (Claude Code, Codex, Antigravity). Short on purpose;
 everything else is in `docs/`.
 
+> **UI session?** On branch `feature/ui`, start with `docs/HANDOFF_UI.md`.
+>
 > **Current mode (owner decision): MVP push.** `TODO.md` and its short commands are paused. Start
 > with `docs/HANDOVER.md`, then `docs/progress.md`, and work from `docs/fyp1_todo.md` in order.
 > The rules below still apply.
@@ -126,11 +128,10 @@ Interpreter is `.venv/bin/python`; override with `make test PY=python3`. Fronten
 
 ## Real vs scripted
 
-- **Real:** `src/` (engine, collector, pipeline, evaluation), `/api/qa/*`, the QA Engine and
-  Evaluation screens.
+- **Real:** `src/` (engine, collector, pipeline, evaluation), `/api/qa/*`, and `frontend/`, which
+  renders only API data. Its hand mocks in `frontend/src/mocks/` are illustrative until C2; never cite them.
 - **Scripted (proposal demo, hardcoded numbers, never cite or extend):** `archive/poc/`, `/api/legacy/poc/run` and `/api/legacy/ci/triage` in `archive/poc/legacy_routes.py`,
-  `frontend/src/components/` except `Navbar.jsx` and `TriageCoreLogo.jsx`, and
-  `tests/dummy/{test_page,page_safe_heal,page_regression_trap}.html`. Task A3 moves the legacy screens to `frontend/src/legacy/`.
+  and `tests/dummy/{test_page,page_safe_heal,page_regression_trap}.html`.
 
 ## Conventions
 
@@ -138,7 +139,8 @@ Interpreter is `.venv/bin/python`; override with `make test PY=python3`. Fronten
 - Engine tests use `tests/fixtures/weights_synthetic.yaml`, never the real weights.
 - LLM calls: Groq via `urllib` (pattern in `src/browser/relocator.py`); no LangChain, no Gemini.
 - FastAPI handlers that use Playwright are plain `def`, not `async def`.
-- Pages in `tests/dummy/` are copied in `frontend/public/`; edit both and `diff` them.
-- `frontend/src/index.css` must keep `@config "../tailwind.config.js";`.
+- Frontend: React + TypeScript + Vite + Tailwind v4 + shadcn/ui (Radix). `frontend/src/api/types.ts`
+  mirrors `docs/contracts/api_ui.md` section 3; change the contract first. Add shadcn components with
+  `npx shadcn add <name>`; `frontend/src/components/ui/` is generated code.
 - Secrets only in `.env` (see `.env.example`); never print, log or commit them.
 - Scope, design, target or owner changes: add a row to `docs/log/changes.md` and ask the user first.

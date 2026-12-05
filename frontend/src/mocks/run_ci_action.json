@@ -1,0 +1,296 @@
+{
+  "id": "fb039af0-9187-4519-9602-c660e99d0fa1",
+  "created_at": "2026-12-05T18:45:56.627235+00:00",
+  "source": "ci",
+  "trigger": "ui",
+  "title": "micycle1/PGS · CI #17f2bcaaba4805b218743f575919360c5aec5da4",
+  "status": "done",
+  "outcome": "action_suggested",
+  "duration_ms": 4,
+  "subject": {
+    "app": null,
+    "flow_id": null,
+    "url": null,
+    "repo": "micycle1/PGS",
+    "run_url": null,
+    "branch": null,
+    "head_sha": "17f2bcaaba4805b218743f575919360c5aec5da4",
+    "workflow": null,
+    "spec_name": null
+  },
+  "demo": {
+    "mutant": null,
+    "healer_run_id": null
+  },
+  "decisions": [
+    {
+      "id": "fb039af0-9187-4519-9602-c660e99d0fa1:ci",
+      "step_id": null,
+      "title": "bump-17f2bcaaba4805b218743f575919360c5aec5da4",
+      "risk_tier": "default",
+      "status": "triaged",
+      "classification": "dependency",
+      "diagnosis_reliable": true,
+      "confidence_score": 83,
+      "action_confidence": null,
+      "recommended_action": "auto-fix",
+      "summary": "Diagnosed dependency (83%) -> auto-fix",
+      "stages": [
+        {
+          "name": "receive_run",
+          "label": "Receive CI failure metadata",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "trigger": "ui",
+            "case_id": "bump-17f2bcaaba4805b218743f575919360c5aec5da4",
+            "repo": "micycle1/PGS",
+            "run_id": "17f2bcaaba4805b218743f575919360c5aec5da4"
+          },
+          "outputs": {
+            "workflow": null
+          },
+          "note": null
+        },
+        {
+          "name": "fetch_logs",
+          "label": "Load failed workflow job logs",
+          "zone": "ingestion",
+          "kind": "collector",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "log_excerpt_chars": 6051
+          },
+          "note": null
+        },
+        {
+          "name": "queue_job",
+          "label": "Queue webhook job in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "skipped",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {},
+          "note": "direct UI/CLI triage (no webhook queue)"
+        },
+        {
+          "name": "focus_log",
+          "label": "Strip timestamps, mask secrets, and focus around errors",
+          "zone": "extraction",
+          "kind": "rule",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "truncated": true
+          },
+          "note": null
+        },
+        {
+          "name": "extract_facts",
+          "label": "Extract schema-validated failure facts with Groq",
+          "zone": "extraction",
+          "kind": "llm",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": {
+            "source": "recorded",
+            "model": "openai/gpt-oss-20b"
+          },
+          "inputs": {
+            "log_excerpt": "[Earlier log content omitted from the UI excerpt.]\n classes and interfaces\n[ERROR] /home/runner/work/PGS/PGS/src/test/java/micycle/pgs/FastPolygonizerTests.java:[101,10] cannot find symbol\n[ERROR]   symbol:   class Ignore\n[ERROR]   location: class micycle.pgs.FastPolygonizerTests\n[ERROR] /home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MorphologyGroupShapeTests.java:[52,17] cannot find symbol\n[ERROR]   symbol:   method assumeTrue(boolean)\n[ERROR]   location: class micycle.pgs.PGS_MorphologyGroupShapeTests\n[ERROR] /home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MorphologyGroup..."
+          },
+          "outputs": {
+            "failure_kind": "compile_or_syntax",
+            "failing_files": [
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MeshingTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_ProcessingGroupShapeTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MorphologyGroupShapeTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/FastPolygonizerTests.java"
+            ],
+            "error_excerpt": "[ERROR] /home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MeshingTests.java:[23,17] cannot find symbol\n  symbol:   method assertTrue(boolean)\n  location: class micycle.pgs.PGS_MeshingTests"
+          },
+          "note": null
+        },
+        {
+          "name": "trace_commits",
+          "label": "Match failing files against recent commits",
+          "zone": "extraction",
+          "kind": "rule",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "failing_files": [
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MeshingTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_ProcessingGroupShapeTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MorphologyGroupShapeTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/FastPolygonizerTests.java"
+            ]
+          },
+          "outputs": {
+            "status": "attributed",
+            "attributed_commit": "e2c5290e86d817fcd569659179997a66ac34622b",
+            "candidates": [
+              "e2c5290e86d817fcd569659179997a66ac34622b"
+            ],
+            "failing_files": [
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MeshingTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_ProcessingGroupShapeTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/PGS_MorphologyGroupShapeTests.java",
+              "/home/runner/work/PGS/PGS/src/test/java/micycle/pgs/FastPolygonizerTests.java"
+            ]
+          },
+          "note": null
+        },
+        {
+          "name": "engine",
+          "label": "Compute cause probabilities and minimum expected loss",
+          "zone": "engine",
+          "kind": "engine",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {
+            "group_states": {
+              "failure_kind": "compile_or_syntax",
+              "dependency_change": "changed",
+              "code_link": "failing_file_touched",
+              "log_coverage": "truncated"
+            }
+          },
+          "outputs": {
+            "classification": "dependency",
+            "confidence_score": 83,
+            "recommended_action": "auto-fix",
+            "expected_loss": {
+              "rerun": 9.253751008460258,
+              "auto-fix": 1.67357551625848,
+              "escalate": 1.8145346950562515
+            }
+          },
+          "note": null
+        },
+        {
+          "name": "store",
+          "label": "Record CI run and decision in SQLite",
+          "zone": "persistence",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "run_id": "fb039af0-9187-4519-9602-c660e99d0fa1"
+          },
+          "note": null
+        },
+        {
+          "name": "suggest_action",
+          "label": "Suggest `auto-fix` (never applied automatically)",
+          "zone": "remediation",
+          "kind": "policy",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "action": "auto-fix",
+            "summary": "Diagnosed dependency (83%) -> auto-fix"
+          },
+          "note": null
+        },
+        {
+          "name": "alert",
+          "label": "Prepare Slack alert and PR/check preview",
+          "zone": "remediation",
+          "kind": "output",
+          "status": "ok",
+          "duration_ms": null,
+          "llm": null,
+          "inputs": {},
+          "outputs": {
+            "alert_id": "alert-fb039af0",
+            "severity": "info"
+          },
+          "note": null
+        }
+      ],
+      "engine": {
+        "group_states": {
+          "failure_kind": "compile_or_syntax",
+          "dependency_change": "changed",
+          "code_link": "failing_file_touched",
+          "log_coverage": "truncated"
+        },
+        "contributions": {
+          "failure_kind": {
+            "flaky": -1.7915594892253888,
+            "dependency": -0.6931471805599453,
+            "bug": -2.2936253516225737,
+            "infra": -2.1404662435176105
+          },
+          "dependency_change": {
+            "flaky": -1.5041774017766074,
+            "dependency": -0.014809115653708226,
+            "bug": -0.9649559038554361,
+            "infra": -0.6931471805599453
+          },
+          "code_link": {
+            "flaky": -1.3862943611198906,
+            "dependency": -1.0703164195132624,
+            "bug": -0.7145751279735658,
+            "infra": -2.3025850929940455
+          },
+          "log_coverage": {
+            "flaky": -2.3025850929940455,
+            "dependency": -2.3025850929940455,
+            "bug": -2.3025850929940455,
+            "infra": -2.3025850929940455
+          }
+        },
+        "missing_groups": [],
+        "posterior": {
+          "flaky": 0.04564279576320522,
+          "dependency": 0.8326424483741517,
+          "bug": 0.09273265247187396,
+          "infra": 0.028982103390768815
+        },
+        "fit": 0.3605176180932152,
+        "diagnosis_reliability_reason": null,
+        "risk_tier": "default",
+        "expected_loss": {
+          "rerun": 9.253751008460258,
+          "auto-fix": 1.67357551625848,
+          "escalate": 1.8145346950562515
+        },
+        "blocked": {},
+        "thresholds": {
+          "rerun": 0.8,
+          "auto-fix": 0.8
+        }
+      },
+      "reasoning_trace": "Evidence: failure_kind=compile_or_syntax [ln P: flaky -1.79, dependency -0.69, bug -2.29, infra -2.14]; dependency_change=changed [ln P: flaky -1.50, dependency -0.01, bug -0.96, infra -0.69]; code_link=failing_file_touched [ln P: flaky -1.39, dependency -1.07, bug -0.71, infra -2.30]; log_coverage=truncated [ln P: flaky -2.30, dependency -2.30, bug -2.30, infra -2.30]. Posterior: flaky 0.046, dependency 0.833, bug 0.093, infra 0.029 -> most probable cause: dependency. Diagnosis reliability: reliable. Risk tier 'default', expected loss: rerun 9.25, auto-fix 1.67, escalate 1.81. Decision: auto-fix.",
+      "patch": null,
+      "ground_truth": {
+        "expected_cause": "dependency",
+        "benchmark_outcome": null,
+        "source": "Human approved BUMP failureCategory COMPILATION_FAILURE; this is a breaking dependency update."
+      }
+    }
+  ],
+  "alert": {
+    "id": "alert-fb039af0",
+    "severity": "info",
+    "sent": []
+  }
+}
