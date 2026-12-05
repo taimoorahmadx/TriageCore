@@ -422,9 +422,16 @@ def test_qa_run_and_verify_run_endpoints_contract(
 def test_alerts_endpoints_and_slack_delivery(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    from src.api import alerts_routes
+
     monkeypatch.setenv("TRIAGECORE_DB_PATH", str(tmp_path / "alerts.sqlite3"))
     monkeypatch.setenv("TRIAGECORE_LLM_MODE", "replay")
-    monkeypatch.delenv("TRIAGECORE_SLACK_WEBHOOK_URL", raising=False)
+    # slack_webhook_url() calls load_dotenv(), which would restore a real URL from a developer's .env
+    # after delenv; control it directly, and fake the HTTP call from the start so no test can reach Slack.
+    webhook: dict[str, str | None] = {"url": None}
+    sent_payloads: list[dict] = []
+    monkeypatch.setattr(alerts_routes, "slack_webhook_url", lambda: webhook["url"])
+    monkeypatch.setattr(alerts_routes, "post_slack_webhook", lambda url, payload: sent_payloads.append(payload))
     client = TestClient(app)
 
     # Create a CI run with an alert
@@ -445,12 +452,10 @@ def test_alerts_endpoints_and_slack_delivery(
     assert client.post(f"/api/alerts/{alert_id}/send", json={"channel": "slack"}).status_code == 503
     assert client.get("/api/alerts/no-such-alert").status_code == 404
 
-    # Endpoint 12: 200 when configured (mocked Slack HTTP call) and records sent timestamp
-    from src.api import alerts_routes
+    assert sent_payloads == []
 
-    sent_payloads: list[dict] = []
-    monkeypatch.setenv("TRIAGECORE_SLACK_WEBHOOK_URL", "https://hooks.slack.test/services/T/B/X")
-    monkeypatch.setattr(alerts_routes, "post_slack_webhook", lambda url, payload: sent_payloads.append(payload))
+    # Endpoint 12: 200 when configured (mocked Slack HTTP call) and records sent timestamp
+    webhook["url"] = "https://hooks.slack.test/services/T/B/X"
 
     r_send = client.post(f"/api/alerts/{alert_id}/send", json={"channel": "slack"})
     assert r_send.status_code == 200
