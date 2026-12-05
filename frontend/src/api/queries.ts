@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/api/client";
 import type {
   Alert,
+  BenchmarkKind,
+  BenchmarkReport,
   CiCase,
   Health,
   HealerRun,
@@ -23,6 +25,7 @@ export const queryKeys = {
   ciCases: ["ci-cases"] as const,
   alert: (id: string) => ["alert", id] as const,
   policy: ["policy"] as const,
+  benchmark: (kind: BenchmarkKind) => ["benchmark", kind] as const,
 };
 
 export function useHealth() {
@@ -80,6 +83,16 @@ export function usePolicy() {
     queryKey: queryKeys.policy,
     queryFn: () => api.get<Policy>("/api/policy"),
     staleTime: Infinity,
+  });
+}
+
+/** Endpoint 15: the latest offline benchmark report. 404 means that benchmark has not been run. */
+export function useBenchmark<T = BenchmarkReport>(kind: BenchmarkKind) {
+  return useQuery({
+    queryKey: queryKeys.benchmark(kind),
+    queryFn: () => api.get<T>(`/api/${kind}/benchmark/latest`),
+    staleTime: Infinity,
+    retry: false,
   });
 }
 

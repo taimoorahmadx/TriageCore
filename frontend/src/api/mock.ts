@@ -2,6 +2,9 @@
 // Only used with VITE_API_MODE=mock, e.g. to work on the UI without the backend running.
 import { ApiError } from "@/api/errors";
 import type { CiCase, Health, HealerRun, Mutant, Policy, Run } from "@/api/types";
+import benchmarkCi from "@/mocks/benchmark_ci.json";
+import benchmarkQa from "@/mocks/benchmark_qa.json";
+import benchmarkVerify from "@/mocks/benchmark_verify.json";
 import ciCases from "@/mocks/ci_cases.json";
 import healerRuns from "@/mocks/healer_runs_react.json";
 import health from "@/mocks/health.json";
@@ -21,6 +24,12 @@ const RUNS = [runVerifyAccept, runVerifyReject, runCiEscalate, runCiAction, runQ
 const INBOX = runsInbox as unknown as Run[];
 const MUTANTS = mutants as unknown as Mutant[];
 const HEALER_RUNS = healerRuns as unknown as HealerRun[];
+
+const BENCHMARKS: Record<string, unknown> = {
+  qa: benchmarkQa,
+  ci: benchmarkCi,
+  verify: benchmarkVerify,
+};
 
 const LATENCY_MS = 250;
 const RUN_LATENCY_MS = 1500;
@@ -44,6 +53,8 @@ function get(path: string): unknown {
   }
   if (p === "/api/ci/cases") return ciCases as unknown as CiCase[];
   if (p === "/api/policy") return policy as unknown as Policy;
+  const bench = p.match(/^\/api\/(qa|ci|verify)\/benchmark\/latest$/);
+  if (bench) return BENCHMARKS[bench[1]];
   return notFound(p);
 }
 

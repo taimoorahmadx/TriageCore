@@ -221,3 +221,4 @@ export interface WebhookAccepted {
 
 // Endpoint 15 returns the existing report JSON unchanged; its shape differs per benchmark.
 export type BenchmarkReport = Record<string, unknown>;
+export type BenchmarkKind = "qa" | "ci" | "verify";
