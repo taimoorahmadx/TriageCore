@@ -1,5 +1,8 @@
 # Handover: branch `feature/mvp` (2026-12-02)
 
+> **Superseded for current work:** read `docs/HANDOFF_UI.md` first. This file describes the state
+> on 2026-12-02, before the UI/API contract; it stays as background for the engine and benchmarks.
+
 For the team member taking over this branch, and for their coding agents (Claude Code, Codex,
 etc.). Read this first, then `docs/progress.md`, then `docs/fyp1_todo.md`.
 

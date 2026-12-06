@@ -3,10 +3,10 @@
 Standing rules for every coding session (Claude Code, Codex, Antigravity). Short on purpose;
 everything else is in `docs/`.
 
-> **UI session?** On branch `feature/ui`, start with `docs/HANDOFF_UI.md`.
+> **Start here: `docs/HANDOFF_UI.md`** (final stretch on `feature/mvp`: demo, report, slides).
 >
-> **Current mode (owner decision): MVP push.** `TODO.md` and its short commands are paused. Start
-> with `docs/HANDOVER.md`, then `docs/progress.md`, and work from `docs/fyp1_todo.md` in order.
+> **Current mode (owner decision): MVP push.** `TODO.md` and its short commands are paused.
+> `docs/HANDOVER.md` and `docs/fyp1_todo.md` are background for the engine and benchmarks.
 > The rules below still apply.
 
 ## Project in three lines
