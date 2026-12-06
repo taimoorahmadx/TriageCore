@@ -104,7 +104,6 @@ def _chromium_installed() -> bool:
 
 @app.get("/health")
 def health_check() -> dict:
-    load_dotenv()
     try:
         get_engine()
         engine_ok = True

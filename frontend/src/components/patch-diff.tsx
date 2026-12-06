@@ -22,6 +22,13 @@ function lang(name: string): string {
 export function PatchDiff({ diff }: { diff: string }) {
   const { resolvedTheme } = useTheme();
   const [mode, setMode] = useState<"unified" | "split">("unified");
+  if (!diff.trim()) {
+    return (
+      <div className="rounded-lg border bg-muted/30 px-3 py-4 font-mono text-xs text-muted-foreground">
+        No file changes in this patch.
+      </div>
+    );
+  }
   const name = fileName(diff);
 
   return (

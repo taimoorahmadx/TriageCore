@@ -17,6 +17,8 @@ import urllib.request
 
 from dotenv import load_dotenv
 
+load_dotenv()
+
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "openai/gpt-oss-20b"
 # How long one call may wait out rate limits. Interactive use keeps the default; batch benchmark
@@ -34,13 +36,15 @@ class DailyLimitError(LLMError):
 
 
 def groq_api_key() -> str | None:
-    load_dotenv()
     return os.environ.get("GROQ_API_KEY") or None
 
 
 def default_timeout() -> float:
-    load_dotenv()
     return float(os.environ.get("GROQ_CURL_TIMEOUT_SECONDS", "20"))
+
+
+def default_max_wait() -> float:
+    return float(os.environ.get("GROQ_MAX_WAIT_SECONDS", str(MAX_RATE_LIMIT_WAIT_S)))
 
 
 _DURATION = re.compile(r"([\d.]+)(ms|h|m|s)")
@@ -81,12 +85,13 @@ def _is_daily_limit(error: urllib.error.HTTPError) -> bool:
 
 
 def chat(prompt: str, *, api_key: str | None = None, timeout_s: float | None = None, retries: int = 2,
-         max_wait_s: float = MAX_RATE_LIMIT_WAIT_S) -> str:
+         max_wait_s: float | None = None) -> str:
     """Return the reply text for one user prompt, at temperature 0."""
     key = api_key or groq_api_key()
     if not key:
         raise LLMError("GROQ_API_KEY is not set (add it to .env)")
     timeout = timeout_s or default_timeout()
+    wait_cap = default_max_wait() if max_wait_s is None else max_wait_s
     body = json.dumps(
         {"model": GROQ_MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}]}
     ).encode()
@@ -111,8 +116,8 @@ def chat(prompt: str, *, api_key: str | None = None, timeout_s: float | None = N
             last_error = exc
             if exc.code == 429 and _is_daily_limit(exc):
                 raise DailyLimitError(f"Groq daily limit reached: {_error_message(exc)[:200]}") from exc
-            if exc.code == 429 and waited < max_wait_s:
-                pause = min(_retry_after(exc) + 0.5, max_wait_s - waited)
+            if exc.code == 429 and waited < wait_cap:
+                pause = min(_retry_after(exc) + 0.5, wait_cap - waited)
                 with _rate_lock:  # one waiter at a time keeps parallel workers from stampeding
                     time.sleep(pause)
                 waited += pause

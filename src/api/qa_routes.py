@@ -25,7 +25,6 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from dotenv import load_dotenv
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 
@@ -80,9 +79,8 @@ def get_engine() -> ConfidenceEngine:
     return _engine
 
 
-@router.get("/status")
+@router.get("/status", include_in_schema=False)
 def status() -> dict[str, Any]:
-    load_dotenv()
     try:
         get_engine()
         engine_ok, engine_error = True, None
@@ -95,7 +93,7 @@ def status() -> dict[str, Any]:
     }
 
 
-@router.get("/engine")
+@router.get("/engine", include_in_schema=False)
 def engine_summary() -> dict[str, Any]:
     spec = get_engine().weights.domain("qa")
     return {
@@ -111,7 +109,7 @@ def engine_summary() -> dict[str, Any]:
     }
 
 
-@router.get("/scenarios")
+@router.get("/scenarios", include_in_schema=False)
 def scenarios() -> list[dict[str, Any]]:
     return [
         {
@@ -240,12 +238,12 @@ def run(req: QARunRequest) -> dict[str, Any]:
     return run_obj.model_dump()
 
 
-@router.get("/decisions")
+@router.get("/decisions", include_in_schema=False)
 def decisions(limit: int = Query(default=50, ge=1, le=500)) -> list[dict]:
     return default_store().list_decisions(limit, "qa")
 
 
-@router.post("/evaluate")
+@router.post("/evaluate", include_in_schema=False)
 def run_evaluation() -> dict[str, Any]:
     get_engine()
     report = evaluate(save=True)
@@ -253,7 +251,7 @@ def run_evaluation() -> dict[str, Any]:
     return report
 
 
-@router.get("/evaluation/latest")
+@router.get("/evaluation/latest", include_in_schema=False)
 def latest_evaluation() -> dict[str, Any]:
     path = RESULTS_DIR / "qa_eval_latest.json"
     if not path.exists():
@@ -266,7 +264,7 @@ def latest_evaluation() -> dict[str, Any]:
 FLOWS_DIR = RESULTS_DIR.parent / "tests" / "flows"
 
 
-@router.get("/flows")
+@router.get("/flows", include_in_schema=False)
 def flows() -> list[dict[str, Any]]:
     from src.agents.flows import load_flow
 
@@ -288,7 +286,7 @@ class FlowRunRequest(BaseModel):
     headless: bool = True
 
 
-@router.post("/run-flow")
+@router.post("/run-flow", include_in_schema=False)
 def run_flow_route(req: FlowRunRequest) -> dict[str, Any]:
     import yaml
 

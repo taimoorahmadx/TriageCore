@@ -41,11 +41,17 @@ def install_runtime(ws: Path) -> None:
     for name in RUNTIME_PACKAGES:
         src = BENCH_DIR / "node_modules" / name
         if name == ".bin":
-            (ws / "node_modules" / ".bin").mkdir()
+            bin_dir = ws / "node_modules" / ".bin"
+            bin_dir.mkdir()
             for tool in ("playwright",):
-                target = os.readlink(src / tool) if (src / tool).is_symlink() else None
-                if target:
-                    (ws / "node_modules" / ".bin" / tool).symlink_to(target)  # relative, stays inside ws
+                src_tool = src / tool
+                if src_tool.is_symlink():
+                    target = os.readlink(src_tool)
+                    (bin_dir / tool).symlink_to(target)  # relative, stays inside ws
+                elif src.is_dir():
+                    for entry in src.glob(f"{tool}*"):
+                        if entry.is_file():
+                            _link_or_copy(str(entry), str(bin_dir / entry.name))
             continue
         if src.exists():
             shutil.copytree(src, ws / "node_modules" / name, copy_function=_link_or_copy, symlinks=True)
@@ -81,8 +87,13 @@ def run_tests(ws: Path, base_url: str, timeout_s: int = TEST_TIMEOUT_S) -> dict[
     results = ws / "results.json"
     results.unlink(missing_ok=True)
     started = time.monotonic()
+    cli_js = ws / "node_modules" / "playwright" / "cli.js"
+    if cli_js.is_file():
+        cmd = [shutil.which("node") or "node", str(cli_js), "test"]
+    else:
+        cmd = [shutil.which("npx") or "npx", "playwright", "test"]
     try:
-        proc = subprocess.run(["npx", "playwright", "test"], cwd=ws, capture_output=True, text=True,
+        proc = subprocess.run(cmd, cwd=ws, capture_output=True, text=True,
                               timeout=timeout_s, env={**os.environ, "BASE_URL": base_url})
     except subprocess.TimeoutExpired:
         return {"status": "timeout", "seconds": round(time.monotonic() - started, 1)}

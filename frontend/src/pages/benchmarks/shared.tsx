@@ -104,11 +104,11 @@ export function PolicyBars({
   highlight,
 }: {
   rows: { policy: string; [key: string]: number | string }[];
-  series: { key: string; label: string }[];
+  series: { key: string; label: string; color?: string }[];
   highlight?: string;
 }) {
   const config = Object.fromEntries(
-    series.map((s, i) => [s.key, { label: s.label, color: i === 0 ? "var(--chart-4)" : "var(--chart-2)" }]),
+    series.map((s, i) => [s.key, { label: s.label, color: s.color ?? (i === 0 ? "var(--chart-4)" : "var(--chart-2)") }]),
   ) satisfies ChartConfig;
   const height = Math.max(140, rows.length * series.length * 14 + rows.length * 14 + 48);
 

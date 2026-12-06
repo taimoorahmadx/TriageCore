@@ -15,6 +15,7 @@ setup:
 	python3 -m venv .venv
 	$(PY) -m pip install -e ".[dev]"
 	$(PY) -m playwright install chromium
+	cd bench/healer && npm install --no-audit --no-fund && node node_modules/playwright/cli.js install chromium
 	cd frontend && npm install
 
 test:
@@ -43,7 +44,7 @@ ui:
 
 demo:
 	cd frontend && npm run build
-	TRIAGECORE_LLM_MODE=fallback $(PY) -m uvicorn src.api.app:app --port 8000
+	TRIAGECORE_LLM_MODE=fallback TRIAGECORE_UI_URL=http://localhost:8000 GROQ_MAX_WAIT_SECONDS=4 GROQ_CURL_TIMEOUT_SECONDS=6 $(PY) -m uvicorn src.api.app:app --port 8000
 
 demo-check:
 	$(PY) scripts/demo_check.py
@@ -81,7 +82,7 @@ HEALER_ARGS ?=
 WORKERS ?= 4
 
 healer-setup:
-	cd bench/healer && npm install --no-audit --no-fund
+	cd bench/healer && npm install --no-audit --no-fund && node node_modules/playwright/cli.js install chromium
 	$(PY) -m src.eval.healer_specs
 
 healer-validate:

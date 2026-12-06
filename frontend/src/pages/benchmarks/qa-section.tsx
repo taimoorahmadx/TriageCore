@@ -86,8 +86,8 @@ function QaBody({ report }: { report: QaReport }) {
             .filter(([p]) => !isAblation(p))
             .map(([policy, s]) => ({ policy, masked_rate: s.masked_rate, needless_rate: s.needless_rate }))}
           series={[
-            { key: "masked_rate", label: "masked regressions" },
-            { key: "needless_rate", label: "needless escalations" },
+            { key: "masked_rate", label: "masked regressions", color: "var(--destructive)" },
+            { key: "needless_rate", label: "needless escalations", color: "var(--warning)" },
           ]}
           highlight={IN_USE}
         />

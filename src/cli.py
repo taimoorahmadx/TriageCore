@@ -13,9 +13,13 @@ look (escalated), 3 could not run.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import sys
+import time
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 EXIT = {"passed": 0, "passed_with_suggestions": 1, "needs_human": 2}
 ICONS = {"pass": "PASS", "heal": "HEAL", "flag": "FLAKY", "escalate": "HUMAN", None: "SKIP"}
@@ -46,6 +50,7 @@ def _print_qa(result: dict) -> None:
 def cmd_qa(args: argparse.Namespace) -> int:
     from src.agents.flow_runner import run_flow
     from src.agents.flows import load_flow
+    from src.api.adapters import attach_alert, qa_result_to_run
     from src.db.store import default_store
 
     path = Path(args.flow)
@@ -54,8 +59,14 @@ def cmd_qa(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as exc:
         print(f"error: cannot read flow {path}: {exc}", file=sys.stderr)
         return 3
-    result = run_flow(flow, args.url, headless=not args.headed, flow_path=path,
-                      store=None if args.no_store else default_store())
+    store = None if args.no_store else default_store()
+    result = run_flow(flow, args.url, headless=not args.headed, flow_path=path, store=store)
+    if store is not None:
+        run_obj = qa_result_to_run(result, app=None, trigger="cli")
+        run_obj, alert = attach_alert(run_obj)
+        store.save_run(run_obj.model_dump())
+        if alert is not None:
+            store.save_alert(alert.model_dump())
     if args.json:
         print(json.dumps(result, indent=1, default=str))
     else:
@@ -76,17 +87,29 @@ CI_NEXT_STEP = {
 
 def cmd_ci(args: argparse.Namespace) -> int:
     from src.agents.ci_pipeline import run_case
-    from src.ci.facts import GroqFactExtractor
+    from src.api.adapters import attach_alert, ci_result_to_run
     from src.ci.github import GitHubError, fetch_failed_run
     from src.core.engine import ConfidenceEngine
     from src.db.store import default_store
+    from src.llm_cache import default_fact_extractor
 
     try:
         case = fetch_failed_run(args.run_url)
     except (ValueError, GitHubError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 3
-    result = run_case(case, ConfidenceEngine(), GroqFactExtractor(), None if args.no_store else default_store())
+    store = None if args.no_store else default_store()
+    result = run_case(case, ConfidenceEngine(), default_fact_extractor(), store)
+    if store is not None:
+        raw_for_run = {
+            **result,
+            **{k: case.get(k) for k in ("url", "workflow", "branch", "head_sha") if case.get(k)},
+        }
+        run_obj = ci_result_to_run(raw_for_run, case=case, trigger="cli")
+        run_obj, alert = attach_alert(run_obj)
+        store.save_run(run_obj.model_dump())
+        if alert is not None:
+            store.save_alert(alert.model_dump())
     if args.json:
         print(json.dumps(result, indent=1, default=str))
         return 2 if result["recommended_action"] == "escalate" else 0
@@ -119,6 +142,8 @@ VERIFY_EXIT = {"accept": 0, "reject": 1, "escalate": 2}
 
 def cmd_verify(args: argparse.Namespace) -> int:
     from src.agents.fix_gate import run_and_verify
+    from src.api.adapters import attach_alert, verify_result_to_run
+    from src.core.engine import ConfidenceEngine
     from src.db.store import default_store
 
     try:
@@ -126,10 +151,37 @@ def cmd_verify(args: argparse.Namespace) -> int:
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 3
-    result = run_and_verify(before, after, args.url, spec_name=f"tests/{Path(args.spec).name}",
+    started = time.perf_counter()
+    spec_name = f"tests/{Path(args.spec).name}"
+    store = None if args.no_store else default_store()
+    engine = ConfidenceEngine()
+    result = run_and_verify(before, after, args.url, spec_name=spec_name,
                             baseline_url=args.baseline_url, patched_trace=args.patched_trace,
                             baseline_trace=args.baseline_trace, risk_tier=args.tier,
-                            store=None if args.no_store else default_store())
+                            engine=engine, store=store)
+    if store is not None:
+        duration_ms = int((time.perf_counter() - started) * 1000)
+        diff = "".join(
+            difflib.unified_diff(
+                before.splitlines(True),
+                after.splitlines(True),
+                fromfile=spec_name,
+                tofile=spec_name,
+            )
+        )
+        run_obj = verify_result_to_run(
+            result,
+            spec_name=spec_name,
+            diff=diff,
+            trigger="cli",
+            engine=engine,
+            run_id=result.get("run_id"),
+            duration_ms=duration_ms,
+        )
+        run_obj, alert = attach_alert(run_obj)
+        store.save_run(run_obj.model_dump())
+        if alert is not None:
+            store.save_alert(alert.model_dump())
     if args.json:
         print(json.dumps(result, indent=1, default=str))
         return VERIFY_EXIT.get(result.get("recommended_action"), 3) if result["status"] == "ok" else 3
@@ -154,6 +206,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()
     parser = argparse.ArgumentParser(prog="triagecore", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)

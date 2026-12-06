@@ -73,7 +73,9 @@ def main() -> int:
         os.environ["TRIAGECORE_DB_PATH"] = str(Path(tmp) / "mocks.sqlite3")
         from src.api import app as app_mod
         from src.api import ci_routes, healer_routes, qa_routes, runs_routes, verify_routes
+        from src.api.adapters import build_alert
         from src.api.schemas import (
+            Alert,
             CIRunRequest,
             HealerRun,
             Health,
@@ -152,6 +154,14 @@ def main() -> int:
 
         inbox = [Run.model_validate(r).model_dump() for r in runs_routes.list_runs(source=None, limit=20)]
         _write("runs_inbox.json", inbox)
+
+        mock_alerts = [
+            Alert.model_validate(a).model_dump()
+            for r in (qa_heal, qa_esc, ci_act, ci_esc, v_rej, v_acc)
+            for a in [build_alert(r)]
+            if a is not None
+        ]
+        _write("alerts.json", mock_alerts)
 
     print("all real API mocks generated and contract-validated.")
     return 0

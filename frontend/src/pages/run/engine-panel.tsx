@@ -129,12 +129,18 @@ function Evidence({ engine }: { engine: EngineDetails }) {
               const state = engine.group_states[g];
               const c = engine.contributions[g];
               const missing = engine.missing_groups.includes(g) || !c;
+              const vals = c ? Object.values(c) : [];
+              const informative = vals.length > 1 && Math.max(...vals) - Math.min(...vals) >= 1e-6;
               return (
                 <TableRow key={g} className={cn(missing && "text-muted-foreground")}>
                   <TableCell>{g}</TableCell>
                   <TableCell>{state ?? "–"}</TableCell>
                   {hypotheses.map((h) => (
-                    <TableCell key={h} className="text-right tabular-nums" style={c?.[h] !== undefined ? cellStyle(c[h]) : undefined}>
+                    <TableCell
+                      key={h}
+                      className="text-right tabular-nums"
+                      style={informative && c?.[h] !== undefined ? cellStyle(c[h]) : undefined}
+                    >
                       {c?.[h] !== undefined ? num(c[h]) : ""}
                     </TableCell>
                   ))}

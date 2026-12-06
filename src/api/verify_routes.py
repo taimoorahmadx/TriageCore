@@ -40,7 +40,7 @@ class VerifyRequest(BaseModel):
     spec_name: str = Field(default="tests/app.spec.ts", pattern=r"^tests/[\w.-]+\.(spec|test)\.[cm]?[jt]s$")
 
 
-@router.post("")
+@router.post("", include_in_schema=False)
 def verify(request: VerifyRequest) -> dict:
     return run_and_verify(request.spec, request.patched, request.url, spec_name=request.spec_name,
                           baseline_url=request.baseline_url, risk_tier=request.risk_tier,

@@ -9,7 +9,6 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-from dotenv import load_dotenv
 from fastapi import APIRouter, HTTPException
 
 from src.api.schemas import Alert, AlertSendRequest
@@ -19,7 +18,6 @@ router = APIRouter(prefix="/api/alerts", tags=["alerts"])
 
 
 def slack_webhook_url() -> str | None:
-    load_dotenv()
     url = (os.environ.get("TRIAGECORE_SLACK_WEBHOOK_URL") or "").strip()
     return url or None
 

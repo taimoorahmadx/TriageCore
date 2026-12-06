@@ -125,3 +125,26 @@ def test_verify_fails_safe_to_escalate(tmp_path, gate_engine):
     result = run_and_verify(SPEC, PATCHED, "http://unused", patched_trace=make_trace(tmp_path / "p.zip", CHECKBOX_NEW),
                             risk_tier="medium", engine=gate_engine)  # tier unknown to these weights
     assert result["status"] == "error" and result["recommended_action"] == "escalate"
+
+
+def test_verify_with_sqlite_store_persists_non_null_run_id(tmp_path, gate_engine):
+    from src.db.store import SqliteStore
+
+    store = SqliteStore(tmp_path / "verify.sqlite3")
+    patched = make_trace(tmp_path / "p.zip", CHECKBOX_NEW)
+    baseline = make_trace(tmp_path / "b.zip", CHECKBOX_OLD)
+    result = run_and_verify(
+        SPEC,
+        PATCHED,
+        "http://unused",
+        patched_trace=patched,
+        baseline_trace=baseline,
+        risk_tier="low",
+        engine=gate_engine,
+        store=store,
+    )
+    assert result["status"] == "ok"
+    assert result["run_id"]
+    rows = store.list_decisions(limit=5, source="fix_gate")
+    assert len(rows) == 1
+    assert rows[0]["run_id"] == result["run_id"]

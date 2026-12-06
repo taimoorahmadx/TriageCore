@@ -1,7 +1,8 @@
 // Serves the responses saved from real runs in src/mocks (task S5) under the same paths as the API.
 // Only used with VITE_API_MODE=mock, e.g. to work on the UI without the backend running.
 import { ApiError } from "@/api/errors";
-import type { CiCase, Health, HealerRun, Mutant, Policy, Run } from "@/api/types";
+import type { Alert, CiCase, Health, HealerRun, Mutant, Policy, Run } from "@/api/types";
+import alerts from "@/mocks/alerts.json";
 import benchmarkCi from "@/mocks/benchmark_ci.json";
 import benchmarkQa from "@/mocks/benchmark_qa.json";
 import benchmarkVerify from "@/mocks/benchmark_verify.json";
@@ -24,6 +25,7 @@ const RUNS = [runVerifyAccept, runVerifyReject, runCiEscalate, runCiAction, runQ
 const INBOX = runsInbox as unknown as Run[];
 const MUTANTS = mutants as unknown as Mutant[];
 const HEALER_RUNS = healerRuns as unknown as HealerRun[];
+const ALERTS = alerts as unknown as Alert[];
 
 const BENCHMARKS: Record<string, unknown> = {
   qa: benchmarkQa,
@@ -53,6 +55,8 @@ function get(path: string): unknown {
   }
   if (p === "/api/ci/cases") return ciCases as unknown as CiCase[];
   if (p === "/api/policy") return policy as unknown as Policy;
+  const alert = p.match(/^\/api\/alerts\/([^/]+)$/);
+  if (alert) return ALERTS.find((a) => a.id === alert[1]) ?? notFound(p);
   const bench = p.match(/^\/api\/(qa|ci|verify)\/benchmark\/latest$/);
   if (bench) return BENCHMARKS[bench[1]];
   return notFound(p);

@@ -578,3 +578,66 @@ def test_policy_and_live_ci_triage_endpoints_and_legacy_removed(
     # S11: /api/legacy/* routes are removed
     paths = set(app.openapi()["paths"])
     assert not any(p.startswith("/api/legacy") for p in paths)
+
+
+def test_cli_commands_persist_canonical_runs_for_ui_inbox(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from src import cli
+    from src.api import ci_routes
+    from src.ci import github as ci_github
+    from src.eval.mutant_server import MutantServer, find_mutant
+    from tests.test_trace_and_verify import CHECKBOX_NEW, CHECKBOX_OLD, PATCHED, SPEC, make_trace
+
+    monkeypatch.setenv("TRIAGECORE_DB_PATH", str(tmp_path / "cli_runs.sqlite3"))
+    monkeypatch.setenv("TRIAGECORE_LLM_MODE", "replay")
+
+    # 1. QA CLI -> canonical Run(source="qa", trigger="cli")
+    flow_file = Path("tests/flows/todomvc.yaml")
+    with MutantServer(0, find_mutant("add_first", "rename", flow_file=flow_file)) as srv:
+        rc_qa = cli.main(["qa", str(flow_file), "--url", f"{srv.base_url}/todomvc-react/index.html"])
+    assert rc_qa == 1  # passed_with_suggestions (suggested selector heal)
+
+    # 2. CI CLI -> canonical Run(source="ci", trigger="cli")
+    cached_case = next(
+        c for c in ci_routes.load_demo_cases()
+        if c["id"] == "fastapi-fastapi-40113062409"
+    )
+    monkeypatch.setattr(
+        ci_github,
+        "fetch_failed_run",
+        lambda _url: {
+            **cached_case,
+            "url": "https://github.com/fastapi/fastapi/actions/runs/40113062409",
+            "workflow": "Test",
+            "branch": "master",
+        },
+    )
+    rc_ci = cli.main(["ci", "https://github.com/fastapi/fastapi/actions/runs/40113062409"])
+    assert rc_ci == 2  # escalate
+
+    # 3. Verify CLI -> canonical Run(source="fix_gate", trigger="cli")
+    old_spec = tmp_path / "app.spec.ts"
+    new_spec = tmp_path / "app.patched.spec.ts"
+    old_spec.write_text(SPEC, encoding="utf-8")
+    new_spec.write_text(PATCHED, encoding="utf-8")
+    p_trace = make_trace(tmp_path / "p.zip", CHECKBOX_NEW)
+    b_trace = make_trace(tmp_path / "b.zip", CHECKBOX_OLD)
+    rc_verify = cli.main([
+        "verify",
+        "--spec", str(old_spec),
+        "--patched", str(new_spec),
+        "--url", "http://unused",
+        "--patched-trace", str(p_trace),
+        "--baseline-trace", str(b_trace),
+        "--tier", "medium",
+    ])
+    assert rc_verify == 0  # accept
+
+    client = TestClient(app)
+    inbox = [Run.model_validate(r) for r in client.get("/api/runs", params={"limit": 10}).json()]
+    assert {r.source for r in inbox} == {"qa", "ci", "fix_gate"}
+    assert all(r.trigger == "cli" for r in inbox)
+    for r in inbox:
+        if r.alert is not None:
+            assert client.get(f"/api/alerts/{r.alert.id}").status_code == 200

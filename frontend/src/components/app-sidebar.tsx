@@ -112,7 +112,7 @@ export function AppSidebar() {
               )}
               title={
                 API_MODE === "mock"
-                  ? "Showing hand-written mock data, not real runs"
+                  ? "Showing recorded API responses from src/mocks"
                   : "Connected to the TriageCore API"
               }
             >

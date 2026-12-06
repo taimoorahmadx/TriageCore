@@ -1,8 +1,8 @@
 # TriageCore
 
-A shared decision engine for browser-test recovery and CI failure triage. QA and CI agents collect
-different evidence, then use the same **ConfidenceEngine** to diagnose likely causes and choose an
-action or escalate to a person.
+A shared decision engine for browser-test recovery, CI failure triage, and automated test-fix verification.
+QA, CI, and fix-gate agents collect different evidence, then use the same **ConfidenceEngine**
+(`src/core/`) to diagnose likely causes and choose an action or escalate to a person.
 
 Final-year project at FAST School of Computing.
 
@@ -10,8 +10,8 @@ Final-year project at FAST School of Computing.
 
 The engine groups observed signals, estimates cause probabilities with semi-naive Bayes, then
 chooses the action with the lowest expected loss for the configured risk tier. Missing evidence is
-left out, and escalation is always available. Groq proposes selectors or extracts CI facts; it does
-not make the decision.
+left out, hard safety blocks prevent ambiguous fixes, and escalation is always available. Groq
+proposes selectors or extracts CI facts; no LLM ever makes the decision.
 
 ## Architecture
 
@@ -74,37 +74,46 @@ flowchart LR
 
 | Area | Current scope |
 |---|---|
-| QA | Runs browser scenarios, gathers post-click evidence, and may suggest a selector patch. It never applies the patch automatically. |
-| CI | Analyzes saved fixture and reviewed historical cases. Logs are processed locally; the app does not fetch live GitHub logs. |
-| Webhooks | Verifies failed-run webhook signatures and stores accepted jobs. Stored jobs are not processed live. |
-| Evaluation | QA results are from a small project-built suite. CI evaluation and probability calibration remain preliminary; neither demonstrates real-world effectiveness. |
+| QA (`qa`) | Runs TodoMVC flows in headless Chromium, collects post-action evidence, fits tables (`qa_fit.py`), and suggests a selector patch (`heal`) without auto-applying it. |
+| CI (`ci`) | Triages saved fixture/corpus runs (`206` cases, `186` scored) and live GitHub Actions run URLs (`GITHUB_TOKEN`), masking secrets and tracing commits. Weights remain preliminary pending FYP-2 corpus expansion. |
+| Fix Verifier (`fix_gate`) | Judges patches written by external AI healers (`triagecore verify` / `/api/verify/run`) against live app runs and Playwright traces (`accept` / `reject` / `escalate`), evaluated on `126` real healer runs across dev and held-out splits. |
+| Webhooks & Alerts | `POST /api/ci/webhook` verifies `X-Hub-Signature-256`, queues and triages failed `workflow_run` jobs in the background, and can deliver Slack Block Kit alerts (`TRIAGECORE_SLACK_WEBHOOK_URL`). PR comments and check runs are previewed only. |
 
-CI calibration is waiting on enough human-reviewed flaky cases for a useful training and holdout split. See the [project plan](docs/plan.md) and [progress](docs/progress.md) for current limitations.
+See [brief](docs/brief.md), [plan](docs/plan.md), and [progress](docs/progress.md) for measurements and limitations.
 
 ## Quickstart
 
-Requirements: Python 3.10+, Node.js 20.19+ or 22.12+, npm, and a Groq API key for selector
-relocation and CI fact extraction. `GITHUB_WEBHOOK_SECRET` is only needed to accept webhooks.
+Requirements: Python 3.10+, Node.js 20.19+ or 22.12+, npm, and a Groq API key (`GROQ_API_KEY`) for
+live selector relocation and CI fact extraction. Optional integrations in `.env`: `GITHUB_TOKEN`
+(live CI run URLs), `GITHUB_WEBHOOK_SECRET` (signed webhooks), `TRIAGECORE_SLACK_WEBHOOK_URL`
+(live Slack alerts). Set `TRIAGECORE_LLM_MODE=live|fallback|replay` to control recorded cache use.
 
 ```bash
-cp .env.example .env      # set GROQ_API_KEY
-make setup                # venv, Python deps, Chromium, frontend deps
+cp .env.example .env      # configure GROQ_API_KEY and optional integrations
+make setup                # venv, Python deps, Chromium, bench/healer runtime, frontend deps
 make test                 # run the test suite
 make api                  # terminal 1: API at http://localhost:8000
 make ui                   # terminal 2: UI at http://localhost:5173
 ```
 
-The API and UI run in separate terminals. Without `GROQ_API_KEY`, selector relocation and fact
-extraction cannot run; affected cases fail safe by escalating.
+Or run the single-process demo build (`frontend/dist` served directly by FastAPI on `:8000` in
+`fallback` mode) and verify all offline demo scenarios:
 
-Useful checks: `make test-engine`, `make lint`, `make weights`, `make sensitivity`, `make eval`,
-and `make verify`.
+```bash
+make demo                 # build UI + serve app on http://localhost:8000
+make demo-check           # verify 8 offline demo checks in replay mode
+```
+
+Without `GROQ_API_KEY`, `replay` mode serves recorded LLM outputs and misses fail safe to `escalate`.
+
+Useful checks: `make test-engine`, `make lint`, `make weights`, `make sensitivity`, and `make verify`.
 
 ## What you can try
 
-- **QA Engine:** run a scenario in Chromium and inspect evidence, diagnosis, and action costs.
-- **CI Engine:** search saved fixture and reviewed historical cases, then analyze a selected case.
-- **Evaluation:** compare QA decisions against the included baselines.
+- **Runs Inbox & 4-Zone Pipeline UI (`/`):** inspect triaged runs from the UI, CLI, or signed webhooks, view stage-by-stage inputs/outputs, inspect engine posteriors and expected losses, preview/send Slack alerts, and reveal ground truth after a decision.
+- **QA Flow Triage (`/new` -> QA flow or `triagecore qa`):** run TodoMVC in Chromium with optional mutation operators and risk-tier overrides.
+- **CI Triage (`/new` -> CI run or `triagecore ci`):** triage reviewed corpus cases, live GitHub Actions URLs, or replayed signed webhooks (`scripts/replay_webhook.py`).
+- **Fix Verifier (`/new` -> Verify a fix or `triagecore verify`):** verify recorded AI healer patches and inspect the `Policy` loss tables and offline `Results` benchmarks.
 
 ## API
 
@@ -112,12 +121,15 @@ The API is available at `http://localhost:8000`; interactive OpenAPI docs are at
 
 | Route | Purpose |
 |---|---|
-| `GET /health` | Service health |
-| `GET /api/qa/scenarios`, `POST /api/qa/run` | List scenarios and run one in Chromium |
-| `POST /api/qa/evaluate`, `GET /api/qa/evaluation/latest` | Run or view the QA evaluation |
-| `GET /api/ci/cases`, `POST /api/ci/run` | List and analyze saved CI cases |
-| `GET /api/ci/evaluation/latest` | View the latest saved CI evaluation report |
-| `POST /api/ci/webhook` | Verify and store a failed GitHub Actions run; requires `GITHUB_WEBHOOK_SECRET` |
+| `GET /health` | Service health, LLM mode, integration readiness, and cache counts |
+| `GET /api/runs`, `GET /api/runs/{id}` | Unified runs inbox and full run details with stages and engine breakdown |
+| `GET /api/qa/mutants`, `POST /api/qa/run` | List validated QA mutants and run a QA flow into a canonical `Run` |
+| `GET /api/healer/runs`, `POST /api/verify/run` | List recorded AI healer fixes and verify one through `fix_gate` |
+| `GET /api/ci/cases`, `POST /api/ci/run`, `POST /api/ci/triage` | List corpus cases, triage a corpus case, or fetch & triage a live GitHub Actions run URL |
+| `POST /api/ci/webhook` | Verify `X-Hub-Signature-256` and background-triage a failed GitHub `workflow_run` |
+| `GET /api/alerts/{id}`, `POST /api/alerts/{id}/send` | Fetch Slack/PR/check previews and deliver an alert to Slack |
+| `GET /api/policy` | Read-only domain causes, actions, and risk-tier loss tables from `weights.yaml` |
+| `GET /api/{qa,ci,verify}/benchmark/latest` | Latest offline benchmark reports |
 
 The API has no active authentication. Keep it on localhost. Webhooks require a valid
 `X-Hub-Signature-256` signature.

@@ -5,11 +5,13 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Protocol
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+_INITIALIZED_PATHS: set[Path] = set()
 
 
 class DecisionStore(Protocol):
@@ -23,8 +25,12 @@ class DecisionStore(Protocol):
 class SqliteStore:
     def __init__(self, path: Path):
         self.path = Path(path)
+        resolved = self.path.resolve()
+        if resolved in _INITIALIZED_PATHS and resolved.exists():
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
+            connection.execute("PRAGMA journal_mode=WAL;")
             connection.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS decisions (
@@ -74,10 +80,12 @@ class SqliteStore:
                 );
                 """
             )
+        _INITIALIZED_PATHS.add(resolved)
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self.path)
+        connection = sqlite3.connect(self.path, timeout=10.0)
         connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA busy_timeout = 5000;")
         return connection
 
     @staticmethod
@@ -94,7 +102,7 @@ class SqliteStore:
         for index in (9, 10, 11):
             if values[index] is not None and not isinstance(values[index], str):
                 values[index] = self._dump(values[index])
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             cursor = connection.execute(
                 f"INSERT INTO decisions ({', '.join(fields)}) VALUES ({', '.join('?' for _ in fields)})",
                 values,
@@ -109,7 +117,7 @@ class SqliteStore:
             params = (source,)
         query += " ORDER BY id DESC LIMIT ?"
         params += (limit,)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             rows = connection.execute(query, params).fetchall()
         records = [dict(row) for row in rows]
         for record in records:
@@ -119,7 +127,7 @@ class SqliteStore:
         return records
 
     def save_ci_job(self, job: dict) -> int:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """INSERT INTO ci_jobs
                    (received_at, delivery_id, repo, run_id, head_sha, payload_json, state)
@@ -138,12 +146,12 @@ class SqliteStore:
             return int(row["id"])
 
     def update_ci_job_state(self, job_id: int, state: str) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute("UPDATE ci_jobs SET state = ? WHERE id = ?", (state, job_id))
 
     def save_run(self, run: dict) -> str:
         payload = self._dump(run)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """INSERT INTO runs
                    (id, created_at, source, trigger, title, status, outcome, duration_ms, run_json)
@@ -168,7 +176,7 @@ class SqliteStore:
         return str(run["id"])
 
     def get_run(self, run_id: str) -> dict | None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             row = connection.execute("SELECT run_json FROM runs WHERE id = ?", (run_id,)).fetchone()
         return json.loads(row["run_json"]) if row is not None else None
 
@@ -186,7 +194,7 @@ class SqliteStore:
             params = (source,)
         query += " ORDER BY created_at DESC, rowid DESC LIMIT ?"
         params += (limit,)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             rows = connection.execute(query, params).fetchall()
         runs = [json.loads(row["run_json"]) for row in rows]
         if summary:
@@ -199,7 +207,7 @@ class SqliteStore:
     def save_alert(self, alert: dict) -> str:
         created_at = datetime.now(timezone.utc).isoformat()
         payload = self._dump(alert)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """INSERT INTO alerts (id, run_id, created_at, severity, alert_json)
                    VALUES (?, ?, ?, ?, ?)
@@ -211,7 +219,7 @@ class SqliteStore:
         return str(alert["id"])
 
     def get_alert(self, alert_id: str) -> dict | None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             row = connection.execute(
                 "SELECT alert_json FROM alerts WHERE id = ?", (alert_id,)
             ).fetchone()

@@ -151,8 +151,8 @@ function CiBody({ report }: { report: CiReport }) {
             harmful_rate: s.harmful_rate,
           }))}
           series={[
-            { key: "action_accuracy", label: "correct action" },
-            { key: "harmful_rate", label: "harmful action" },
+            { key: "action_accuracy", label: "correct action", color: "var(--info)" },
+            { key: "harmful_rate", label: "harmful action", color: "var(--destructive)" },
           ]}
           highlight={IN_USE}
         />

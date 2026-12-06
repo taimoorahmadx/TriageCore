@@ -196,7 +196,7 @@ NEXT_STEP = {
 def run_and_verify(before_src: str, after_src: str, url: str, *, spec_name: str = "tests/app.spec.ts",
                    baseline_url: str | None = None, patched_trace: str | Path | None = None,
                    baseline_trace: str | Path | None = None, risk_tier: str = "medium",
-                   engine: Any = None, store: Any = None) -> dict[str, Any]:
+                   engine: Any = None, store: Any = None, run_id: str | None = None) -> dict[str, Any]:
     """Re-run the patched test against `url` (and the original against `baseline_url`), then decide.
 
     Given traces are used as they are (e.g. downloaded from CI); otherwise the tests are run in an
@@ -205,12 +205,14 @@ def run_and_verify(before_src: str, after_src: str, url: str, *, spec_name: str 
     import shutil
     import tempfile
     from datetime import datetime, timezone
+    from uuid import uuid4
 
     from src.browser.pwtest import keep_traces, new_workspace, run_tests
     from src.core.engine import ConfidenceEngine
 
     engine = engine or ConfidenceEngine()
-    result: dict[str, Any] = {"url": url, "baseline_url": baseline_url, "risk_tier": risk_tier}
+    rid = run_id or str(uuid4())
+    result: dict[str, Any] = {"run_id": rid, "url": url, "baseline_url": baseline_url, "risk_tier": risk_tier}
     with tempfile.TemporaryDirectory(prefix="verify-") as tmp:
         root = Path(tmp)
         status = "passed" if patched_trace else None
@@ -241,7 +243,7 @@ def run_and_verify(before_src: str, after_src: str, url: str, *, spec_name: str 
                   next_step=NEXT_STEP[output.recommended_action], evidence=details)
     if store is not None:
         store.save_decision({
-            "created_at": datetime.now(timezone.utc).isoformat(), "source": "fix_gate", "run_id": None,
+            "created_at": datetime.now(timezone.utc).isoformat(), "source": "fix_gate", "run_id": rid,
             "case_id": spec_name, "step_id": None, "status": "verified",
             "classification": output.classification, "recommended_action": output.recommended_action,
             "confidence_score": output.confidence_score,

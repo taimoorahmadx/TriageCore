@@ -82,7 +82,7 @@ def run(req: CIRunRequest) -> dict[str, Any]:
     return run_obj.model_dump()
 
 
-@router.get("/evaluation/latest")
+@router.get("/evaluation/latest", include_in_schema=False)
 def latest_evaluation() -> dict[str, Any]:
     path = RESULTS_DIR / "ci_eval_latest.json"
     if not path.exists():

@@ -33,6 +33,7 @@ export function useHealth() {
     queryKey: queryKeys.health,
     queryFn: () => api.get<Health>("/health"),
     refetchInterval: 15_000,
+    refetchIntervalInBackground: false,
     retry: false,
   });
 }
@@ -43,6 +44,7 @@ export function useRuns(source?: Source) {
     queryKey: queryKeys.runs(source),
     queryFn: () => api.get<Run[]>(`/api/runs?limit=100${source ? `&source=${source}` : ""}`),
     refetchInterval: 4_000,
+    refetchIntervalInBackground: false,
   });
 }
 

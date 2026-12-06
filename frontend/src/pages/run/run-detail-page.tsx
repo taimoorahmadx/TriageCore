@@ -1,5 +1,5 @@
-import { Braces, Copy, ExternalLink, Link2, MoreHorizontal } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Braces, Copy, ExternalLink, Eye, EyeOff, Link2, MoreHorizontal } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
@@ -124,12 +124,37 @@ function StepList({
   );
 }
 
+function redactRunGroundTruth(run: Run): unknown {
+  return {
+    ...run,
+    demo: {
+      ...run.demo,
+      mutant: run.demo.mutant
+        ? {
+            ...run.demo.mutant,
+            label: "[hidden until revealed]",
+            expected_cause: "[hidden until revealed]",
+          }
+        : null,
+    },
+    decisions: run.decisions.map((d) => ({
+      ...d,
+      ground_truth: d.ground_truth ? "[hidden until revealed]" : null,
+    })),
+  };
+}
+
 function RunMenu({ run }: { run: Run }) {
   const [json, setJson] = useState(false);
+  const [showTruth, setShowTruth] = useState(false);
   const copy = (text: string, what: string) => {
     void navigator.clipboard.writeText(text);
     toast(`${what} copied`);
   };
+  const displayJson = useMemo(
+    () => JSON.stringify(showTruth ? run : redactRunGroundTruth(run), null, 2),
+    [run, showTruth],
+  );
   return (
     <>
       <DropdownMenu>
@@ -147,7 +172,12 @@ function RunMenu({ run }: { run: Run }) {
             <Link2 />
             Copy link
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setJson(true)}>
+          <DropdownMenuItem
+            onSelect={() => {
+              setShowTruth(false);
+              setJson(true);
+            }}
+          >
             <Braces />
             View raw JSON
           </DropdownMenuItem>
@@ -156,11 +186,19 @@ function RunMenu({ run }: { run: Run }) {
       <Dialog open={json} onOpenChange={setJson}>
         <DialogContent className="max-h-[85vh] sm:max-w-3xl">
           <DialogHeader>
-            <DialogTitle>Run JSON</DialogTitle>
-            <DialogDescription className="font-mono">GET /api/runs/{run.id}</DialogDescription>
+            <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
+              <div>
+                <DialogTitle>Run JSON</DialogTitle>
+                <DialogDescription className="font-mono">GET /api/runs/{run.id}</DialogDescription>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => setShowTruth((s) => !s)}>
+                {showTruth ? <EyeOff /> : <Eye />}
+                {showTruth ? "Hide ground truth" : "Show ground truth"}
+              </Button>
+            </div>
           </DialogHeader>
           <pre className="max-h-[65vh] overflow-auto rounded-md border bg-muted/40 p-3 text-xs">
-            {JSON.stringify(run, null, 2)}
+            {displayJson}
           </pre>
         </DialogContent>
       </Dialog>
@@ -182,23 +220,26 @@ export function RunDetailPage() {
   const selectedId = params.get("step") ?? defaultId;
   const decision = run?.decisions.find((d) => d.id === selectedId) ?? run?.decisions[0];
 
-  const select = (id: string) => {
-    const next = new URLSearchParams(params);
-    next.set("step", id);
-    setParams(next, { replace: true, state: location.state });
-  };
+  const select = useCallback(
+    (id: string) => {
+      const next = new URLSearchParams(params);
+      next.set("step", id);
+      setParams(next, { replace: true, state: location.state });
+    },
+    [params, setParams, location.state],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "f" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.toLowerCase() !== "f" || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement;
-      if (t.closest("input, textarea, [role=dialog]")) return;
+      if (t.closest("input, textarea, select, [contenteditable=true], [role=dialog], [role=combobox]")) return;
       const first = run?.decisions.find(needsAttention);
       if (first) select(first.id);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }, [run, select]);
 
   if (isPending) {
     return (

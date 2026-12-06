@@ -52,11 +52,14 @@ function Mrkdwn({ text }: { text: string }) {
         if (t.startsWith("_") && t.endsWith("_") && t.length > 1) return <em key={i}>{t.slice(1, -1)}</em>;
         if (t.startsWith("<") && t.endsWith(">")) {
           const [url, label] = t.slice(1, -1).split("|");
-          return (
-            <a key={i} href={url} className="text-info underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
-              {label ?? url}
-            </a>
-          );
+          if (/^https?:\/\//i.test(url)) {
+            return (
+              <a key={i} href={url} className="text-info underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
+                {label ?? url}
+              </a>
+            );
+          }
+          return <Fragment key={i}>{t}</Fragment>;
         }
         return <Fragment key={i}>{t}</Fragment>;
       })}

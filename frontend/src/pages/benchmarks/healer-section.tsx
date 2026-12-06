@@ -147,8 +147,8 @@ function SplitBody({ split, splitName }: { split: HealerSplit; splitName: Split 
               genuine_accepted: rate(g.genuine_heals_accepted),
             }))}
             series={[
-              { key: "masked_accepted", label: "hidden bugs accepted" },
-              { key: "genuine_accepted", label: "genuine heals accepted" },
+              { key: "masked_accepted", label: "hidden bugs accepted", color: "var(--destructive)" },
+              { key: "genuine_accepted", label: "genuine heals accepted", color: "var(--success)" },
             ]}
             highlight={IN_USE}
           />

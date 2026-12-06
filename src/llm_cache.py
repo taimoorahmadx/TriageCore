@@ -19,8 +19,6 @@ import os
 from pathlib import Path
 from typing import Any, Literal
 
-from dotenv import load_dotenv
-
 from src.browser.relocator import (
     GroqRelocator,
     RelocationError,
@@ -51,7 +49,6 @@ VALID_MODES: tuple[LLMMode, ...] = ("live", "fallback", "replay")
 
 def llm_mode() -> LLMMode:
     """Read TRIAGECORE_LLM_MODE from environment/.env (default: 'live')."""
-    load_dotenv()
     raw = os.environ.get("TRIAGECORE_LLM_MODE", "live").strip().lower()
     if raw not in VALID_MODES:
         raise ValueError(f"invalid TRIAGECORE_LLM_MODE={raw!r}; expected one of {VALID_MODES}")
